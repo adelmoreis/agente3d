@@ -72,6 +72,11 @@ app.post('/api/projects', (req, res) => {
 // Rota de compatibilidade com api.php
 app.all('/api.php', (req, res) => {
     const action = req.query.action;
+    if (action === 'chatwoot_bot') {
+        res.json({ ok: true });
+        handleChatwootBotWebhook(req.body);
+        return;
+    }
     if (action === 'get_settings') return res.json({ success: true, data: readJson('site_settings.json', null) });
     if (action === 'save_settings') {
         writeJson('site_settings.json', req.body);
@@ -236,11 +241,8 @@ function getBotReply(text, senderName) {
     };
 }
 
-app.post('/api/chatwoot-n8n-bot', (req, res) => {
-    res.json({ ok: true });
-
+function handleChatwootBotWebhook(payload) {
     try {
-        const payload = req.body;
         if (!payload || typeof payload !== 'object') return;
         if (payload.event !== 'message_created') return;
         if (payload.message_type !== 'incoming') return;
@@ -268,6 +270,11 @@ app.post('/api/chatwoot-n8n-bot', (req, res) => {
     } catch (e) {
         console.error('[CHATWOOT-BOT-PROCESS-ERR]', e);
     }
+}
+
+app.post('/api/chatwoot-n8n-bot', (req, res) => {
+    res.json({ ok: true });
+    handleChatwootBotWebhook(req.body);
 });
 
 const { exec } = require('child_process');
