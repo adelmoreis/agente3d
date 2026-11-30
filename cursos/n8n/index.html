@@ -1486,6 +1486,9 @@ var QCFG={
  4:{id:4,flag:'q4',label:'Quiz final',n:15,pass:12,xp:300,final:true,pool:function(){return shuf(QPOOL).slice(0,3).concat(shuf(QP2).slice(0,3),shuf(QP3).slice(0,3),shuf(QP4).slice(0,6));},ok:'Você passou no quiz final e concluiu o curso! Seu certificado de participação está pronto.',okAgain:'Você passou de novo no quiz final.',bad:'Para receber o certificado você precisa de 12 acertos em 15. Revise as missões e tente de novo: as perguntas vêm em outra ordem.',title:'Curso concluído!'}
 };
 function startWorldQuiz(n){
+  if(n===2 && !wOpen({n:2})){note('O Mundo 2 está aguardando liberação do seu gestor.');return;}
+  if(n===3 && !wOpen({n:3})){note('O Mundo 3 está aguardando liberação do seu gestor.');return;}
+  if(n===4 && !wOpen({n:4})){note('O Mundo 4 está aguardando liberação do seu gestor.');return;}
   var cfg=QCFG[n];if(!cfg)return;
   var old=$('.win.quiz');if(old)old.remove();
   pulse('');
@@ -1616,7 +1619,7 @@ function homeClassic(){
   }).join('');
   root.innerHTML='<div class="home"><header class="hh">'+LOGO()+'<div class="hhr"><span class="hxp">'+(S.xp||0)+' XP</span>'+(CL&&CL.admin?'<button type="button" class="hbt pri" id="gbtn">Painel do gestor</button>':'')+'<button type="button" class="hbt" id="hap" title="Abrir a apostila, o material de apoio do curso">Apostila</button><button type="button" class="hbt" id="hvis" title="Trocar o visual da tela principal">Visual: Trilha</button><button type="button" class="hbt" id="hexit">Sair do curso</button></div></header>'+
    '<div class="hhero"><div class="hcopy"><p class="hey">Bem-vindo(a), '+esc(S.name)+'</p><h1>Você vai aprender n8n <em>fazendo</em>.</h1><p class="hp">Em cada missão você monta um workflow de verdade, passo a passo, com o mentor te mostrando onde clicar. Sem risco de estragar nada.</p>'+
-   goalBox()+'<div class="hbtns"><button class="btn big" type="button" id="hgo">'+(done?(m2perm()&&m2Next()?m2Label():(wOpen({n:3})&&m3Which()?m3Label():(wOpen({n:4})&&m4Which()?m4Label():(S.q4?'Ver meu certificado':'Rever o curso')))):(any?'Continuar de onde parei':'Começar o curso'))+'</button><button class="btn ghost" type="button" id="hsay">&#9654; Ouvir a apresentação</button>'+(S.cert?'<button class="btn ghost" type="button" id="hcert">Ver meu certificado</button>':'')+'</div></div>'+homeShot()+'</div>'+
+   goalBox()+'<div class="hbtns"><button class="btn big" type="button" id="hgo">'+hgoInfo().txt+'</button><button class="btn ghost" type="button" id="hsay">&#9654; Ouvir a apresentação</button>'+(S.cert?'<button class="btn ghost" type="button" id="hcert">Ver meu certificado</button>':'')+'</div></div>'+homeShot()+'</div>'+
    '<h2 class="hsum">O que você vai aprender</h2><div class="hgrid">'+cards+'</div></div>';
   homeWire();
 }
@@ -1625,24 +1628,68 @@ function homeClassic(){
 var HV='painel';
 try{var _hv=localStorage.getItem('a3d_hv');if(_hv==='classic'||_hv==='painel')HV=_hv;}catch(e){}
 function setHV(v){HV=v;try{localStorage.setItem('a3d_hv',v);}catch(e){}route();}
+function hgoInfo(){
+  if(!S.q1){
+    var any=S.m11||S.m12||S.m13;
+    return {txt:any?'Continuar de onde parei':'Começar o curso',act:'m1'};
+  }
+  if(!m2perm()){
+    return {txt:'Mundo 2 aguardando liberação',act:'wait2'};
+  }
+  if(m2Next()){
+    return {txt:m2Label(),act:'m2'};
+  }
+  if(!m3perm()){
+    return {txt:'Mundo 3 aguardando liberação',act:'wait3'};
+  }
+  if(m3Which()){
+    return {txt:m3Label(),act:'m3'};
+  }
+  if(!m4perm()){
+    return {txt:'Mundo 4 aguardando liberação',act:'wait4'};
+  }
+  if(m4Which()){
+    return {txt:m4Label(),act:'m4'};
+  }
+  if(S.cert||S.q4){
+    return {txt:'Ver meu certificado',act:'cert'};
+  }
+  return {txt:'Rever o curso',act:'review'};
+}
 function goCourse(){
   try{speechSynthesis.cancel();}catch(e){}
-  if((S.q1||mAllPerm())&&m2perm()){
+  var info=hgoInfo();
+  if(info.act==='wait2'){
+    note('O Mundo 2 está aguardando liberação do seu gestor. Fale com seu gestor para liberar seu acesso.');
+    return;
+  }
+  if(info.act==='wait3'){
+    note('Parabéns por concluir o Mundo 2! O Mundo 3 está aguardando liberação do seu gestor.');
+    return;
+  }
+  if(info.act==='wait4'){
+    note('Incrível, Mundo 3 concluído! O Mundo 4 (Agentes de IA) está aguardando liberação do seu gestor.');
+    return;
+  }
+  if(info.act==='cert'){
+    certWin();
+    return;
+  }
+  if(info.act==='m2'){
     var _n=m2Next();
     if(_n==='21'){m21Init();route();return;}
     if(_n==='22'||_n==='23'||_n==='24'){m2Init(_n);route();return;}
     if(_n==='q2'){startWorldQuiz(2);return;}
-    if(!_n&&(S.q2||mAllPerm())){
-      var _n3=m3Which();
-      if(_n3==='31'||_n3==='32'||_n3==='33'){m3Init(_n3);route();return;}
-      if(_n3==='q3'){startWorldQuiz(3);return;}
-      if(!_n3&&(S.q3||mAllPerm())){
-        var _n4=m4Which();
-        if(_n4==='41'||_n4==='42'||_n4==='43'){m4Init(_n4);route();return;}
-        if(_n4==='q4'){startWorldQuiz(4);return;}
-        if(!_n4&&S.cert){certWin();return;}
-      }
-    }
+  }
+  if(info.act==='m3'){
+    var _n3=m3Which();
+    if(_n3==='31'||_n3==='32'||_n3==='33'){m3Init(_n3);route();return;}
+    if(_n3==='q3'){startWorldQuiz(3);return;}
+  }
+  if(info.act==='m4'){
+    var _n4=m4Which();
+    if(_n4==='41'||_n4==='42'||_n4==='43'){m4Init(_n4);route();return;}
+    if(_n4==='q4'){startWorldQuiz(4);return;}
   }
   if(V.trig||V.ed){V.view='editor';route();return;}
   if(S.mine&&S.m11){openMine();return;}
@@ -1669,8 +1716,9 @@ function resumoWin(info){
   var n4=!info&&!!window.RESN4,n3=!n4&&(!!(info&&info.n===3)||(!info&&!!window.RESN3)),k=n4?'resumo4':n3?'resumo3':'resumo2';
   var R=(window.CURSO&&CURSO[k])||{titulo:'Resumo'},w=document.createElement('div');w.className='win resw';
   var head=info?'<svg class="badge" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#5b4ee8"/><path d="M20 35l9 9 19-21" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Mundo '+(n3?3:2)+' concluído!</h2><div class="xp">'+info.hits+' de '+info.N+' acertos'+(info.first?' · +'+info.xp+' XP · Total '+S.xp+' XP':'')+'</div><h3 style="margin-top:14px">'+esc(R.titulo)+'</h3>':'<h2>'+esc(R.titulo)+'</h2>';
-  var go3=info&&!n3&&!S.m31,go4=info&&n3&&!S.m41;
-  w.innerHTML='<div class="card plan apo intro">'+head+resumoHtml(k)+'<div class="plb"><a class="btn ghost" id="rsa" href="'+apHref(n4?'m43':n3?'m33':'m24')+'" target="_blank" rel="noopener">Ver na apostila</a>'+(info?'<button class="btn ghost" type="button" id="rsq">Refazer o quiz</button>':'')+'<button class="btn'+(go3||go4?' ghost':'')+'" type="button" id="rsh">'+(info?'Voltar ao início do curso':'Fechar')+'</button>'+(go3?'<button class="btn" type="button" id="rsn">Começar o Mundo 3</button>':'')+(go4?'<button class="btn" type="button" id="rsn4">Começar o Mundo 4</button>':'')+'</div></div>';
+  var go3=info&&!n3&&!S.m31&&wOpen({n:3}),go4=info&&n3&&!S.m41&&wOpen({n:4});
+  var wait3=info&&!n3&&!wOpen({n:3}),wait4=info&&n3&&!wOpen({n:4});
+  w.innerHTML='<div class="card plan apo intro">'+head+resumoHtml(k)+'<div class="plb"><a class="btn ghost" id="rsa" href="'+apHref(n4?'m43':n3?'m33':'m24')+'" target="_blank" rel="noopener">Ver na apostila</a>'+(info?'<button class="btn ghost" type="button" id="rsq">Refazer o quiz</button>':'')+'<button class="btn'+(go3||go4?' ghost':'')+'" type="button" id="rsh">'+(info?'Voltar ao início do curso':'Fechar')+'</button>'+(go3?'<button class="btn" type="button" id="rsn">Começar o Mundo 3</button>':(wait3?'<span class="ztag cur" style="padding:8px 12px;font-size:13px;border-radius:6px;display:inline-block;vertical-align:middle;">🔒 Mundo 3 aguarda liberação do gestor</span>':''))+(go4?'<button class="btn" type="button" id="rsn4">Começar o Mundo 4</button>':(wait4?'<span class="ztag cur" style="padding:8px 12px;font-size:13px;border-radius:6px;display:inline-block;vertical-align:middle;">🔒 Mundo 4 aguarda liberação do gestor</span>':''))+'</div></div>';
   document.body.appendChild(w);
   if(info){fireworks(info.first?5:3);addSnd(w);say(n3?'Parabéns, '+S.name+'! Veja o resumo do que você aprendeu no Mundo 3. Leia com calma e, se quiser mais detalhes, abra a apostila.':'Parabéns, '+S.name+'! Veja o resumo de tudo o que você aprendeu nos Mundos 1 e 2. Leia com calma e, se quiser mais detalhes, abra a apostila.','good','cheer');}
   $('#rsh',w).addEventListener('click',function(){w.remove();if(info){V.view='home';V.nv=false;}route();});
@@ -1721,17 +1769,32 @@ function levelInfo(xp){
   return {n:i+1,name:cur[1],next:nx?nx[1]:'',pct:nx?Math.round((xp-cur[0])/(nx[0]-cur[0])*100):100,left:nx?nx[0]-xp:0};
 }
 function skperm(){var p=CL&&CL.st&&CL.st.perms;return !!(p&&p.sk);}
-function mAllPerm(){var p=CL&&CL.st&&CL.st.perms;return !!(p&&(p.all||p.mAll||(p.m1&&p.m2&&p.m3&&p.m4)));}
-function m2perm(){var p=CL&&CL.st&&CL.st.perms;return p?!!(p.m2||p.all||p.mAll):!!S.m2t;}
-function m3perm(){var p=CL&&CL.st&&CL.st.perms;return p?!!(p.m3||p.all||p.mAll):true;}
-function m4perm(){var p=CL&&CL.st&&CL.st.perms;return p?!!(p.m4||p.all||p.mAll):true;}
-function wOpen(w){
-  if(!!w.open) return true;
+function mAllPerm(){
+  var p=CL&&CL.st&&CL.st.perms;
+  return !!(p&&(p.all||p.mAll||(p.m1&&p.m2&&p.m3&&p.m4)));
+}
+function m2perm(){
   if(mAllPerm()) return true;
   var p=CL&&CL.st&&CL.st.perms;
+  return !!(p&&p.m2);
+}
+function m3perm(){
+  if(mAllPerm()) return true;
+  var p=CL&&CL.st&&CL.st.perms;
+  return !!(p&&p.m3);
+}
+function m4perm(){
+  if(mAllPerm()) return true;
+  var p=CL&&CL.st&&CL.st.perms;
+  return !!(p&&p.m4);
+}
+function wOpen(w){
+  if(!w) return false;
+  if(w.n===1) return true;
+  if(mAllPerm()) return true;
   if(w.n===2) return m2perm();
-  if(w.n===3) return !!(p&&p.m3) || (m2perm() && !!S.q2);
-  if(w.n===4) return !!(p&&p.m4) || (wOpen({n:3}) && !!S.q3);
+  if(w.n===3) return m3perm();
+  if(w.n===4) return m4perm();
   return false;
 }
 function m4Which(){return !S.m41?'41':!S.m42?'42':!S.m43?'43':!S.q4?'q4':'';}
@@ -1740,9 +1803,9 @@ function m3Which(){return !S.m31?'31':!S.m32?'32':!S.m33?'33':!S.q3?'q3':'';}
 function m3Label(){var k=m3Which();return k==='31'?'Começar a Missão 3.1':k==='32'?'Começar a Missão 3.2':k==='33'?'Começar a Missão 3.3':k==='q3'?'Fazer o quiz do Mundo 3':'Rever o curso';}
 function wLabel(w){
   if(wOpen(w)) return '';
-  if(w.n===2 && S.q1) return 'aguardando liberação';
-  if(w.n===3 && S.q2) return 'aguardando liberação';
-  if(w.n===4 && S.q3) return 'aguardando liberação';
+  if(w.n===2) return S.q1 ? 'aguardando liberação' : 'conclua o mundo 1';
+  if(w.n===3) return S.q2 ? 'aguardando liberação' : 'conclua o mundo 2';
+  if(w.n===4) return S.q3 ? 'aguardando liberação' : 'conclua o mundo 3';
   return 'em breve';
 }
 function m2Next(){return !S.m21?'21':!S.m22?'22':!S.m23?'23':!S.m24?'24':!S.q2?'q2':'';}
@@ -1752,21 +1815,30 @@ function nextMission(){
   if(!S.m12)return {k:'1.2',t:'O Monstro do JSON',d:'Aprenda a ler dados com expressões e pegar o que precisa.',go:'course'};
   if(!S.m13)return {k:'1.3',t:'Pedido novo',d:'Trate os dados de um pedido: número, verdadeiro ou falso.',go:'course'};
   if(!S.q1)return {k:'Quiz',t:'Quiz do Mundo 1',d:'5 perguntas. Com 4 acertos você conclui o Mundo 1.',go:'quiz1'};
-  if(m2perm()&&!S.m21)return {k:'2.1',t:'Webhooks: o pedido chega sozinho',d:'Seu mentor liberou o Mundo 2! Receba um pedido de fora com o gatilho On webhook call.',go:'course'};
-  if(m2perm()&&!S.m22)return {k:'2.2',t:'HTTP Request e Merge: buscar e juntar',d:'Busque o endereço de um CEP com o HTTP Request e junte com o pedido usando o Merge.',go:'course'};
-  if(m2perm()&&!S.m23)return {k:'2.3',t:'If e Switch',d:'Decida o caminho do pedido: If para sim ou não e Switch para vários caminhos.',go:'course'};
-  if(m2perm()&&!S.m24)return {k:'2.4',t:'Projeto do Mundo 2',d:S.goal==='biz'?'Monte o fluxo de um pedido da sua loja: Webhook, CEP e decisão. No fim, você escreve o plano da sua automação.':'Monte o fluxo completo: Webhook, HTTP Request e If, tudo junto.',go:'course'};
-  if(m2perm()&&!S.q2)return {k:'Quiz',t:'Quiz do Mundo 2',d:'5 perguntas. Com 4 acertos você conclui o Mundo 2.',go:'quiz2'};
-  if((wOpen({n:3})||S.q2)&&!S.m31)return {k:'3.1',t:'Erros e alertas',d:'Um pedido chega com o CEP errado. Faça o fluxo avisar a equipe em vez de quebrar.',go:'course'};
-  if((wOpen({n:3})||S.q2)&&!S.m32)return {k:'3.2',t:'Loop Over Items',d:'A loja manda vários pedidos de uma vez. Trate um por vez, no ritmo certo.',go:'course'};
-  if((wOpen({n:3})||S.q2)&&!S.m33)return {k:'3.3',t:'Sub-workflows',d:'Guarde a busca de CEP em um workflow separado e chame quando precisar.',go:'course'};
-  if((wOpen({n:3})||S.q2)&&!S.q3)return {k:'Quiz',t:'Quiz do Mundo 3',d:'5 perguntas. Com 4 acertos você conclui o Mundo 3.',go:'quiz3'};
-  if((wOpen({n:4})||S.q3)&&!S.m41)return {k:'4.1',t:'Seu primeiro Agente de IA',d:'Monte um agente com chat, cérebro e uma ferramenta: o Buscar CEP que você criou.',go:'course'};
-  if((wOpen({n:4})||S.q3)&&!S.m42)return {k:'4.2',t:'Memória e saída estruturada',d:'Faça o agente lembrar da conversa e responder em campos fixos.',go:'course'};
-  if((wOpen({n:4})||S.q3)&&!S.m43)return {k:'4.3',t:'Projeto final',d:'Junte tudo: Webhook, If, AI Agent e Telegram em uma automação completa.',go:'course'};
-  if((wOpen({n:4})||S.q3)&&!S.q4)return {k:'Quiz',t:'Quiz final',d:'15 perguntas com tudo o que você viu. Com 12 acertos você recebe o certificado.',go:'quiz4'};
-  if(S.q4)return {k:'Fim',t:'Curso concluído',d:'Parabéns! Seu certificado de participação está pronto.',go:'review'};
-  return {k:'Aguardando',t:'Mundo 2 aguardando liberação',d:'Você concluiu o Mundo 1! Agora é com o seu mentor: ele vai liberar o Mundo 2 para você. Enquanto isso, refaça o quiz ou reveja as missões.',go:'review'};
+
+  if(!m2perm())return {k:'Aguardando',t:'Mundo 2 aguardando liberação',d:'Você concluiu o Mundo 1! Agora é com o seu gestor: ele vai liberar o Mundo 2 para você. Enquanto isso, refaça o quiz ou reveja as missões.',go:'review'};
+
+  if(!S.m21)return {k:'2.1',t:'Webhooks: o pedido chega sozinho',d:'Seu mentor liberou o Mundo 2! Receba um pedido de fora com o gatilho On webhook call.',go:'course'};
+  if(!S.m22)return {k:'2.2',t:'HTTP Request e Merge: buscar e juntar',d:'Busque o endereço de um CEP com o HTTP Request e junte com o pedido usando o Merge.',go:'course'};
+  if(!S.m23)return {k:'2.3',t:'If e Switch',d:'Decida o caminho do pedido: If para sim ou não e Switch para vários caminhos.',go:'course'};
+  if(!S.m24)return {k:'2.4',t:'Projeto do Mundo 2',d:S.goal==='biz'?'Monte o fluxo de um pedido da sua loja: Webhook, CEP e decisão. No fim, você escreve o plano da sua automação.':'Monte o fluxo completo: Webhook, HTTP Request e If, tudo junto.',go:'course'};
+  if(!S.q2)return {k:'Quiz',t:'Quiz do Mundo 2',d:'5 perguntas. Com 4 acertos você conclui o Mundo 2.',go:'quiz2'};
+
+  if(!m3perm())return {k:'Aguardando',t:'Mundo 3 aguardando liberação',d:'Parabéns por concluir o Mundo 2! O Mundo 3 está aguardando liberação do seu gestor.',go:'review'};
+
+  if(!S.m31)return {k:'3.1',t:'Erros e alertas',d:'Um pedido chega com o CEP errado. Faça o fluxo avisar a equipe em vez de quebrar.',go:'course'};
+  if(!S.m32)return {k:'3.2',t:'Loop Over Items',d:'A loja manda vários pedidos de uma vez. Trate um por vez, no ritmo certo.',go:'course'};
+  if(!S.m33)return {k:'3.3',t:'Sub-workflows',d:'Guarde a busca de CEP em um workflow separado e chame quando precisar.',go:'course'};
+  if(!S.q3)return {k:'Quiz',t:'Quiz do Mundo 3',d:'5 perguntas. Com 4 acertos você conclui o Mundo 3.',go:'quiz3'};
+
+  if(!m4perm())return {k:'Aguardando',t:'Mundo 4 aguardando liberação',d:'Incrível, Mundo 3 concluído! O Mundo 4 (Agentes de IA) está aguardando liberação do seu gestor.',go:'review'};
+
+  if(!S.m41)return {k:'4.1',t:'Seu primeiro Agente de IA',d:'Monte um agente com chat, cérebro e uma ferramenta: o Buscar CEP que você criou.',go:'course'};
+  if(!S.m42)return {k:'4.2',t:'Memória e saída estruturada',d:'Faça o agente lembrar da conversa e responder em campos fixos.',go:'course'};
+  if(!S.m43)return {k:'4.3',t:'Projeto final',d:'Junte tudo: Webhook, If, AI Agent e Telegram em uma automação completa.',go:'course'};
+  if(!S.q4)return {k:'Quiz',t:'Quiz final',d:'15 perguntas com tudo o que você viu. Com 12 acertos você recebe o certificado.',go:'quiz4'};
+
+  return {k:'Fim',t:'Curso concluído',d:'Parabéns! Seu certificado de participação está pronto.',go:'review'};
 }
 function homePainel(){
   var xp=S.xp||0,L=levelInfo(xp),nm=nextMission();
@@ -1779,7 +1851,7 @@ function homePainel(){
   }).join('');
   root.innerHTML='<div class="tr"><div class="trb" aria-hidden="true"></div><div class="trw"><header class="trh">'+LOGO()+'<div class="hhr"><span class="hxp">'+xp+' XP</span>'+(CL&&CL.admin?'<button type="button" class="hbt pri" id="gbtn">Painel do gestor</button>':'')+'<button type="button" class="hbt" id="hap" title="Abrir a apostila, o material de apoio do curso">Apostila</button><button type="button" class="hbt" id="hvis" title="Trocar o visual da tela principal">Visual: Clássico</button><button type="button" class="hbt" id="hexit">Sair do curso</button></div></header>'+
    '<section class="trhero"><div class="trc"><p class="hey">Bem-vindo(a), '+esc(S.name)+'</p><h1>Você vai aprender n8n <em>fazendo</em>.</h1><p class="hp">Em cada missão você monta um workflow de verdade, passo a passo, com o mentor te mostrando onde clicar. Sem risco de estragar nada.</p>'+
-   goalBox()+'<div class="hbtns"><button class="btn big" type="button" id="hgo">'+(done?(m2perm()&&m2Next()?m2Label():(wOpen({n:3})&&m3Which()?m3Label():(wOpen({n:4})&&m4Which()?m4Label():(S.q4?'Ver meu certificado':'Rever o curso')))):(any?'Continuar de onde parei':'Começar o curso'))+'</button><button class="btn ghost" type="button" id="hsay">&#9654; Ouvir a apresentação</button>'+(S.cert?'<button class="btn ghost" type="button" id="hcert">Ver meu certificado</button>':'')+'</div>'+
+   goalBox()+'<div class="hbtns"><button class="btn big" type="button" id="hgo">'+hgoInfo().txt+'</button><button class="btn ghost" type="button" id="hsay">&#9654; Ouvir a apresentação</button>'+(S.cert?'<button class="btn ghost" type="button" id="hcert">Ver meu certificado</button>':'')+'</div>'+
    '<div class="trchips"><span><b>Nível '+L.n+'</b> '+esc(L.name)+'</span><span><b>'+m1+' de 4</b> no Mundo 1</span><span><b>'+esc(nm.k)+'</b> '+esc(nm.t)+'</span></div></div>'+
    '<div class="trv">'+homeShot()+'<div class="trav" title="'+esc(av.n)+'"><svg viewBox="0 0 120 120" aria-hidden="true">'+av.s+'</svg></div><div class="trxp"><b>'+L.pct+'%</b><span>'+(L.next?'rumo a '+esc(L.next):'nível máximo')+'</span><i><u style="width:'+L.pct+'%"></u></i></div></div></section>'+
    '<h2 class="hsum">O que você vai aprender</h2><section class="ztrail">'+stops+'</section></div></div>';
@@ -2774,6 +2846,7 @@ document.addEventListener('dragstart',function(e){var dp=e.target.closest&&e.tar
 var WFN2='Mundo 2 · Pedidos';
 function hookOut(){return {headers:{host:'n8nai.agente3d.net','user-agent':'site-de-pedidos','content-type':'application/json'},params:{},query:{},body:{cliente:'Carla Dias',valor:1500,pago:true},webhookUrl:'https://n8nai.agente3d.net/webhook-test/pedido',executionMode:'test'};}
 function m21Init(){
+  if(!wOpen({n:2})){note('O Mundo 2 está aguardando liberação do seu gestor.');V.view='home';route();return;}
   V.view='m21';V.tab='editor';V.panel=false;V.q='';V.nv=false;V.cur=null;V.flow=false;
   V.m21={trig:false,panel:false,wOpen:false,ed:null,wp:{method:'GET',path:'',ut:'test',listen:false,got:false,ov:'schema',resp:null}};
 }
@@ -2980,6 +3053,7 @@ function tree2(val,depth){
     return '<div class="srow" style="padding-left:'+(6+depth*20)+'px"><span class="ti">'+(obj?'{ }':(typeof v==='number'?'#':(typeof v==='boolean'?'✓':'T')))+'</span><span class="sk">'+esc(k)+'</span>'+(obj?'':'<span class="sv">'+esc(String(v))+'</span>')+'</div>'+(obj?tree2(v,depth+1):'');}).join('');
 }
 function m2Init(mis,part){
+  if(!wOpen({n:2})){note('O Mundo 2 está aguardando liberação do seu gestor.');V.view='home';route();return;}
   V.view='m2';V.tab='editor';V.panel=false;V.q='';V.nv=false;V.cur=null;V.flow=false;
   V.m2={mis:mis,part:part||(mis==='23'?'if':''),stage:1,panel:false,open:null,nodes:[],wires:[],tags:[],plus:null,want:'',cfg:{},st:{}};
   m2Setup(V.m2);
@@ -3551,6 +3625,7 @@ function in32(){var o={};Object.keys(WH3).forEach(function(k){o[k]=WH3[k];});o.b
 var M3FLOW={'31':['out','alert'],'32':['split','loop'],'33':['child','main']};
 var M3WF={'31':'Mundo 3 · Pedido com erro','32':'Mundo 3 · Vários pedidos','33':'Mundo 3 · Pedidos em lote'};
 function m3Init(mis,part){
+  if(!wOpen({n:3})){note('O Mundo 3 está aguardando liberação do seu gestor.');V.view='home';route();return;}
   V.view='m3';V.tab='editor';V.panel=false;V.q='';V.nv=false;V.cur=null;V.flow=false;
   V.m3={mis:mis,part:part||M3FLOW[mis][0],stage:1,panel:false,open:null,tab:'par',nodes:[],wires:[],tags:[],plus:null,want:'',cfg:{},st:{},run:null};
   m3Setup(V.m3);
@@ -4059,6 +4134,7 @@ FICHAS.parser={t:'Structured Output Parser',what:'Obriga o agente a responder em
 function in43(){var o={};Object.keys(WH3).forEach(function(k){o[k]=WH3[k];});o.body={cliente:'Bruno Lima',cep:'40010000',valor:800,pago:true,pagamento:'cartao'};return o;}
 function out43(){return {output:{cliente:'Bruno Lima',mensagem:'Olá, Bruno Lima! Recebemos o seu pedido de R$ 800 e o pagamento foi confirmado. Obrigado pela compra!'}};}
 function m4Init(mis){
+  if(!wOpen({n:4})){note('O Mundo 4 está aguardando liberação do seu gestor.');V.view='home';route();return;}
   V.view='m4';V.tab='editor';V.panel=false;V.q='';V.nv=false;V.cur=null;V.flow=false;
   V.m4={mis:mis,panel:false,drawer:'main',open:null,tab:'par',nodes:[],wires:[],tags:[],plus:null,subs:{},cfg:{},sts:{},chat:[],fl:{},run:null,memFrom:0,alt:false};
   m4Setup(V.m4);
