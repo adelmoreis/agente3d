@@ -292,6 +292,7 @@ app.all('/api/sync-github', (req, res) => {
             return res.status(500).json({ success: false, error: err.message, stderr, stdout });
         }
         res.json({ success: true, message: 'Site sincronizado e containers atualizados!', output: stdout.trim() });
+        setTimeout(() => { process.exit(0); }, 500);
     });
 });
 
