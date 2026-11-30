@@ -1861,7 +1861,8 @@
         <div class="form-grid" style="margin-bottom:16px;">
           <div class="form-group">
             <label>Usuário de Acesso (Login)</label>
-            <input type="text" id="edit-user" readonly style="opacity:0.8; font-family:var(--font-mono);">
+            <input type="text" id="edit-user" style="font-family:var(--font-mono);" required autocomplete="off">
+            <small style="color:var(--text-dim); font-size:11.5px; margin-top:2px; display:block;">Edite o login aqui se desejar alterar o acesso do aluno.</small>
           </div>
           <div class="form-group">
             <label>Senha de Acesso</label>
@@ -2009,6 +2010,98 @@
   </div>
 
   <!-- MODAL: LIBERAÇÃO DE MUNDOS / MÓDULOS -->
+  
+  <!-- MODAL: RAIO-X & DIAGNÓSTICO DE DESEMPENHO PEDAGÓGICO -->
+  <div id="modal-desempenho" class="modal-overlay" style="display:none;">
+    <div class="modal-box" style="max-width:760px; max-height:90vh; overflow-y:auto;">
+      <div class="modal-header">
+        <h3 id="rx-modal-title">📊 Raio-X de Aprendizado & Desempenho</h3>
+        <button class="close-btn" onclick="closeDesempenhoModal()">&times;</button>
+      </div>
+      <div>
+        <input type="hidden" id="rx-student-id">
+
+        <!-- CABEÇALHO DO ALUNO COM NOTA GERAL -->
+        <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <b style="font-size:18px; color:#fff;" id="rx-student-name">Aluno</b>
+                <span id="rx-badge-curso" class="badge">Curso</span>
+              </div>
+              <div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;" id="rx-student-info">
+                Usuário: <code id="rx-student-user" style="color:#a5b4fc;">-</code> · Contato: <span id="rx-student-contact">-</span>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-dim);">Índice de Retenção</div>
+              <div id="rx-score-pill" style="font-size:22px; font-weight:800; color:#10b981;">95%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRID DE MÉTRICAS PEDAGÓGICAS CHAVE -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-bottom:16px;">
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; padding:12px; text-align:center;">
+            <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase;">⏱️ Tempo Total Ativo</div>
+            <div id="rx-m-time" style="font-size:18px; font-weight:700; color:#fff; margin-top:4px;">0 min</div>
+            <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">tempo prático no simulador</div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; padding:12px; text-align:center;">
+            <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase;">⚡ Ritmo de Estudo</div>
+            <div id="rx-m-pace" style="font-size:14px; font-weight:700; color:#c7d2fe; margin-top:6px;">Calculando...</div>
+            <div id="rx-m-pace-sub" style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">avaliação de velocidade</div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; padding:12px; text-align:center;">
+            <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase;">🎯 Quizzes (Fixação)</div>
+            <div id="rx-m-quiz" style="font-size:18px; font-weight:700; color:#6ee7b7; margin-top:4px;">0 / 4</div>
+            <div id="rx-m-quiz-sub" style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">quizzes aprovados</div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; padding:12px; text-align:center;">
+            <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase;">🛑 Correções do Tutor</div>
+            <div id="rx-m-errs" style="font-size:18px; font-weight:700; color:#fcd34d; margin-top:4px;">0</div>
+            <div style="font-size:10.5px; color:var(--text-dim); margin-top:2px;">cliques corrigidos pelo mentor</div>
+          </div>
+        </div>
+
+        <!-- ALERTA PEDAGÓGICO DE RITMO / ATENÇÃO (QUANDO APLICÁVEL) -->
+        <div id="rx-alert-box" style="display:none; padding:12px 14px; border-radius:8px; margin-bottom:16px; font-size:13px; line-height:1.45;"></div>
+
+        <!-- DETALHAMENTO DOS MUNDOS (1 A 4) -->
+        <div style="margin-bottom:16px;">
+          <h4 style="font-size:14px; color:#fff; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+            <span>🗺️ Desempenho Detalhado por Mundo (Módulo)</span>
+          </h4>
+          <div id="rx-worlds-table-container"></div>
+        </div>
+
+        <!-- RELATÓRIO PROFISSIONAL PARA OS PAIS (WHATSAPP) -->
+        <div style="background:linear-gradient(135deg, rgba(99,102,241,0.08), rgba(16,185,129,0.08)); border:1px solid rgba(99,102,241,0.25); border-radius:8px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <b style="color:#c7d2fe; font-size:13.5px; display:flex; align-items:center; gap:6px;">
+              <span>📲 Relatório Pronto para os Pais / Responsável:</span>
+            </b>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyParentReport()" id="btn-copy-report">📋 Copiar Mensagem</button>
+              <button type="button" class="btn btn-purple btn-sm" onclick="sendParentReportWa()" id="btn-send-wa">📲 Enviar no WhatsApp</button>
+            </div>
+          </div>
+          <textarea id="rx-parent-text" readonly style="width:100%; height:130px; background:rgba(0,0,0,0.35); border:1px solid var(--border); border-radius:6px; color:#e2e8f0; font-size:12px; padding:10px; font-family:var(--font-mono); resize:none; line-height:1.45;"></textarea>
+          <div style="font-size:11px; color:var(--text-dim); margin-top:4px;">
+            💡 Dica: Enviar este relatório aos pais gera confiança imediata, comprovando o aprendizado real do aluno no simulador.
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-ghost" onclick="closeDesempenhoModal()">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-mundos" class="modal-overlay" style="display:none;">
     <div class="modal-box" style="max-width:540px;">
       <div class="modal-header">
@@ -2277,18 +2370,27 @@
       // 1. Carrega dados do n8n
       if (AUTH.tokenN8N) {
         try {
-          const [st, pr, vnd, dv, pay] = await Promise.all([
+          const [st, pr, sv, vnd, dv, pay] = await Promise.all([
             fetch(`${N8N_BASE}/api/col?name=students`, { headers: { 'X-Token': AUTH.tokenN8N }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]})),
             fetch(`${N8N_BASE}/api/col?name=progress`, { headers: { 'X-Token': AUTH.tokenN8N }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]})),
+            fetch(`${N8N_BASE}/api/col?name=saves`, { headers: { 'X-Token': AUTH.tokenN8N }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]})),
             fetch(`${N8N_BASE}/api/col?name=vendas`, { headers: { 'X-Token': AUTH.tokenN8N }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]})),
             fetch(`${N8N_BASE}/api/col?name=duvidas`, { headers: { 'X-Token': AUTH.tokenN8N }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]})),
             fetch(`${N8N_BASE}/api/col?name=payments`, { headers: { 'X-Token': AUTH.tokenN8N }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]}))
           ]);
           DB.n8n.students = {}; (st.docs || []).forEach(d => DB.n8n.students[d.id] = d.data);
           DB.n8n.progress = {}; (pr.docs || []).forEach(d => DB.n8n.progress[d.id] = d.data);
+          DB.n8n.saves    = {}; (sv.docs || []).forEach(d => {
+            DB.n8n.saves[d.id] = d.data;
+            if (!DB.n8n.progress[d.id] && d.data) {
+              if (d.data.sum) DB.n8n.progress[d.id] = d.data.sum;
+              else if (d.data.st) { try { DB.n8n.progress[d.id] = JSON.parse(d.data.st); } catch(e){} }
+            }
+          });
           DB.n8n.sales    = {}; (vnd.docs || []).forEach(d => DB.n8n.sales[d.id] = d.data);
           DB.n8n.duvidas  = {}; (dv.docs || []).forEach(d => DB.n8n.duvidas[d.id] = d.data);
           DB.n8n.payments = {}; (pay.docs || []).forEach(d => DB.n8n.payments[d.id] = d.data);
+          
         } catch (e) {
           console.warn('Erro ao ler n8n:', e);
         }
@@ -2297,15 +2399,23 @@
       // 2. Carrega dados do Chatwoot
       if (AUTH.tokenCW) {
         try {
-          const [st, pr, vnd, dv, pay] = await Promise.all([
+          const [st, pr, sv, vnd, dv, pay] = await Promise.all([
             fetch(`${CW_BASE}/api/col?name=students`, { headers: { 'X-Token': AUTH.tokenCW }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]})),
             fetch(`${CW_BASE}/api/col?name=progress`, { headers: { 'X-Token': AUTH.tokenCW }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]})),
+            fetch(`${CW_BASE}/api/col?name=saves`, { headers: { 'X-Token': AUTH.tokenCW }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]})),
             fetch(`${CW_BASE}/api/col?name=vendas`, { headers: { 'X-Token': AUTH.tokenCW }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]})),
             fetch(`${CW_BASE}/api/col?name=duvidas`, { headers: { 'X-Token': AUTH.tokenCW }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]})),
             fetch(`${CW_BASE}/api/col?name=payments`, { headers: { 'X-Token': AUTH.tokenCW }, cache: 'no-store' }).then(r=>r.json()).catch(()=>({docs:[]}))
           ]);
           DB.cw.students = {}; (st.docs || []).forEach(d => DB.cw.students[d.id] = d.data);
           DB.cw.progress = {}; (pr.docs || []).forEach(d => DB.cw.progress[d.id] = d.data);
+          DB.cw.saves    = {}; (sv.docs || []).forEach(d => {
+            DB.cw.saves[d.id] = d.data;
+            if (!DB.cw.progress[d.id] && d.data) {
+              if (d.data.sum) DB.cw.progress[d.id] = d.data.sum;
+              else if (d.data.st) { try { DB.cw.progress[d.id] = JSON.parse(d.data.st); } catch(e){} }
+            }
+          });
           DB.cw.sales    = {}; (vnd.docs || []).forEach(d => DB.cw.sales[d.id] = d.data);
           DB.cw.duvidas  = {}; (dv.docs || []).forEach(d => DB.cw.duvidas[d.id] = d.data);
           DB.cw.payments = {}; (pay.docs || []).forEach(d => DB.cw.payments[d.id] = d.data);
@@ -2570,7 +2680,8 @@
             <td style="color:var(--text-muted); font-size:12.5px;">${relTime}</td>
             <td>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-purple btn-sm" onclick="openMundosModal('${s.id}')" title="Gerenciar liberação de Mundos e Módulos">🗺️ Liberar Mundos</button>
+                <button class="btn btn-purple btn-sm" onclick="openDesempenhoModal('${s.id}')" title="Ver Raio-X pedagógico, tempo de estudo e notas">📊 Raio-X</button>
+                <button class="btn btn-ghost btn-sm" onclick="openMundosModal('${s.id}')" title="Gerenciar liberação de Mundos e Módulos">🗺️ Mundos</button>
                 <button class="btn btn-ghost btn-sm" onclick="openEditModal('${s.id}')">✏️ Editar Cursos</button>
                 <button class="btn btn-ghost btn-sm" onclick="openSendModal('${s.id}')">📲 Enviar Acesso</button>
               </div>
@@ -4249,7 +4360,12 @@
 
       // 1. n8n - sempre grava students e logins com o status correto do curso
       if (AUTH.tokenN8N) {
-        saves.push(
+        const oldUser = sExisting ? sExisting.user : user;
+      if (oldUser && oldUser !== user) {
+        if (AUTH.tokenN8N) saves.push(fetch(`${N8N_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser)}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenN8N } }));
+        if (AUTH.tokenCW)  saves.push(fetch(`${CW_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser)}`,  { method: 'DELETE', headers: { 'X-Token': AUTH.tokenCW } }));
+      }
+      saves.push(
           fetch(`${N8N_BASE}/api/doc?path=students/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenN8N },
@@ -4486,7 +4602,12 @@
 
       // 1. Grava no n8n (ativo se tem n8n, bloqueado se é só Chatwoot)
       if (AUTH.tokenN8N) {
-        saves.push(
+        const oldUser = sExisting ? sExisting.user : user;
+      if (oldUser && oldUser !== user) {
+        if (AUTH.tokenN8N) saves.push(fetch(`${N8N_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser)}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenN8N } }));
+        if (AUTH.tokenCW)  saves.push(fetch(`${CW_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser)}`,  { method: 'DELETE', headers: { 'X-Token': AUTH.tokenCW } }));
+      }
+      saves.push(
           fetch(`${N8N_BASE}/api/doc?path=students/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenN8N },
