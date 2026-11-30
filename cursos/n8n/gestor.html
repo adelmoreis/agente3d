@@ -1210,6 +1210,20 @@
             </div>
           </div>
 
+          <!-- Liberação Inicial de Mundos -->
+          <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
+            <label style="font-weight:700; color:#fff; display:block; margin-bottom:8px; font-size:13.5px;">
+              🗺️ Liberação Inicial de Mundos:
+            </label>
+            <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
+              <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:#c7d2fe; cursor:pointer;">
+                <input type="checkbox" id="add-world-all" style="accent-color:var(--purple); width:18px; height:18px;">
+                <b>✨ Liberar Todos os Mundos (1 a 4) Imediatamente</b>
+              </label>
+              <span style="font-size:11.5px; color:var(--text-muted);">(Se desmarcado, o aluno começa no Mundo 1 e os outros são liberados conforme você autorizar)</span>
+            </div>
+          </div>
+
           <div class="form-group" style="margin-bottom:20px;">
             <label>Anotação Interna do Gestor (o aluno não vê)</label>
             <textarea id="add-note" rows="2" placeholder="Observações sobre o cliente, negociação, etc."></textarea>
@@ -1803,6 +1817,43 @@
           </div>
         </div>
 
+        <!-- Seletor de Mundos Liberados com Checkboxes -->
+        <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+            <label style="font-weight:700; color:#fff; font-size:14px; margin:0;">🗺️ Liberação de Mundos (Módulos):</label>
+            <span id="edit-mundos-badge" class="badge" style="background:rgba(99,102,241,0.2); color:#a5b4fc;">Configuração de Acesso</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Defina quais mundos estão disponíveis para o aluno estudar. Você pode liberar mundo por mundo ou liberar todos de uma vez.</p>
+
+          <!-- Destaque: Liberar Todos -->
+          <div style="background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.3); border-radius:8px; padding:10px 14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:#e0e7ff; cursor:pointer; margin:0;">
+              <input type="checkbox" id="edit-world-all" onchange="onEditWorldAllChange(this.checked)" style="width:18px; height:18px; accent-color:#8b5cf6;">
+              <b>✨ Liberar Todos os Mundos Imediatamente</b>
+            </label>
+            <span style="font-size:11px; color:#c4b5fd;">(Mundos 1, 2, 3 e 4)</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#fff; cursor:not-allowed; opacity:0.85;">
+              <input type="checkbox" id="edit-world-m1" checked disabled style="accent-color:#10b981; width:16px; height:16px;">
+              <span><b>Mundo 1</b> (Primeiros passos · Padrão)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#fff; cursor:pointer;">
+              <input type="checkbox" id="edit-world-m2" style="accent-color:var(--purple); width:16px; height:16px;">
+              <span><b>Mundo 2</b> (Decisões e dados)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#fff; cursor:pointer;">
+              <input type="checkbox" id="edit-world-m3" style="accent-color:var(--purple); width:16px; height:16px;">
+              <span><b>Mundo 3</b> (Erros e loops)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#fff; cursor:pointer;">
+              <input type="checkbox" id="edit-world-m4" style="accent-color:var(--purple); width:16px; height:16px;">
+              <span><b>Mundo 4</b> (Agentes de IA e Projeto)</span>
+            </label>
+          </div>
+        </div>
+
         <div class="form-grid" style="margin-bottom:16px;">
           <div class="form-group">
             <label>Usuário de Acesso (Login)</label>
@@ -1947,6 +1998,85 @@
           <button type="button" class="btn btn-ghost" onclick="closeExtendModal()">Cancelar</button>
           <button type="button" class="btn btn-purple" id="btn-confirm-extend" onclick="confirmQuickExtension()">
             ✨ Confirmar e Salvar Novo Prazo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LIBERAÇÃO DE MUNDOS / MÓDULOS -->
+  <div id="modal-mundos" class="modal-overlay" style="display:none;">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-header">
+        <h3 id="mundos-modal-title">🗺️ Liberação de Mundos (Módulos)</h3>
+        <button class="close-btn" onclick="closeMundosModal()">&times;</button>
+      </div>
+      <div>
+        <input type="hidden" id="mundos-student-id">
+        
+        <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div>
+              <b style="font-size:15px; color:#fff;" id="mundos-student-name">Aluno</b>
+              <div style="font-size:12px; color:var(--text-muted);" id="mundos-student-user">Usuário: -</div>
+            </div>
+            <span id="mundos-current-badge" class="badge" style="background:rgba(99,102,241,0.2); border:1px solid rgba(99,102,241,0.5); color:#c7d2fe;">Status dos Mundos</span>
+          </div>
+          <div id="mundos-status-desc" style="font-size:12.5px; margin-top:8px; color:#cbd5e1;">
+            Selecione quais mundos este aluno tem permissão de acessar no simulador interativo.
+          </div>
+        </div>
+
+        <!-- BOTÃO DESTAQUE: LIBERAR TODOS -->
+        <div style="background:linear-gradient(135deg, rgba(99,102,241,0.18), rgba(168,85,247,0.18)); border:1px solid rgba(168,85,247,0.4); border-radius:8px; padding:12px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <b style="color:#f5d0fe; font-size:13.5px; display:block;">✨ Liberar Todos os Mundos (1 a 4)</b>
+            <span style="font-size:11.5px; color:#e2e8f0;">Desbloqueia imediatamente o curso inteiro para o aluno.</span>
+          </div>
+          <button type="button" class="btn btn-purple btn-sm" onclick="applyPresetMundos('all')" style="white-space:nowrap; padding:6px 12px; font-weight:700;">
+            🚀 Liberar Tudo
+          </button>
+        </div>
+
+        <label style="font-weight:700; color:#fff; font-size:13px; display:block; margin-bottom:8px;">
+          Atalhos Rápidos:
+        </label>
+        <div class="prazo-preset-bar" style="margin-bottom:14px;">
+          <button type="button" class="prazo-preset-btn" onclick="applyPresetMundos('m1')">🔒 Somente Mundo 1</button>
+          <button type="button" class="prazo-preset-btn" onclick="applyPresetMundos('m2')">🔓 Até Mundo 2</button>
+          <button type="button" class="prazo-preset-btn" onclick="applyPresetMundos('m3')">🔓 Até Mundo 3</button>
+          <button type="button" class="prazo-preset-btn" onclick="applyPresetMundos('all')">✨ Todos os Mundos</button>
+        </div>
+
+        <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px; margin-bottom:14px;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:#a5b4fc; font-weight:700; margin-bottom:10px; cursor:pointer;">
+            <input type="checkbox" id="mundos-chk-all" onchange="onMundosAllChange(this.checked)" style="accent-color:var(--purple); width:18px; height:18px;">
+            <span>Acesso Total: Liberar todos os mundos do curso</span>
+          </label>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; padding-left:4px;">
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#94a3b8; cursor:not-allowed;">
+              <input type="checkbox" id="mundos-chk-m1" checked disabled style="accent-color:var(--purple); width:16px; height:16px;">
+              <span><b>Mundo 1</b> (Primeiros passos - Básico)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#fff; cursor:pointer;">
+              <input type="checkbox" id="mundos-chk-m2" onchange="onMundoIndividualChange()" style="accent-color:var(--purple); width:16px; height:16px;">
+              <span><b>Mundo 2</b> (Decisões e dados)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#fff; cursor:pointer;">
+              <input type="checkbox" id="mundos-chk-m3" onchange="onMundoIndividualChange()" style="accent-color:var(--purple); width:16px; height:16px;">
+              <span><b>Mundo 3</b> (Erros e loops)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#fff; cursor:pointer;">
+              <input type="checkbox" id="mundos-chk-m4" onchange="onMundoIndividualChange()" style="accent-color:var(--purple); width:16px; height:16px;">
+              <span><b>Mundo 4</b> (Agentes de IA e Projeto)</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-ghost" onclick="closeMundosModal()">Cancelar</button>
+          <button type="button" class="btn btn-purple" id="btn-save-mundos" onclick="saveMundosModal()">
+            💾 Salvar Liberação de Mundos
           </button>
         </div>
       </div>
@@ -2202,6 +2332,7 @@
           status: s.status || 'ativo',
           pass: s.pass || '',
           note: s.note || '',
+          perms: s.perms || { m1: true, m2: false, m3: false, m4: false },
           until: untilVal,
           meta: s.meta || (untilVal ? { until: untilVal } : {}),
           courses: s.courses || { n8n: hasN8N, chatwoot: hasCW },
@@ -2232,6 +2363,9 @@
           if (!existing.pass && s.pass) existing.pass = s.pass;
           if (!existing.phone && (s.phone || s.contact)) existing.phone = s.phone || s.contact;
           if (!existing.email && s.email) existing.email = s.email;
+          if (s.perms && (s.perms.all || s.perms.m2 || !existing.perms)) {
+            existing.perms = s.perms;
+          }
           if (!existing.until && (s.until || (s.meta && s.meta.until))) {
             existing.until = s.until || s.meta.until;
             existing.meta = s.meta || { until: existing.until };
@@ -2269,6 +2403,7 @@
             status: s.status || 'ativo',
             pass: s.pass || '',
             note: s.note || '',
+            perms: s.perms || { m1: true, m2: false, m3: false, m4: false },
             until: untilVal,
             meta: s.meta || (untilVal ? { until: untilVal } : {}),
             courses: s.courses || { n8n: sHasN8N, chatwoot: sHasCW },
@@ -2369,6 +2504,19 @@
           courseBadge = `<span class="badge badge-cw">💬 Academia Chatwoot</span>`;
         }
 
+        // Permissões e Liberação de Mundos
+        const p = s.perms || (s.rawN8N && s.rawN8N.perms) || { m1: true, m2: false, m3: false, m4: false };
+        let mundosBadge = '';
+        if (p.all || (p.m1 && p.m2 && p.m3 && p.m4)) {
+          mundosBadge = `<div style="margin-top:4px;"><span class="badge" style="background:rgba(16,185,129,0.18); border:1px solid rgba(16,185,129,0.45); color:#6ee7b7; font-size:11px; cursor:pointer;" onclick="openMundosModal('${s.id}')" title="Clique para gerenciar liberação de mundos">✨ Mundos 1-4 Liberados</span></div>`;
+        } else if (p.m3) {
+          mundosBadge = `<div style="margin-top:4px;"><span class="badge" style="background:rgba(99,102,241,0.18); border:1px solid rgba(99,102,241,0.45); color:#c7d2fe; font-size:11px; cursor:pointer;" onclick="openMundosModal('${s.id}')" title="Clique para gerenciar liberação de mundos">🔓 Mundos 1, 2 e 3</span></div>`;
+        } else if (p.m2) {
+          mundosBadge = `<div style="margin-top:4px;"><span class="badge" style="background:rgba(99,102,241,0.18); border:1px solid rgba(99,102,241,0.45); color:#c7d2fe; font-size:11px; cursor:pointer;" onclick="openMundosModal('${s.id}')" title="Clique para gerenciar liberação de mundos">🔓 Mundos 1 e 2</span></div>`;
+        } else {
+          mundosBadge = `<div style="margin-top:4px;"><span class="badge" style="background:rgba(245,158,11,0.18); border:1px solid rgba(245,158,11,0.45); color:#fcd34d; font-size:11px; cursor:pointer;" onclick="openMundosModal('${s.id}')" title="Clique para gerenciar liberação de mundos">🔒 Só Mundo 1 (Aguardando M2)</span></div>`;
+        }
+
         // Progresso
         const pctN8N = s.progressN8N ? Math.min(100, Math.round(Object.keys(s.progressN8N).filter(k => k.startsWith('m') && s.progressN8N[k]).length / 14 * 100)) : 0;
         const pctCW = s.progressCW ? Math.min(100, Math.round(Object.keys(s.progressCW).filter(k => k.startsWith('m') && s.progressCW[k]).length / 10 * 100)) : 0;
@@ -2408,7 +2556,7 @@
               <b style="color:#fff; font-size:14px;">${escapeHtml(s.name)}</b>
               <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(s.email || s.phone || 'Sem contato')}</div>
             </td>
-            <td>${courseBadge}</td>
+            <td>${courseBadge}${mundosBadge}</td>
             <td>
               <code style="font-family:var(--font-mono); color:#a5b4fc; background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">${escapeHtml(s.user)}</code>
               <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">Senha: ${s.pass ? escapeHtml(s.pass) : '••••'}</div>
@@ -2418,8 +2566,9 @@
             <td style="color:var(--text-muted); font-size:12.5px;">${relTime}</td>
             <td>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-purple btn-sm" onclick="openMundosModal('${s.id}')" title="Gerenciar liberação de Mundos e Módulos">🗺️ Liberar Mundos</button>
                 <button class="btn btn-ghost btn-sm" onclick="openEditModal('${s.id}')">✏️ Editar Cursos</button>
-                <button class="btn btn-purple btn-sm" onclick="openSendModal('${s.id}')">📲 Enviar Acesso</button>
+                <button class="btn btn-ghost btn-sm" onclick="openSendModal('${s.id}')">📲 Enviar Acesso</button>
               </div>
             </td>
           </tr>
@@ -3542,6 +3691,185 @@
       }
     };
 
+    /* =========================================================================
+       MODAL DE LIBERAÇÃO DE MUNDOS / MÓDULOS (DEDICADO)
+       ========================================================================= */
+    let currentMundosStudent = null;
+
+    window.openMundosModal = function(studentId) {
+      const s = getUnifiedStudents().find(x => x.id === studentId);
+      if (!s) return;
+      currentMundosStudent = s;
+
+      document.getElementById('mundos-student-id').value = s.id;
+      document.getElementById('mundos-student-name').textContent = s.name;
+      document.getElementById('mundos-student-user').textContent = `Usuário: ${s.user}`;
+
+      const p = s.perms || (s.rawN8N && s.rawN8N.perms) || { m1: true, m2: false, m3: false, m4: false };
+      const isAll = !!(p.all || (p.m1 && p.m2 && p.m3 && p.m4));
+
+      document.getElementById('mundos-chk-all').checked = isAll;
+      document.getElementById('mundos-chk-m1').checked = true;
+      document.getElementById('mundos-chk-m2').checked = isAll || !!p.m2;
+      document.getElementById('mundos-chk-m3').checked = isAll || !!p.m3;
+      document.getElementById('mundos-chk-m4').checked = isAll || !!p.m4;
+
+      updateMundosModalBadge();
+      document.getElementById('modal-mundos').style.display = 'flex';
+    };
+
+    window.closeMundosModal = function() {
+      document.getElementById('modal-mundos').style.display = 'none';
+      currentMundosStudent = null;
+    };
+
+    window.onMundosAllChange = function(checked) {
+      document.getElementById('mundos-chk-m2').checked = checked;
+      document.getElementById('mundos-chk-m3').checked = checked;
+      document.getElementById('mundos-chk-m4').checked = checked;
+      updateMundosModalBadge();
+    };
+
+    window.applyPresetMundos = function(type) {
+      const chkAll = document.getElementById('mundos-chk-all');
+      const chkM2  = document.getElementById('mundos-chk-m2');
+      const chkM3  = document.getElementById('mundos-chk-m3');
+      const chkM4  = document.getElementById('mundos-chk-m4');
+
+      if (type === 'all') {
+        chkAll.checked = true;
+        chkM2.checked  = true;
+        chkM3.checked  = true;
+        chkM4.checked  = true;
+      } else if (type === 'm3') {
+        chkAll.checked = false;
+        chkM2.checked  = true;
+        chkM3.checked  = true;
+        chkM4.checked  = false;
+      } else if (type === 'm2') {
+        chkAll.checked = false;
+        chkM2.checked  = true;
+        chkM3.checked  = false;
+        chkM4.checked  = false;
+      } else { // 'm1'
+        chkAll.checked = false;
+        chkM2.checked  = false;
+        chkM3.checked  = false;
+        chkM4.checked  = false;
+      }
+      updateMundosModalBadge();
+    };
+
+    window.onMundoIndividualChange = function() {
+      const m2 = document.getElementById('mundos-chk-m2').checked;
+      const m3 = document.getElementById('mundos-chk-m3').checked;
+      const m4 = document.getElementById('mundos-chk-m4').checked;
+      document.getElementById('mundos-chk-all').checked = (m2 && m3 && m4);
+      updateMundosModalBadge();
+    };
+
+    function updateMundosModalBadge() {
+      const b = document.getElementById('mundos-current-badge');
+      if (!b) return;
+      const isAll = document.getElementById('mundos-chk-all').checked;
+      const m2 = document.getElementById('mundos-chk-m2').checked;
+      const m3 = document.getElementById('mundos-chk-m3').checked;
+      const m4 = document.getElementById('mundos-chk-m4').checked;
+
+      if (isAll || (m2 && m3 && m4)) {
+        b.style.background = 'rgba(16,185,129,0.2)';
+        b.style.borderColor = 'rgba(16,185,129,0.5)';
+        b.style.color = '#6ee7b7';
+        b.textContent = '✨ Mundos 1-4 Liberados';
+      } else if (m3) {
+        b.style.background = 'rgba(99,102,241,0.2)';
+        b.style.borderColor = 'rgba(99,102,241,0.5)';
+        b.style.color = '#c7d2fe';
+        b.textContent = '🔓 Mundos 1, 2 e 3';
+      } else if (m2) {
+        b.style.background = 'rgba(99,102,241,0.2)';
+        b.style.borderColor = 'rgba(99,102,241,0.5)';
+        b.style.color = '#c7d2fe';
+        b.textContent = '🔓 Mundos 1 e 2';
+      } else {
+        b.style.background = 'rgba(245,158,11,0.2)';
+        b.style.borderColor = 'rgba(245,158,11,0.5)';
+        b.style.color = '#fcd34d';
+        b.textContent = '🔒 Somente Mundo 1';
+      }
+    }
+
+    window.saveMundosModal = async function() {
+      if (!currentMundosStudent) return;
+      const s = currentMundosStudent;
+      const btn = document.getElementById('btn-save-mundos');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+
+      const pAll = document.getElementById('mundos-chk-all').checked;
+      const pM2  = document.getElementById('mundos-chk-m2').checked;
+      const pM3  = document.getElementById('mundos-chk-m3').checked;
+      const pM4  = document.getElementById('mundos-chk-m4').checked;
+
+      const perms = {
+        m1: true,
+        m2: pAll || pM2,
+        m3: pAll || pM3,
+        m4: pAll || pM4,
+        all: pAll
+      };
+
+      const saves = [];
+      if (AUTH.tokenN8N && s.hasN8N) {
+        saves.push(
+          fetch(`${N8N_BASE}/api/doc?path=students/${s.id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenN8N },
+            body: JSON.stringify({ perms, updatedAt: Date.now() })
+          }),
+          fetch(`${N8N_BASE}/api/doc?path=logins/${s.user}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenN8N },
+            body: JSON.stringify({ perms })
+          })
+        );
+      }
+      if (AUTH.tokenCW && s.hasCW) {
+        saves.push(
+          fetch(`${CW_BASE}/api/doc?path=students/${s.id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenCW },
+            body: JSON.stringify({ perms, updatedAt: Date.now() })
+          }),
+          fetch(`${CW_BASE}/api/doc?path=logins/${s.user}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenCW },
+            body: JSON.stringify({ perms })
+          })
+        );
+      }
+
+      try {
+        await Promise.all(saves);
+        if (DB.n8n.students[s.id]) DB.n8n.students[s.id].perms = perms;
+        if (DB.cw.students[s.id]) DB.cw.students[s.id].perms = perms;
+        s.perms = perms;
+
+        btn.disabled = false;
+        btn.textContent = '💾 Salvar Liberação de Mundos';
+        closeMundosModal();
+
+        const labelDesc = perms.all ? 'todos os mundos' : perms.m4 ? 'até o Mundo 4' : perms.m3 ? 'até o Mundo 3' : perms.m2 ? 'Mundo 1 e Mundo 2' : 'apenas Mundo 1';
+        showToast(`Mundos atualizados com sucesso para ${s.name}: liberado ${labelDesc}!`);
+        renderAll();
+      } catch (err) {
+        console.error('Erro ao salvar permissões de mundos:', err);
+        btn.disabled = false;
+        btn.textContent = '💾 Salvar Liberação de Mundos';
+        alert('Erro ao salvar liberação de mundos: ' + (err.message || err));
+      }
+    };
+
     // Filtros e Renderização da Tabela de Metas & Prazos
     window.setMetasFilter = function(filterName) {
       activeMetasFilter = filterName;
@@ -3782,6 +4110,15 @@
       document.getElementById('edit-course-n8n').checked = !!s.hasN8N;
       document.getElementById('edit-course-cw').checked = !!s.hasCW;
 
+      // Permissões de Mundos no Modal de Edição
+      const p = s.perms || (s.rawN8N && s.rawN8N.perms) || { m1: true, m2: false, m3: false, m4: false };
+      const isAll = !!(p.all || (p.m1 && p.m2 && p.m3 && p.m4));
+      if (document.getElementById('edit-world-all')) document.getElementById('edit-world-all').checked = isAll;
+      if (document.getElementById('edit-world-m1')) document.getElementById('edit-world-m1').checked = true;
+      if (document.getElementById('edit-world-m2')) document.getElementById('edit-world-m2').checked = isAll || !!p.m2;
+      if (document.getElementById('edit-world-m3')) document.getElementById('edit-world-m3').checked = isAll || !!p.m3;
+      if (document.getElementById('edit-world-m4')) document.getElementById('edit-world-m4').checked = isAll || !!p.m4;
+
       // Prazos no Modal de Edição
       const curUntil = s.until || (s.meta && s.meta.until) || '';
       document.getElementById('edit-until').value = curUntil;
@@ -3794,6 +4131,12 @@
 
     window.closeEditModal = function() {
       document.getElementById('modal-edit').style.display = 'none';
+    };
+
+    window.onEditWorldAllChange = function(checked) {
+      if (document.getElementById('edit-world-m2')) document.getElementById('edit-world-m2').checked = checked;
+      if (document.getElementById('edit-world-m3')) document.getElementById('edit-world-m3').checked = checked;
+      if (document.getElementById('edit-world-m4')) document.getElementById('edit-world-m4').checked = checked;
     };
 
     // Gerar nova senha no modal
@@ -3856,7 +4199,18 @@
       const finalPass = pass || (sExisting ? sExisting.pass : '') || '123456';
       const salt = newSalt();
       const h = await hashPassword(finalPass, salt);
-      const perms = { m1: true, m2: false, m3: false, m4: false };
+      // Lê seleção de mundos liberados
+      const pAll = document.getElementById('edit-world-all')?.checked || false;
+      const pM2  = document.getElementById('edit-world-m2')?.checked || false;
+      const pM3  = document.getElementById('edit-world-m3')?.checked || false;
+      const pM4  = document.getElementById('edit-world-m4')?.checked || false;
+      const perms = {
+        m1: true,
+        m2: pAll || pM2,
+        m3: pAll || pM3,
+        m4: pAll || pM4,
+        all: pAll
+      };
 
       const meta = {
         ...(sExisting ? (sExisting.meta || {}) : {}),
@@ -4088,7 +4442,14 @@
       const salt = newSalt();
       const h    = await hashPassword(pass, salt);
 
-      const perms = { m1: true, m2: false, m3: false, m4: false };
+      const wantAllWorlds = document.getElementById('add-world-all')?.checked || false;
+      const perms = {
+        m1: true,
+        m2: wantAllWorlds,
+        m3: wantAllWorlds,
+        m4: wantAllWorlds,
+        all: wantAllWorlds
+      };
       const coursesObj = { n8n: wantN8N, chatwoot: wantCW };
 
       const statusN8N = wantN8N ? 'ativo' : 'bloqueado';
