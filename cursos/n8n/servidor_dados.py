@@ -84,6 +84,17 @@ def load_db():
                 except Exception: continue
     if 'config/admin' not in DOCS:
         DOCS['config/admin'] = {'email': DEF_EMAIL, 'salt': DEF_SALT, 'hash': pw_hash(DEF_PASS, DEF_SALT), 'def': True, 'v': 1, 'at': now()}
+    # Migra logins para minúsculas caso existam com maiúsculas
+    migrated = False
+    for k in list(DOCS.keys()):
+        if k.startswith('logins/'):
+            clean_k = 'logins/' + k[7:].strip().lower()
+            if clean_k != k:
+                DOCS[clean_k] = DOCS[k]
+                DOCS.pop(k, None)
+                migrated = True
+    if migrated:
+        write_db()
     write_db()
     snapshot('inicio')
 
@@ -116,6 +127,17 @@ def merge_update(old, upd):
     if isinstance(upd.get('perms'), dict):
         p = dict(old.get('perms') or {}); p.update(upd['perms']); new['perms'] = p
     return new
+
+def find_login_doc(u):
+    if not u: return None, None
+    u_str = str(u).strip()
+    k = 'logins/' + u_str
+    if k in DOCS: return k, DOCS[k]
+    k_low = k.lower()
+    for ek, ev in DOCS.items():
+        if ek.lower() == k_low:
+            return ek, ev
+    return None, None
 
 class H(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
@@ -221,14 +243,14 @@ class H(BaseHTTPRequestHandler):
         if ep == 'ping': return self.send_json(200, {'ok': True, 'v': 1})
         if ep == 'salt' and method == 'GET':
             u = (q.get('user') or [''])[0]
-            d = DOCS.get('logins/' + u)
+            _, d = find_login_doc(u)
             return self.send_json(200, {'salt': d.get('salt') if d else None})
         if ep == 'adminsalt' and method == 'GET':
             return self.send_json(200, {'salt': (DOCS.get('config/admin') or {}).get('salt')})
         if ep == 'login' and method == 'POST':
             if self.limited(): return self.send_json(429, {'err': 'rate'})
             b = self.body(); u = str(b.get('user') or ''); h = str(b.get('h') or '')
-            d = DOCS.get('logins/' + u)
+            k, d = find_login_doc(u)
             if not d: return self.send_json(401, {'err': 'nouser'})
             if not hmac.compare_digest(h, d.get('hash') or ''):
                 self.fail(); return self.send_json(401, {'err': 'bad'})
@@ -253,16 +275,33 @@ class H(BaseHTTPRequestHandler):
             with LOCK:
                 if method == 'GET':
                     d = DOCS.get(path)
+                    if d is None and path.startswith('logins/'):
+                        _, d = find_login_doc(path[7:])
                     return self.send_json(200, {'exists': d is not None, 'data': d})
                 b = self.body()
                 if not isinstance(b, dict): return self.send_json(400, {'err': 'formato'})
                 if method == 'PUT':
+                    if path.startswith('logins/'):
+                        clean_path = 'logins/' + path[7:].strip().lower()
+                        old_k, _ = find_login_doc(path[7:])
+                        if old_k and old_k != clean_path:
+                            DOCS.pop(old_k, None)
+                        path = clean_path
                     DOCS[path] = b
                 elif method == 'PATCH':
-                    if path not in DOCS: return self.send_json(404, {'err': 'nao existe'})
+                    if path not in DOCS:
+                        if path.startswith('logins/'):
+                            real_k, _ = find_login_doc(path[7:])
+                            if real_k: path = real_k
+                            else: return self.send_json(404, {'err': 'nao existe'})
+                        else:
+                            return self.send_json(404, {'err': 'nao existe'})
                     DOCS[path] = merge_update(DOCS[path], b)
                 elif method == 'DELETE':
                     DOCS.pop(path, None)
+                    if path.startswith('logins/'):
+                        real_k, _ = find_login_doc(path[7:])
+                        if real_k: DOCS.pop(real_k, None)
                 else: return self.send_json(405, {'err': 'metodo'})
                 write_db()
             return self.send_json(200, {'ok': True})

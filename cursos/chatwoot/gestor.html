@@ -1861,8 +1861,8 @@
         <div class="form-grid" style="margin-bottom:16px;">
           <div class="form-group">
             <label>Usuário de Acesso (Login)</label>
-            <input type="text" id="edit-user" style="font-family:var(--font-mono);" required autocomplete="off">
-            <small style="color:var(--text-dim); font-size:11.5px; margin-top:2px; display:block;">Edite o login aqui se desejar alterar o acesso do aluno.</small>
+            <input type="text" id="edit-user" style="font-family:var(--font-mono);" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex: sandra">
+            <small style="color:var(--text-dim); font-size:11.5px; margin-top:2px; display:block;">Sem espaços ou acentos. Letras minúsculas recomendadas (ex: sandra).</small>
           </div>
           <div class="form-group">
             <label>Senha de Acesso</label>
@@ -4259,6 +4259,13 @@
       document.getElementById('edit-pass').value = makeRandomPass();
     });
 
+    const editUserInp = document.getElementById('edit-user');
+    if (editUserInp) {
+      editUserInp.addEventListener('input', () => {
+        editUserInp.value = editUserInp.value.toLowerCase().replace(/\s+/g, '');
+      });
+    }
+
     // Salvar Aluno & Sincronizar Cursos
     document.getElementById('form-edit-student').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -4266,7 +4273,8 @@
       const name  = document.getElementById('edit-name').value.trim();
       const email = document.getElementById('edit-email').value.trim();
       const phone = document.getElementById('edit-phone').value.trim();
-      const user  = document.getElementById('edit-user').value.trim();
+      const rawUser  = document.getElementById('edit-user').value.trim();
+      const user  = (rawUser || makeUsername(name)).toLowerCase().replace(/\s+/g, '');
       const pass  = document.getElementById('edit-pass').value.trim();
       const status= document.getElementById('edit-status').value;
       const note  = document.getElementById('edit-note').value.trim();
@@ -4361,11 +4369,21 @@
       // 1. n8n - sempre grava students e logins com o status correto do curso
       if (AUTH.tokenN8N) {
         const oldUser = sExisting ? sExisting.user : user;
-      if (oldUser && oldUser !== user) {
-        if (AUTH.tokenN8N) saves.push(fetch(`${N8N_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser)}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenN8N } }));
-        if (AUTH.tokenCW)  saves.push(fetch(`${CW_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser)}`,  { method: 'DELETE', headers: { 'X-Token': AUTH.tokenCW } }));
-      }
-      saves.push(
+        if (oldUser && oldUser.toLowerCase() !== user.toLowerCase()) {
+          if (AUTH.tokenN8N) {
+            saves.push(fetch(`${N8N_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser)}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenN8N } }));
+            saves.push(fetch(`${N8N_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser.toLowerCase())}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenN8N } }));
+          }
+          if (AUTH.tokenCW) {
+            saves.push(fetch(`${CW_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser)}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenCW } }));
+            saves.push(fetch(`${CW_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser.toLowerCase())}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenCW } }));
+          }
+        }
+        if (rawUser && rawUser !== user) {
+          if (AUTH.tokenN8N) saves.push(fetch(`${N8N_BASE}/api/doc?path=logins/${encodeURIComponent(rawUser)}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenN8N } }));
+          if (AUTH.tokenCW)  saves.push(fetch(`${CW_BASE}/api/doc?path=logins/${encodeURIComponent(rawUser)}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenCW } }));
+        }
+        saves.push(
           fetch(`${N8N_BASE}/api/doc?path=students/${id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenN8N },
@@ -4379,7 +4397,7 @@
         );
         // Limpa possíveis registros duplicados ou antigos com mesmo usuário
         Object.entries(DB.n8n.students).forEach(([sid, st]) => {
-          if (st.user === user && sid !== id) {
+          if (st.user && st.user.toLowerCase() === user.toLowerCase() && sid !== id) {
             saves.push(fetch(`${N8N_BASE}/api/doc?path=students/${sid}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenN8N } }));
           }
         });
@@ -4401,7 +4419,7 @@
         );
         // Limpa possíveis registros duplicados ou antigos com mesmo usuário
         Object.entries(DB.cw.students).forEach(([sid, st]) => {
-          if (st.user === user && sid !== id) {
+          if (st.user && st.user.toLowerCase() === user.toLowerCase() && sid !== id) {
             saves.push(fetch(`${CW_BASE}/api/doc?path=students/${sid}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenCW } }));
           }
         });
