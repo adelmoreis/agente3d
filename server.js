@@ -96,6 +96,8 @@ const { exec } = require('child_process');
 app.all('/api/sync-github', (req, res) => {
     const cmd = `
         git fetch origin main && git reset --hard origin/main
+        echo "=== DOCKER CONTAINERS ==="
+        docker ps --format 'table {{.Names}}\t{{.Status}}'
         (docker cp cursos/n8n/gestor.html curso-n8n:/app/gestor.html || true)
         (docker cp cursos/n8n/index.html curso-n8n:/app/index.html || true)
         (docker cp cursos/n8n/servidor_dados.py curso-n8n:/app/servidor_dados.py || true)
