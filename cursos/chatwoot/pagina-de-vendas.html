@@ -511,24 +511,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 <section style="padding:40px 0 60px"><div class="wrap"><p class="about"><b>Sobre a Agente3d.</b> A Agente3d cria cursos práticos de automação e atendimento. Este é um curso independente. Chatwoot é marca de seus respectivos donos, e não há vínculo com a empresa.</p></div></section>
 <footer><div class="wrap"><span>© 2026 Agente3d</span><span><a href="#o-que-e">O que é</a> · <a href="#conteudo">Conteúdo</a> · <a href="#faq">Dúvidas</a></span></div></footer>
 <!-- Atendimento Online Flutuante (estilo oficial) -->
-<button class="chatl" id="chatL" type="button" aria-haspopup="dialog" aria-controls="chatX" aria-expanded="false">
-  <i></i>Atendimento online <span aria-hidden="true">💬</span>
-</button>
-<section class="cx" id="chatX" role="dialog" aria-label="Atendimento 3Dígitos" hidden>
-  <div class="cx-h">
-    <img id="chatAv" alt="3Dígitos" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231f93ff'/><path d='M18 28Q18 14 32 14H68Q82 14 82 28V54Q82 68 68 68H46L28 84V68H32Q18 68 18 54Z' fill='%23ffffff'/><circle cx='38' cy='38' r='4' fill='%231f93ff'/><circle cx='62' cy='38' r='4' fill='%231f93ff'/><path d='M38 50 Q50 60 62 50' stroke='%231f93ff' stroke-width='3.5' fill='none' stroke-linecap='round'/></svg>">
-    <div>
-      <b>Atendente 3Dígitos</b>
-      <small>Online · tire dúvidas e garanta sua vaga</small>
-    </div>
-    <button type="button" id="chatC" aria-label="Fechar atendimento">×</button>
-  </div>
-  <div class="cx-b" id="chatB" aria-live="polite"></div>
-  <form class="cx-f" id="chatF">
-    <input id="chatI" type="text" placeholder="Digite sua dúvida..." aria-label="Digite sua dúvida" autocomplete="off">
-    <button type="submit">Enviar</button>
-  </form>
-</section>
+<button class="chatl" id="chatL" type="button" aria-label="Abrir atendimento online"><i></i>Atendimento online <span aria-hidden="true">💬</span></button>
 
 <script>
 /* ===== CONFIGURE AQUI ===== */
@@ -537,169 +520,110 @@ var CFG = {
   linkPix:  "https://pag.ae/82kKqTCnM",
   linkCartao: "https://pag.ae/82kKi4Z2J",
   chatwootUrl: "https://chatwoot.agente3d.net",
-  chatwootSite: "WeinGW966acx8Kw2VDk7oTKm", // token da caixa tipo WebWidget Curso Chatwoot
-  chatwootInbox: "9mmjw4ByyJZCUtjVabH2wCgQ", // identifier/secret do webhook
-  demo: "#demo",
-  preco: ""
+  chatwootSite: "WeinGW966acx8Kw2VDk7oTKm",
+  vendidas: 0
 };
 /* ========================== */
 (function(){
-  function wa(t){return "https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(t);}
-  var X=document.getElementById("chatX"),L=document.getElementById("chatL"),B=document.getElementById("chatB"),I=document.getElementById("chatI");
-  var CW=!!(CFG.chatwootUrl&&CFG.chatwootInbox),SW=!!(CFG.chatwootUrl&&CFG.chatwootSite),live=false,ST={},seen={},poll=null,typing=null;
-  try{ST=JSON.parse(localStorage.getItem("cwst_cw")||"{}")||{};}catch(e){ST={};}
-  function save(){try{localStorage.setItem("cwst_cw",JSON.stringify(ST));}catch(e){}}
-  function api(path,body){
-    var u=CFG.chatwootUrl.replace(/\/$/,"")+"/public/api/v1/inboxes/"+CFG.chatwootInbox+path;
-    return fetch(u,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});
-  }
-  function session(){
-    if(ST.sid&&ST.cid)return Promise.resolve();
-    return api("/contacts",{name:"Visitante do site"}).then(function(c){ST.sid=c.source_id;
-      return api("/contacts/"+ST.sid+"/conversations",{});}).then(function(v){ST.cid=v.id;save();});
-  }
-  function showTyping(on){
-    if(typing){typing.remove();typing=null;}
-    if(on){typing=document.createElement("div");typing.className="cx-m bot cx-t";typing.setAttribute("aria-label","Atendente digitando");typing.innerHTML="<i></i><i></i><i></i>";B.appendChild(typing);B.scrollTop=B.scrollHeight;setTimeout(function(){if(typing){typing.remove();typing=null;}},45000);}
-  }
-  function pull(){
-    if(!ST.sid||!ST.cid)return;
-    api("/contacts/"+ST.sid+"/conversations/"+ST.cid+"/messages").then(function(list){
-      (list||[]).forEach(function(m){
-        if(seen[m.id])return;seen[m.id]=1;
-        if(m.message_type===1&&(m.content||(m.attachments&&m.attachments.length))){
-          showTyping(false);
-          var cont=m.content||"";
-          var more=/\u200C/.test(cont);
-          var tx=cont.replace(/[\u200B\u200C]/g,"").trim();
-          if(tx)msg(tx,"bot");
-          (m.attachments||[]).forEach(function(at){
-            if(at.file_type==="image"&&at.data_url){
-              var im=document.createElement("img");
-              im.src=at.data_url;im.alt="QR Code para pagamento";im.className="cx-img";
-              im.onload=function(){B.scrollTop=B.scrollHeight;};
-              B.appendChild(im);B.scrollTop=B.scrollHeight;
-            }
-          });
-          if(more)showTyping(true);
-        }
-      });
-    }).catch(function(){});
-  }
-  function startPoll(){if(!poll&&CW){pull();poll=setInterval(function(){if(!X.hidden)pull();},4000);}}
-  function cwSend(text){
-    live=true;
-    session().then(function(){return api("/contacts/"+ST.sid+"/conversations/"+ST.cid+"/messages",{content:text});})
-    .then(function(m){if(m&&m.id)seen[m.id]=1;showTyping(true);startPoll();})
-    .catch(function(e){ST={};save();try{console.error("Chatwoot:",e);}catch(x){}if(!openLive("Vou abrir o atendimento ao vivo para você continuar a conversa.")){msg("Não consegui enviar agora. Tente de novo em instantes.","bot");}});
-  }
-  if(SW){
-    window.chatwootSettings={hideMessageBubble:true,position:"right",locale:"pt_BR",type:"standard"};
-    var cs=document.createElement("script");cs.async=true;cs.src=CFG.chatwootUrl.replace(/\/$/,"")+"/packs/js/sdk.js";
-    cs.onload=function(){try{window.chatwootSDK.run({websiteToken:CFG.chatwootSite,baseUrl:CFG.chatwootUrl.replace(/\/$/,"")});}catch(e){}};
-    document.body.appendChild(cs);
-  }
-  function openLive(txt){
-    if(!SW||!window.$chatwoot)return false;
-    msg(txt,"bot");
-    setTimeout(function(){X.hidden=true;L.setAttribute("aria-expanded","false");window.$chatwoot.toggle("open");},600);
-    return true;
-  }
-  var opened=false;
-  function msg(t,w){
-    var d=document.createElement("div");d.className="cx-m "+w;
-    if(w==="bot"&&/https?:\/\//.test(t)){
-      t.split(/(https?:\/\/[^\s]+)/).forEach(function(p){
-        if(/^https?:\/\//.test(p)){
-          var a=document.createElement("a");a.href=p;a.target="_blank";a.rel="noopener";a.textContent=p;a.style.color="#38bdf8";a.style.wordBreak="break-all";d.appendChild(a);
-        }else d.appendChild(document.createTextNode(p));
-      });
-    }else d.textContent=t;
-    B.appendChild(d);B.scrollTop=B.scrollHeight;return d;
-  }
-  function opts(list,chips){
-    if(!list.length)return;var o=document.createElement("div");o.className="cx-o"+(chips?" chips":"");
-    list.forEach(function(it){
-      var e;
-      if(it.href){e=document.createElement("a");e.href=it.href;e.target="_blank";e.rel="noopener";}
-      else{e=document.createElement("button");e.type="button";e.addEventListener("click",function(){msg(it.t,"me");go(it.k);});}
-      if(it.c)e.className=it.c;e.textContent=it.t;o.appendChild(e);
-    });
-    B.appendChild(o);B.scrollTop=B.scrollHeight;
-  }
-  var MENU=[{t:"Preço e vagas",k:"preco"},{t:"Como funciona",k:"como"},{t:"Quero minha vaga",k:"vaga"}];
-  var BACK=[];
-  var DUV=[];
-  var R={
-   como:"Você aprende a organizar e centralizar todo o atendimento da sua empresa no Chatwoot (WhatsApp, site e canais). São 4 Mundos práticos, com simulador interativo na tela, tutoriais passo a passo e apostila ilustrada completa.",
-   preco:"Para os 100 primeiros alunos: R$ 98 em até 6x de R$ 16,33, ou R$ 88,20 à vista no Pix (10% de desconto). Inclui acesso completo à plataforma, material didático ilustrado e suporte a dúvidas.",
-   d1:"Não precisa programar. O curso explica cada configuração do Chatwoot passo a passo.",
-   d2:"Não precisa instalar nada para começar: você treina no simulador que imita a tela do Chatwoot real.",
-   d3:"O simulador foi feito para computador ou tablet para simular a tela inteira. A apostila também funciona no celular.",
-   d4:"Acesso completo à plataforma do curso, com acompanhamento e suporte a dúvidas.",
-   d5:"Depois da confirmação do pagamento, seu login e senha chegam por e-mail e WhatsApp."
+  // 1. Carrega o SDK oficial do Chatwoot
+  window.chatwootSettings = {
+    hideMessageBubble: true,
+    position: "right",
+    locale: "pt_BR",
+    type: "standard"
   };
-  function go(k){
-    if(k==="menu"){msg("Como posso ajudar?","bot");opts(MENU,true);return;}
-    if(k==="duvidas"){msg("Qual é a sua dúvida?","bot");opts(DUV);return;}
-    if(k==="vaga"){
-      msg("Ótimo! Escolha como pagar. Valor para os 100 primeiros alunos: R$ 98 em 6x ou R$ 88,20 no Pix à vista.","bot");
-      var pg=[];
-      if(CFG.linkPix)pg.push({t:"Pagar com Pix · R$ 88,20",href:CFG.linkPix,c:"pri"});
-      if(CFG.linkCartao)pg.push({t:"Pagar com cartão · 6x de R$ 16,33",href:CFG.linkCartao,c:"pri"});
-      if(pg.length){opts(pg);if(!CFG.linkPix)msg("Para pagar no Pix à vista com desconto, escreva aqui que a equipe te envia o link.","bot");}
-      else{msg("Escreva aqui que a equipe te envia o link de pagamento.","bot");}
-      return;
+
+  var cs = document.createElement("script");
+  cs.async = true;
+  cs.src = CFG.chatwootUrl.replace(/\/$/, "") + "/packs/js/sdk.js";
+  cs.onload = function() {
+    try {
+      window.chatwootSDK.run({
+        websiteToken: CFG.chatwootSite,
+        baseUrl: CFG.chatwootUrl.replace(/\/$/, "")
+      });
+    } catch(e) {}
+  };
+  document.body.appendChild(cs);
+
+  // 2. Abre o Chatwoot diretamente no primeiro toque, sem telas intermediárias nem minimizar
+  function abrirChat(msg) {
+    if (window.$chatwoot && typeof window.$chatwoot.toggle === "function") {
+      window.$chatwoot.toggle("open");
+    } else {
+      var tCount = 0;
+      var timer = setInterval(function() {
+        tCount++;
+        if (window.$chatwoot && typeof window.$chatwoot.toggle === "function") {
+          clearInterval(timer);
+          window.$chatwoot.toggle("open");
+        } else if (tCount > 35) {
+          clearInterval(timer);
+          // Fallback para o WhatsApp se a rede bloquear o Chatwoot
+          var u = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(msg || "Olá! Tenho uma dúvida sobre o curso.");
+          window.open(u, "_blank");
+        }
+      }, 100);
     }
-    if(k==="zap"&&CW){msg("Pronto! Escreva sua mensagem aqui embaixo que a equipe recebe na hora. A conversa continua aqui mesmo.","bot");live=true;I.focus();return;}
-    if(k==="zap"){msg("Escreva sua mensagem aqui embaixo que a equipe responde.","bot");I.focus();return;}
-    msg(R[k],"bot");opts(k.charAt(0)==="d"?DUV:BACK);
   }
-  function guess(t){
-    t=t.toLowerCase();
-    if(/pix|cart|pagar|pagamento|comprar|vaga|inscri/.test(t))return "vaga";
-    if(/pre[cç]o|valor|quanto|parcel|desconto/.test(t))return "preco";
-    if(/program/.test(t))return "d1";if(/instal/.test(t))return "d2";
-    if(/celular|computador|notebook|aparelho|tablet/.test(t))return "d3";
-    if(/acesso|dura|meses|prazo/.test(t))return "d4";if(/login|senha|receb/.test(t))return "d5";
-    if(/como funciona|aula|conte[uú]do|apostila|mundo/.test(t))return "como";
-    if(/whats|humano|pessoa|atendente|falar/.test(t))return "zap";
-    return "";
-  }
-  function openChat(k){
-    X.hidden=false;L.setAttribute("aria-expanded","true");
-    if(!opened){
-      opened=true;
-      if(CW&&ST.cid)startPoll();
-      if(CW||SW){msg("Olá! Seja bem-vindo(a) ao Curso de Chatwoot da Agente3d. Para começar, qual é o seu nome?","bot");}
-      else{msg("Olá! Sou da equipe Agente3d. Escreva aqui o que você precisa sobre o curso de Chatwoot, ou escolha uma opção:","bot");opts(MENU,true);}
-    }
-    if(k){msg({vaga:"Quero minha vaga",duvida:"Tenho uma dúvida"}[k]||"Quero falar com a equipe","me");go(k==="duvida"?"duvidas":k);}
-    setTimeout(function(){I.focus();},50);
-  }
-  function closeChat(){X.hidden=true;L.setAttribute("aria-expanded","false");L.focus();}
-  L.addEventListener("click",function(){X.hidden?openChat():closeChat();});
-  document.getElementById("chatC").addEventListener("click",closeChat);
-  X.addEventListener("keydown",function(e){if(e.key==="Escape")closeChat();});
-  document.getElementById("chatF").addEventListener("submit",function(e){
-    e.preventDefault();var t=I.value.trim();if(!t)return;I.value="";msg(t,"me");
-    if(CW){cwSend(t);return;}
-    if(SW){if(openLive("Vou abrir o atendimento ao vivo para você falar com a equipe."))return;}
-    var k=guess(t);
-    if(k)go(k);else{msg("Não tenho certeza se entendi. Escolha uma opção abaixo ou descreva com mais detalhes.","bot");opts(MENU,true);}
-  });
-  document.querySelectorAll("[data-buy]").forEach(function(a){
-    var u=CFG.linkPix||CFG.linkCartao;
-    if(u){a.href="#";a.addEventListener("click",function(e){e.preventDefault();openChat("vaga");});}
-  });
-  document.querySelectorAll("[data-demo]").forEach(function(a){
-    a.href="#demo";
-    a.addEventListener("click",function(e){
+
+  // 3. Botão flutuante "Atendimento online"
+  var L = document.getElementById("chatL");
+  if (L) {
+    L.addEventListener("click", function(e) {
       e.preventDefault();
-      var d=document.getElementById("demo");
-      if(d)d.scrollIntoView({behavior:"smooth"});
+      if (window.$chatwoot && window.$chatwoot.isOpen) {
+        window.$chatwoot.toggle("close");
+      } else {
+        abrirChat("Olá! Gostaria de atendimento sobre o curso.");
+      }
+    });
+  }
+
+  // 4. Todos os botões com [data-wa] ("Tirar dúvida agora", "Falar com a gente")
+  document.querySelectorAll("[data-wa]").forEach(function(a) {
+    var t = a.getAttribute("data-wa") || "";
+    a.href = "#";
+    a.removeAttribute("target");
+    a.addEventListener("click", function(e) {
+      e.preventDefault();
+      abrirChat(t);
     });
   });
+
+  // 5. Botões de pagamento Pix e Cartão
+  var payPix = document.getElementById("payPix");
+  if (payPix && CFG.linkPix) {
+    payPix.href = CFG.linkPix;
+    payPix.target = "_blank";
+    payPix.rel = "noopener";
+  } else if (payPix) {
+    payPix.addEventListener("click", function(e) {
+      e.preventDefault();
+      abrirChat("Quero pagar no Pix à vista");
+    });
+  }
+
+  var payCard = document.getElementById("payCard");
+  if (payCard && CFG.linkCartao) {
+    payCard.href = CFG.linkCartao;
+    payCard.target = "_blank";
+    payCard.rel = "noopener";
+  } else if (payCard) {
+    payCard.addEventListener("click", function(e) {
+      e.preventDefault();
+      abrirChat("Quero pagar no cartão");
+    });
+  }
+
+  // 6. Barra de vagas
+  if (CFG.vendidas > 0) {
+    var v = Math.min(CFG.vendidas, 100);
+    var vbar = document.getElementById("vbar");
+    var vtxt = document.getElementById("vtxt");
+    if (vbar) vbar.style.width = v + "%";
+    if (vtxt) vtxt.textContent = v + " de 100 vagas já preenchidas · restam " + (100 - v);
+  }
 })();
 </script>
 <script>
