@@ -4700,115 +4700,110 @@
       btn.disabled = true;
       btn.textContent = 'Cadastrando...';
 
-      const name    = document.getElementById('add-name').value.trim();
-      const email   = document.getElementById('add-email').value.trim();
-      const phone   = document.getElementById('add-phone').value.trim();
-      const company = document.getElementById('add-company').value.trim();
-      const plan    = document.getElementById('add-plan').value;
-      const val     = (plan === 'free') ? 0 : (+document.getElementById('add-val').value || 0);
-      const until   = document.getElementById('add-until').value;
-      const expireAction = document.getElementById('add-expire-action')?.value || 'warn';
-      const note    = document.getElementById('add-note').value.trim();
-
-      const wantN8N = (selectedAddCourse === 'n8n' || selectedAddCourse === 'combo');
-      const wantCW  = (selectedAddCourse === 'chatwoot' || selectedAddCourse === 'combo');
-
-      if (wantN8N && !AUTH.tokenN8N) {
-        btn.disabled = false;
-        btn.textContent = '✨ Cadastrar e Gerar Acesso';
-        alert('Erro: Servidor da Academia n8n não está conectado! Não é possível cadastrar agora.');
-        return;
-      }
-      if (wantCW && !AUTH.tokenCW) {
-        btn.disabled = false;
-        btn.textContent = '✨ Cadastrar e Gerar Acesso';
-        alert('Erro: Servidor da Academia Chatwoot não está conectado! Não é possível cadastrar agora.');
-        return;
-      }
-
-      const id   = 'm_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      const user = makeUsername(name);
-      const pass = makeRandomPass();
-
-      const salt = newSalt();
-      const h    = await hashPassword(pass, salt);
-
-      const wantAllWorlds = document.getElementById('add-world-all')?.checked || false;
-      const perms = {
-        m1: true,
-        m2: wantAllWorlds,
-        m3: wantAllWorlds,
-        m4: wantAllWorlds,
-        all: wantAllWorlds
-      };
-      const coursesObj = { n8n: wantN8N, chatwoot: wantCW };
-
-      const statusN8N = wantN8N ? 'ativo' : 'bloqueado';
-      const statusCW  = wantCW  ? 'ativo' : 'bloqueado';
-
-      const studentBase = {
-        id, name, email, phone, contact: phone || email, company,
-        note, user, pass, perms,
-        course: selectedAddCourse,
-        courses: coursesObj,
-        plan, val,
-        until: until || '',
-        meta: { until: until || '', expireAction },
-        createdAt: Date.now(),
-        updatedAt: Date.now()
-      };
-
-      const loginBase = {
-        sid: id, salt, hash: h, name, perms, v: 1,
-        courses: coursesObj
-      };
-
-      const studentDocN8N = { ...studentBase, status: statusN8N };
-      const loginDocN8N   = { ...loginBase, status: statusN8N };
-
-      const studentDocCW  = { ...studentBase, status: statusCW };
-      const loginDocCW    = { ...loginBase, status: statusCW };
-
-      const saves = [];
-
-      // 1. Grava no n8n (ativo se tem n8n, bloqueado se é só Chatwoot)
-      if (AUTH.tokenN8N) {
-        const oldUser = sExisting ? sExisting.user : user;
-      if (oldUser && oldUser !== user) {
-        if (AUTH.tokenN8N) saves.push(fetch(`${N8N_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser)}`, { method: 'DELETE', headers: { 'X-Token': AUTH.tokenN8N } }));
-        if (AUTH.tokenCW)  saves.push(fetch(`${CW_BASE}/api/doc?path=logins/${encodeURIComponent(oldUser)}`,  { method: 'DELETE', headers: { 'X-Token': AUTH.tokenCW } }));
-      }
-      saves.push(
-          fetch(`${N8N_BASE}/api/doc?path=students/${id}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenN8N },
-            body: JSON.stringify(studentDocN8N)
-          }),
-          fetch(`${N8N_BASE}/api/doc?path=logins/${user}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenN8N },
-            body: JSON.stringify(loginDocN8N)
-          })
-        );
-      }
-
-      // 2. Grava no Chatwoot (ativo se tem Chatwoot, bloqueado se é só n8n)
-      if (AUTH.tokenCW) {
-        saves.push(
-          fetch(`${CW_BASE}/api/doc?path=students/${id}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenCW },
-            body: JSON.stringify(studentDocCW)
-          }),
-          fetch(`${CW_BASE}/api/doc?path=logins/${user}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenCW },
-            body: JSON.stringify(loginDocCW)
-          })
-        );
-      }
-
       try {
+        const name    = document.getElementById('add-name').value.trim();
+        const email   = document.getElementById('add-email').value.trim();
+        const phone   = document.getElementById('add-phone').value.trim();
+        const company = document.getElementById('add-company').value.trim();
+        const plan    = document.getElementById('add-plan').value;
+        const val     = (plan === 'free') ? 0 : (+document.getElementById('add-val').value || 0);
+        const until   = document.getElementById('add-until').value;
+        const expireAction = document.getElementById('add-expire-action')?.value || 'warn';
+        const note    = document.getElementById('add-note').value.trim();
+
+        const wantN8N = (selectedAddCourse === 'n8n' || selectedAddCourse === 'combo');
+        const wantCW  = (selectedAddCourse === 'chatwoot' || selectedAddCourse === 'combo');
+
+        if (wantN8N && !AUTH.tokenN8N) {
+          btn.disabled = false;
+          btn.textContent = '✨ Cadastrar e Gerar Acesso';
+          alert('Erro: Servidor da Academia n8n não está conectado! Não é possível cadastrar agora.');
+          return;
+        }
+        if (wantCW && !AUTH.tokenCW) {
+          btn.disabled = false;
+          btn.textContent = '✨ Cadastrar e Gerar Acesso';
+          alert('Erro: Servidor da Academia Chatwoot não está conectado! Não é possível cadastrar agora.');
+          return;
+        }
+
+        const id   = 'm_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const user = makeUsername(name);
+        const pass = makeRandomPass();
+
+        const salt = newSalt();
+        const h    = await hashPassword(pass, salt);
+
+        const wantAllWorlds = document.getElementById('add-world-all')?.checked || false;
+        const perms = {
+          m1: true,
+          m2: wantAllWorlds,
+          m3: wantAllWorlds,
+          m4: wantAllWorlds,
+          all: wantAllWorlds
+        };
+        const coursesObj = { n8n: wantN8N, chatwoot: wantCW };
+
+        const statusN8N = wantN8N ? 'ativo' : 'bloqueado';
+        const statusCW  = wantCW  ? 'ativo' : 'bloqueado';
+
+        const studentBase = {
+          id, name, email, phone, contact: phone || email, company,
+          note, user, pass, perms,
+          course: selectedAddCourse,
+          courses: coursesObj,
+          plan, val,
+          until: until || '',
+          meta: { until: until || '', expireAction },
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+
+        const loginBase = {
+          sid: id, salt, hash: h, name, perms, v: 1,
+          courses: coursesObj
+        };
+
+        const studentDocN8N = { ...studentBase, status: statusN8N };
+        const loginDocN8N   = { ...loginBase, status: statusN8N };
+
+        const studentDocCW  = { ...studentBase, status: statusCW };
+        const loginDocCW    = { ...loginBase, status: statusCW };
+
+        const saves = [];
+
+        // 1. Grava no n8n (ativo se tem n8n, bloqueado se é só Chatwoot)
+        if (AUTH.tokenN8N) {
+          saves.push(
+            fetch(`${N8N_BASE}/api/doc?path=students/${id}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenN8N },
+              body: JSON.stringify(studentDocN8N)
+            }),
+            fetch(`${N8N_BASE}/api/doc?path=logins/${user}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenN8N },
+              body: JSON.stringify(loginDocN8N)
+            })
+          );
+        }
+
+        // 2. Grava no Chatwoot (ativo se tem Chatwoot, bloqueado se é só n8n)
+        if (AUTH.tokenCW) {
+          saves.push(
+            fetch(`${CW_BASE}/api/doc?path=students/${id}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenCW },
+              body: JSON.stringify(studentDocCW)
+            }),
+            fetch(`${CW_BASE}/api/doc?path=logins/${user}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenCW },
+              body: JSON.stringify(loginDocCW)
+            })
+          );
+        }
+
         await Promise.all(saves);
         showToast(`Aluno ${name} cadastrado com sucesso!`);
         btn.disabled = false;
