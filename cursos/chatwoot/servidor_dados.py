@@ -142,6 +142,221 @@ def find_login_doc(u):
             return ek, ev
     return None, None
 
+# --- CHATWOOT BOT INTERATIVO (CURSO N8N) ---
+CHATWOOT_BOT_TOKEN = os.environ.get('CHATWOOT_TOKEN') or 'cnsoWqY9xnWS9NZbKF2avLWX'
+CHATWOOT_BOT_URL = os.environ.get('CHATWOOT_URL') or 'https://chatwoot.agente3d.net'
+CHATWOOT_BOT_INBOX_ID = 29
+CHATWOOT_BOT_ACCOUNT_ID = 1
+
+def send_chatwoot_bot_message(conv_id, reply_data):
+    try:
+        url = f"{CHATWOOT_BOT_URL}/api/v1/accounts/{CHATWOOT_BOT_ACCOUNT_ID}/conversations/{conv_id}/messages"
+        body = {
+            'content': reply_data.get('content', ''),
+            'message_type': 'outgoing'
+        }
+        if reply_data.get('items'):
+            body['content_type'] = 'input_select'
+            body['content_attributes'] = {'items': reply_data['items']}
+        data_bytes = json.dumps(body).encode('utf-8')
+        req = urllib.request.Request(
+            url,
+            data=data_bytes,
+            headers={
+                'api_access_token': CHATWOOT_BOT_TOKEN,
+                'Content-Type': 'application/json'
+            },
+            method='POST'
+        )
+        with urllib.request.urlopen(req, timeout=10) as res:
+            pass
+    except Exception as e:
+        print('[CHATWOOT-BOT-SEND-ERROR]', e)
+
+def get_n8n_bot_response(text, sender_name=''):
+    t = (text or '').lower().strip()
+    
+    # 1. Aula Grátis / Degustação
+    if any(k in t for k in ['aula_gratis', 'grátis', 'gratis', 'degusta', 'experimentar', 'teste', 'demonstração', 'demonstracao']):
+        return {
+            'content': (
+                "🚀 **Degustação Liberada do Mundo 1!**\n\n"
+                "Você pode experimentar a primeira aula e ver a tela real do N8N agora mesmo no navegador, sem precisar instalar nada:\n\n"
+                "👉 [Clique aqui para abrir a Degustação Gratuita](https://curson8n.agente3d.net/pagina-de-vendas.html#demo)\n\n"
+                "Você vai conhecer o ambiente do N8N e montar seu primeiro fluxo guiado passo a passo!"
+            ),
+            'items': [
+                {'title': '📖 Conteúdo dos 4 Mundos', 'value': 'conteudo'},
+                {'title': '💰 Quanto Custa e Como Inscrever?', 'value': 'preco'},
+                {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'},
+                {'title': '↩ Voltar ao Menu Principal', 'value': 'menu'}
+            ]
+        }
+        
+    # 2. Conteúdo dos 4 Mundos
+    if any(k in t for k in ['conteudo', 'conteúdo', 'mundo', 'grade', 'módulos', 'modulos', 'aprender', 'ementa']):
+        return {
+            'content': (
+                "📖 **Conheça a Jornada dos 4 Mundos do Curso N8N:**\n\n"
+                "🔹 **Mundo 1 - O Despertar:**\n"
+                "Fundamentos práticos, nós essenciais, manipulação de dados com Edit Fields e Code em JavaScript/Python.\n\n"
+                "🔹 **Mundo 2 - Conexões Reais:**\n"
+                "Webhooks de entrada, integração com APIs externas, WhatsApp, bancos de dados (PostgreSQL/MySQL) e Google Sheets.\n\n"
+                "🔹 **Mundo 3 - Blindagem Profissional:**\n"
+                "Tratamento robusto de erros, loops, re-tentativas automáticas, logs de auditoria e alertas em tempo real.\n\n"
+                "🔹 **Mundo 4 - Maestria com IA:**\n"
+                "Criação de Agentes Autônomos de IA, conexão com OpenAI/ChatGPT, Claude e Gemini, memórias de conversação e ferramentas (tools).\n\n"
+                "✨ Você também ganha acesso à **Apostila Interativa Completa** com todos os códigos para copiar e colar!"
+            ),
+            'items': [
+                {'title': '🚀 Experimentar Aula Grátis', 'value': 'aula_gratis'},
+                {'title': '💰 Quanto Custa e Como Inscrever?', 'value': 'preco'},
+                {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'},
+                {'title': '↩ Voltar ao Menu Principal', 'value': 'menu'}
+            ]
+        }
+        
+    # 3. Quanto Custa / Valores / Inscrição
+    if any(k in t for k in ['preco', 'preço', 'valor', 'custo', 'comprar', 'inscrever', 'inscrição', 'inscricao', 'matricula', 'matrícula', 'investimento', 'quanto']):
+        return {
+            'content': (
+                "💰 **Investimento Especial no Curso N8N:**\n\n"
+                "De ~R$ 147,00~ por apenas:\n"
+                "🔥 **R$ 88,20 à vista no Pix** ou no Cartão de Crédito!\n\n"
+                "✅ Acesso imediato à plataforma interativa com simulador\n"
+                "✅ Todos os 4 Mundos completos do zero ao avançado\n"
+                "✅ Apostila interativa e modelos de fluxos prontos para importar\n"
+                "✅ Certificado digital de conclusão\n"
+                "✅ Suporte direto no WhatsApp para tirar dúvidas\n\n"
+                "Como você prefere fazer a sua inscrição?"
+            ),
+            'items': [
+                {'title': '⚡ Pagar no Pix (R$ 88,20)', 'value': 'pagar_pix'},
+                {'title': '💳 Pagar no Cartão de Crédito', 'value': 'pagar_cartao'},
+                {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'},
+                {'title': '↩ Voltar ao Menu Principal', 'value': 'menu'}
+            ]
+        }
+        
+    # 4. Pagamento via Pix
+    if any(k in t for k in ['pagar_pix', 'pix']):
+        return {
+            'content': (
+                "⚡ **Pagamento com Desconto via Pix (R$ 88,20):**\n\n"
+                "Você pode pagar diretamente pelo link de checkout seguro com liberação imediata:\n\n"
+                "👉 [Clique aqui para Pagar no Pix (R$ 88,20)](https://curson8n.agente3d.net/pagina-de-vendas.html#oferta)\n\n"
+                "Assim que o Pix for aprovado, seu usuário e senha são liberados na hora!"
+            ),
+            'items': [
+                {'title': '💬 Já paguei / Falar com Gestor', 'value': 'whatsapp_paguei'},
+                {'title': '↩ Voltar ao Menu Principal', 'value': 'menu'}
+            ]
+        }
+        
+    # 5. Pagamento via Cartão
+    if any(k in t for k in ['pagar_cartao', 'cartao', 'cartão', 'parcel']):
+        return {
+            'content': (
+                "💳 **Pagamento no Cartão de Crédito:**\n\n"
+                "Acesse a página de checkout para parcelar com total segurança:\n\n"
+                "👉 [Clique aqui para Pagar no Cartão](https://curson8n.agente3d.net/pagina-de-vendas.html#oferta)\n\n"
+                "Liberação imediata do seu acesso assim que a operadora aprovar!"
+            ),
+            'items': [
+                {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'},
+                {'title': '↩ Voltar ao Menu Principal', 'value': 'menu'}
+            ]
+        }
+        
+    # 6. Já sou Aluno / Login
+    if any(k in t for k in ['login', 'aluno', 'entrar', 'plataforma', 'acessar']):
+        return {
+            'content': (
+                "🔑 **Área de Acesso do Aluno:**\n\n"
+                "Se você já tem sua matrícula ativa, acesse a plataforma aqui:\n\n"
+                "👉 [Clique aqui para Entrar no Curso](https://curson8n.agente3d.net/)\n\n"
+                "Digite seu usuário e senha cadastrados pelo gestor.\n\n"
+                "Precisa de ajuda com o seu login?"
+            ),
+            'items': [
+                {'title': '🆘 Esqueci minha senha ou Usuário', 'value': 'esqueci_senha'},
+                {'title': '💬 Falar com o Gestor', 'value': 'whatsapp'},
+                {'title': '↩ Voltar ao Menu Principal', 'value': 'menu'}
+            ]
+        }
+        
+    # 7. Esqueci Senha / Suporte Aluno
+    if any(k in t for k in ['esqueci_senha', 'esqueci', 'senha', 'recuperar']):
+        return {
+            'content': (
+                "🆘 **Recuperação de Login ou Senha:**\n\n"
+                "O seu usuário e senha são gerenciados diretamente pelo gestor da Academia N8N.\n\n"
+                "Fale diretamente conosco no WhatsApp para receber ou redefinir seus dados de acesso:\n\n"
+                "👉 [Chamar Gestor no WhatsApp](https://wa.me/5574998161911?text=Ol%C3%A1!%20Sou%20aluno%20do%20Curso%20N8N%20e%20preciso%20de%20ajuda%20com%20meu%20login%20ou%20senha)"
+            ),
+            'items': [
+                {'title': '↩ Voltar ao Menu Principal', 'value': 'menu'}
+            ]
+        }
+        
+    # 8. WhatsApp / Humano
+    if any(k in t for k in ['whatsapp', 'humano', 'atendente', 'suporte', 'falar', 'paguei', 'ajuda']):
+        return {
+            'content': (
+                "💬 **Atendimento Direto no WhatsApp:**\n\n"
+                "Nosso especialista está pronto para te atender, tirar qualquer dúvida e te ajudar com a sua inscrição ou acesso:\n\n"
+                "👉 [Clique aqui para Conversar no WhatsApp](https://wa.me/5574998161911?text=Ol%C3%A1!%20Vim%20pelo%20Chat%20do%20Curso%20N8N%20e%20gostaria%20de%20ajuda)\n\n"
+                "📱 WhatsApp: **(74) 99816-1911**"
+            ),
+            'items': [
+                {'title': '↩ Voltar ao Menu Principal', 'value': 'menu'}
+            ]
+        }
+        
+    # 9. Default / Menu Principal
+    saudacao = f"Olá, {sender_name}!" if sender_name else "Olá!"
+    return {
+        'content': (
+            f"{saudacao} Seja muito bem-vindo à **Academia N8N**! 🤖✨\n\n"
+            "Sou o assistente interativo do curso. Como posso te ajudar hoje? Toque em uma das opções abaixo:"
+        ),
+        'items': [
+            {'title': '🚀 Experimentar Aula Grátis', 'value': 'aula_gratis'},
+            {'title': '📖 Conteúdo dos 4 Mundos', 'value': 'conteudo'},
+            {'title': '💰 Quanto Custa e Como Inscrever?', 'value': 'preco'},
+            {'title': '🔑 Já sou Aluno (Entrar)', 'value': 'login'},
+            {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'}
+        ]
+    }
+
+def process_chatwoot_n8n_webhook(payload):
+    try:
+        if not isinstance(payload, dict): return
+        event = payload.get('event')
+        if event != 'message_created': return
+        if payload.get('message_type') != 'incoming': return
+        if payload.get('private'): return
+        
+        inbox = payload.get('inbox') or {}
+        if inbox.get('id') != CHATWOOT_BOT_INBOX_ID: return
+        
+        conv = payload.get('conversation') or {}
+        conv_id = conv.get('id')
+        if not conv_id: return
+        
+        labels = conv.get('labels') or []
+        if 'atendente_on' in labels or 'humano' in labels: return
+        
+        content = (payload.get('content') or '').strip()
+        sender_name = (payload.get('sender') or {}).get('name') or ''
+        
+        reply = get_n8n_bot_response(content, sender_name)
+        if reply:
+            time.sleep(0.4)
+            send_chatwoot_bot_message(conv_id, reply)
+    except Exception as e:
+        print('[CHATWOOT-BOT-PROCESS-ERROR]', e)
+
 class H(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
     server_version = 'Curso/1'
@@ -245,6 +460,10 @@ class H(BaseHTTPRequestHandler):
         p, uid = self.who()
         isadmin = bool(p and p.get('r') == 'a')
         if ep == 'ping': return self.send_json(200, {'ok': True, 'v': 1})
+        if ep == 'chatwoot-n8n-bot' and method == 'POST':
+            b = self.body()
+            threading.Thread(target=process_chatwoot_n8n_webhook, args=(b,), daemon=True).start()
+            return self.send_json(200, {'ok': True})
         if ep == 'salt' and method == 'GET':
             u = (q.get('user') or [''])[0]
             _, d = find_login_doc(u)
