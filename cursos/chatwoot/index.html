@@ -309,7 +309,10 @@ function loginView(errType) {
           </div>
           <div class="field">
             <label for="lp">Senha</label>
-            <input class="t" id="lp" type="password" autocomplete="current-password" required style="margin-bottom:8px;">
+            <div style="position:relative;width:100%;margin-bottom:8px;">
+              <input class="t" id="lp" type="password" autocomplete="current-password" required style="margin-bottom:0;padding-right:42px;">
+              <button type="button" id="btn-show-lp" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px 6px;color:#6e7b8c;display:flex;align-items:center;justify-content:center;border-radius:4px;user-select:none;" title="Ver senha digitada" aria-label="Mostrar ou ocultar senha">👁️</button>
+            </div>
           </div>
           <p class="lerr" id="le" role="alert" style="display:${errType ? 'block' : 'none'};">${errType || ''}</p>
           <button class="btn" type="submit" id="go-login" style="width:100%; padding:12px; font-size:15px; margin-top:6px;">Entrar no Curso</button>
@@ -322,6 +325,17 @@ function loginView(errType) {
 
   const er = document.getElementById('le');
   const btn = document.getElementById('go-login');
+  const btnPw = document.getElementById('btn-show-lp');
+  const inpPw = document.getElementById('lp');
+  if (btnPw && inpPw) {
+    btnPw.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const show = inpPw.type === 'password';
+      inpPw.type = show ? 'text' : 'password';
+      btnPw.textContent = show ? '🙈' : '👁️';
+      btnPw.title = show ? 'Ocultar senha' : 'Ver senha digitada';
+    });
+  }
   function fail(msg) {
     er.textContent = msg;
     er.style.display = 'block';

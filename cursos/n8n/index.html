@@ -1290,7 +1290,17 @@ function capaView(){
 }
 function loginView(){
   if(CL.ready&&CL.db&&!CL.admin){realLoginView();return;}
-  root.innerHTML='<div class="center"><div class="card">'+LOGO()+'<h1>Sign in</h1><p class="sub">Entre no ambiente de treino. Aqui você pratica como no n8n de verdade, sem risco de estragar nada.</p><form id="f" novalidate><div class="field"><label for="em">Email</label><input id="em" type="text" inputmode="email" value="aluno@academia.com" autocomplete="off"></div><div class="field"><label for="pw">Password</label><input id="pw" type="password" value="treino1234" autocomplete="off"></div><button class="btn full" type="submit" id="go">Sign in</button></form><p class="note">Esta é a tela de treino do n8n (não é o seu login do curso). Pode clicar em Sign in com o que já está preenchido: qualquer e-mail e senha funcionam aqui.</p></div></div>';
+  root.innerHTML='<div class="center"><div class="card">'+LOGO()+'<h1>Sign in</h1><p class="sub">Entre no ambiente de treino. Aqui você pratica como no n8n de verdade, sem risco de estragar nada.</p><form id="f" novalidate><div class="field"><label for="em">Email</label><input id="em" type="text" inputmode="email" value="aluno@academia.com" autocomplete="off"></div><div class="field"><label for="pw">Password</label><div style="position:relative;width:100%;"><input id="pw" type="password" value="treino1234" autocomplete="off" style="padding-right:42px;"><button type="button" id="btn-show-pw" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px 6px;color:#6b6b76;display:flex;align-items:center;justify-content:center;border-radius:4px;user-select:none;" title="Ver senha digitada" aria-label="Mostrar ou ocultar senha">👁️</button></div></div><button class="btn full" type="submit" id="go">Sign in</button></form><p class="note">Esta é a tela de treino do n8n (não é o seu login do curso). Pode clicar em Sign in com o que já está preenchido: qualquer e-mail e senha funcionam aqui.</p></div></div>';
+  var btnPw=$('#btn-show-pw'),inpPw=$('#pw');
+  if(btnPw&&inpPw){
+    btnPw.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var show=inpPw.type==='password';
+      inpPw.type=show?'text':'password';
+      btnPw.textContent=show?'🙈':'👁️';
+      btnPw.title=show?'Ocultar senha':'Ver senha digitada';
+    });
+  }
   $('#f').addEventListener('submit',function(e){e.preventDefault();S.logged=true;save();route();});
   mentorEl.classList.add('hidden');gestorPill();
 }
@@ -6029,8 +6039,17 @@ function backToAdmin(){
 function cloudWait(){return !!(window.claude&&window.claude.use&&!CL.ready&&!CL.failed);}
 function splashView(){root.innerHTML='<div class="center"><div class="card"><p class="sub" style="margin:0">Conectando ao seu ambiente...</p></div></div>';mentorEl.classList.add('hidden');}
 function realLoginView(){
-  root.innerHTML='<div class="center"><div class="card">'+LOGO()+'<h1>Entrar</h1><p class="sub">Use o usuário e a senha que o seu gestor criou para você. Cada aluno tem o seu próprio ambiente e o seu progresso.</p><form id="f"><div class="field"><label for="lu">Usuário</label><input id="lu" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></div><div class="field"><label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password"></div><p class="lerr" id="le" role="alert" hidden></p><button class="btn full" type="submit" id="go">Entrar</button></form><p class="note" style="text-align:center">Esqueceu a senha ou ainda não tem acesso? Fale com o seu gestor.</p></div></div>';
-  var er=$('#le'),go=$('#go');
+  root.innerHTML='<div class="center"><div class="card">'+LOGO()+'<h1>Entrar</h1><p class="sub">Use o usuário e a senha que o seu gestor criou para você. Cada aluno tem o seu próprio ambiente e o seu progresso.</p><form id="f"><div class="field"><label for="lu">Usuário</label><input id="lu" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></div><div class="field"><label for="lp">Senha</label><div style="position:relative;width:100%;"><input id="lp" type="password" autocomplete="current-password" style="padding-right:42px;"><button type="button" id="btn-show-lp" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px 6px;color:#6b6b76;display:flex;align-items:center;justify-content:center;border-radius:4px;user-select:none;" title="Ver senha digitada" aria-label="Mostrar ou ocultar senha">👁️</button></div></div><p class="lerr" id="le" role="alert" hidden></p><button class="btn full" type="submit" id="go">Entrar</button></form><p class="note" style="text-align:center">Esqueceu a senha ou ainda não tem acesso? Fale com o seu gestor.</p></div></div>';
+  var er=$('#le'),go=$('#go'),btnPw=$('#btn-show-lp'),inpPw=$('#lp');
+  if(btnPw&&inpPw){
+    btnPw.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var show=inpPw.type==='password';
+      inpPw.type=show?'text':'password';
+      btnPw.textContent=show?'🙈':'👁️';
+      btnPw.title=show?'Ocultar senha':'Ver senha digitada';
+    });
+  }
   function fail(t){er.textContent=t;er.hidden=false;go.disabled=false;go.textContent='Entrar';}
   $('#f').addEventListener('submit',function(e){
     e.preventDefault();er.hidden=true;go.disabled=true;go.textContent='Entrando...';
