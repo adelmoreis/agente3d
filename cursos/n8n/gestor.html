@@ -1066,6 +1066,7 @@
             <button class="filter-btn" data-filter="n8n">🟣 Apenas n8n (<span id="flt-cnt-n8n">0</span>)</button>
             <button class="filter-btn" data-filter="chatwoot">💬 Apenas Chatwoot (<span id="flt-cnt-cw">0</span>)</button>
             <button class="filter-btn" data-filter="combo">⚡ Alunos Combo (<span id="flt-cnt-combo">0</span>)</button>
+            <button class="filter-btn" data-filter="free" style="border-color:rgba(168,85,247,0.4); color:#d8b4fe;">🎁 Cortesias (<span id="flt-cnt-free">0</span>)</button>
           </div>
           <div style="flex:1; max-width:320px; min-width:220px;">
             <input type="search" id="search-student" class="form-group" placeholder="Buscar por nome, e-mail, login..." style="width:100%; border-radius:99px; padding:8px 14px 8px 36px;">
@@ -1172,6 +1173,7 @@
             <div class="form-group">
               <label>Valor (R$)</label>
               <input type="number" step="0.01" id="add-val" value="88.20">
+              <small id="add-val-tip" style="color:var(--text-dim); font-size:11px; margin-top:3px; display:block;"></small>
             </div>
           </div>
 
@@ -1920,6 +1922,26 @@
           </div>
         </div>
 
+        <!-- Condições Comerciais e Cobrança no Modal de Edição -->
+        <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
+          <label style="font-weight:700; color:#fff; display:block; margin-bottom:8px; font-size:14px;">💳 Condições Comerciais & Cobrança:</label>
+          <div class="form-grid" style="margin-bottom:0;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Tipo de Cobrança</label>
+              <select id="edit-plan">
+                <option value="paid">Pagamento Único</option>
+                <option value="free">Cortesia (Acesso Gratuito)</option>
+                <option value="custom">Valor Personalizado</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Valor (R$)</label>
+              <input type="number" step="0.01" id="edit-val" value="88.20">
+              <small id="edit-val-tip" style="color:var(--text-dim); font-size:11px; margin-top:3px; display:block;"></small>
+            </div>
+          </div>
+        </div>
+
         <div class="form-group" style="margin-bottom:16px;">
           <label>Status do Aluno</label>
           <select id="edit-status">
@@ -2437,12 +2459,17 @@
         const hasN8N = s.courses ? !!s.courses.n8n : (s.status !== 'bloqueado' || s.course === 'n8n' || s.course === 'combo');
         const hasCW  = s.courses ? !!s.courses.chatwoot : (s.course === 'chatwoot' || s.course === 'combo');
         const untilVal = (s.meta && s.meta.until) || s.until || '';
+        const planVal = s.plan || (s.val === 0 || s.val === '0' ? 'free' : 'paid');
+        const numVal = (s.val !== undefined && s.val !== null) ? Number(s.val) : (planVal === 'free' ? 0 : (hasN8N && hasCW ? 147 : 88.20));
         map.set(key, {
           id: id,
           user: s.user || id,
           name: s.name || 'Aluno sem nome',
           email: s.email || '',
           phone: s.phone || s.contact || '',
+          company: s.company || '',
+          plan: planVal,
+          val: numVal,
           status: s.status || 'ativo',
           pass: s.pass || '',
           note: s.note || '',
@@ -2477,6 +2504,9 @@
           if (!existing.pass && s.pass) existing.pass = s.pass;
           if (!existing.phone && (s.phone || s.contact)) existing.phone = s.phone || s.contact;
           if (!existing.email && s.email) existing.email = s.email;
+          if (!existing.company && s.company) existing.company = s.company;
+          if (s.plan) existing.plan = s.plan;
+          if (s.val !== undefined && s.val !== null) existing.val = Number(s.val);
           if (s.perms && (s.perms.all || s.perms.m2 || !existing.perms)) {
             existing.perms = s.perms;
           }
@@ -2508,12 +2538,17 @@
         } else {
           // Apenas Chatwoot
           const untilVal = (s.meta && s.meta.until) || s.until || '';
+          const planVal = s.plan || (s.val === 0 || s.val === '0' ? 'free' : 'paid');
+          const numVal = (s.val !== undefined && s.val !== null) ? Number(s.val) : (planVal === 'free' ? 0 : (sHasN8N && sHasCW ? 147 : 88.20));
           map.set(key, {
             id: id,
             user: s.user || id,
             name: s.name || 'Aluno sem nome',
             email: s.email || '',
             phone: s.phone || s.contact || '',
+            company: s.company || '',
+            plan: planVal,
+            val: numVal,
             status: s.status || 'ativo',
             pass: s.pass || '',
             note: s.note || '',
@@ -2550,11 +2585,14 @@
       document.getElementById('badge-cw-students').textContent = `${allStudents.filter(s => s.hasCW).length} aluno${allStudents.filter(s => s.hasCW).length === 1 ? '' : 's'}`;
 
       // Tab Counters
+      const freeCount = allStudents.filter(s => (s.plan === 'free' || Number(s.val) === 0)).length;
       document.getElementById('tab-cnt-alunos').textContent = allStudents.length;
       document.getElementById('flt-cnt-all').textContent = allStudents.length;
       document.getElementById('flt-cnt-n8n').textContent = n8nOnly.length;
       document.getElementById('flt-cnt-cw').textContent = cwOnly.length;
       document.getElementById('flt-cnt-combo').textContent = combo.length;
+      const elFltFree = document.getElementById('flt-cnt-free');
+      if (elFltFree) elFltFree.textContent = freeCount;
 
       // KPIs
       document.getElementById('kpi-total').textContent = allStudents.length;
@@ -2589,6 +2627,7 @@
       if (DB.filterType === 'n8n') filtered = filtered.filter(s => s.hasN8N && !s.hasCW);
       else if (DB.filterType === 'chatwoot') filtered = filtered.filter(s => !s.hasN8N && s.hasCW);
       else if (DB.filterType === 'combo') filtered = filtered.filter(s => s.hasN8N && s.hasCW);
+      else if (DB.filterType === 'free') filtered = filtered.filter(s => (s.plan === 'free' || Number(s.val) === 0));
 
       // Filtro de Busca
       const q = DB.searchQuery.toLowerCase().trim();
@@ -2664,6 +2703,30 @@
 
         const relTime = formatRelTime(s.lastAccess);
 
+        // Cobrança & Condição Comercial
+        const isFree = (s.plan === 'free' || Number(s.val) === 0);
+        let cobrancaHtml = '';
+        if (isFree) {
+          cobrancaHtml = `
+            <div>
+              <div style="margin-bottom:4px;">
+                <span class="badge" style="background:rgba(168,85,247,0.18); border:1px solid rgba(168,85,247,0.45); color:#d8b4fe; font-size:11px; font-weight:700;">🎁 Cortesia (R$ 0,00)</span>
+              </div>
+              ${statusBadge}
+            </div>
+          `;
+        } else {
+          const valorFormatado = (Number(s.val || (s.hasN8N && s.hasCW ? 147 : 88.20))).toFixed(2).replace('.', ',');
+          cobrancaHtml = `
+            <div>
+              <div style="margin-bottom:4px;">
+                <span class="badge" style="background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35); color:#6ee7b7; font-size:11px; font-weight:600;">💳 R$ ${valorFormatado}</span>
+              </div>
+              ${statusBadge}
+            </div>
+          `;
+        }
+
         return `
           <tr>
             <td>
@@ -2676,7 +2739,7 @@
               <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">Senha: ${s.pass ? escapeHtml(s.pass) : '••••'}</div>
             </td>
             <td>${progHtml}</td>
-            <td>${statusBadge}</td>
+            <td>${cobrancaHtml}</td>
             <td style="color:var(--text-muted); font-size:12.5px;">${relTime}</td>
             <td>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -4241,6 +4304,13 @@
       document.getElementById('edit-auto-unblock').checked = (s.status === 'bloqueado');
       onEditPrazoDateChange();
 
+      // Condições Comerciais e Cobrança no Modal de Edição
+      const planVal = s.plan || (s.val === 0 || s.val === '0' ? 'free' : 'paid');
+      const numVal  = (s.val !== undefined && s.val !== null) ? Number(s.val) : (planVal === 'free' ? 0 : (s.hasN8N && s.hasCW ? 147 : 88.20));
+      if (document.getElementById('edit-plan')) document.getElementById('edit-plan').value = planVal;
+      if (document.getElementById('edit-val')) document.getElementById('edit-val').value = numVal.toFixed(2);
+      syncEditPlanAndVal();
+
       document.getElementById('modal-edit').style.display = 'flex';
     };
 
@@ -4263,6 +4333,45 @@
     if (editUserInp) {
       editUserInp.addEventListener('input', () => {
         editUserInp.value = editUserInp.value.toLowerCase().replace(/\s+/g, '');
+      });
+    }
+
+    const editPlanEl = document.getElementById('edit-plan');
+    const editValEl  = document.getElementById('edit-val');
+    const editValTip = document.getElementById('edit-val-tip');
+
+    function syncEditPlanAndVal() {
+      if (!editPlanEl || !editValEl) return;
+      const plan = editPlanEl.value;
+      if (plan === 'free') {
+        editValEl.value = '0.00';
+        if (editValTip) editValTip.innerHTML = '<span style="color:#6ee7b7; font-weight:600;">🎁 Cortesia ativada: R$ 0,00</span>';
+      } else if (plan === 'paid') {
+        const hasN8N = document.getElementById('edit-course-n8n').checked;
+        const hasCW  = document.getElementById('edit-course-cw').checked;
+        const defVal = (hasN8N && hasCW) ? '147.00' : '88.20';
+        if (Number(editValEl.value) === 0) editValEl.value = defVal;
+        if (editValTip) editValTip.innerHTML = '<span style="color:#94a3b8;">Preço padrão do curso</span>';
+      } else if (plan === 'custom') {
+        if (editValTip) editValTip.innerHTML = '<span style="color:#93c5fd;">Valor personalizado acordado</span>';
+      }
+    }
+
+    if (editPlanEl) editPlanEl.addEventListener('change', syncEditPlanAndVal);
+    if (editValEl) {
+      editValEl.addEventListener('input', () => {
+        const v = parseFloat(editValEl.value);
+        if (!isNaN(v) && v === 0) {
+          if (editPlanEl.value !== 'free') {
+            editPlanEl.value = 'free';
+            if (editValTip) editValTip.innerHTML = '<span style="color:#6ee7b7; font-weight:600;">🎁 Cortesia ativada: R$ 0,00</span>';
+          }
+        } else if (!isNaN(v) && v > 0) {
+          if (editPlanEl.value === 'free') {
+            editPlanEl.value = 'custom';
+            if (editValTip) editValTip.innerHTML = '<span style="color:#93c5fd;">Valor personalizado</span>';
+          }
+        }
       });
     }
 
@@ -4342,11 +4451,15 @@
         updatedPrazoAt: Date.now()
       };
 
+      const plan = document.getElementById('edit-plan') ? document.getElementById('edit-plan').value : (sExisting ? sExisting.plan : 'paid');
+      const val  = (plan === 'free') ? 0 : (+document.getElementById('edit-val').value || 0);
+
       const studentBase = {
         id, name, email, phone, contact: phone || email,
         note, user, pass: finalPass, perms,
         courses: coursesObj,
         course: courseLabel,
+        plan, val,
         until: until || '',
         meta,
         status: finalStatus,
@@ -4528,16 +4641,56 @@
     /* ---------- Cadastro de Novo Aluno (Tab Adicionar Aluno) ---------- */
     // Seletor visual do curso
     let selectedAddCourse = 'n8n';
+    const addPlanEl = document.getElementById('add-plan');
+    const addValEl  = document.getElementById('add-val');
+    const addValTip = document.getElementById('add-val-tip');
+
+    function syncAddPlanAndVal() {
+      if (!addPlanEl || !addValEl) return;
+      const plan = addPlanEl.value;
+      if (plan === 'free') {
+        addValEl.value = '0.00';
+        if (addValTip) addValTip.innerHTML = '<span style="color:#6ee7b7; font-weight:600;">🎁 Cortesia ativada: R$ 0,00</span>';
+      } else if (plan === 'paid') {
+        addValEl.value = (selectedAddCourse === 'combo') ? '147.00' : '88.20';
+        if (addValTip) addValTip.innerHTML = '<span style="color:#94a3b8;">Preço padrão do curso sugerido</span>';
+      } else if (plan === 'custom') {
+        if (addValTip) addValTip.innerHTML = '<span style="color:#93c5fd;">Valor personalizado acordado com o aluno</span>';
+      }
+    }
+
+    if (addPlanEl) addPlanEl.addEventListener('change', syncAddPlanAndVal);
+    if (addValEl) {
+      addValEl.addEventListener('input', () => {
+        const v = parseFloat(addValEl.value);
+        if (!isNaN(v) && v === 0) {
+          if (addPlanEl.value !== 'free') {
+            addPlanEl.value = 'free';
+            if (addValTip) addValTip.innerHTML = '<span style="color:#6ee7b7; font-weight:600;">🎁 Cortesia ativada: R$ 0,00</span>';
+          }
+        } else if (!isNaN(v) && v > 0) {
+          if (addPlanEl.value === 'free') {
+            addPlanEl.value = 'custom';
+            if (addValTip) addValTip.innerHTML = '<span style="color:#93c5fd;">Valor personalizado</span>';
+          }
+        }
+      });
+    }
+
     document.querySelectorAll('.course-card-option').forEach(el => {
       el.addEventListener('click', () => {
         document.querySelectorAll('.course-card-option').forEach(x => x.classList.remove('selected'));
         el.classList.add('selected');
         selectedAddCourse = el.dataset.addcourse;
         
-        // Ajusta preço sugerido
+        // Ajusta preço sugerido se não for cortesia
         const valInput = document.getElementById('add-val');
-        if (selectedAddCourse === 'combo') valInput.value = '147.00';
-        else valInput.value = '88.20';
+        if (addPlanEl && addPlanEl.value === 'free') {
+          valInput.value = '0.00';
+        } else {
+          if (selectedAddCourse === 'combo') valInput.value = '147.00';
+          else valInput.value = '88.20';
+        }
       });
     });
 
@@ -4552,7 +4705,7 @@
       const phone   = document.getElementById('add-phone').value.trim();
       const company = document.getElementById('add-company').value.trim();
       const plan    = document.getElementById('add-plan').value;
-      const val     = +document.getElementById('add-val').value || 0;
+      const val     = (plan === 'free') ? 0 : (+document.getElementById('add-val').value || 0);
       const until   = document.getElementById('add-until').value;
       const expireAction = document.getElementById('add-expire-action')?.value || 'warn';
       const note    = document.getElementById('add-note').value.trim();
@@ -4661,6 +4814,7 @@
         btn.disabled = false;
         btn.textContent = '✨ Cadastrar e Gerar Acesso';
         document.getElementById('form-add-student').reset();
+        syncAddPlanAndVal();
         setAddPrazoDays(90);
 
         await loadData();
