@@ -10,7 +10,9 @@ COPY . /app
 # Cria diretórios necessários
 RUN mkdir -p /app/dados/backups
 
-# Define a porta padrão do curso n8n
+# Evita criação de arquivos temporários .pyc que causam conflito no overlayfs do Coolify
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 ENV PORT=8080
 EXPOSE 8080
 
@@ -18,4 +20,4 @@ EXPOSE 8080
 VOLUME ["/app/dados"]
 
 # Comando de inicialização do servidor com banco de dados protegido
-CMD ["python", "servidor_dados.py"]
+CMD ["python", "-B", "servidor_dados.py"]
