@@ -143,6 +143,8 @@ def find_login_doc(u):
 CHATWOOT_BOT_INBOX_ID = 29
 CHATWOOT_BOT_ACCOUNT_ID = 1
 BOT_SEEN_KEYS = {}
+BOT_CONV_NAMES = {}
+BOT_ASKED_NAME = set()
 BOT_SEEN_LOCK = threading.Lock()
 
 def get_bot_cfg():
@@ -198,6 +200,100 @@ def clean_visitor_name(raw_name):
     s = re.sub(r'[^a-zA-ZÀ-ÿ\s]', ' ', s)
     parts = [w for w in s.split() if len(w) >= 2]
     return parts[0] if parts else ''
+
+NON_NAME_WORDS = {
+    'oi', 'oii', 'oiii', 'ola', 'olá', 'opa', 'eai', 'eae', 'salve', 'fala', 'hey', 'hello', 'hi',
+    'bom', 'boa', 'dia', 'tarde', 'noite', 'tudo', 'bem', 'sim', 'nao', 'não', 'ok', 'blz', 'beleza',
+    'obrigado', 'obrigada', 'valeu', 'por', 'favor', 'quero', 'preciso', 'gostaria', 'tenho', 'estou',
+    'como', 'qual', 'quais', 'quanto', 'quantos', 'onde', 'quando', 'porque', 'quem', 'que', 'tem',
+    'pode', 'posso', 'voce', 'você', 'voces', 'vocês', 'saber', 'ver', 'conhecer', 'entender',
+    'ajuda', 'ajudar', 'duvida', 'dúvida', 'duvidas', 'dúvidas', 'informacao', 'informação',
+    'informacoes', 'informações', 'alguma', 'algumas', 'algum', 'alguns', 'uma', 'uns', 'sobre',
+    'esse', 'essa', 'este', 'esta', 'isso', 'isto', 'aqui', 'agora', 'mais', 'menos', 'muito',
+    'falar', 'atendente', 'humano', 'suporte', 'gestor', 'menu', 'opcoes', 'opções', 'opcao', 'opção',
+    'inicio', 'início', 'voltar', 'principal', 'teste', 'testar', 'funciona', 'gratis', 'grátis',
+    'gratuito', 'gratuita', 'aula', 'aulas', 'curso', 'cursos', 'n8n', 'valor', 'valores', 'preco',
+    'preço', 'custa', 'custo', 'pix', 'cartao', 'cartão', 'pagar', 'pagamento', 'comprar', 'compra',
+    'inscricao', 'inscrição', 'inscrever', 'matricula', 'matrícula', 'login', 'senha', 'acesso',
+    'entrar', 'aluno', 'aluna', 'certificado', 'apostila', 'degustacao', 'degustação', 'mundo',
+    'mundos', 'whatsapp', 'zap', 'grupo', 'vip', 'desconto', 'parcela', 'parcelar', 'celular',
+    'computador', 'notebook', 'nada', 'ninguem', 'ninguém', 'anonimo', 'anônimo', 'visitante',
+    'meu', 'minha', 'nome', 'chamo', 'sou', 'dizer', 'falar', 'passar', 'mandar', 'manda', 'envia',
+    'enviar', 'mostra', 'mostrar', 'queria', 'gostei', 'legal', 'show', 'top', 'massa', 'certo',
+    'claro', 'talvez', 'depois', 'antes', 'primeiro', 'outro', 'outra', 'coisa', 'coisas', 'problema',
+    'erro', 'link', 'site', 'pagina', 'página', 'contato', 'email', 'telefone', 'numero', 'número'
+}
+NAME_PREPS = {'de', 'da', 'do', 'dos', 'das', 'e'}
+
+def _format_name_words(words):
+    out = []
+    for i, w in enumerate(words):
+        wl = w.lower()
+        if i > 0 and wl in NAME_PREPS:
+            out.append(wl)
+        else:
+            out.append(wl[0].upper() + wl[1:])
+    return out[0], ' '.join(out)
+
+def extract_visitor_name(text):
+    raw = (text or '').strip()
+    if not raw or len(raw) > 80:
+        return None, None
+    if re.search(r'[0-9@]|https?://|\.com', raw, flags=re.I):
+        return None, None
+
+    # 1. Explicit self-introduction (e.g., "meu nome é João Silva", "oi, sou a Ana")
+    m = re.search(
+        r'(?:meu\s+nome\s+[eé]|me\s+chamo|pode\s+me\s+chamar\s+de|aqui\s+[eé]\s+(?:o|a)?|eu\s+sou\s+(?:o|a)?|sou\s+(?:o|a)?)\s+([A-Za-zÀ-ÿ\'\-]+(?:\s+[A-Za-zÀ-ÿ\'\-]+){0,3})',
+        raw,
+        flags=re.I
+    )
+    if m:
+        cand = m.group(1).strip(" .,!?;:")
+        words = []
+        for w in cand.split():
+            wl = w.lower().strip(".,!?;:")
+            if wl in NON_NAME_WORDS:
+                break
+            if wl in NAME_PREPS and words:
+                words.append(wl)
+                continue
+            if len(wl) < 2 or not re.match(r"^[A-Za-zÀ-ÿ'\-]+$", wl):
+                break
+            words.append(wl)
+        while words and words[-1].lower() in NAME_PREPS:
+            words.pop()
+        if words and words[0].lower() not in NAME_PREPS:
+            return _format_name_words(words[:4])
+
+    # 2. Direct name answer (reject questions immediately)
+    if '?' in raw:
+        return None, None
+    cleaned = re.sub(r'^(?:oi+|ol[aá]+|opa|e\s*a[ií]|bom\s+dia|boa\s+tarde|boa\s+noite)[,!.\s]+', '', raw, flags=re.I)
+    cleaned = cleaned.strip(" .,!?;:-")
+    if not cleaned:
+        return None, None
+    words = cleaned.split()
+    if not (1 <= len(words) <= 4):
+        return None, None
+    if words[0].lower() in NAME_PREPS or words[-1].lower() in NAME_PREPS:
+        return None, None
+    for i, w in enumerate(words):
+        wl = w.lower()
+        if i > 0 and wl in NAME_PREPS:
+            continue
+        if len(wl) < 2 or not re.match(r"^[A-Za-zÀ-ÿ'\-]+$", wl):
+            return None, None
+        if wl in NON_NAME_WORDS:
+            return None, None
+    return _format_name_words(words)
+
+def save_chatwoot_contact_name(cfg, contact_id, full_name):
+    if not contact_id or not full_name: return
+    try:
+        chatwoot_api_req(cfg, 'PUT', f'/contacts/{contact_id}', {'name': full_name}, timeout=8)
+    except Exception as e:
+        print('[CHATWOOT-BOT-CONTACT-ERROR]', e)
 
 def chatwoot_api_req(cfg, method, path, body=None, timeout=10):
     url = f"{cfg['chatwoot_url']}/api/v1/accounts/{CHATWOOT_BOT_ACCOUNT_ID}{path}"
@@ -530,10 +626,75 @@ def process_chatwoot_n8n_webhook(payload):
 
         event = payload.get('event')
         msg_id = payload.get('id')
-        sender_name = (payload.get('sender') or {}).get('name') or ''
-        # For message_updated (outgoing bot message), contact name is in conversation.meta.sender
-        if not sender_name or (payload.get('sender') or {}).get('type') != 'contact':
-            sender_name = ((conv.get('meta') or {}).get('sender') or {}).get('name') or ''
+        raw_sender = payload.get('sender') or {}
+        meta_sender = (conv.get('meta') or {}).get('sender') or {}
+        sender_name = raw_sender.get('name') or ''
+        if not sender_name or raw_sender.get('type') != 'contact':
+            sender_name = meta_sender.get('name') or ''
+        contact_id = meta_sender.get('id') or (raw_sender.get('id') if raw_sender.get('type') == 'contact' else None)
+
+        with BOT_SEEN_LOCK:
+            cached_name = BOT_CONV_NAMES.get(conv_id) or ''
+        known_name = clean_visitor_name(sender_name) or cached_name
+
+        # MANDATORY NAME GATE: Enquanto o visitante não informar o nome, NÃO libera menu nem IA
+        if not known_name:
+            if event == 'message_created' and payload.get('message_type') == 'incoming':
+                if msg_id and not bot_seen_once(('msg', conv_id, msg_id)):
+                    return
+                content = (payload.get('content') or '').strip()
+                if not content:
+                    return
+                first_name, full_name = extract_visitor_name(content)
+                if first_name:
+                    with BOT_SEEN_LOCK:
+                        BOT_CONV_NAMES[conv_id] = first_name
+                        BOT_ASKED_NAME.discard(conv_id)
+                    save_chatwoot_contact_name(cfg, contact_id, full_name)
+                    time.sleep(0.3)
+                    send_chatwoot_bot_message(cfg, conv_id, {
+                        'content': (
+                            f"Prazer, **{first_name}**! 🎉 Seja muito bem-vindo à **Academia N8N**!\n\n"
+                            "Agora você pode **digitar qualquer pergunta livremente** aqui embaixo que eu respondo na hora, ou escolher uma das opções abaixo:"
+                        ),
+                        'items': MAIN_MENU_ITEMS
+                    })
+                    return
+
+                saud = bahia_greeting()
+                with BOT_SEEN_LOCK:
+                    already_asked = conv_id in BOT_ASKED_NAME
+                    BOT_ASKED_NAME.add(conv_id)
+                if already_asked:
+                    ask_msg = (
+                        "Com certeza vou te ajudar com isso! 😊\n\n"
+                        "Mas antes de eu liberar o menu de opções e responder suas dúvidas, preciso primeiro saber o seu **nome**. Como posso te chamar?"
+                    )
+                else:
+                    ask_msg = (
+                        f"{saud}! Seja bem-vindo à **Academia N8N**! 🤖✨\n\n"
+                        "Antes de liberar o menu e responder suas dúvidas, por favor me diga: **qual é o seu nome?**"
+                    )
+                time.sleep(0.3)
+                send_chatwoot_bot_message(cfg, conv_id, {'content': ask_msg})
+                return
+
+            if event == 'message_updated' and payload.get('content_type') == 'input_select':
+                ca = payload.get('content_attributes') or {}
+                sv = ca.get('submitted_values') or []
+                if sv and isinstance(sv, list):
+                    choice = sv[0] if isinstance(sv[0], dict) else {}
+                    val = str(choice.get('value') or choice.get('title') or '').strip()
+                    if val and bot_seen_once(('sel_noname', conv_id, msg_id, val)):
+                        with BOT_SEEN_LOCK:
+                            BOT_ASKED_NAME.add(conv_id)
+                        send_chatwoot_bot_message(cfg, conv_id, {
+                            'content': "Antes de liberar as opções do menu, por favor me diga: **qual é o seu nome?** 😊"
+                        })
+                return
+            return
+
+        effective_name = known_name
 
         # CASE 1: Visitor clicked an interactive input_select button (message_updated)
         if event == 'message_updated' and payload.get('content_type') == 'input_select':
@@ -547,9 +708,9 @@ def process_chatwoot_n8n_webhook(payload):
                 return
             if not bot_seen_once(('sel', conv_id, msg_id, val)):
                 return
-            reply = get_button_response(val, sender_name, cfg)
+            reply = get_button_response(val, effective_name, cfg)
             if not reply:
-                reply = get_fallback_keyword_response(val, sender_name, cfg)
+                reply = get_fallback_keyword_response(val, effective_name, cfg)
             if reply:
                 time.sleep(0.35)
                 send_chatwoot_bot_message(cfg, conv_id, reply)
@@ -565,31 +726,31 @@ def process_chatwoot_n8n_webhook(payload):
 
             # Fast path 1: pure greeting or menu request -> instant welcome + buttons
             if is_pure_greeting(content):
-                reply = get_button_response('menu', sender_name, cfg)
+                reply = get_button_response('menu', effective_name, cfg)
                 time.sleep(0.3)
                 send_chatwoot_bot_message(cfg, conv_id, reply)
                 return
 
             # Fast path 2: exact button value typed or echoed
-            exact_btn = get_button_response(content, sender_name, cfg)
+            exact_btn = get_button_response(content, effective_name, cfg)
             if exact_btn:
                 time.sleep(0.3)
                 send_chatwoot_bot_message(cfg, conv_id, exact_btn)
                 return
 
-            # Hybrid AI mode: free question -> OpenAI GPT-4o-mini + contextual interactive buttons
+            # Hybrid AI mode: free question -> OpenAI GPT-4o-mini + single Menu Principal button
             if cfg.get('hybrid_enabled') and cfg.get('openai_key'):
                 set_chatwoot_typing(cfg, conv_id, 'on')
                 typing_on = True
                 history_msgs = fetch_chatwoot_history(cfg, conv_id)
-                ai_reply = call_openai_hybrid(content, sender_name, history_msgs, cfg)
+                ai_reply = call_openai_hybrid(content, effective_name, history_msgs, cfg)
                 if ai_reply:
                     pills = pick_contextual_pills(content, ai_reply)
                     send_chatwoot_bot_message(cfg, conv_id, {'content': ai_reply, 'items': pills})
                     return
 
             # Graceful fallback if OpenAI is unavailable
-            reply = get_fallback_keyword_response(content, sender_name, cfg)
+            reply = get_fallback_keyword_response(content, effective_name, cfg)
             if reply:
                 time.sleep(0.3)
                 send_chatwoot_bot_message(cfg, conv_id, reply)
