@@ -597,13 +597,11 @@ def get_fallback_keyword_response(text, sender_name, cfg):
         return get_button_response('whatsapp', sender_name, cfg)
     return get_button_response('menu', sender_name, cfg)
 
-def is_pure_greeting(text):
+def is_explicit_menu_request(text):
     t = re.sub(r'[!?.…,\s]+', ' ', (text or '').lower()).strip()
     return t in {
-        'oi', 'ola', 'olá', 'opa', 'eai', 'e ai', 'oii', 'oiii', 'hello', 'hi',
-        'bom dia', 'boa tarde', 'boa noite', 'tudo bem', 'oi tudo bem', 'olá tudo bem',
-        'ola tudo bem', 'menu', 'inicio', 'início', 'comecar', 'começar', 'opcoes', 'opções',
-        'voltar', 'voltar ao menu', 'voltar ao menu principal', 'menu principal'
+        'menu', 'menu principal', 'ver menu', 'abrir menu', 'mostrar menu',
+        'opcoes', 'opções', 'voltar ao menu', 'voltar ao menu principal'
     }
 
 def process_chatwoot_n8n_webhook(payload):
@@ -724,8 +722,8 @@ def process_chatwoot_n8n_webhook(payload):
             if not content:
                 return
 
-            # Fast path 1: pure greeting or menu request -> instant welcome + buttons
-            if is_pure_greeting(content):
+            # Fast path 1: explicit menu request ONLY -> opens the 5-button menu
+            if is_explicit_menu_request(content):
                 reply = get_button_response('menu', effective_name, cfg)
                 time.sleep(0.3)
                 send_chatwoot_bot_message(cfg, conv_id, reply)
