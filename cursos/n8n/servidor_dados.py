@@ -397,33 +397,8 @@ def get_button_response(value_key, sender_name, cfg):
     return None
 
 def pick_contextual_pills(user_text, ai_reply):
-    combo = ((user_text or '') + ' ' + (ai_reply or '')).lower()
-    if any(k in combo for k in ['pix', 'cartão', 'cartao', 'pagar', 'preço', 'preco', 'valor', '88,20', '98', 'parcel', 'comprar', 'inscri']):
-        return [
-            {'title': '⚡ Pagar no Pix (R$ 88,20)', 'value': 'pagar_pix'},
-            {'title': '💳 Pagar no Cartão (até 6x)', 'value': 'pagar_cartao'},
-            {'title': '🚀 Experimentar Aula Grátis', 'value': 'aula_gratis'},
-            {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'}
-        ]
-    if any(k in combo for k in ['login', 'senha', 'já sou aluno', 'ja sou aluno', 'entrar na plataforma', 'não consigo entrar']):
-        return [
-            {'title': '🔑 Já sou Aluno (Entrar)', 'value': 'login'},
-            {'title': '🆘 Esqueci minha senha', 'value': 'esqueci_senha'},
-            {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'},
-            {'title': '↩ Menu Principal', 'value': 'menu'}
-        ]
-    if any(k in combo for k in ['degusta', 'grátis', 'gratis', 'apostila', 'demonstra', 'testar']):
-        return [
-            {'title': '🚀 Experimentar Aula Grátis', 'value': 'aula_gratis'},
-            {'title': '📖 Conteúdo dos 4 Mundos', 'value': 'conteudo'},
-            {'title': '💰 Quanto Custa e Inscrição', 'value': 'preco'},
-            {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'}
-        ]
     return [
-        {'title': '🚀 Experimentar Aula Grátis', 'value': 'aula_gratis'},
-        {'title': '📖 Conteúdo dos 4 Mundos', 'value': 'conteudo'},
-        {'title': '💰 Quanto Custa e Inscrição', 'value': 'preco'},
-        {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'}
+        {'title': '↩ Menu Principal', 'value': 'menu'}
     ]
 
 def call_openai_hybrid(user_text, sender_name, history_msgs, cfg):
@@ -442,7 +417,7 @@ def call_openai_hybrid(user_text, sender_name, history_msgs, cfg):
         f"Hoje é {saud.lower()} na Bahia. "
         + (f"O visitante se chama {nome}; trate-o pelo nome de forma natural.\n" if nome else "")
         + "ESTILO: Fale em português do Brasil, tom humano, simpático, direto e prestativo. "
-        "Responda em 2 a 4 linhas curtas (sem textos gigantes nem listas enormes), pois logo abaixo da sua resposta o chat exibirá botões clicáveis rápidos.\n"
+        "Responda em 2 a 4 linhas curtas (sem textos gigantes nem listas enormes), pois logo abaixo da sua resposta haverá um botão discreto de 'Menu Principal' caso ele queira voltar às opções rápidas.\n"
         "FATOS OFICIAIS DO CURSO (não invente nada fora disso):\n"
         "- Curso prático de n8n para iniciantes totais (não precisa saber programar), 100% em português, gamificado, com simulador igual ao n8n de verdade.\n"
         "- 4 Mundos: Mundo 1 (Primeiros passos), Mundo 2 (Dados e decisões / APIs / Webhooks / WhatsApp), Mundo 3 (Domador de Erros), Mundo 4 (Forja da IA / Agentes de IA).\n"
