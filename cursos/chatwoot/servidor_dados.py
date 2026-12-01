@@ -335,11 +335,11 @@ def send_chatwoot_bot_message(cfg, conv_id, reply_data):
         print('[CHATWOOT-BOT-SEND-ERROR]', e)
 
 MAIN_MENU_ITEMS = [
-    {'title': '🚀 Experimentar Aula Grátis', 'value': 'aula_gratis'},
-    {'title': '📖 Conteúdo dos 4 Mundos', 'value': 'conteudo'},
-    {'title': '💰 Quanto Custa e Inscrição', 'value': 'preco'},
-    {'title': '🔑 Já sou Aluno (Entrar)', 'value': 'login'},
-    {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'}
+    {'title': 'Aula Grátis', 'value': 'aula_gratis'},
+    {'title': 'Preços', 'value': 'preco'},
+    {'title': '4 Mundos', 'value': 'conteudo'},
+    {'title': 'Sou Aluno', 'value': 'login'},
+    {'title': 'Falar no WhatsApp', 'value': 'whatsapp'}
 ]
 
 def get_button_response(value_key, sender_name, cfg):
@@ -361,10 +361,10 @@ def get_button_response(value_key, sender_name, cfg):
                 "Se tiver qualquer dúvida, pode digitar aqui ou tocar em uma opção:"
             ),
             'items': [
-                {'title': '📖 Conteúdo dos 4 Mundos', 'value': 'conteudo'},
-                {'title': '💰 Quanto Custa e Inscrição', 'value': 'preco'},
-                {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'},
-                {'title': '↩ Menu Principal', 'value': 'menu'}
+                {'title': '4 Mundos', 'value': 'conteudo'},
+                {'title': 'Preços', 'value': 'preco'},
+                {'title': 'WhatsApp', 'value': 'whatsapp'},
+                {'title': '↩ Menu', 'value': 'menu'}
             ]
         }
 
@@ -380,10 +380,10 @@ def get_button_response(value_key, sender_name, cfg):
                 "Ficou alguma dúvida específica? Pode digitar livremente ou escolher abaixo:"
             ),
             'items': [
-                {'title': '🚀 Experimentar Aula Grátis', 'value': 'aula_gratis'},
-                {'title': '💰 Quanto Custa e Inscrição', 'value': 'preco'},
-                {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'},
-                {'title': '↩ Menu Principal', 'value': 'menu'}
+                {'title': 'Aula Grátis', 'value': 'aula_gratis'},
+                {'title': 'Preços', 'value': 'preco'},
+                {'title': 'WhatsApp', 'value': 'whatsapp'},
+                {'title': '↩ Menu', 'value': 'menu'}
             ]
         }
 
@@ -399,10 +399,10 @@ def get_button_response(value_key, sender_name, cfg):
                 "Como você prefere fazer sua inscrição? (Ou digite sua dúvida aqui!)"
             ),
             'items': [
-                {'title': '⚡ Pagar no Pix (R$ 88,20)', 'value': 'pagar_pix'},
-                {'title': '💳 Pagar no Cartão (até 6x)', 'value': 'pagar_cartao'},
-                {'title': '🚀 Experimentar Aula Grátis', 'value': 'aula_gratis'},
-                {'title': '💬 Falar no WhatsApp', 'value': 'whatsapp'}
+                {'title': 'Pagar Pix', 'value': 'pagar_pix'},
+                {'title': 'Cartão 6x', 'value': 'pagar_cartao'},
+                {'title': 'Aula Grátis', 'value': 'aula_gratis'},
+                {'title': '↩ Menu', 'value': 'menu'}
             ]
         }
 
@@ -414,9 +414,9 @@ def get_button_response(value_key, sender_name, cfg):
                 "Assim que o Pix for confirmado, seu login e senha chegam automaticamente por e-mail e WhatsApp!"
             ),
             'items': [
-                {'title': '💬 Já paguei / Falar com Gestor', 'value': 'whatsapp_paguei'},
-                {'title': '💳 Prefiro pagar no Cartão', 'value': 'pagar_cartao'},
-                {'title': '↩ Menu Principal', 'value': 'menu'}
+                {'title': 'Já paguei', 'value': 'whatsapp_paguei'},
+                {'title': 'Cartão 6x', 'value': 'pagar_cartao'},
+                {'title': '↩ Menu', 'value': 'menu'}
             ]
         }
 
@@ -428,9 +428,9 @@ def get_button_response(value_key, sender_name, cfg):
                 "Você pode parcelar de 1x até 6x. Assim que aprovar, seu acesso chega por e-mail e WhatsApp!"
             ),
             'items': [
-                {'title': '💬 Já paguei / Falar com Gestor', 'value': 'whatsapp_paguei'},
-                {'title': '⚡ Prefiro pagar no Pix (R$ 88,20)', 'value': 'pagar_pix'},
-                {'title': '↩ Menu Principal', 'value': 'menu'}
+                {'title': 'Já paguei', 'value': 'whatsapp_paguei'},
+                {'title': 'Pagar Pix', 'value': 'pagar_pix'},
+                {'title': '↩ Menu', 'value': 'menu'}
             ]
         }
 
@@ -443,9 +443,9 @@ def get_button_response(value_key, sender_name, cfg):
                 "Precisa de ajuda com seu acesso? Escolha abaixo ou digite sua dúvida:"
             ),
             'items': [
-                {'title': '🆘 Esqueci minha senha / usuário', 'value': 'esqueci_senha'},
-                {'title': '💬 Falar com o Gestor', 'value': 'whatsapp'},
-                {'title': '↩ Menu Principal', 'value': 'menu'}
+                {'title': 'Esqueci Senha', 'value': 'esqueci_senha'},
+                {'title': 'WhatsApp', 'value': 'whatsapp'},
+                {'title': '↩ Menu', 'value': 'menu'}
             ]
         }
 
@@ -457,7 +457,7 @@ def get_button_response(value_key, sender_name, cfg):
                 "👉 https://wa.me/5574998161911?text=Ol%C3%A1!%20Sou%20aluno%20do%20Curso%20N8N%20e%20preciso%20de%20ajuda%20com%20meu%20login%20ou%20senha"
             ),
             'items': [
-                {'title': '↩ Menu Principal', 'value': 'menu'}
+                {'title': '↩ Menu', 'value': 'menu'}
             ]
         }
 
@@ -476,8 +476,8 @@ def get_button_response(value_key, sender_name, cfg):
                 "Se quiser continuar tirando dúvidas aqui comigo, é só digitar!"
             ),
             'items': [
-                {'title': '🚀 Experimentar Aula Grátis', 'value': 'aula_gratis'},
-                {'title': '↩ Menu Principal', 'value': 'menu'}
+                {'title': 'Aula Grátis', 'value': 'aula_gratis'},
+                {'title': '↩ Menu', 'value': 'menu'}
             ]
         }
 
