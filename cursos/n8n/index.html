@@ -817,10 +817,14 @@ body{margin:0}
   profiles:function(ids){var o={};ids.forEach(function(i){o[i]={id:i,name:'',email:null,avatarUrl:'',color:'#000',isMe:false,guest:false}});return Promise.resolve(o)},
   search:function(){return Promise.resolve([])}};
  /* ---- modo servidor ---- */
+ var PROD_API='https://curson8n.agente3d.net';
+ var IS_LOCAL=/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+ var API_BASE=(location.hostname==='agente3d.net'||location.hostname==='www.agente3d.net')?PROD_API:'';
+ if(!IS_LOCAL&&location.protocol==='http:'){try{location.replace('https://'+location.host+location.pathname+location.search+location.hash);}catch(e){}}
  var A={remote:false,local:{get:function(){return store;},set:function(d){store=d;notify();}}},TOK='',UID='';
  try{UID=localStorage.getItem('a3d_uid')||'';if(!/^[A-Za-z0-9_-]{8,48}$/.test(UID)){UID='u'+Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');localStorage.setItem('a3d_uid',UID);}}catch(e){UID='u'+Math.random().toString(36).slice(2,14)+Date.now().toString(36);}
  function api(method,path,body){
-  return fetch('/api/'+path,{method:method,headers:{'Content-Type':'application/json','X-Token':TOK,'X-Uid':UID},body:body==null?undefined:JSON.stringify(body),cache:'no-store'}).then(function(r){
+  return fetch(API_BASE+'/api/'+path,{method:method,headers:{'Content-Type':'application/json','X-Token':TOK,'X-Uid':UID},body:body==null?undefined:JSON.stringify(body),cache:'no-store'}).then(function(r){
    return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error(j.err||('http'+r.status));e.code=j.err||r.status;e.status=r.status;throw e;}return j;});});
  }
  var pollers=[];
@@ -842,9 +846,29 @@ body{margin:0}
  A.login=function(u,h){return api('POST','login',{user:u,h:h}).then(function(j){TOK=j.token;return j.d;});};
  A.adminSalt=function(){return api('GET','adminsalt');};
  A.admin=function(e,h){return api('POST','admin',{email:e,h:h}).then(function(j){TOK=j.token;return j;});};
- A.download=function(path,name){return fetch('/api/'+path,{headers:{'X-Token':TOK,'X-Uid':UID},cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http');return r.blob();}).then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href);},500);});};
- var ready=(location.protocol==='http:'||location.protocol==='https:')?Promise.race([fetch('/api/ping',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){return !!(j&&j.ok);}),new Promise(function(r){setTimeout(function(){r(false);},2500);})]).catch(function(){return false;}):Promise.resolve(false);
- window.claude={a3d:A,use:function(n){return ready.then(function(rem){A.remote=!!rem;return n==='db'?(rem?rdb:db):n==='user'?(rem?ruser:user):null;});}};
+ A.download=function(path,name){return fetch(API_BASE+'/api/'+path,{headers:{'X-Token':TOK,'X-Uid':UID},cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http');return r.blob();}).then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href);},500);});};
+ function probeBase(base,ms){
+  return Promise.race([
+   fetch(base+'/api/ping',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){return !!(j&&j.ok);}),
+   new Promise(function(r){setTimeout(function(){r(false);},ms||8000);})
+  ]).catch(function(){return false;});
+ }
+ function detectServer(){
+  if(location.protocol!=='http:'&&location.protocol!=='https:')return Promise.resolve(false);
+  return probeBase(API_BASE,8000).then(function(ok){
+   if(ok){A.remote=true;return true;}
+   if(API_BASE!==PROD_API&&!IS_LOCAL){
+    return probeBase(PROD_API,8000).then(function(ok2){
+     if(ok2){API_BASE=PROD_API;A.remote=true;return true;}
+     return false;
+    });
+   }
+   return false;
+  });
+ }
+ A.ensureRemote=function(){return A.remote?Promise.resolve(true):detectServer();};
+ var ready=detectServer();
+ window.claude={a3d:A,use:function(n){return ready.then(function(rem){var isR=!!(A.remote||rem);A.remote=isR;return n==='db'?(isR?rdb:db):n==='user'?(isR?ruser:user):null;});}};
 })();
 </script>
 <script>
@@ -5838,19 +5862,34 @@ function doLogin(user,pw,known){
   var u=uname(user);
   if(!u||(!pw&&!known))return Promise.reject('empty');
   var A=window.claude&&window.claude.a3d;
-  if(A&&A.remote){
-    return A.salt(u).then(function(j){if(!j.salt)throw 'nouser';return known?known:pwHash(pw,j.salt);},function(){throw 'read';}).then(function(h){
-      return A.login(u,h).then(function(d){
-        if(d && (d.status==='bloqueado'||(d.perms&&d.perms.m1===false))) throw 'bloqueado';
-        return {u:u,h:h,d:d};
-      },function(e){throw (e&&(e.code==='bloqueado'||e.status===403))?'bloqueado':(e&&e.code==='bad')?'bad':(e&&e.code==='nouser')?'nouser':(e&&e.code==='rate')?'rate':'read';});
+  var prep=(A&&!A.remote&&A.ensureRemote)?A.ensureRemote().then(function(ok){
+    if(ok&&window.claude&&window.claude.use){
+      return window.claude.use('db').then(function(ndb){if(ndb)CL.db=ndb;});
+    }
+  }).catch(function(){}):Promise.resolve();
+  return prep.then(function(){
+    if(A&&A.remote){
+      function tryPw(pTry,canTrim){
+        return A.salt(u).then(function(j){if(!j.salt)throw 'nouser';return known?known:pwHash(pTry,j.salt);},function(){throw 'read';}).then(function(h){
+          return A.login(u,h).then(function(d){
+            if(d && (d.status==='bloqueado'||(d.perms&&d.perms.m1===false))) throw 'bloqueado';
+            return {u:u,h:h,d:d};
+          },function(e){
+            if(canTrim&&e&&e.code==='bad'&&!known&&String(pTry).trim()&&String(pTry).trim()!==pTry){
+              return tryPw(String(pTry).trim(),false);
+            }
+            throw (e&&(e.code==='bloqueado'||e.status===403))?'bloqueado':(e&&e.code==='bad')?'bad':(e&&e.code==='nouser')?'nouser':(e&&e.code==='rate')?'rate':'read';
+          });
+        });
+      }
+      return tryPw(pw,true);
+    }
+    return CL.db.doc('logins/'+u).get().catch(function(){throw 'read';}).then(function(sn){
+      if(!sn.exists)throw 'nouser';
+      var d=sn.data();
+      if(d.status==='bloqueado'||(d.perms&&d.perms.m1===false))throw 'bloqueado';
+      return (known?Promise.resolve(known):pwHash(pw,d.salt)).then(function(h){if(h!==d.hash)throw 'bad';return {u:u,h:h,d:d};});
     });
-  }
-  return CL.db.doc('logins/'+u).get().catch(function(){throw 'read';}).then(function(sn){
-    if(!sn.exists)throw 'nouser';
-    var d=sn.data();
-    if(d.status==='bloqueado'||(d.perms&&d.perms.m1===false))throw 'bloqueado';
-    return (known?Promise.resolve(known):pwHash(pw,d.salt)).then(function(h){if(h!==d.hash)throw 'bad';return {u:u,h:h,d:d};});
   });
 }
 function enterSession(r){
@@ -6039,7 +6078,7 @@ function backToAdmin(){
 function cloudWait(){return !!(window.claude&&window.claude.use&&!CL.ready&&!CL.failed);}
 function splashView(){root.innerHTML='<div class="center"><div class="card"><p class="sub" style="margin:0">Conectando ao seu ambiente...</p></div></div>';mentorEl.classList.add('hidden');}
 function realLoginView(){
-  root.innerHTML='<div class="center"><div class="card">'+LOGO()+'<h1>Entrar</h1><p class="sub">Use o usuário e a senha que o seu gestor criou para você. Cada aluno tem o seu próprio ambiente e o seu progresso.</p><form id="f"><div class="field"><label for="lu">Usuário</label><input id="lu" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></div><div class="field"><label for="lp">Senha</label><div style="position:relative;width:100%;"><input id="lp" type="password" autocomplete="current-password" style="padding-right:42px;"><button type="button" id="btn-show-lp" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px 6px;color:#6b6b76;display:flex;align-items:center;justify-content:center;border-radius:4px;user-select:none;" title="Ver senha digitada" aria-label="Mostrar ou ocultar senha">👁️</button></div></div><p class="lerr" id="le" role="alert" hidden></p><button class="btn full" type="submit" id="go">Entrar</button></form><p class="note" style="text-align:center">Esqueceu a senha ou ainda não tem acesso? Fale com o seu gestor.</p></div></div>';
+  root.innerHTML='<div class="center"><div class="card">'+LOGO()+'<h1>Entrar</h1><p class="sub">Use o usuário e a senha que o seu gestor criou para você. Cada aluno tem o seu próprio ambiente e o seu progresso.</p><form id="f"><div class="field"><label for="lu">Usuário</label><input id="lu" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div><div class="field"><label for="lp">Senha</label><div style="position:relative;width:100%;"><input id="lp" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" style="padding-right:42px;"><button type="button" id="btn-show-lp" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px 6px;color:#6b6b76;display:flex;align-items:center;justify-content:center;border-radius:4px;user-select:none;" title="Ver senha digitada" aria-label="Mostrar ou ocultar senha">👁️</button></div></div><p class="lerr" id="le" role="alert" hidden></p><button class="btn full" type="submit" id="go">Entrar</button></form><p class="note" style="text-align:center">Esqueceu a senha ou ainda não tem acesso? Fale com o seu gestor.</p></div></div>';
   var er=$('#le'),go=$('#go'),btnPw=$('#btn-show-lp'),inpPw=$('#lp');
   if(btnPw&&inpPw){
     btnPw.addEventListener('click',function(ev){
