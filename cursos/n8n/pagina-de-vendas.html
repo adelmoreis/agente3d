@@ -703,13 +703,32 @@ var CFG = {
 };
 /* ========================== */
 (function(){
-  // 1. Carrega o SDK oficial do Chatwoot
+  // 1. Carrega o SDK oficial do Chatwoot (sem popup de mensagens não lidas que fecha/sobrepõe o botão)
   window.chatwootSettings = {
     hideMessageBubble: true,
+    showUnreadMessagesDialog: false,
     position: "right",
     locale: "pt_BR",
     type: "standard"
   };
+
+  var cwReady = false;
+  var cwPendingOpen = false;
+  var L = document.getElementById("chatL");
+
+  window.addEventListener("chatwoot:ready", function() {
+    cwReady = true;
+    if (cwPendingOpen) {
+      cwPendingOpen = false;
+      try { window.$chatwoot.toggle("open"); } catch(e) {}
+    }
+  });
+  window.addEventListener("chatwoot:opened", function() {
+    if (L) L.style.display = "none";
+  });
+  window.addEventListener("chatwoot:closed", function() {
+    if (L) L.style.display = "flex";
+  });
 
   var cs = document.createElement("script");
   cs.async = true;
@@ -724,19 +743,24 @@ var CFG = {
   };
   document.body.appendChild(cs);
 
-  // 2. Abre o Chatwoot diretamente no primeiro toque, sem telas intermediárias nem minimizar
+  // 2. Abre o Chatwoot somente após o iframe estar pronto, evitando desincronização e fechamento inesperado
   function abrirChat(msg) {
-    if (window.$chatwoot && typeof window.$chatwoot.toggle === "function") {
+    if (cwReady && window.$chatwoot && typeof window.$chatwoot.toggle === "function") {
       window.$chatwoot.toggle("open");
     } else {
+      cwPendingOpen = true;
       var tCount = 0;
       var timer = setInterval(function() {
         tCount++;
-        if (window.$chatwoot && typeof window.$chatwoot.toggle === "function") {
+        if (cwReady && window.$chatwoot && typeof window.$chatwoot.toggle === "function") {
           clearInterval(timer);
-          window.$chatwoot.toggle("open");
-        } else if (tCount > 35) {
+          if (cwPendingOpen) {
+            cwPendingOpen = false;
+            window.$chatwoot.toggle("open");
+          }
+        } else if (tCount > 50) {
           clearInterval(timer);
+          cwPendingOpen = false;
           // Fallback para o WhatsApp se a rede bloquear o Chatwoot
           var u = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(msg || "Olá! Tenho uma dúvida sobre o curso.");
           window.open(u, "_blank");
@@ -746,11 +770,10 @@ var CFG = {
   }
 
   // 3. Botão flutuante "Atendimento online"
-  var L = document.getElementById("chatL");
   if (L) {
     L.addEventListener("click", function(e) {
       e.preventDefault();
-      if (window.$chatwoot && window.$chatwoot.isOpen) {
+      if (cwReady && window.$chatwoot && window.$chatwoot.isOpen) {
         window.$chatwoot.toggle("close");
       } else {
         abrirChat("Olá! Gostaria de atendimento sobre o curso.");
