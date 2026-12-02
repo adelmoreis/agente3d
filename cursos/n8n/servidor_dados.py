@@ -355,15 +355,10 @@ def get_button_response(value_key, sender_name, cfg):
                 "🎁 **Apostila Grátis Liberada (Módulo 1)!**\n\n"
                 "Entre agora no nosso **Grupo VIP do WhatsApp** para receber gratuitamente o **Módulo 1 da Apostila Inteligente do Curso N8N**:\n"
                 f"👉 {link_vip}\n\n"
-                "🚀 E se quiser, também pode testar uma degustação prática de 3 minutos direto no navegador:\n"
-                "👉 https://curson8n.agente3d.net/pagina-de-vendas.html#demo\n\n"
-                "Se tiver qualquer dúvida, pode digitar aqui ou tocar em uma opção:"
+                "Se tiver qualquer dúvida, pode digitar aqui ou voltar ao menu:"
             ),
             'items': [
-                {'title': '4 Mundos', 'value': 'conteudo'},
-                {'title': 'Preços', 'value': 'preco'},
-                {'title': 'WhatsApp', 'value': 'whatsapp'},
-                {'title': '↩ Menu', 'value': 'menu'}
+                {'title': '↩ Menu Principal', 'value': 'menu'}
             ]
         }
 
