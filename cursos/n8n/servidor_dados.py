@@ -334,7 +334,7 @@ def send_chatwoot_bot_message(cfg, conv_id, reply_data):
         print('[CHATWOOT-BOT-SEND-ERROR]', e)
 
 MAIN_MENU_ITEMS = [
-    {'title': 'Aula Grátis', 'value': 'aula_gratis'},
+    {'title': 'Apostila Grátis', 'value': 'apostila_gratis'},
     {'title': 'Preços', 'value': 'preco'},
     {'title': '4 Mundos', 'value': 'conteudo'},
     {'title': 'Sou Aluno', 'value': 'login'},
@@ -349,14 +349,14 @@ def get_button_response(value_key, sender_name, cfg):
     nome = clean_visitor_name(sender_name)
     saud = bahia_greeting()
 
-    if t == 'aula_gratis':
+    if t in ('apostila_gratis', 'aula_gratis'):
         return {
             'content': (
-                "🚀 **Degustação Gratuita Liberada!**\n\n"
-                "Você pode fazer agora uma aula prática de 3 minutos direto no navegador, dentro do simulador do n8n com a voz do mentor:\n"
-                "👉 https://curson8n.agente3d.net/pagina-de-vendas.html#demo\n\n"
-                "🎁 E para receber o **Módulo 1 gratuito da Apostila Inteligente**, entre no nosso Grupo VIP do WhatsApp:\n"
+                "🎁 **Apostila Grátis Liberada (Módulo 1)!**\n\n"
+                "Entre agora no nosso **Grupo VIP do WhatsApp** para receber gratuitamente o **Módulo 1 da Apostila Inteligente do Curso N8N**:\n"
                 f"👉 {link_vip}\n\n"
+                "🚀 E se quiser, também pode testar uma degustação prática de 3 minutos direto no navegador:\n"
+                "👉 https://curson8n.agente3d.net/pagina-de-vendas.html#demo\n\n"
                 "Se tiver qualquer dúvida, pode digitar aqui ou tocar em uma opção:"
             ),
             'items': [
@@ -379,7 +379,7 @@ def get_button_response(value_key, sender_name, cfg):
                 "Ficou alguma dúvida específica? Pode digitar livremente ou escolher abaixo:"
             ),
             'items': [
-                {'title': 'Aula Grátis', 'value': 'aula_gratis'},
+                {'title': 'Apostila Grátis', 'value': 'apostila_gratis'},
                 {'title': 'Preços', 'value': 'preco'},
                 {'title': 'WhatsApp', 'value': 'whatsapp'},
                 {'title': '↩ Menu', 'value': 'menu'}
@@ -400,7 +400,7 @@ def get_button_response(value_key, sender_name, cfg):
             'items': [
                 {'title': 'Pagar Pix', 'value': 'pagar_pix'},
                 {'title': 'Cartão 6x', 'value': 'pagar_cartao'},
-                {'title': 'Aula Grátis', 'value': 'aula_gratis'},
+                {'title': 'Apostila Grátis', 'value': 'apostila_gratis'},
                 {'title': '↩ Menu', 'value': 'menu'}
             ]
         }
@@ -475,7 +475,7 @@ def get_button_response(value_key, sender_name, cfg):
                 "Se quiser continuar tirando dúvidas aqui comigo, é só digitar!"
             ),
             'items': [
-                {'title': 'Aula Grátis', 'value': 'aula_gratis'},
+                {'title': 'Apostila Grátis', 'value': 'apostila_gratis'},
                 {'title': '↩ Menu', 'value': 'menu'}
             ]
         }
