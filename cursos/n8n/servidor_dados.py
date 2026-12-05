@@ -20,7 +20,6 @@ BK = os.path.join(DATA, 'backups')
 DB_FILE = os.path.join(DATA, 'banco.json')
 KEY_FILE = os.path.join(DATA, 'segredo.key')
 PORT = int(os.environ.get('PORT') or (sys.argv[1] if len(sys.argv) > 1 else 8080))
-DEF_EMAIL, DEF_PASS, DEF_SALT = '3digitos2023@gmail.com', '2683233d', 'ZGVmYXVsdC1hZG1pbjEy'
 STATIC_OK = {'.html', '.js', '.css', '.png', '.jpg', '.jpeg', '.svg', '.ico', '.webp', '.gif', '.woff', '.woff2', '.mp3', '.mp4', '.txt'}
 LOCK = threading.RLock()
 DOCS = {}
@@ -83,7 +82,11 @@ def load_db():
                     DOCS = read_file(os.path.join(BK, b['name'])); print('Restaurado da copia', b['name']); break
                 except Exception: continue
     if 'config/admin' not in DOCS:
-        DOCS['config/admin'] = {'email': DEF_EMAIL, 'salt': DEF_SALT, 'hash': pw_hash(DEF_PASS, DEF_SALT), 'def': True, 'v': 1, 'at': now()}
+        env_email = (os.environ.get('ADMIN_EMAIL') or '').strip().lower()
+        env_pass = os.environ.get('ADMIN_PASSWORD') or ''
+        if env_email and env_pass:
+            rand_salt = b64(secrets.token_bytes(16))
+            DOCS['config/admin'] = {'email': env_email, 'salt': rand_salt, 'hash': pw_hash(env_pass, rand_salt), 'def': False, 'v': 1, 'at': now()}
     # Migra logins para minúsculas caso existam com maiúsculas
     migrated = False
     for k in list(DOCS.keys()):
@@ -864,7 +867,8 @@ class H(BaseHTTPRequestHandler):
             _, d = find_login_doc(u)
             return self.send_json(200, {'salt': d.get('salt') if d else None})
         if ep == 'adminsalt' and method == 'GET':
-            return self.send_json(200, {'salt': (DOCS.get('config/admin') or {}).get('salt')})
+            ad = DOCS.get('config/admin') or {}
+            return self.send_json(200, {'salt': ad.get('salt'), 'setup': not bool(ad.get('hash'))})
         if ep == 'login' and method == 'POST':
             if self.limited(): return self.send_json(429, {'err': 'rate'})
             b = self.body(); u = str(b.get('user') or ''); h = str(b.get('h') or '')
@@ -878,14 +882,50 @@ class H(BaseHTTPRequestHandler):
                 return self.send_json(403, {'err': 'bloqueado', 'msg': 'Seu acesso está pausado. Fale com o seu gestor.'})
             tok = sign({'r': 's', 'sid': d.get('sid'), 'exp': time.time() + 30 * 86400})
             return self.send_json(200, {'token': tok, 'd': {k: d.get(k) for k in ('sid', 'name', 'status', 'perms')}})
+        if ep == 'adminsetup' and method == 'POST':
+            if self.limited(): return self.send_json(429, {'err': 'rate'})
+            with LOCK:
+                ad = DOCS.get('config/admin') or {}
+                if ad.get('hash'):
+                    return self.send_json(403, {'err': 'already_configured'})
+                b = self.body()
+                em = str(b.get('email') or '').strip().lower()
+                ns = str(b.get('salt') or '').strip()
+                nh = str(b.get('hash') or '').strip()
+                if not re.match(r'^[^\s@]+@[^\s@]+\.[^\s@]+$', em) or len(ns) < 16 or len(nh) < 32:
+                    return self.send_json(400, {'err': 'invalid'})
+                DOCS['config/admin'] = {'email': em, 'salt': ns, 'hash': nh, 'def': False, 'v': 1, 'at': now()}
+                write_db()
+            tok = sign({'r': 'a', 'pv': nh[:10], 'exp': time.time() + 12 * 3600})
+            return self.send_json(200, {'ok': True, 'token': tok, 'e': em, 'def': False})
         if ep == 'admin' and method == 'POST':
             if self.limited(): return self.send_json(429, {'err': 'rate'})
             b = self.body(); ad = DOCS.get('config/admin') or {}
+            if not ad.get('hash'):
+                return self.send_json(403, {'err': 'setup'})
             ok = str(b.get('email') or '').strip().lower() == str(ad.get('email') or '').lower() and hmac.compare_digest(str(b.get('h') or ''), ad.get('hash') or '')
             if not ok:
                 self.fail(); return self.send_json(401, {'err': 'bad'})
             tok = sign({'r': 'a', 'pv': (ad.get('hash') or '')[:10], 'exp': time.time() + 12 * 3600})
             return self.send_json(200, {'token': tok, 'e': ad.get('email'), 'def': bool(ad.get('def'))})
+        if ep == 'adminpass' and method == 'POST':
+            if not isadmin: return self.send_json(403, {'err': 'negado'})
+            if self.limited(): return self.send_json(429, {'err': 'rate'})
+            b = self.body()
+            with LOCK:
+                ad = DOCS.get('config/admin') or {}
+                cur_h = str(b.get('current_h') or '')
+                if not ad.get('hash') or not hmac.compare_digest(cur_h, ad.get('hash') or ''):
+                    self.fail(); return self.send_json(401, {'err': 'bad_current'})
+                em = str(b.get('email') or ad.get('email') or '').strip().lower()
+                ns = str(b.get('salt') or '').strip()
+                nh = str(b.get('hash') or '').strip()
+                if not re.match(r'^[^\s@]+@[^\s@]+\.[^\s@]+$', em) or len(ns) < 16 or len(nh) < 32:
+                    return self.send_json(400, {'err': 'invalid'})
+                DOCS['config/admin'] = {'email': em, 'salt': ns, 'hash': nh, 'def': False, 'v': 1, 'at': now()}
+                write_db()
+            tok = sign({'r': 'a', 'pv': nh[:10], 'exp': time.time() + 12 * 3600})
+            return self.send_json(200, {'ok': True, 'token': tok, 'e': em, 'def': False})
         if ep == 'doc':
             path = (q.get('path') or [''])[0]
             if not re.match(r'^[a-z]+/[^/]+$', path): return self.send_json(400, {'err': 'caminho'})

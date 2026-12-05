@@ -4979,10 +4979,11 @@ var CW_TOKEN='';
 var GD=GD_N8N;
 
 function getCwToken(){
+  var gAuth=null;try{gAuth=JSON.parse(sessionStorage.getItem('a3d_gestor_auth'));}catch(e){}
+  if(gAuth&&gAuth.tokCW){CW_TOKEN=gAuth.tokCW;return Promise.resolve(CW_TOKEN);}
   var sess=null;try{sess=JSON.parse(sessionStorage.getItem('a3d_gadm'));}catch(e){}
-  var em=(sess&&sess.e)||'3digitos2023@gmail.com';
-  var h=(sess&&sess.h)||'X8FOHdQphxzxJoiA8FjsX6+tge205imJBNG5M1Ou9eU=';
-  return fetch(CW_HOST+'/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,h:h}),cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j.token)CW_TOKEN=j.token;return CW_TOKEN;}).catch(function(){return '';});
+  if(!sess||!sess.e||!sess.h)return Promise.resolve('');
+  return fetch(CW_HOST+'/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:sess.e,h:sess.h}),cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j.token)CW_TOKEN=j.token;return CW_TOKEN;}).catch(function(){return '';});
 }
 function fetchCwCol(col){
   var p=CW_TOKEN?Promise.resolve(CW_TOKEN):getCwToken();
@@ -5534,11 +5535,10 @@ GNA.acc=function(){
   var bad=function(t){GD.msg=t;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();gpaint();};
   if(!cur)return bad('Escreva a senha atual.');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return bad('Escreva um e-mail válido.');
-  if(nw&&nw.length<8)return bad('A nova senha precisa ter pelo menos 8 caracteres.');
-  if(nw&&nw===GDEF.p)return bad('Escolha uma senha diferente da padrão.');
+  if(nw&&nw.length<10)return bad('A nova senha precisa ter pelo menos 10 caracteres.');
   if(nw!==rp)return bad('As duas senhas novas não são iguais.');
   var A=window.claude&&window.claude.a3d;
-  var auth=(A&&A.remote)?A.adminSalt().then(function(j){return pwHash(cur,j.salt);}).then(function(h){return A.admin((CL.adm&&CL.adm.e)||GDEF.e,h).then(function(){return CL.db.doc('config/admin').get();}).then(function(sn){var d=sn.data();return {e:d.email,salt:d.salt,hash:d.hash,def:!!d.def};},function(){throw 'badpw';});})
+  var auth=(A&&A.remote)?A.adminSalt().then(function(j){if(!j||!j.salt)throw 'badpw';return pwHash(cur,j.salt);}).then(function(h){return A.admin((CL.adm&&CL.adm.e)||em,h).then(function(){return CL.db.doc('config/admin').get();}).then(function(sn){var d=sn.data();return {e:d.email,salt:d.salt,hash:d.hash,def:!!d.def};},function(){throw 'badpw';});})
    :gAdminRec().then(function(rec){return pwHash(cur,rec.salt).then(function(h){if(h!==rec.hash)throw 'badpw';return rec;});});
   auth.then(function(rec){
     if(!nw&&rec.def)return bad('Escreva a nova senha para sair da padrão.');
@@ -5675,7 +5675,7 @@ function gDuv(){
   return h+'</div>';
 }
 function gCfg(){
-  var free=!CL.cfg||CL.cfg.free!==false,ad=CL.adm||{e:GDEF.e,def:true};
+  var free=!CL.cfg||CL.cfg.free!==false,ad=CL.adm||{e:'',def:false};
   var C2=GD.pcfg||{};
   var hubCard='<div class="gcard" style="border:2px solid #5b4ee8;background:#fbfaff">'
    +'<h3>🎓 Gestão Centralizada dos Cursos Agente3D</h3>'

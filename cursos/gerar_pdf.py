@@ -310,11 +310,11 @@ html_content = """<!DOCTYPE html>
     <h3 style="margin:0 0 8px; color:#5b21b6; font-size:13px;">🔐 Credenciais do Painel de Gestor</h3>
     <div class="cred-item">
       <span>E-mail do Administrador:</span>
-      <b>3digitos2023@gmail.com</b>
+      <b>Definido no Painel do Gestor</b>
     </div>
     <div class="cred-item">
-      <span>Senha Padrão:</span>
-      <b>2683233d</b>
+      <span>Senha de Acesso:</span>
+      <b>Privada (alterável no Painel do Gestor)</b>
     </div>
     <div class="cred-item">
       <span>Segurança:</span>

@@ -922,6 +922,7 @@
         <span class="status-dot" id="dot-cw"></span>
         <span>💬 Chatwoot: <b id="text-cw">Verificando...</b></span>
       </div>
+      <button class="btn btn-ghost btn-sm" id="btn-header-pwd" title="Alterar senha do administrador">🔑 Alterar Senha</button>
       <button class="btn btn-ghost btn-sm" id="btn-refresh" title="Atualizar dados agora">🔄 Atualizar</button>
       <button class="btn btn-danger btn-sm" id="btn-logout">Sair</button>
     </div>
@@ -930,16 +931,29 @@
   <!-- Login Overlay (Shown if not authenticated) -->
   <div id="login-section" class="login-container" style="display:none;">
     <div class="brand-logo" style="margin:0 auto 12px; width:52px; height:52px; font-size:24px;">3D</div>
-    <h2>Acesso do Gestor</h2>
-    <p>Entre com as credenciais administrativas para gerenciar os cursos.</p>
+    <h2 id="login-title">Acesso do Gestor</h2>
+    <p id="login-subtitle">Entre com as credenciais administrativas para gerenciar os cursos.</p>
+    <div id="setup-banner" style="display:none; background:rgba(139,92,246,.14); border:1px solid rgba(139,92,246,.4); border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:12.5px; color:#ddd6fe; text-align:left;">
+      🔐 <b>Primeiro Acesso:</b> Nenhum administrador cadastrado neste servidor. Defina agora seu e-mail e uma senha forte exclusiva (mínimo 10 caracteres).
+    </div>
     <form id="login-form">
       <div class="form-group" style="text-align:left; margin-bottom:14px;">
-        <label>E-mail do Gestor</label>
-        <input type="email" id="login-email" value="3digitos2023@gmail.com" required>
+        <label>E-mail do Administrador</label>
+        <input type="email" id="login-email" placeholder="Digite seu e-mail de administrador" autocomplete="username" required>
       </div>
-      <div class="form-group" style="text-align:left; margin-bottom:20px;">
-        <label>Senha de Acesso</label>
-        <input type="password" id="login-pass" placeholder="Digite a senha do gestor" autocomplete="current-password" required>
+      <div class="form-group" style="text-align:left; margin-bottom:14px;">
+        <label id="login-pass-label">Senha de Acesso</label>
+        <div style="position:relative;">
+          <input type="password" id="login-pass" placeholder="Digite sua senha" autocomplete="current-password" style="padding-right:42px;" required>
+          <button type="button" class="pwd-eye-btn" data-target="login-pass" aria-label="Mostrar ou ocultar senha" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px 6px;color:#94a3b8;">👁️</button>
+        </div>
+      </div>
+      <div class="form-group" id="login-pass2-wrap" style="display:none; text-align:left; margin-bottom:18px;">
+        <label>Confirmar Senha</label>
+        <div style="position:relative;">
+          <input type="password" id="login-pass-confirm" placeholder="Repita a senha forte" autocomplete="new-password" style="padding-right:42px;">
+          <button type="button" class="pwd-eye-btn" data-target="login-pass-confirm" aria-label="Mostrar ou ocultar senha" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px 6px;color:#94a3b8;">👁️</button>
+        </div>
       </div>
       <button type="submit" class="btn btn-purple" style="width:100%; padding:12px;" id="login-btn">Entrar no Painel</button>
       <p id="login-error" style="color:#ef4444; font-size:13px; margin-top:12px; display:none;"></p>
@@ -1747,27 +1761,48 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="card-admin-pwd">
         <div class="card-header">
           <div>
-            <div class="card-title">Alterar Senha do Gestor</div>
-            <div class="card-desc">Atualiza as credenciais de acesso em ambos os cursos simultaneamente.</div>
+            <div class="card-title">🔑 Alterar Senha do Administrador</div>
+            <div class="card-desc">Troca a senha de forma criptografada (PBKDF2-SHA256 com salt aleatório único). Sua nova senha nunca é salva em texto plano nem exibida em logs.</div>
           </div>
         </div>
-        <form id="form-admin-pwd" style="max-width:440px;">
+        <div id="default-pwd-alert" style="display:none; background:rgba(245,158,11,.14); border:1px solid rgba(245,158,11,.45); border-radius:10px; padding:11px 14px; margin-bottom:16px; font-size:13px; color:#fde68a;">
+          ⚠️ <b>Atenção de segurança:</b> Sua conta ainda está com a credencial inicial antiga. Escolha abaixo uma senha forte exclusiva sua (letras maiúsculas, minúsculas, números e símbolos).
+        </div>
+        <form id="form-admin-pwd" style="max-width:460px;">
           <div class="form-group" style="margin-bottom:12px;">
-            <label>E-mail do Gestor</label>
-            <input type="email" id="cfg-admin-email" value="3digitos2023@gmail.com" required>
+            <label>E-mail do Administrador</label>
+            <input type="email" id="cfg-admin-email" placeholder="seu-email@dominio.com" autocomplete="username" required>
           </div>
           <div class="form-group" style="margin-bottom:12px;">
-            <label>Nova Senha (mínimo 8 dígitos)</label>
-            <input type="password" id="cfg-admin-pass1" required minlength="8">
+            <label>Senha Atual</label>
+            <div style="position:relative;">
+              <input type="password" id="cfg-admin-pass-cur" placeholder="Digite sua senha atual para confirmar" autocomplete="current-password" style="padding-right:42px;" required>
+              <button type="button" class="pwd-eye-btn" data-target="cfg-admin-pass-cur" aria-label="Mostrar ou ocultar senha atual" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px 6px;color:#94a3b8;">👁️</button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label>Nova Senha Forte (mínimo 10 caracteres)</label>
+            <div style="position:relative;">
+              <input type="password" id="cfg-admin-pass1" placeholder="Mínimo 10 caracteres com letras, números e símbolos" autocomplete="new-password" minlength="10" style="padding-right:42px;" required>
+              <button type="button" class="pwd-eye-btn" data-target="cfg-admin-pass1" aria-label="Mostrar ou ocultar nova senha" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px 6px;color:#94a3b8;">👁️</button>
+            </div>
+            <div style="margin-top:6px; height:6px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden;">
+              <div id="pwd-strength-bar" style="height:100%; width:0%; transition:all .2s ease; background:#ef4444;"></div>
+            </div>
+            <div id="pwd-strength-label" style="font-size:11.5px; color:#94a3b8; margin-top:4px;">Use letras maiúsculas, minúsculas, números e um símbolo (!@#$...).</div>
           </div>
           <div class="form-group" style="margin-bottom:16px;">
             <label>Confirmar Nova Senha</label>
-            <input type="password" id="cfg-admin-pass2" required minlength="8">
+            <div style="position:relative;">
+              <input type="password" id="cfg-admin-pass2" placeholder="Repita a nova senha" autocomplete="new-password" minlength="10" style="padding-right:42px;" required>
+              <button type="button" class="pwd-eye-btn" data-target="cfg-admin-pass2" aria-label="Mostrar ou ocultar confirmação" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px 6px;color:#94a3b8;">👁️</button>
+            </div>
           </div>
-          <button type="submit" class="btn btn-purple">Salvar Nova Senha</button>
+          <p id="admin-pwd-msg" style="display:none; font-size:13px; margin:0 0 12px;"></p>
+          <button type="submit" class="btn btn-purple" id="btn-save-admin-pwd">Salvar Nova Senha</button>
         </form>
       </div>
     </div>
@@ -2236,10 +2271,12 @@
 
     /* Estado Global */
     let AUTH = {
-      email: '3digitos2023@gmail.com',
+      email: '',
       tokenN8N: '',
       tokenCW: '',
-      isLogged: false
+      isLogged: false,
+      isDefaultPass: false,
+      setupMode: false
     };
 
     let DB = {
@@ -2324,49 +2361,128 @@
     }
 
     /* ---------- Autenticação com Ambos os Servidores ---------- */
-    async function loginAdmin(email, pass) {
-      const defaultSalt = 'ZGVmYXVsdC1hZG1pbjEy';
-      
-      // Busca salts oficiais de cada servidor
-      let saltN8N = defaultSalt, saltCW = defaultSalt;
+    async function checkAdminSetupMode() {
+      let setupN8N = false, setupCW = false, onlineN8N = false, onlineCW = false;
       try {
-        const s1 = await fetch(`${N8N_BASE}/api/adminsalt`, { cache: 'no-store' }).then(r=>r.json());
-        if (s1 && s1.salt) saltN8N = s1.salt;
+        const s1 = await fetch(`${N8N_BASE}/api/adminsalt`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+        if (s1) { onlineN8N = true; setupN8N = !!s1.setup; }
       } catch (e) {}
       try {
-        const s2 = await fetch(`${CW_BASE}/api/adminsalt`, { cache: 'no-store' }).then(r=>r.json());
-        if (s2 && s2.salt) saltCW = s2.salt;
+        const s2 = await fetch(`${CW_BASE}/api/adminsalt`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+        if (s2) { onlineCW = true; setupCW = !!s2.setup; }
       } catch (e) {}
 
-      const hN8N = await hashPassword(pass, saltN8N);
-      const hCW  = (saltCW === saltN8N) ? hN8N : await hashPassword(pass, saltCW);
+      const needsSetup = (onlineN8N && setupN8N && (!onlineCW || setupCW)) || (!onlineN8N && onlineCW && setupCW);
+      AUTH.setupMode = needsSetup;
+      const banner = document.getElementById('setup-banner');
+      const wrap2 = document.getElementById('login-pass2-wrap');
+      const inp2 = document.getElementById('login-pass-confirm');
+      const title = document.getElementById('login-title');
+      const sub = document.getElementById('login-subtitle');
+      const lbl = document.getElementById('login-pass-label');
+      const btn = document.getElementById('login-btn');
+      if (banner) banner.style.display = needsSetup ? 'block' : 'none';
+      if (wrap2) wrap2.style.display = needsSetup ? 'block' : 'none';
+      if (inp2) inp2.required = needsSetup;
+      if (title) title.textContent = needsSetup ? 'Configurar Administrador' : 'Acesso do Gestor';
+      if (sub) sub.textContent = needsSetup ? 'Crie o e-mail e a senha forte do administrador para ativar o painel.' : 'Entre com as credenciais administrativas para gerenciar os cursos.';
+      if (lbl) lbl.textContent = needsSetup ? 'Nova Senha Forte (mínimo 10 caracteres)' : 'Senha de Acesso';
+      if (btn) btn.textContent = needsSetup ? 'Criar Administrador e Entrar' : 'Entrar no Painel';
+    }
 
+    function syncAdminEmailUI() {
+      const cfgEm = document.getElementById('cfg-admin-email');
+      if (cfgEm && AUTH.email) cfgEm.value = AUTH.email;
+      const defAlert = document.getElementById('default-pwd-alert');
+      if (defAlert) defAlert.style.display = AUTH.isDefaultPass ? 'block' : 'none';
+    }
+
+    async function setupAdminFirstRun(email, pass) {
+      const salt = newSalt();
+      const h = await hashPassword(pass, salt);
       let tokN8N = '', tokCW = '';
-      // Tenta login no n8n
       try {
-        const res = await fetch(`${N8N_BASE}/api/admin`, {
+        const r1 = await fetch(`${N8N_BASE}/api/adminsetup`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, h: hN8N })
+          body: JSON.stringify({ email, salt, hash: h })
         });
-        if (res.ok) {
-          const j = await res.json();
-          tokN8N = j.token;
-        }
+        if (r1.ok) { const j = await r1.json(); tokN8N = j.token || ''; }
+      } catch (e) {}
+      try {
+        const r2 = await fetch(`${CW_BASE}/api/adminsetup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, salt, hash: h })
+        });
+        if (r2.ok) { const j = await r2.json(); tokCW = j.token || ''; }
+      } catch (e) {}
+      if (!tokN8N && !tokCW) {
+        throw new Error('Não foi possível criar o administrador. Verifique se já existe um cadastro.');
+      }
+      AUTH.email = email;
+      AUTH.tokenN8N = tokN8N;
+      AUTH.tokenCW = tokCW;
+      AUTH.isLogged = true;
+      AUTH.isDefaultPass = false;
+      AUTH.setupMode = false;
+      sessionStorage.setItem('a3d_gestor_auth', JSON.stringify({ email, tokN8N, tokCW, isDefaultPass: false }));
+      syncAdminEmailUI();
+      return true;
+    }
+
+    async function loginAdmin(email, pass) {
+      let saltN8N = '', saltCW = '', setupN8N = false, setupCW = false;
+      try {
+        const s1 = await fetch(`${N8N_BASE}/api/adminsalt`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+        if (s1) { saltN8N = s1.salt || ''; setupN8N = !!s1.setup; }
+      } catch (e) {}
+      try {
+        const s2 = await fetch(`${CW_BASE}/api/adminsalt`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+        if (s2) { saltCW = s2.salt || ''; setupCW = !!s2.setup; }
       } catch (e) {}
 
-      // Tenta login no Chatwoot
-      try {
-        const res = await fetch(`${CW_BASE}/api/admin`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, h: hCW })
-        });
-        if (res.ok) {
-          const j = await res.json();
-          tokCW = j.token;
+      if (!saltN8N && !saltCW) {
+        if (setupN8N || setupCW) {
+          await checkAdminSetupMode();
+          throw new Error('Nenhum administrador configurado ainda. Preencha os campos para criar o primeiro acesso.');
         }
-      } catch (e) {}
+        throw new Error('Não foi possível conectar aos servidores. Tente novamente.');
+      }
+
+      const hN8N = saltN8N ? await hashPassword(pass, saltN8N) : '';
+      const hCW  = saltCW ? ((saltCW === saltN8N) ? hN8N : await hashPassword(pass, saltCW)) : '';
+
+      let tokN8N = '', tokCW = '', isDef = false;
+      if (hN8N) {
+        try {
+          const res = await fetch(`${N8N_BASE}/api/admin`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, h: hN8N })
+          });
+          if (res.ok) {
+            const j = await res.json();
+            tokN8N = j.token;
+            if (j.def) isDef = true;
+          }
+        } catch (e) {}
+      }
+
+      if (hCW) {
+        try {
+          const res = await fetch(`${CW_BASE}/api/admin`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, h: hCW })
+          });
+          if (res.ok) {
+            const j = await res.json();
+            tokCW = j.token;
+            if (j.def) isDef = true;
+          }
+        } catch (e) {}
+      }
 
       if (!tokN8N && !tokCW) {
         throw new Error('E-mail ou senha incorretos.');
@@ -2382,8 +2498,10 @@
       AUTH.tokenN8N = tokN8N;
       AUTH.tokenCW = tokCW;
       AUTH.isLogged = true;
+      AUTH.isDefaultPass = isDef;
 
-      sessionStorage.setItem('a3d_gestor_auth', JSON.stringify({ email, tokN8N, tokCW }));
+      sessionStorage.setItem('a3d_gestor_auth', JSON.stringify({ email, tokN8N, tokCW, isDefaultPass: isDef }));
+      syncAdminEmailUI();
       return true;
     }
 
@@ -4842,29 +4960,189 @@
       await submitSaleRecord(true);
     });
 
-    /* Alterar Senha do Gestor */
+    /* Botões Olhinho (Mostrar/Ocultar Senha) */
+    document.querySelectorAll('.pwd-eye-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const inp = document.getElementById(btn.dataset.target);
+        if (!inp) return;
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.textContent = show ? '🙈' : '👁️';
+      });
+    });
+
+    /* Indicador de Força da Nova Senha */
+    function evalPwdStrength(pw) {
+      let score = 0;
+      if (pw.length >= 10) score++;
+      if (pw.length >= 14) score++;
+      if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+      if (/\d/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+      return score;
+    }
+    const inpNewPwd = document.getElementById('cfg-admin-pass1');
+    if (inpNewPwd) {
+      inpNewPwd.addEventListener('input', () => {
+        const pw = inpNewPwd.value;
+        const bar = document.getElementById('pwd-strength-bar');
+        const lbl = document.getElementById('pwd-strength-label');
+        if (!pw) {
+          bar.style.width = '0%';
+          lbl.textContent = 'Use letras maiúsculas, minúsculas, números e um símbolo (!@#$...).';
+          lbl.style.color = '#94a3b8';
+          return;
+        }
+        const sc = evalPwdStrength(pw);
+        if (pw.length < 10 || sc <= 2) {
+          bar.style.width = '33%'; bar.style.background = '#ef4444';
+          lbl.textContent = 'Força: Fraca — use pelo menos 10 caracteres misturando letras, números e símbolos.';
+          lbl.style.color = '#fca5a5';
+        } else if (sc <= 3) {
+          bar.style.width = '66%'; bar.style.background = '#f59e0b';
+          lbl.textContent = 'Força: Média — adicione um símbolo ou letra maiúscula para ficar forte.';
+          lbl.style.color = '#fde68a';
+        } else {
+          bar.style.width = '100%'; bar.style.background = '#10b981';
+          lbl.textContent = 'Força: Forte — excelente proteção!';
+          lbl.style.color = '#6ee7b7';
+        }
+      });
+    }
+
+    /* Atalho no Cabeçalho: Alterar Senha do Administrador */
+    const btnHeaderPwd = document.getElementById('btn-header-pwd');
+    if (btnHeaderPwd) {
+      btnHeaderPwd.addEventListener('click', () => {
+        if (!AUTH.isLogged) return;
+        switchTab('config');
+        syncAdminEmailUI();
+        const card = document.getElementById('card-admin-pwd');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          const cur = document.getElementById('cfg-admin-pass-cur');
+          if (cur) cur.focus();
+        }, 250);
+      });
+    }
+
+    /* Alterar Senha do Administrador (com validação da senha atual + novo salt aleatório + renovação do token) */
     document.getElementById('form-admin-pwd').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('cfg-admin-email').value.trim();
-      const p1 = document.getElementById('cfg-admin-pass1').value;
-      const p2 = document.getElementById('cfg-admin-pass2').value;
+      const email = document.getElementById('cfg-admin-email').value.trim().toLowerCase();
+      const pCur  = document.getElementById('cfg-admin-pass-cur').value;
+      const p1    = document.getElementById('cfg-admin-pass1').value;
+      const p2    = document.getElementById('cfg-admin-pass2').value;
+      const msgEl = document.getElementById('admin-pwd-msg');
+      const btn   = document.getElementById('btn-save-admin-pwd');
 
-      if (p1 !== p2) { alert('As senhas não conferem!'); return; }
-      if (p1.length < 8) { alert('A senha precisa ter no mínimo 8 caracteres.'); return; }
+      const showMsg = (txt, ok) => {
+        msgEl.textContent = txt;
+        msgEl.style.color = ok ? '#34d399' : '#f87171';
+        msgEl.style.display = 'block';
+      };
+      msgEl.style.display = 'none';
 
-      const defaultSalt = 'ZGVmYXVsdC1hZG1pbjEy';
-      const h = await hashPassword(p1, defaultSalt);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showMsg('Informe um e-mail válido.', false);
+      if (!pCur) return showMsg('Digite sua senha atual para confirmar a alteração.', false);
+      if (p1.length < 10) return showMsg('A nova senha precisa ter no mínimo 10 caracteres.', false);
+      if (p1 !== p2) return showMsg('A confirmação da nova senha não confere.', false);
+      if (p1 === pCur) return showMsg('A nova senha precisa ser diferente da senha atual.', false);
 
-      const doc = { email, salt: defaultSalt, hash: h, def: false, updatedAt: Date.now() };
+      btn.disabled = true;
+      btn.textContent = 'Salvando com criptografia...';
 
-      const saves = [];
-      if (AUTH.tokenN8N) saves.push(fetch(`${N8N_BASE}/api/doc?path=config/admin`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenN8N }, body: JSON.stringify(doc) }));
-      if (AUTH.tokenCW) saves.push(fetch(`${CW_BASE}/api/doc?path=config/admin`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Token': AUTH.tokenCW }, body: JSON.stringify(doc) }));
+      try {
+        const freshSalt = newSalt();
+        const newHash = await hashPassword(p1, freshSalt);
 
-      await Promise.all(saves);
-      showToast('Senha do gestor atualizada em ambos os cursos!');
-      document.getElementById('cfg-admin-pass1').value = '';
-      document.getElementById('cfg-admin-pass2').value = '';
+        async function updateOnServer(base, curTok) {
+          const sRes = await fetch(`${base}/api/adminsalt`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+          if (!sRes || !sRes.salt) throw new Error('Servidor indisponível para validar senha atual.');
+          const curHash = await hashPassword(pCur, sRes.salt);
+
+          const res = await fetch(`${base}/api/adminpass`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Token': curTok },
+            body: JSON.stringify({ current_h: curHash, email, salt: freshSalt, hash: newHash })
+          });
+          if (res.status === 401) throw new Error('Senha atual incorreta.');
+          if (res.ok) {
+            const j = await res.json();
+            return j.token || curTok;
+          }
+          // Fallback seguro para servidor ainda não reiniciado (verifica senha atual antes via /api/admin)
+          const chk = await fetch(`${base}/api/admin`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: AUTH.email || email, h: curHash })
+          });
+          if (!chk.ok) throw new Error('Senha atual incorreta.');
+          const putRes = await fetch(`${base}/api/doc?path=config/admin`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'X-Token': curTok },
+            body: JSON.stringify({ email, salt: freshSalt, hash: newHash, def: false, v: 1, at: Date.now() })
+          });
+          if (!putRes.ok) throw new Error('Não foi possível salvar a nova senha.');
+          const re = await fetch(`${base}/api/admin`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, h: newHash })
+          }).then(r => r.ok ? r.json() : null);
+          return (re && re.token) ? re.token : curTok;
+        }
+
+        let updatedCount = 0;
+        let lastErr = '';
+        if (AUTH.tokenN8N) {
+          try {
+            AUTH.tokenN8N = await updateOnServer(N8N_BASE, AUTH.tokenN8N);
+            updatedCount++;
+          } catch (err) {
+            lastErr = err.message || 'Erro no servidor n8n';
+            if (lastErr.includes('incorreta')) throw err;
+          }
+        }
+        if (AUTH.tokenCW) {
+          try {
+            AUTH.tokenCW = await updateOnServer(CW_BASE, AUTH.tokenCW);
+            updatedCount++;
+          } catch (err) {
+            lastErr = err.message || 'Erro no servidor Chatwoot';
+            if (lastErr.includes('incorreta') && !updatedCount) throw err;
+          }
+        }
+
+        if (!updatedCount) {
+          throw new Error(lastErr || 'Nenhum servidor autenticado para atualizar.');
+        }
+
+        AUTH.email = email;
+        AUTH.isDefaultPass = false;
+        sessionStorage.setItem('a3d_gestor_auth', JSON.stringify({
+          email: AUTH.email,
+          tokN8N: AUTH.tokenN8N,
+          tokCW: AUTH.tokenCW,
+          isDefaultPass: false
+        }));
+        syncAdminEmailUI();
+
+        // Limpa imediatamente os campos de senha da memória/DOM
+        document.getElementById('cfg-admin-pass-cur').value = '';
+        document.getElementById('cfg-admin-pass1').value = '';
+        document.getElementById('cfg-admin-pass2').value = '';
+        document.getElementById('pwd-strength-bar').style.width = '0%';
+        document.getElementById('pwd-strength-label').textContent = 'Use letras maiúsculas, minúsculas, números e um símbolo (!@#$...).';
+        document.getElementById('pwd-strength-label').style.color = '#94a3b8';
+
+        showMsg('✅ Senha do administrador alterada com sucesso! Sua sessão já foi renovada.', true);
+        showToast('Senha do administrador atualizada com segurança!');
+      } catch (err) {
+        showMsg(err.message || 'Não foi possível alterar a senha.', false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar Nova Senha';
+      }
     });
 
     /* Backups JSON */
@@ -4936,17 +5214,28 @@
     /* Login Form Handler */
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('login-email').value.trim();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
       const pass  = document.getElementById('login-pass').value;
       const errEl = document.getElementById('login-error');
       const btn   = document.getElementById('login-btn');
 
       errEl.style.display = 'none';
       btn.disabled = true;
-      btn.textContent = 'Autenticando...';
+      btn.textContent = AUTH.setupMode ? 'Criando administrador...' : 'Autenticando...';
 
       try {
-        await loginAdmin(email, pass);
+        if (AUTH.setupMode) {
+          const pass2 = (document.getElementById('login-pass-confirm') || {}).value || '';
+          if (pass.length < 10) throw new Error('A senha precisa ter no mínimo 10 caracteres.');
+          if (pass !== pass2) throw new Error('As duas senhas não conferem.');
+          await setupAdminFirstRun(email, pass);
+          showToast('Administrador configurado com sucesso!');
+        } else {
+          await loginAdmin(email, pass);
+        }
+        document.getElementById('login-pass').value = '';
+        const p2El = document.getElementById('login-pass-confirm');
+        if (p2El) p2El.value = '';
         document.getElementById('login-section').style.display = 'none';
         document.getElementById('dashboard-section').style.display = 'block';
         pingServers();
@@ -4956,7 +5245,7 @@
         errEl.style.display = 'block';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Entrar no Painel';
+        btn.textContent = AUTH.setupMode ? 'Criar Administrador e Entrar' : 'Entrar no Painel';
       }
     });
 
@@ -4983,10 +5272,12 @@
       if (saved) {
         try {
           const s = JSON.parse(saved);
-          AUTH.email = s.email;
-          AUTH.tokenN8N = s.tokN8N;
-          AUTH.tokenCW = s.tokCW;
+          AUTH.email = s.email || '';
+          AUTH.tokenN8N = s.tokN8N || '';
+          AUTH.tokenCW = s.tokCW || '';
+          AUTH.isDefaultPass = !!s.isDefaultPass;
           AUTH.isLogged = true;
+          syncAdminEmailUI();
 
           document.getElementById('login-section').style.display = 'none';
           document.getElementById('dashboard-section').style.display = 'block';
@@ -4995,9 +5286,10 @@
         } catch (e) {}
       }
 
-      // Exige autenticação manual com e-mail e senha
+      // Exige autenticação manual com e-mail e senha (ou primeiro cadastro se banco novo)
       document.getElementById('dashboard-section').style.display = 'none';
       document.getElementById('login-section').style.display = 'block';
+      await checkAdminSetupMode();
     })();
   </script>
 </body>
