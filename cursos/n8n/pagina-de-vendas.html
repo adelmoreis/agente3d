@@ -703,8 +703,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 /* ===== CONFIGURE AQUI ===== */
 var CFG = {
   whatsapp: "5574998161911",
-  linkPix:  "https://pag.ae/82kKqTCnM",
-  linkCartao: "https://pag.ae/82kKi4Z2J",
+  linkPix:  "https://mpago.la/33aCBAY",
+  linkCartao: "https://mpago.li/2aieYQJa",
   chatwootUrl: "https://chatwoot.agente3d.net",
   chatwootSite: "Up6vxYCgp2VVMY3KgGMaLgKX",
   vendidas: 0
@@ -1013,7 +1013,7 @@ var CFG = {
   document.addEventListener('click',function(e){
     var t=e.target&&e.target.closest?e.target.closest('a,button'):null; if(!t)return;
     var href=t.getAttribute('href')||'', txt=(t.textContent||'').toLowerCase();
-    if(href.indexOf('pag.ae')>-1||t.id==='payPix'||t.id==='payCard'){
+    if(href.indexOf('mpago.l')>-1||href.indexOf('mercadopago')>-1||href.indexOf('pag.ae')>-1||t.id==='payPix'||t.id==='payCard'){
       var pix=t.id==='payPix'||txt.indexOf('pix')>-1;
       ev('track','InitiateCheckout',{value:pix?88.20:98.00,currency:'BRL',content_name:pix?'Curso n8n - Pix':'Curso n8n - Cartao'});
       ev('trackCustom',pix?'ClicouPagarPix':'ClicouPagarCartao');

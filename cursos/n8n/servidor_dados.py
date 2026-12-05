@@ -169,8 +169,8 @@ def get_bot_cfg():
         'chatwoot_token': os.environ.get('CHATWOOT_TOKEN') or cfg.get('chatwoot_token') or 'cnsoWqY9xnWS9NZbKF2avLWX',
         'chatwoot_url': (os.environ.get('CHATWOOT_URL') or cfg.get('chatwoot_url') or 'https://chatwoot.agente3d.net').rstrip('/'),
         'inbox_id': int(cfg.get('inbox_id') or CHATWOOT_BOT_INBOX_ID),
-        'link_pix': cfg.get('link_pix') or 'https://pag.ae/82kKqTCnM',
-        'link_cartao': cfg.get('link_cartao') or 'https://pag.ae/82kKi4Z2J',
+        'link_pix': cfg.get('link_pix') or 'https://mpago.la/33aCBAY',
+        'link_cartao': cfg.get('link_cartao') or 'https://mpago.li/2aieYQJa',
         'link_whatsapp_vip': cfg.get('link_whatsapp_vip') or 'https://chat.whatsapp.com/CLUu662jFtvL9r2ahPaOJa',
         'hybrid_enabled': cfg.get('hybrid_enabled', True)
     }
