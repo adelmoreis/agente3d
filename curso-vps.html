@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso VPS · Academia Agente3D | Vitrine de Projetos 3Dígitos</title>
+    <meta name="description" content="Case oficial 3Dígitos: plataforma completa do Curso VPS · Academia Agente3D em produção (cursovps.agente3d.net), com simulador interativo de 7 Mundos, mentor por voz, apostila interativa, backend próprio e página de vendas.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#10b981',
+                        brandGreenDark: '#047857',
+                        brandOrange: '#f97316',
+                        brandOrangeDark: '#c2410c',
+                        vpsIndigo: '#4f46e5',
+                        vpsViolet: '#7c3aed'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    <script src="site-sync.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brandOrange selection:text-white">
+
+    <!-- Topbar / Navbar de Navegação da Vitrine -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <a href="index.html" class="flex items-center group">
+                    <img src="logo-transparent.png" alt="3Dígitos" class="h-10 sm:h-12 object-contain transition group-hover:scale-105">
+                </a>
+                <span class="text-gray-300 hidden sm:inline">|</span>
+                <span class="text-xs font-bold text-gray-500 uppercase tracking-wider hidden sm:inline">Vitrine Oficial de Projetos</span>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <a href="index.html#projetos" class="text-xs sm:text-sm font-bold text-gray-600 hover:text-brandOrange transition flex items-center px-3 sm:px-4 py-2 rounded-xl hover:bg-gray-50">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Voltar à Vitrine
+                </a>
+                <a href="https://cursovps.agente3d.net/pagina-de-vendas.html" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center space-x-1.5 text-xs sm:text-sm font-extrabold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3.5 py-2 rounded-xl transition">
+                    <span>🚀 Página de Vendas</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <a href="https://cursovps.agente3d.net" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl transition shadow-md hover:shadow-lg flex items-center space-x-2">
+                    <span>🖥️ Acessar Plataforma</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Showcase do Projeto -->
+    <section class="relative bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white py-16 sm:py-20 lg:py-28 overflow-hidden">
+        <!-- Efeitos visuais de iluminação no fundo -->
+        <div class="absolute -top-32 -right-32 w-96 h-96 bg-indigo-500/25 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-brandGreen/20 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#818cf8_1px,transparent_1px)] [background-size:22px_22px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Informações e Apresentação do Case -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-extrabold text-indigo-300 border border-white/20 shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span class="uppercase tracking-widest">Projeto Próprio em Produção • cursovps.agente3d.net</span>
+                    </div>
+
+                    <!-- Selo de Domínio Oficial -->
+                    <div class="flex justify-center lg:justify-start">
+                        <a href="https://cursovps.agente3d.net" target="_blank" rel="noopener noreferrer" title="Acessar cursovps.agente3d.net" class="bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-xl border border-white/80 inline-flex items-center space-x-3 hover:scale-105 transition group">
+                            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-black text-sm flex items-center justify-center shadow">VPS</span>
+                            <div class="text-left">
+                                <span class="block text-xs font-black text-gray-900 leading-tight">Academia Agente3D</span>
+                                <span class="block text-[11px] font-bold text-indigo-600">cursovps.agente3d.net ↗</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                        Curso VPS <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-400">
+                            Academia Agente3D
+                        </span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Ecossistema educacional interativo completo desenvolvido pela <strong>3Dígitos / Agente3D</strong>: plataforma de ensino gamificada com simulador real de servidor, mentor por voz, apostila interativa, backend próprio de login/progresso/certificado e página de vendas de alta conversão — tudo rodando em VPS própria via Coolify.
+                    </p>
+
+                    <!-- Selos Tecnológicos Utilizados -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-2 pt-1">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">🖥️ Hostinger VPS</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">🐳 Coolify & Docker</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">🟢 Node.js (server.js)</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">🕹️ Simulador Interativo</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">🎙️ Voz do Mentor (TTS)</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">⚡ n8n + Chatwoot</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">💳 Mercado Pago & Meta Ads</span>
+                    </div>
+
+                    <!-- Botões de Ação Principais -->
+                    <div class="pt-4 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <a href="https://cursovps.agente3d.net/pagina-de-vendas.html" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 bg-gradient-to-r from-brandOrange to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-xl hover:shadow-orange-500/30 transform hover:-translate-y-0.5 transition duration-300 flex items-center justify-center space-x-2">
+                            <span>🚀 Ver Página de Vendas Oficial</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                        <a href="https://cursovps.agente3d.net" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-lg transition flex items-center justify-center space-x-2">
+                            <span>🕹️ Plataforma do Curso</span>
+                        </a>
+                        <a href="https://cursovps.agente3d.net/apostila.html" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base rounded-2xl border border-white/20 transition flex items-center justify-center space-x-2">
+                            <span>📖 Apostila Interativa</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card Visual / Screenshot Real do Simulador -->
+                <div class="lg:col-span-5 space-y-5">
+                    <a href="https://cursovps.agente3d.net" target="_blank" rel="noopener noreferrer" class="block relative bg-white/10 p-3 rounded-3xl backdrop-blur-xl border border-white/20 shadow-2xl hover:border-indigo-400/70 transition group">
+                        <div class="rounded-2xl overflow-hidden shadow-2xl relative aspect-[16/10] bg-slate-900">
+                            <img src="curso-vps-assets/simulador.jpg" alt="Simulador Interativo Curso VPS Academia Agente3D" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex flex-col justify-end p-5">
+                                <span class="text-[11px] font-extrabold uppercase tracking-widest text-cyan-300">Ambiente Real em Produção ↗</span>
+                                <h3 class="text-lg font-extrabold text-white mt-0.5">Simulador + Mentor Guiado por Voz</h3>
+                                <p class="text-xs text-gray-300 mt-1">Telas reais de Hostinger, Coolify, GitHub, Meta Ads e Mercado Pago.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Métricas do Projeto -->
+                    <div class="grid grid-cols-4 gap-2.5 text-center">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3">
+                            <span class="block text-2xl font-black text-indigo-300">7</span>
+                            <span class="text-[11px] text-gray-300 font-semibold">Mundos</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3">
+                            <span class="block text-2xl font-black text-cyan-300">40</span>
+                            <span class="text-[11px] text-gray-300 font-semibold">Etapas</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3">
+                            <span class="block text-2xl font-black text-emerald-300">17</span>
+                            <span class="text-[11px] text-gray-300 font-semibold">Treinos</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3">
+                            <span class="block text-2xl font-black text-orange-300">7</span>
+                            <span class="text-[11px] text-gray-300 font-semibold">Desafios</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Links Oficiais em Produção -->
+    <section class="py-16 bg-gradient-to-br from-indigo-50 via-white to-emerald-50 border-b border-indigo-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-black uppercase tracking-widest text-indigo-700 bg-indigo-100 px-3.5 py-1 rounded-full">AMBIENTES PUBLICADOS NO AR</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 mt-3">Acesse Todas as Páginas Públicas do Projeto</h2>
+                <p class="text-gray-600 text-sm sm:text-base mt-2">
+                    Navegue diretamente pelos ambientes oficiais em produção sob o domínio <strong>cursovps.agente3d.net</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+
+                <!-- Link 1: Plataforma do Curso -->
+                <a href="https://cursovps.agente3d.net" target="_blank" rel="noopener noreferrer" class="bg-white p-7 rounded-3xl shadow-sm hover:shadow-xl border border-gray-200 hover:border-indigo-400 transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                                🖥️
+                            </div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Online · SSL</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-gray-900 group-hover:text-indigo-600 transition">Plataforma do Curso (Aluno)</h3>
+                        <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                            Ambiente interativo completo onde o aluno faz login, estuda os 7 Mundos, pratica nos 17 treinos do simulador com voz do mentor, completa quizzes, desafios e emite certificado.
+                        </p>
+                        <p class="mt-3 text-[11px] font-mono text-indigo-600 bg-indigo-50 px-2.5 py-1.5 rounded-lg truncate">https://cursovps.agente3d.net</p>
+                    </div>
+                    <div class="mt-5 flex items-center text-xs font-extrabold text-indigo-600">
+                        <span>Abrir Plataforma do Curso</span>
+                        <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </a>
+
+                <!-- Link 2: Página de Vendas -->
+                <a href="https://cursovps.agente3d.net/pagina-de-vendas.html" target="_blank" rel="noopener noreferrer" class="bg-white p-7 rounded-3xl shadow-sm hover:shadow-xl border border-gray-200 hover:border-brandOrange transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-orange-100 text-brandOrange flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                                🚀
+                            </div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-orange-50 text-brandOrange border border-orange-200">Conversão</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-gray-900 group-hover:text-brandOrange transition">Página de Vendas Oficial</h3>
+                        <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                            Landing page comercial com vídeo de apresentação, demonstração de telas reais, sumário rolável dos 7 Mundos, FAQ, Pixel da Meta, Chatwoot e checkout Mercado Pago (Pix e Cartão).
+                        </p>
+                        <p class="mt-3 text-[11px] font-mono text-brandOrange bg-orange-50 px-2.5 py-1.5 rounded-lg truncate">https://cursovps.agente3d.net/pagina-de-vendas.html</p>
+                    </div>
+                    <div class="mt-5 flex items-center text-xs font-extrabold text-brandOrange">
+                        <span>Ver Página de Vendas</span>
+                        <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </a>
+
+                <!-- Link 3: Apostila Interativa -->
+                <a href="https://cursovps.agente3d.net/apostila.html" target="_blank" rel="noopener noreferrer" class="bg-white p-7 rounded-3xl shadow-sm hover:shadow-xl border border-gray-200 hover:border-brandGreen transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brandGreen flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                                📖
+                            </div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Livro Digital</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-gray-900 group-hover:text-brandGreen transition">Apostila Interativa Completa</h3>
+                        <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                            Manual digital vivo que abre ao lado do curso com sumário estruturado, busca instantânea, glossário, checklist de segurança, revisão dos quizzes, montador de página e anotações.
+                        </p>
+                        <p class="mt-3 text-[11px] font-mono text-brandGreenDark bg-emerald-50 px-2.5 py-1.5 rounded-lg truncate">https://cursovps.agente3d.net/apostila.html</p>
+                    </div>
+                    <div class="mt-5 flex items-center text-xs font-extrabold text-brandGreen">
+                        <span>Acessar Apostila Interativa</span>
+                        <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Arquitetura e Engenharia Construída -->
+    <section id="arquitetura" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-black uppercase tracking-widest text-brandOrange bg-orange-50 px-4 py-1.5 rounded-full border border-orange-200">
+                    Engenharia & Arquitetura do Produto
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mt-4 tracking-tight">
+                    Tudo o que construímos dentro da Academia VPS
+                </h2>
+                <p class="text-gray-600 text-base sm:text-lg mt-3">
+                    Um produto digital completo desenvolvido de ponta a ponta — da engenharia do simulador e síntese de voz do mentor até a infraestrutura em nuvem própria, gestão multi-cursos e funil comercial.
+                </p>
+            </div>
+
+            <!-- Grade de Funcionalidades Principais -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Módulo 1 -->
+                <div class="p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:border-indigo-300 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        🕹️
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Simulador com Telas Reais</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                        Recriação interativa fiel das telas de Hostinger, Coolify, GitHub, Meta Ads e Mercado Pago (<code class="text-xs bg-gray-200/70 px-1.5 py-0.5 rounded">simulador.js</code>), permitindo treinar em modo guiado e modo desafio (⭐⭐⭐) sem custo e sem risco.
+                    </p>
+                    <div class="flex items-center space-x-2 text-xs font-extrabold text-indigo-600">
+                        <span>17 treinos práticos no navegador</span> &rarr;
+                    </div>
+                </div>
+
+                <!-- Módulo 2 -->
+                <div class="p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:border-orange-300 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-100 text-brandOrange flex items-center justify-center text-2xl mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        🎙️
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Mentor por Voz (TTS) & Tutor</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                        Narração de áudio personalizada com legendas em cada etapa (<code class="text-xs bg-gray-200/70 px-1.5 py-0.5 rounded">tts/</code> e <code class="text-xs bg-gray-200/70 px-1.5 py-0.5 rounded">vozes/</code>), mãozinha guia indicando o clique exato e tutor integrado para tirar dúvidas sem travar.
+                    </p>
+                    <div class="flex items-center space-x-2 text-xs font-extrabold text-brandOrange">
+                        <span>Experiência guiada passo a passo</span> &rarr;
+                    </div>
+                </div>
+
+                <!-- Módulo 3 -->
+                <div class="p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:border-emerald-300 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-brandGreen flex items-center justify-center text-2xl mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        🔐
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Backend Node.js, Progresso & Certificado</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                        Servidor dedicado (<code class="text-xs bg-gray-200/70 px-1.5 py-0.5 rounded">server.js</code>) com autenticação segura de alunos, salvamento automático do progresso, validação da prova prática e emissão de certificado gratuito com código verificável.
+                    </p>
+                    <div class="flex items-center space-x-2 text-xs font-extrabold text-brandGreen">
+                        <span>Cobertura com testes automatizados</span> &rarr;
+                    </div>
+                </div>
+
+                <!-- Módulo 4 -->
+                <div class="p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:border-cyan-300 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-2xl mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        📖
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Apostila Interativa & Montador de Página</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                        Livro digital vivo (<code class="text-xs bg-gray-200/70 px-1.5 py-0.5 rounded">apostila.html</code>) com busca em tempo real, glossário, checklist de segurança, área de exercícios/anotações e um montador visual de página de vendas com Pixel Meta e Mercado Pago.
+                    </p>
+                    <div class="flex items-center space-x-2 text-xs font-extrabold text-cyan-700">
+                        <span>Responsivo para PC e celular</span> &rarr;
+                    </div>
+                </div>
+
+                <!-- Módulo 5 -->
+                <div class="p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:border-purple-300 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        🐳
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Deploy Contínuo em VPS & Coolify</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                        Hospedado na própria infraestrutura da Agente3D em VPS Hostinger gerenciada pelo Coolify com SSL automático, código versionado no GitHub e gestão centralizada na aba Academia VPS do Painel do Gestor.
+                    </p>
+                    <div class="flex items-center space-x-2 text-xs font-extrabold text-purple-600">
+                        <span>Arquitetura soberana em produção</span> &rarr;
+                    </div>
+                </div>
+
+                <!-- Módulo 6 -->
+                <div class="p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:border-amber-300 hover:shadow-xl hover:bg-white transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-6 shadow-sm group-hover:scale-110 transition duration-300">
+                        💳
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Funil Comercial, Chatwoot & Pagamentos</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                        Página de vendas integrada ao Chatwoot oficial da Agente3D, rastreamento de eventos no Pixel da Meta, checkout automatizado no Mercado Pago (Pix e Cartão) e entrega de acesso via automação.
+                    </p>
+                    <div class="flex items-center space-x-2 text-xs font-extrabold text-amber-600">
+                        <span>Operação 100% automatizada</span> &rarr;
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Os 7 Mundos da Trilha -->
+    <section class="py-20 bg-slate-950 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-black uppercase tracking-widest text-indigo-300 bg-indigo-500/15 border border-indigo-400/30 px-4 py-1.5 rounded-full">
+                    Estrutura Pedagógica Completa
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black mt-4 tracking-tight">
+                    A Jornada dos 7 Mundos: Do Zero ao Primeiro Cliente
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-3">
+                    Cada Mundo aproveita exatamente o que o aluno construiu no anterior, combinando teoria objetiva, simulador, quiz e desafio no ambiente real.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-slate-900/90 border border-slate-800 hover:border-indigo-500/60 rounded-2xl p-5 transition">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-black mb-3">Mundo 1</span>
+                    <h3 class="font-bold text-base text-white mb-2">Sua conta e domínio na Hostinger</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Criação de conta com verificação em duas etapas, navegação no hPanel e escolha do domínio próprio.</p>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 hover:border-indigo-500/60 rounded-2xl p-5 transition">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-black mb-3">Mundo 2</span>
+                    <h3 class="font-bold text-base text-white mb-2">Contratar e configurar a VPS</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Escolha do plano e localização ideais do servidor, visão geral dos recursos e acesso ao painel.</p>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 hover:border-cyan-500/60 rounded-2xl p-5 transition">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-black mb-3">Mundo 3</span>
+                    <h3 class="font-bold text-base text-white mb-2">Domínio, Coolify e segurança</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Apontamento DNS, terminal SSH, certificados HTTPS, firewall e proteção/atualização do Coolify.</p>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 hover:border-cyan-500/60 rounded-2xl p-5 transition">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-black mb-3">Mundo 4</span>
+                    <h3 class="font-bold text-base text-white mb-2">GitHub & Deploy Integrado</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Criação de repositórios privados, gestão de código seguro e conexão direta do GitHub ao Coolify.</p>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/60 rounded-2xl p-5 transition">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-black mb-3">Mundo 5</span>
+                    <h3 class="font-bold text-base text-white mb-2">Colocar no ar (n8n + Site)</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Subir o motor de automações n8n na sua própria VPS e publicar sua página de vendas oficial.</p>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 hover:border-orange-500/60 rounded-2xl p-5 transition">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-orange-500/20 text-orange-300 text-xs font-black mb-3">Mundo 6</span>
+                    <h3 class="font-bold text-base text-white mb-2">Anúncios na Meta</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Configuração de campanha (a partir de R$ 10/dia), público, vídeo no Instagram e leitura de métricas.</p>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 hover:border-orange-500/60 rounded-2xl p-5 transition">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-orange-500/20 text-orange-300 text-xs font-black mb-3">Mundo 7</span>
+                    <h3 class="font-bold text-base text-white mb-2">Mercado Pago & Certificado</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed">Link de pagamento integrado à página, rotina mensal de segurança, prova prática final e certificado grátis.</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-indigo-600 to-violet-700 border border-indigo-400/40 rounded-2xl p-5 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-white/20 text-white text-xs font-black mb-3">🏆 Entrega Final</span>
+                        <h3 class="font-bold text-base text-white mb-2">Negócio no Ar + Certificado</h3>
+                        <p class="text-xs text-indigo-100 leading-relaxed">Certificado verificável com código único e servidor próprio pronto para rodar projetos e clientes.</p>
+                    </div>
+                    <a href="https://cursovps.agente3d.net/pagina-de-vendas.html" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center text-xs font-extrabold text-white underline hover:text-orange-200">
+                        Ver página completa do curso &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Telas Reais do Sistema -->
+    <section class="py-20 bg-gray-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-black uppercase tracking-widest text-indigo-600">Telas Reais em Produção</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">Veja a Plataforma do Curso VPS por Dentro</h2>
+                <p class="text-sm sm:text-base text-gray-600 mt-2">Capturas reais do simulador interativo, sistema de gamificação, montador de página de vendas e apostila digital.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-200 transition group">
+                    <div class="aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="curso-vps-assets/simulador.jpg" alt="Simulador e Mentor" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-900 text-base">Simulador + Mentor por Voz</h3>
+                        <p class="text-xs text-gray-500 mt-1">Ambiente fiel ao navegador real com mentor guiando cada clique, dicas e chat para dúvidas.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-200 transition group">
+                    <div class="aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="curso-vps-assets/estrelas.jpg" alt="Treino guiado e desafio 3 estrelas" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-900 text-base">Gamificação & Modo Desafio ⭐⭐⭐</h3>
+                        <p class="text-xs text-gray-500 mt-1">Primeiro o aluno treina guiado e depois conclui sozinho no modo desafio para destravar conquistas.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-200 transition group">
+                    <div class="aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="curso-vps-assets/montador.jpg" alt="Montador de Página de Vendas" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-900 text-base">Montador de Página de Vendas</h3>
+                        <p class="text-xs text-gray-500 mt-1">Ferramenta embutida para o aluno montar sua página já com Pixel da Meta e link do Mercado Pago.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-200 transition group md:col-span-1 lg:col-span-1">
+                    <div class="aspect-[16/10] overflow-hidden bg-slate-900">
+                        <img src="curso-vps-assets/apostila.jpg" alt="Apostila Interativa Curso VPS" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-900 text-base">Apostila Interativa</h3>
+                        <p class="text-xs text-gray-500 mt-1">Sumário completo, busca instantânea, figuras ilustrativas, revisão dos quizzes e anotações.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-gray-200 transition group md:col-span-1 lg:col-span-2">
+                    <div class="aspect-[16/10] lg:aspect-[21/9] overflow-hidden bg-slate-900">
+                        <img src="curso-vps-assets/sumario.jpg" alt="Sumário Completo dos 7 Mundos" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-900 text-base">Sumário Completo dos 7 Mundos</h3>
+                        <p class="text-xs text-gray-500 mt-1">Visão panorâmica de todas as 40 etapas, 17 treinos, 7 desafios reais e capítulos da apostila até a prova final.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Oferta de Lançamento da Turma -->
+    <section class="py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-8 sm:p-12 text-white border border-indigo-500/30 shadow-2xl">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="space-y-3 text-center lg:text-left">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brandOrange/20 text-brandOrange border border-brandOrange/30 text-xs font-extrabold uppercase">
+                            ⚡ Promoção de Lançamento · 100 Primeiros Alunos
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black">Quer fazer o Curso VPS · Academia Agente3D?</h2>
+                        <p class="text-gray-300 text-sm max-w-xl">
+                            Acesso por <strong>3 meses</strong> aos 7 Mundos, simulador com telas reais, mentor por voz, apostila interativa, grupo da turma no WhatsApp e certificado grátis.
+                        </p>
+                        <div class="flex flex-wrap items-baseline justify-center lg:justify-start gap-3 pt-1">
+                            <span class="text-3xl sm:text-4xl font-black text-white">6x de <span class="text-brandOrange">R$ 16,33</span></span>
+                            <span class="text-sm text-gray-300">ou <strong class="text-emerald-400">R$ 88,20 à vista no Pix</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3 w-full lg:w-auto shrink-0">
+                        <a href="https://mpago.la/2pG76MG" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 bg-brandGreen hover:bg-brandGreenDark text-white font-black rounded-xl shadow-lg transition text-center text-sm">
+                            ⚡ Pagar no Pix · R$ 88,20
+                        </a>
+                        <a href="https://mpago.li/1sgZJP4" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 bg-brandOrange hover:bg-brandOrangeDark text-white font-black rounded-xl shadow-lg transition text-center text-sm">
+                            💳 Pagar no Cartão · 6x R$ 16,33
+                        </a>
+                        <a href="https://cursovps.agente3d.net/pagina-de-vendas.html" target="_blank" rel="noopener noreferrer" class="px-7 py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/20 transition text-center text-xs">
+                            Ver todos os detalhes na Página de Vendas ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chamada para Ação Final (CTA de Projetos Sob Medida) -->
+    <section class="py-20 bg-gradient-to-r from-brandGreenDark via-emerald-800 to-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
+            <div class="inline-flex items-center space-x-2 bg-white/10 px-4 py-1.5 rounded-full text-xs font-bold text-emerald-300 border border-white/20">
+                🚀 PLATAFORMAS INTERATIVAS & INFRAESTRUTURA SOB MEDIDA
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+                Quer uma plataforma de ensino, simulador ou <br>
+                <span class="text-brandOrange">infraestrutura em VPS para o seu negócio?</span>
+            </h2>
+            <p class="text-gray-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                Na 3Dígitos / Agente3D, projetamos sistemas web interativos, plataformas educacionais próprias, servidores VPS com Coolify/Docker e automações com IA sob medida.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <a href="https://wa.me/5574991223727?text=Olá,%20vi%20o%20projeto%20Curso%20VPS%20no%20portal%20Agente3D%20e%20gostaria%20de%20conversar!" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-10 py-5 bg-brandOrange hover:bg-orange-500 text-white font-black text-lg rounded-2xl shadow-2xl hover:scale-105 transition transform duration-300 flex items-center justify-center space-x-3">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.082 19.165c-1.63 0-3.122-.411-4.437-1.109l-4.908 1.287 1.309-4.781c-.767-1.34-1.208-2.893-1.208-4.55 0-5.068 4.108-9.176 9.176-9.176s9.176 4.108 9.176 9.176c0 5.068-4.108 9.176-9.176 9.176z"/></svg>
+                    <span>Falar com Especialista</span>
+                </a>
+                <a href="index.html#projetos" class="w-full sm:w-auto px-8 py-5 bg-white/10 hover:bg-white/20 text-white font-bold text-base rounded-2xl border border-white/20 transition">
+                    &larr; Ver Outros Projetos na Vitrine
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-gray-950 text-gray-500 py-10 border-t border-gray-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <img src="logo-transparent.png" alt="3Dígitos" class="h-9 w-auto object-contain">
+                <span>© 2026 3Dígitos Tecnologia e Automações IA · Agente3D. Todos os direitos reservados.</span>
+            </div>
+            <a href="index.html" class="text-gray-400 hover:text-brandOrange font-semibold transition">
+                Voltar para a página inicial &rarr;
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>
