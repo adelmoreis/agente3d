@@ -2634,11 +2634,15 @@
     </div>
 
 
-    <!-- Integração Oficial do Chatwoot (Caixa Curso N8N) -->
+    <!-- Integração do Botão Tirar Dúvidas com o Chat Centralizado (site-sync.js) -->
     <script>
         function abrirChatwootDuvida() {
             if (typeof closeBlogArticleModal === 'function') {
                 closeBlogArticleModal();
+            }
+            if (window.SiteSync && typeof window.SiteSync.openChat === 'function') {
+                window.SiteSync.openChat();
+                return;
             }
             if (window.$chatwoot) {
                 try {
@@ -2651,35 +2655,8 @@
                     });
                 } catch(e){}
                 window.$chatwoot.toggle('open');
-            } else {
-                var b = document.querySelector('.woot-widget-bubble') || document.querySelector('.woot--bubble-holder');
-                if (b) b.click();
-                else alert('O chat de atendimento está inicializando. Aguarde um instante...');
             }
         }
-
-        window.chatwootSettings = {
-            hideMessageBubble: false,
-            position: 'right',
-            locale: 'pt_BR',
-            type: 'standard'
-        };
-        (function(d,t) {
-            var BASE_URL = 'https://chatwoot.agente3d.net';
-            var cs = d.createElement(t), s = d.getElementsByTagName(t)[0];
-            cs.src = BASE_URL + '/packs/js/sdk.js';
-            cs.defer = true;
-            cs.async = true;
-            s.parentNode.insertBefore(cs, s);
-            cs.onload = function(){
-                try {
-                    window.chatwootSDK.run({
-                        websiteToken: 'Up6vxYCgp2VVMY3KgGMaLgKX',
-                        baseUrl: BASE_URL
-                    });
-                } catch(e){}
-            };
-        })(document, 'script');
     </script>
 
 </body>

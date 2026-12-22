@@ -765,6 +765,14 @@ const SiteSync = {
         this._chatwootLoaded = true;
         window.chatwootSettings = { hideMessageBubble: true, position: 'right', locale: 'pt_BR', type: 'standard' };
 
+        // Garante que o balão padrão do Chatwoot nunca se sobreponha ao mascote oficial 3Dígitos
+        if (!document.getElementById('hideDefaultChatwootBubbleStyle') && document.head) {
+            const hideBubbleStyle = document.createElement('style');
+            hideBubbleStyle.id = 'hideDefaultChatwootBubbleStyle';
+            hideBubbleStyle.textContent = '.woot--bubble-holder, .woot-widget-bubble { display: none !important; visibility: hidden !important; pointer-events: none !important; }';
+            document.head.appendChild(hideBubbleStyle);
+        }
+
         window.addEventListener('chatwoot:ready', () => {
             this.obterChatwootSourceId();
             if (this._pendingOpen && window.$chatwoot) {
