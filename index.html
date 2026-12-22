@@ -36,6 +36,20 @@
         .gradient-bg {
             background: linear-gradient(135deg, #047857 0%, #10b981 50%, #f97316 100%);
         }
+        @keyframes heroCardFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-stage-animate {
+            animation: heroCardFade 0.35s ease-out;
+        }
+        @keyframes heroProgressFill {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+        .hero-progress-run {
+            animation: heroProgressFill 6s linear forwards;
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased">
@@ -159,7 +173,7 @@
             <div class="absolute inset-0 bg-gradient-to-br from-brandGreenDark via-brandGreen to-brandOrange opacity-90 mix-blend-multiply"></div>
         </div>
         
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
             <!-- Textos e Call to Action -->
             <div class="lg:w-1/2 text-center lg:text-left text-white z-10">
                 <span id="heroTag" class="inline-block py-1.5 px-4 rounded-full bg-white/20 text-white text-sm font-bold tracking-wider mb-6 shadow-sm backdrop-blur-sm border border-white/30">
@@ -183,128 +197,372 @@
                 </div>
             </div>
             
-            <!-- Destaque de Projetos Flutuantes (Vitrine Premium na Hero) -->
-            <div class="lg:w-1/2 mt-16 lg:mt-0 hidden md:flex flex-col justify-center items-end z-10 space-y-3 pr-4 lg:pr-10 relative">
-                <!-- Efeito de brilho ambiente de fundo -->
-                <div class="absolute -top-10 -right-10 w-80 h-80 bg-brandOrange/20 blur-3xl rounded-full pointer-events-none"></div>
+            <!-- Vitrine Interativa Premium na Hero (Elegante, Unificada e Escalável) -->
+            <div class="lg:w-1/2 w-full z-10 flex justify-center lg:justify-end relative">
+                <!-- Brilho ambiente sutil -->
+                <div class="absolute -inset-4 bg-gradient-to-tr from-emerald-400/20 via-transparent to-brandOrange/25 blur-3xl rounded-full pointer-events-none"></div>
 
-                <!-- Selo de Status do Portfólio -->
-                <div class="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-md px-3.5 py-1.5 rounded-full text-white text-xs font-extrabold border border-white/30 shadow-lg mb-1 mr-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span class="tracking-wider uppercase">Projetos em Destaque</span>
+                <div id="heroShowcaseWidget" class="relative w-full max-w-[540px] bg-slate-950/75 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-[0_28px_70px_rgba(0,0,0,0.45)] overflow-hidden text-white">
+                    
+                    <!-- Barra Superior do Showcase -->
+                    <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-white/[0.03]">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                            </span>
+                            <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-emerald-200">Portfólio em Produção</span>
+                        </div>
+
+                        <div class="flex items-center space-x-2">
+                            <span id="heroShowcaseCounter" class="text-[11px] font-bold text-gray-300 tabular-nums mr-1">01 / 05</span>
+                            <button type="button" id="heroShowcasePrev" aria-label="Projeto anterior" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                            </button>
+                            <button type="button" id="heroShowcaseNext" aria-label="Próximo projeto" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Palco Principal do Projeto Selecionado -->
+                    <div id="heroShowcaseStage" class="p-4 sm:p-5 hero-stage-animate">
+                        <!-- Moldura Visual 16:9 -->
+                        <a id="heroShowcaseImageLink" href="curso-vps.html" data-project="curso-vps" class="block relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-900 border border-white/15 shadow-inner group">
+                            <img id="heroShowcaseImg" src="curso-vps-assets/simulador.jpg" alt="Curso VPS · Academia Agente3D" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/15"></div>
+
+                            <!-- Selos Superiores -->
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span id="heroShowcaseCategory" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-500/90 text-white shadow backdrop-blur-md">VPS & Simulador</span>
+                                    <span id="heroShowcaseBadge" class="px-2 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-brandOrange text-white shadow">Novo</span>
+                                </div>
+                                <span id="heroShowcaseDomain" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-950/75 text-emerald-300 border border-white/15 backdrop-blur-md">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                    cursovps.agente3d.net
+                                </span>
+                            </div>
+
+                            <!-- Título sobre a base da imagem -->
+                            <div class="absolute bottom-3.5 left-4 right-4">
+                                <h3 id="heroShowcaseTitle" class="text-xl sm:text-2xl font-black text-white leading-tight drop-shadow">Curso VPS · Academia Agente3D</h3>
+                                <p id="heroShowcaseSubtitle" class="text-xs sm:text-sm text-gray-200 font-medium mt-0.5 line-clamp-1">Plataforma interativa com 7 Mundos, simulador real e Coolify</p>
+                            </div>
+                        </a>
+
+                        <!-- Descrição + Tags + Ações -->
+                        <div class="pt-4 space-y-3.5">
+                            <p id="heroShowcaseDesc" class="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-2">
+                                Ecossistema educacional completo em produção com simulador de servidor, mentor por voz, apostila viva e certificação verificável.
+                            </p>
+
+                            <div id="heroShowcaseTags" class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-[11px] font-semibold text-gray-200">7 Mundos</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-[11px] font-semibold text-gray-200">Simulador Real</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-[11px] font-semibold text-gray-200">VPS & Coolify</span>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                                <a id="heroShowcasePrimaryBtn" href="curso-vps.html" data-project="curso-vps" class="flex-1 sm:flex-none px-5 py-2.5 bg-brandOrange hover:bg-orange-500 text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-lg transition flex items-center justify-center gap-1.5">
+                                    <span>Conhecer Projeto</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                </a>
+                                <a id="heroShowcaseLiveBtn" href="https://cursovps.agente3d.net/pagina-de-vendas.html" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm rounded-xl border border-white/20 transition flex items-center justify-center gap-1.5">
+                                    <span id="heroShowcaseLiveLabel">Acessar no Ar</span>
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Progresso Discreta -->
+                    <div class="h-0.5 w-full bg-white/10 overflow-hidden">
+                        <div id="heroShowcaseProgress" class="h-full bg-gradient-to-r from-emerald-400 via-brandOrange to-amber-300 hero-progress-run"></div>
+                    </div>
+
+                    <!-- Dock Seletor Elegante dos Projetos -->
+                    <div class="px-3 py-3 bg-slate-950/60 border-t border-white/10">
+                        <div id="heroShowcaseTabs" class="grid grid-cols-5 gap-1.5">
+                            <!-- Gerado dinamicamente via JS -->
+                        </div>
+                    </div>
                 </div>
-
-                <!-- Card Projeto Destaque Novo: Curso VPS Academia Agente3D -->
-                <a href="curso-vps.html" data-project="curso-vps" title="Conhecer o projeto Curso VPS · Academia Agente3D em produção" class="group flex items-center justify-between bg-white/95 backdrop-blur-xl border-2 border-indigo-200 rounded-2xl p-3.5 shadow-[0_15px_35px_rgba(0,0,0,0.28)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.38)] hover:scale-105 hover:-translate-x-3 transition-all duration-300 w-[320px] sm:w-[360px] lg:w-[390px] relative cursor-pointer">
-                    <div class="flex items-center space-x-4">
-                        <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden shadow-md shrink-0 ring-2 ring-indigo-300 bg-slate-900">
-                            <img src="curso-vps-assets/simulador.jpg" alt="Curso VPS Academia Agente3D" class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-500">
-                            <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-indigo-500 border-2 border-white rounded-full"></span>
-                        </div>
-                        <div>
-                            <div class="flex items-center space-x-1.5 mb-0.5">
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-indigo-100 text-indigo-700 border border-indigo-200">
-                                    VPS & Simulador
-                                </span>
-                                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-brandOrange text-white">Novo</span>
-                            </div>
-                            <h3 class="text-gray-900 font-extrabold text-base sm:text-lg group-hover:text-indigo-600 transition leading-tight">Curso VPS Agente3D</h3>
-                            <p class="text-xs text-gray-500 font-medium">7 Mundos, Coolify & Vendas</p>
-                        </div>
-                    </div>
-                    <div class="w-9 h-9 rounded-full bg-indigo-50 group-hover:bg-indigo-600 text-indigo-500 group-hover:text-white flex items-center justify-center transition-all duration-300 shrink-0 shadow-inner ml-2">
-                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                    </div>
-                </a>
-                
-                <!-- Card Projeto 1: RHINOVA -->
-                <a href="rhinova.html" data-project="rhinova" title="Conhecer o projeto RHINOVA e sua estrutura completa" class="group flex items-center justify-between bg-white/95 backdrop-blur-xl border border-white/80 rounded-2xl p-3.5 shadow-[0_15px_35px_rgba(0,0,0,0.25)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.35)] hover:scale-105 hover:-translate-x-3 transition-all duration-300 w-[320px] sm:w-[360px] lg:w-[390px] relative cursor-pointer transform md:translate-x-2 lg:translate-x-4">
-                    <div class="flex items-center space-x-4">
-                        <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden shadow-md shrink-0 ring-2 ring-orange-200 bg-white flex items-center justify-center p-1.5">
-                            <img src="rhinova-assets/logo.png" alt="RHINOVA" class="w-full h-full object-contain group-hover:scale-110 transition duration-500">
-                            <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
-                        </div>
-                        <div>
-                            <div class="flex items-center space-x-2 mb-0.5">
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-orange-100 text-brandOrange border border-orange-200">
-                                    RH & Inovação
-                                </span>
-                            </div>
-                            <h3 class="text-gray-900 font-extrabold text-base sm:text-lg group-hover:text-brandOrange transition leading-tight">RHINOVA</h3>
-                            <p class="text-xs text-gray-500 font-medium">Gestão Inteligente de Pessoas</p>
-                        </div>
-                    </div>
-                    <div class="w-9 h-9 rounded-full bg-gray-100 group-hover:bg-brandOrange text-gray-400 group-hover:text-white flex items-center justify-center transition-all duration-300 shrink-0 shadow-inner ml-2">
-                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                    </div>
-                </a>
-
-                <!-- Card Projeto 2: Sistema Clínica -->
-                <a href="clinica.html" data-project="clinica" title="Conhecer a plataforma Sistema Clínica (MediClinic 3Dígitos)" class="group flex items-center justify-between bg-white/95 backdrop-blur-xl border border-white/80 rounded-2xl p-3.5 shadow-[0_15px_35px_rgba(0,0,0,0.25)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.35)] hover:scale-105 hover:-translate-x-3 transition-all duration-300 w-[320px] sm:w-[360px] lg:w-[390px] relative cursor-pointer transform md:translate-x-4 lg:translate-x-7">
-                    <div class="flex items-center space-x-4">
-                        <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden shadow-md shrink-0 ring-2 ring-blue-200">
-                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=200&q=80" alt="Sistema Clínica" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                            <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-blue-500 border-2 border-white rounded-full"></span>
-                        </div>
-                        <div>
-                            <div class="flex items-center space-x-2 mb-0.5">
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-blue-100 text-blue-700 border border-blue-200">
-                                    Saúde Digital
-                                </span>
-                            </div>
-                            <h3 class="text-gray-900 font-extrabold text-base sm:text-lg group-hover:text-blue-600 transition leading-tight">Sistema Clínica</h3>
-                            <p class="text-xs text-gray-500 font-medium">Prontuário & Agendamentos</p>
-                        </div>
-                    </div>
-                    <div class="w-9 h-9 rounded-full bg-gray-100 group-hover:bg-blue-600 text-gray-400 group-hover:text-white flex items-center justify-center transition-all duration-300 shrink-0 shadow-inner ml-2">
-                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                    </div>
-                </a>
-
-                <!-- Card Projeto 3: Luke Stilo Kids -->
-                <a href="luke.html" data-project="luke" title="Conhecer o projeto Luke Stilo Kids (Vitrine Infantil & Vendas)" class="group flex items-center justify-between bg-white/95 backdrop-blur-xl border border-white/80 rounded-2xl p-3.5 shadow-[0_15px_35px_rgba(0,0,0,0.25)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.35)] hover:scale-105 hover:-translate-x-3 transition-all duration-300 w-[320px] sm:w-[360px] lg:w-[390px] relative cursor-pointer transform md:translate-x-8 lg:translate-x-14">
-                    <div class="flex items-center space-x-4">
-                        <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden shadow-md shrink-0 ring-2 ring-amber-200">
-                            <img src="https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=200&q=80" alt="Luke Stilo Kids" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                            <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-amber-500 border-2 border-white rounded-full"></span>
-                        </div>
-                        <div>
-                            <div class="flex items-center space-x-2 mb-0.5">
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-amber-100 text-amber-800 border border-amber-200">
-                                    Moda & E-Commerce
-                                </span>
-                            </div>
-                            <h3 class="text-gray-900 font-extrabold text-base sm:text-lg group-hover:text-brandOrange transition leading-tight">Luke Stilo Kids</h3>
-                            <p class="text-xs text-gray-500 font-medium">Vitrine Infantil & Vendas</p>
-                        </div>
-                    </div>
-                    <div class="w-9 h-9 rounded-full bg-gray-100 group-hover:bg-brandOrange text-gray-400 group-hover:text-white flex items-center justify-center transition-all duration-300 shrink-0 shadow-inner ml-2">
-                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                    </div>
-                </a>
-
-                <!-- Card Projeto 4: Portal Advocacia -->
-                <a href="advogados.html" data-project="advogados" title="Conhecer o Portal Advocacia (Gestão de Processos, DataJud & Triagem)" class="group flex items-center justify-between bg-white/95 backdrop-blur-xl border border-white/80 rounded-2xl p-3.5 shadow-[0_15px_35px_rgba(0,0,0,0.25)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.35)] hover:scale-105 hover:-translate-x-3 transition-all duration-300 w-[320px] sm:w-[360px] lg:w-[390px] relative cursor-pointer transform md:translate-x-12 lg:translate-x-20">
-                    <div class="flex items-center space-x-4">
-                        <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden shadow-md shrink-0 ring-2 ring-yellow-300">
-                            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=200&q=80" alt="Portal Advocacia" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                            <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-yellow-600 border-2 border-white rounded-full"></span>
-                        </div>
-                        <div>
-                            <div class="flex items-center space-x-2 mb-0.5">
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-yellow-100 text-yellow-900 border border-yellow-300">
-                                    Jurídico & Tribunais
-                                </span>
-                            </div>
-                            <h3 class="text-gray-900 font-extrabold text-base sm:text-lg group-hover:text-yellow-700 transition leading-tight">Portal Advocacia</h3>
-                            <p class="text-xs text-gray-500 font-medium">Processos CNJ & Triagem</p>
-                        </div>
-                    </div>
-                    <div class="w-9 h-9 rounded-full bg-gray-100 group-hover:bg-yellow-600 text-gray-400 group-hover:text-white flex items-center justify-center transition-all duration-300 shrink-0 shadow-inner ml-2">
-                        <svg class="w-4 h-4 transform group-hover:translate-x-0.5 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                    </div>
-                </a>
             </div>
+
+            <!-- Script da Vitrine Interativa da Hero -->
+            <script>
+                (function() {
+                    const HERO_PROJECTS = [
+                        {
+                            key: 'curso-vps',
+                            shortName: 'Curso VPS',
+                            title: 'Curso VPS · Academia Agente3D',
+                            subtitle: '7 Mundos, simulador real, mentor por voz e Coolify',
+                            desc: 'Plataforma educacional autoral em produção com simulador interativo de servidor, apostila viva, backend Node.js e certificação verificável.',
+                            category: 'VPS & Simulador',
+                            categoryClass: 'bg-indigo-500/90 text-white',
+                            badge: 'Novo',
+                            domain: 'cursovps.agente3d.net',
+                            image: 'curso-vps-assets/simulador.jpg',
+                            thumb: 'curso-vps-assets/simulador.jpg',
+                            imgFit: 'object-cover object-top',
+                            caseUrl: 'curso-vps.html',
+                            liveUrl: 'https://cursovps.agente3d.net/pagina-de-vendas.html',
+                            liveLabel: 'Acessar no Ar',
+                            tags: ['7 Mundos', '17 Treinos', 'VPS & Coolify']
+                        },
+                        {
+                            key: 'rhinova',
+                            shortName: 'RHINOVA',
+                            title: 'RHINOVA · Gestão de RH',
+                            subtitle: 'Ponto eletrônico facial, vagas e portal do colaborador',
+                            desc: 'Ecossistema corporativo sob medida em produção para gestão inteligente de pessoas, recrutamento Kanban e conformidade trabalhista.',
+                            category: 'RH & Inovação',
+                            categoryClass: 'bg-orange-500/90 text-white',
+                            badge: '',
+                            domain: 'rhinovaba.com.br',
+                            image: 'rhinova-assets/rh_consulting_team_1774645746761.png',
+                            thumb: 'rhinova-assets/logo.png',
+                            thumbBg: 'bg-white p-0.5',
+                            imgFit: 'object-cover object-center',
+                            caseUrl: 'rhinova.html',
+                            liveUrl: 'https://www.rhinovaba.com.br',
+                            liveLabel: 'Visitar Site',
+                            tags: ['Next.js', 'Biometria Facial', 'Supabase']
+                        },
+                        {
+                            key: 'clinica',
+                            shortName: 'Clínica',
+                            title: 'Sistema Clínica · MediClinic',
+                            subtitle: 'Prontuário digital, exames e agendamentos inteligentes',
+                            desc: 'Plataforma dedicada à área da saúde que organiza agenda médica, histórico de pacientes e comunicação automatizada em tempo real.',
+                            category: 'Saúde Digital',
+                            categoryClass: 'bg-blue-600/90 text-white',
+                            badge: '',
+                            domain: 'Case 3Dígitos',
+                            image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80',
+                            thumb: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=160&q=80',
+                            imgFit: 'object-cover object-center',
+                            caseUrl: 'clinica.html',
+                            liveUrl: '',
+                            liveLabel: '',
+                            tags: ['Prontuário', 'Agendamento', 'Exames Online']
+                        },
+                        {
+                            key: 'luke',
+                            shortName: 'Luke Kids',
+                            title: 'Luke Stilo Kids',
+                            subtitle: 'Vitrine infantil interativa, sacola e vendas online',
+                            desc: 'E-commerce e catálogo digital moderno para moda infantil com experiência rápida no celular e fechamento inteligente de pedidos.',
+                            category: 'Moda & E-Commerce',
+                            categoryClass: 'bg-amber-500/90 text-slate-950',
+                            badge: '',
+                            domain: 'Case 3Dígitos',
+                            image: 'https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=900&q=80',
+                            thumb: 'https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=160&q=80',
+                            imgFit: 'object-cover object-center',
+                            caseUrl: 'luke.html',
+                            liveUrl: '',
+                            liveLabel: '',
+                            tags: ['Vitrine Digital', 'Sacola Smart', 'Mobile First']
+                        },
+                        {
+                            key: 'advogados',
+                            shortName: 'Advocacia',
+                            title: 'Portal Advocacia · DataJud',
+                            subtitle: 'Área do cliente multi-processos e consulta CNJ',
+                            desc: 'Portal jurídico com acompanhamento automatizado de processos via DataJud/CNJ, triagem documental e atendimento integrado.',
+                            category: 'Jurídico & Tribunais',
+                            categoryClass: 'bg-yellow-500/90 text-slate-950',
+                            badge: '',
+                            domain: 'Case 3Dígitos',
+                            image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80',
+                            thumb: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=160&q=80',
+                            imgFit: 'object-cover object-center',
+                            caseUrl: 'advogados.html',
+                            liveUrl: '',
+                            liveLabel: '',
+                            tags: ['API DataJud/CNJ', 'Área do Cliente', 'Triagem']
+                        }
+                    ];
+
+                    let currentIndex = 0;
+                    let autoTimer = null;
+                    let isPaused = false;
+
+                    function resolveProjectUrl(project) {
+                        try {
+                            if (window.SiteSync) {
+                                const s = window.SiteSync.getSettingsLocal();
+                                const map = {
+                                    'curso-vps': s.cursoVpsUrl,
+                                    'rhinova': s.rhinovaUrl,
+                                    'clinica': s.clinicaUrl,
+                                    'luke': s.lukeUrl,
+                                    'advogados': s.advogadosUrl
+                                };
+                                if (map[project.key]) return map[project.key];
+                            }
+                        } catch (_) {}
+                        return project.caseUrl;
+                    }
+
+                    function restartProgress() {
+                        const bar = document.getElementById('heroShowcaseProgress');
+                        if (!bar) return;
+                        bar.classList.remove('hero-progress-run');
+                        void bar.offsetWidth;
+                        if (!isPaused) bar.classList.add('hero-progress-run');
+                    }
+
+                    function renderTabs() {
+                        const container = document.getElementById('heroShowcaseTabs');
+                        if (!container) return;
+                        container.innerHTML = HERO_PROJECTS.map((p, idx) => {
+                            const active = idx === currentIndex;
+                            return `
+                                <button type="button" data-hero-tab="${idx}" class="group flex flex-col items-center justify-center py-2 px-1 rounded-xl border transition-all duration-200 cursor-pointer ${
+                                    active
+                                        ? 'bg-white/15 border-brandOrange/80 text-white shadow-md scale-[1.02]'
+                                        : 'bg-white/[0.03] border-white/5 text-gray-400 hover:bg-white/10 hover:text-white'
+                                }">
+                                    <div class="w-7 h-7 rounded-lg overflow-hidden mb-1 shrink-0 ring-1 ${active ? 'ring-brandOrange' : 'ring-white/15'} ${p.thumbBg || 'bg-slate-900'}">
+                                        <img src="${p.thumb}" alt="${p.shortName}" class="w-full h-full ${p.thumbBg ? 'object-contain' : 'object-cover object-top'}">
+                                    </div>
+                                    <span class="text-[10px] font-bold leading-tight truncate max-w-full px-0.5">${p.shortName}</span>
+                                </button>
+                            `;
+                        }).join('');
+
+                        container.querySelectorAll('[data-hero-tab]').forEach(btn => {
+                            btn.addEventListener('click', () => {
+                                const nextIdx = parseInt(btn.getAttribute('data-hero-tab'), 10);
+                                selectProject(nextIdx, true);
+                            });
+                        });
+                    }
+
+                    function selectProject(index, resetTimer) {
+                        currentIndex = (index + HERO_PROJECTS.length) % HERO_PROJECTS.length;
+                        const p = HERO_PROJECTS[currentIndex];
+                        const targetUrl = resolveProjectUrl(p);
+                        const isExternal = targetUrl.startsWith('http');
+
+                        const stage = document.getElementById('heroShowcaseStage');
+                        if (stage) {
+                            stage.classList.remove('hero-stage-animate');
+                            void stage.offsetWidth;
+                            stage.classList.add('hero-stage-animate');
+                        }
+
+                        const counter = document.getElementById('heroShowcaseCounter');
+                        if (counter) counter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(HERO_PROJECTS.length).padStart(2, '0')}`;
+
+                        const img = document.getElementById('heroShowcaseImg');
+                        if (img) {
+                            img.src = p.image;
+                            img.alt = p.title;
+                            img.className = `w-full h-full ${p.imgFit} group-hover:scale-105 transition duration-700`;
+                        }
+
+                        [document.getElementById('heroShowcaseImageLink'), document.getElementById('heroShowcasePrimaryBtn')].forEach(el => {
+                            if (!el) return;
+                            el.href = targetUrl;
+                            el.setAttribute('data-project', p.key);
+                            if (isExternal) {
+                                el.target = '_blank';
+                                el.rel = 'noopener noreferrer';
+                            } else {
+                                el.removeAttribute('target');
+                                el.removeAttribute('rel');
+                            }
+                        });
+
+                        const catEl = document.getElementById('heroShowcaseCategory');
+                        if (catEl) {
+                            catEl.textContent = p.category;
+                            catEl.className = `px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow backdrop-blur-md ${p.categoryClass}`;
+                        }
+
+                        const badgeEl = document.getElementById('heroShowcaseBadge');
+                        if (badgeEl) {
+                            if (p.badge) {
+                                badgeEl.textContent = p.badge;
+                                badgeEl.classList.remove('hidden');
+                            } else {
+                                badgeEl.classList.add('hidden');
+                            }
+                        }
+
+                        const domainEl = document.getElementById('heroShowcaseDomain');
+                        if (domainEl) {
+                            domainEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>${p.domain}`;
+                        }
+
+                        const titleEl = document.getElementById('heroShowcaseTitle');
+                        if (titleEl) titleEl.textContent = p.title;
+
+                        const subEl = document.getElementById('heroShowcaseSubtitle');
+                        if (subEl) subEl.textContent = p.subtitle;
+
+                        const descEl = document.getElementById('heroShowcaseDesc');
+                        if (descEl) descEl.textContent = p.desc;
+
+                        const tagsEl = document.getElementById('heroShowcaseTags');
+                        if (tagsEl) {
+                            tagsEl.innerHTML = p.tags.map(t => `<span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-[11px] font-semibold text-gray-200">${t}</span>`).join('');
+                        }
+
+                        const liveBtn = document.getElementById('heroShowcaseLiveBtn');
+                        const liveLabel = document.getElementById('heroShowcaseLiveLabel');
+                        if (liveBtn) {
+                            if (p.liveUrl) {
+                                liveBtn.href = p.liveUrl;
+                                if (liveLabel) liveLabel.textContent = p.liveLabel || 'Acessar no Ar';
+                                liveBtn.classList.remove('hidden');
+                            } else {
+                                liveBtn.classList.add('hidden');
+                            }
+                        }
+
+                        renderTabs();
+                        restartProgress();
+                        if (resetTimer) startAutoPlay();
+                    }
+
+                    function startAutoPlay() {
+                        if (autoTimer) clearInterval(autoTimer);
+                        autoTimer = setInterval(() => {
+                            if (!isPaused) selectProject(currentIndex + 1, false);
+                        }, 6000);
+                    }
+
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const prevBtn = document.getElementById('heroShowcasePrev');
+                        const nextBtn = document.getElementById('heroShowcaseNext');
+                        const widget = document.getElementById('heroShowcaseWidget');
+
+                        if (prevBtn) prevBtn.addEventListener('click', () => selectProject(currentIndex - 1, true));
+                        if (nextBtn) nextBtn.addEventListener('click', () => selectProject(currentIndex + 1, true));
+
+                        if (widget) {
+                            widget.addEventListener('mouseenter', () => {
+                                isPaused = true;
+                                const bar = document.getElementById('heroShowcaseProgress');
+                                if (bar) bar.style.animationPlayState = 'paused';
+                            });
+                            widget.addEventListener('mouseleave', () => {
+                                isPaused = false;
+                                const bar = document.getElementById('heroShowcaseProgress');
+                                if (bar) bar.style.animationPlayState = 'running';
+                            });
+                        }
+
+                        selectProject(0, true);
+                    });
+                })();
+            </script>
         </div>
         
         <!-- Elemento decorativo de onda no final -->
