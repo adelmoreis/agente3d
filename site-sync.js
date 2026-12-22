@@ -42,7 +42,8 @@ const DEFAULT_SITE_SETTINGS = {
     clinicaUrl: 'clinica.html',
     lukeUrl: 'luke.html',
     advogadosUrl: 'advogados.html',
-    cursoVpsUrl: 'curso-vps.html'
+    cursoVpsUrl: 'curso-vps.html',
+    cursoN8nUrl: 'curso-n8n.html'
 };
 
 const SiteSync = {
@@ -916,6 +917,18 @@ const SiteSync = {
         document.querySelectorAll('a[data-project="curso-vps"]').forEach(a => {
             a.href = targetCursoVpsUrl;
             if (targetCursoVpsUrl.startsWith('http')) {
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+            } else {
+                a.removeAttribute('target');
+                a.removeAttribute('rel');
+            }
+        });
+
+        const targetCursoN8nUrl = settings.cursoN8nUrl || 'curso-n8n.html';
+        document.querySelectorAll('a[data-project="curso-n8n"]').forEach(a => {
+            a.href = targetCursoN8nUrl;
+            if (targetCursoN8nUrl.startsWith('http')) {
                 a.target = '_blank';
                 a.rel = 'noopener noreferrer';
             } else {
