@@ -609,6 +609,66 @@
         </div>
     </section>
 
+    <!-- Chamada Editorial Elegante: Novo Vídeo & Matéria no Blog -->
+    <section aria-label="Destaque Editorial do Blog" class="bg-white pt-6 pb-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative rounded-3xl bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950 p-4 sm:p-5 lg:p-6 shadow-xl border border-slate-800/80 overflow-hidden">
+                <!-- Iluminação sutil de fundo -->
+                <div class="absolute -right-16 -top-16 w-56 h-56 bg-brandOrange/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-16 -bottom-16 w-56 h-56 bg-brandGreen/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col lg:flex-row items-center gap-5 lg:gap-7">
+                    <!-- Miniatura do Vídeo com Play -->
+                    <button type="button" onclick="openBlogArticleModal('video-nao-pague-vps-pratica')" class="group relative w-full lg:w-[270px] xl:w-[295px] aspect-video rounded-2xl overflow-hidden shrink-0 border border-white/15 shadow-lg cursor-pointer text-left">
+                        <img src="assets/blog/thumb-nao-pague-vps.jpg" alt="Não pague VPS antes de ver como isso funciona na prática" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-brandOrange/95 group-hover:bg-orange-500 group-hover:scale-110 text-white flex items-center justify-center shadow-2xl ring-4 ring-white/25 transition duration-300">
+                                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
+                        </div>
+                        <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-950/85 text-white text-[10px] font-bold tracking-wide border border-white/15 backdrop-blur-sm">
+                            28 min · HD
+                        </span>
+                    </button>
+
+                    <!-- Texto Jornalístico da Chamada -->
+                    <div class="flex-1 text-center lg:text-left space-y-2">
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brandOrange/20 text-orange-300 border border-brandOrange/30 text-[10px] font-extrabold uppercase tracking-[0.12em]">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brandOrange animate-ping"></span>
+                                Novo Vídeo & Matéria no Blog
+                            </span>
+                            <span class="text-[11px] text-emerald-300 font-semibold">Demonstração Prática · Sem Programar</span>
+                        </div>
+                        <h2 onclick="openBlogArticleModal('video-nao-pague-vps-pratica')" class="text-lg sm:text-xl lg:text-2xl font-extrabold text-white leading-snug tracking-tight cursor-pointer hover:text-orange-300 transition">
+                            Não pague VPS antes de ver como isso funciona na prática
+                        </h2>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Testamos por dentro como funciona o simulador com telas reais de <strong>Hostinger, Coolify, GitHub, n8n, Meta Ads e Mercado Pago</strong> — ideal para aprender com segurança antes de contratar seu servidor.
+                        </p>
+                    </div>
+
+                    <!-- Ações Rápidas -->
+                    <div class="flex flex-col sm:flex-row lg:flex-col items-center gap-2.5 w-full lg:w-auto shrink-0">
+                        <button type="button" onclick="openBlogArticleModal('video-nao-pague-vps-pratica')" class="w-full sm:w-auto lg:w-52 px-5 py-3 bg-gradient-to-r from-brandGreen to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <span>Assistir & Ler Matéria</span>
+                        </button>
+                        <div class="flex items-center justify-center gap-3 text-[11px] font-bold">
+                            <a href="#blog" class="text-gray-300 hover:text-white transition underline-offset-4 hover:underline">Ver no Blog &darr;</a>
+                            <span class="text-gray-600">•</span>
+                            <a href="https://youtu.be/8OsKPYVaORE" target="_blank" rel="noopener noreferrer" class="text-orange-300 hover:text-orange-200 transition flex items-center gap-1">
+                                <span>YouTube</span>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Nova Seção: Soluções e Treinamentos -->
     <!-- SEÇÃO 1: CONSULTORIA & TRANSFORMAÇÃO DIGITAL (PARA EMPRESAS) -->
     <section id="consultoria" class="pt-8 pb-20 bg-white relative">
@@ -1524,6 +1584,94 @@
 
         const INITIAL_BLOG_POSTS = [
             {
+                id: 'video-nao-pague-vps-pratica',
+                title: 'Não Pague VPS Antes de Ver Como Isso Funciona na Prática (Sem Programar)',
+                category: 'Vídeo Especial & Guia Prático',
+                categoryKey: 'Automações',
+                author: 'Adelmo Reis',
+                authorRole: 'Especialista em Infraestrutura & IA • Fundador 3Dígitos',
+                date: 'Dezembro 2026',
+                readTime: '28 min de vídeo • 4 min de leitura',
+                mediaType: 'video',
+                mediaUrl: 'https://youtu.be/8OsKPYVaORE',
+                thumbUrl: 'assets/blog/thumb-nao-pague-vps.jpg',
+                summary: 'Ainda paga caro todo mês em ferramentas separadas por achar que configurar uma VPS exige saber programar? Neste vídeo prático de 28 minutos, mostramos por dentro como treinar Hostinger, Coolify, GitHub, n8n, Meta Ads e Mercado Pago em um simulador real antes de investir.',
+                badge: '🎬 Novo Vídeo no YouTube',
+                tags: ['Vídeo Prático (28 min)', 'Hostinger + Coolify', 'Sem Programar'],
+                linkCourse: 'https://cursovps.agente3d.net/pagina-de-vendas.html',
+                linkPlatform: 'https://cursovps.agente3d.net/',
+                linkApostila: 'https://cursovps.agente3d.net/apostila.html',
+                caseUrl: 'curso-vps.html',
+                ctaBadge: '🎬 Vídeo Oficial · Curso VPS Academia Agente3D',
+                ctaPrice: 'Por R$ 88,20 no Pix ou 6x R$ 16,33',
+                ctaTitle: 'Quer treinar no simulador real antes de contratar sua VPS?',
+                ctaDesc: 'Conheça os 7 Mundos completos, a apostila interativa, o mentor guiado passo a passo e o certificado gratuito verificável.',
+                content: `
+                    <div class="p-5 bg-gradient-to-r from-emerald-50 to-orange-50 rounded-2xl border border-emerald-200/80 text-gray-800 mb-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-black uppercase tracking-wider text-brandGreenDark">🎬 Matéria Especial em Vídeo • 28 minutos</span>
+                            <a href="https://youtu.be/8OsKPYVaORE" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-brandOrange hover:underline">Assistir direto no YouTube ↗</a>
+                        </div>
+                        <p class="text-sm sm:text-base leading-relaxed font-medium text-gray-700">
+                            Antes de contratar um servidor VPS ou continuar acumulando mensalidades em plataformas separadas, vale entender exatamente o que acontece nos bastidores. Nesta demonstração completa, abrimos o ambiente real e mostramos cada etapa — do zero até colocar site, automações e pagamentos no ar sem escrever código.
+                        </p>
+                    </div>
+
+                    <h3 class="text-2xl font-black text-gray-900 mt-6 mb-3">1. O Mito de que Servidor VPS É Apenas para Programadores</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Grande parte dos empreendedores, gestores e profissionais de automação acaba pagando caro todo mês em múltiplas assinaturas simplesmente por receio de mexer em servidor. Palavras como <em>DNS, SSH, HTTPS e firewall</em> passam a impressão de que é obrigatório ser desenvolvedor sênior para ter autonomia.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        No vídeo acima, demonstramos na prática como o ecossistema moderno — combinando <strong>VPS Hostinger + Coolify + GitHub</strong> — transforma a publicação de sistemas, páginas de vendas e instâncias do <strong>n8n</strong> em um fluxo visual, organizado e totalmente acessível para iniciantes.
+                    </p>
+
+                    <h3 class="text-2xl font-black text-gray-900 mt-8 mb-3">2. O Que Você Vai Conferir Nesta Demonstração</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                            <strong class="block text-gray-900 text-sm mb-1">🖥️ Simulador com Telas Reais</strong>
+                            <p class="text-xs text-gray-600 leading-relaxed">Treine em ambientes fiéis da Hostinger, Coolify, GitHub, Meta Ads e Mercado Pago com um mentor ao seu lado indicando cada clique, sem medo de errar e sem gastar antes de estar pronto.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                            <strong class="block text-gray-900 text-sm mb-1">🗺️ Trilha Estruturada em 7 Mundos</strong>
+                            <p class="text-xs text-gray-600 leading-relaxed">Da criação segura da conta e contratação da VPS até publicar sua página de vendas, rodar o n8n no servidor próprio e configurar anúncios e checkout.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                            <strong class="block text-gray-900 text-sm mb-1">📖 Apostila Interativa Integrada</strong>
+                            <p class="text-xs text-gray-600 leading-relaxed">Material de apoio completo que acompanha cada etapa com sumário clicável, busca instantânea, checklist de segurança e revisão dos quizzes.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                            <strong class="block text-gray-900 text-sm mb-1">🏆 Prova Prática & Certificado Verificável</strong>
+                            <p class="text-xs text-gray-600 leading-relaxed">Ao concluir todas as missões e colocar o ambiente no ar, o aluno emite seu certificado gratuito com código único de verificação.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-black text-gray-900 mt-8 mb-3">3. Por Que Testar em Simulador Antes de Contratar Faz Diferença</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Em vez de assistir horas de tutoriais soltos que pulam etapas essenciais, o formato de treino guiado permite repetir cada configuração quantas vezes quiser até conquistar as <strong>3 estrelas (⭐⭐⭐)</strong> e só então executar no seu ambiente real — economizando tempo, evitando erros de segurança e garantindo clareza sobre qual plano realmente contratar.
+                    </p>
+
+                    <h3 class="text-2xl font-black text-gray-900 mt-8 mb-3">4. Links Oficiais Citados no Vídeo</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5">
+                        <a href="https://cursovps.agente3d.net/pagina-de-vendas.html" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-orange-50 border border-orange-200 hover:bg-orange-100 transition block">
+                            <strong class="block text-orange-900 text-sm">🚀 Conhecer o Simulador por Dentro</strong>
+                            <span class="text-xs text-orange-700">cursovps.agente3d.net/pagina-de-vendas.html ↗</span>
+                        </a>
+                        <a href="https://cursovps.agente3d.net/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 transition block">
+                            <strong class="block text-indigo-900 text-sm">🖥️ Portal da Academia VPS</strong>
+                            <span class="text-xs text-indigo-700">cursovps.agente3d.net ↗</span>
+                        </a>
+                        <a href="https://cursovps.agente3d.net/apostila.html" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition block">
+                            <strong class="block text-emerald-900 text-sm">📖 Apostila Interativa Oficial</strong>
+                            <span class="text-xs text-emerald-700">cursovps.agente3d.net/apostila.html ↗</span>
+                        </a>
+                        <a href="https://chat.whatsapp.com/CLUu662jFtvL9r2ahPaOJa" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-100 border border-slate-200 hover:bg-slate-200/70 transition block">
+                            <strong class="block text-slate-900 text-sm">👥 Grupo Oficial no WhatsApp</strong>
+                            <span class="text-xs text-slate-700">Acompanhe novidades e tire dúvidas ↗</span>
+                        </a>
+                    </div>
+                `
+            },
+            {
                 id: 'curso-vps-academia-lancamento',
                 title: 'Curso VPS · Academia Agente3D: Como Criamos um Simulador Completo de Servidor, Coolify e Vendas do Zero',
                 category: 'Lançamento & Engenharia Agente3D',
@@ -1873,7 +2021,7 @@
 
         function getLiveBlogPosts() {
             // Versionamento para atualizar instantaneamente o cache do navegador dos usuários com as marcas 3Dígitos e Agente3d
-            const BLOG_VERSION = '2026-12-22-v7-curso-n8n-e-vps-live';
+            const BLOG_VERSION = '2026-12-23-v8-video-nao-pague-vps';
             const savedVersion = localStorage.getItem('portal_blog_version');
             const raw = localStorage.getItem('portal_blog_posts');
 
@@ -1948,7 +2096,7 @@
             let featuredMediaHtml = '';
             
             if (featured.mediaType === 'video' && ytId) {
-                featuredMediaHtml = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${ytId}" title="${featured.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen class="absolute inset-0 z-10 w-full h-full"></iframe>`;
+                featuredMediaHtml = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${ytId}" title="${featured.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="absolute inset-0 z-10 w-full h-full"></iframe>`;
             } else {
                 featuredMediaHtml = `
                     <img src="${featured.mediaUrl || 'curso-n8n-assets/capa-oficial.png'}" alt="${featured.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
@@ -1981,9 +2129,7 @@
                             
                             <!-- Badges de Vantagens Rápidas -->
                             <div class="flex flex-wrap gap-2 mb-6">
-                                <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">Simulador Agente3d</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">Apostila Inteligente</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">Padrão 3Dígitos</span>
+                                ${(featured.tags && featured.tags.length ? featured.tags : ['Simulador Agente3d', 'Apostila Inteligente', 'Padrão 3Dígitos']).map(tag => `<span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">${tag}</span>`).join('')}
                             </div>
                         </div>
 
@@ -1999,12 +2145,12 @@
                             </div>
 
                             <div class="flex items-center gap-2">
-                                <button onclick="openBlogArticleModal('${featured.id}')" class="px-5 py-2.5 bg-brandGreen hover:bg-brandGreenDark text-white text-xs sm:text-sm font-bold rounded-xl shadow transition duration-200 flex items-center gap-1.5">
+                                <button onclick="openBlogArticleModal('${featured.id}')" class="px-5 py-2.5 bg-brandGreen hover:bg-brandGreenDark text-white text-xs sm:text-sm font-bold rounded-xl shadow transition duration-200 flex items-center gap-1.5 cursor-pointer">
                                     <span>Ler Matéria</span>
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </button>
                                 ${featured.linkCourse ? `
-                                    <a href="${featured.linkCourse}" class="px-4 py-2.5 bg-orange-50 hover:bg-orange-100 text-brandOrange border border-orange-200 text-xs sm:text-sm font-bold rounded-xl transition duration-200 flex items-center gap-1">
+                                    <a href="${featured.linkCourse}" ${featured.linkCourse.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="px-4 py-2.5 bg-orange-50 hover:bg-orange-100 text-brandOrange border border-orange-200 text-xs sm:text-sm font-bold rounded-xl transition duration-200 flex items-center gap-1">
                                         <span>Ver Curso</span>
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                     </a>
@@ -2020,8 +2166,8 @@
             for (let i = 1; i < filteredPosts.length; i++) {
                 const p = filteredPosts[i];
                 const pYtId = getYoutubeId(p.mediaUrl);
-                let pThumb = p.mediaUrl;
-                if (p.mediaType === 'video' && pYtId) {
+                let pThumb = p.thumbUrl || p.mediaUrl;
+                if (!p.thumbUrl && p.mediaType === 'video' && pYtId) {
                     pThumb = `https://img.youtube.com/vi/${pYtId}/hqdefault.jpg`;
                 }
 
@@ -2086,7 +2232,7 @@
             if (mediaBox) {
                 const ytId = getYoutubeId(post.mediaUrl);
                 if (post.mediaType === 'video' && ytId) {
-                    mediaBox.innerHTML = `<div class="relative w-full pb-[56.25%]"><iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" title="${post.title}" class="absolute inset-0 w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+                    mediaBox.innerHTML = `<div class="relative w-full pb-[56.25%]"><iframe src="https://www.youtube.com/embed/${ytId}" title="${post.title}" class="absolute inset-0 w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
                 } else {
                     mediaBox.innerHTML = `<img src="${post.mediaUrl || 'curso-n8n-assets/capa-oficial.png'}" alt="${post.title}" class="w-full max-h-[380px] object-cover">`;
                 }
