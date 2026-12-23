@@ -200,9 +200,8 @@ const SiteSync = {
         const style = document.createElement('style');
         style.id = 'triageModal3DigitosStyles';
         style.textContent = `
-            .woot-widget-holder, .woot-widget-bubble, .woot--bubble-holder { z-index: 2147483645 !important; }
-            .woot-widget-holder.chat-oculto { display: none !important; }
-            .woot-widget-holder.chat-ativo-visivel { display: block !important; visibility: visible !important; opacity: 1 !important; z-index: 2147483646 !important; }
+            .woot-widget-holder:not(.woot--hide) { z-index: 2147483646 !important; }
+            .woot-widget-holder.woot--hide { display: none !important; visibility: hidden !important; pointer-events: none !important; z-index: -1 !important; }
             #btn-retornar-triagem-3d {
                 display: none; position: fixed; top: 14px; right: 24px; z-index: 2147483647 !important;
                 background: linear-gradient(135deg, #047857, #10b981); color: #ffffff;
@@ -399,10 +398,23 @@ const SiteSync = {
                 } else if (typeof e.data === 'object') {
                     dataObj = e.data;
                 }
-                if (dataObj && dataObj.event === 'loaded' && dataObj.config && dataObj.config.authToken) {
+                if (!dataObj) return;
+                if (dataObj.event === 'loaded' && dataObj.config && dataObj.config.authToken) {
                     this._chatwootSourceId = dataObj.config.authToken;
                 }
             } catch (_) {}
+        });
+
+        // Permite fechar o modal ou o chat com a tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (this._chatwootAberto || (window.$chatwoot && window.$chatwoot.isOpen)) {
+                    this.fecharChatwootWidget();
+                } else {
+                    const modal = document.getElementById('janela-modal-3digitos');
+                    if (modal && modal.style.display === 'flex') modal.style.display = 'none';
+                }
+            }
         });
 
         // Integra também o formulário de contato da página inicial (#contactAnalysisForm) se existir
@@ -558,43 +570,30 @@ const SiteSync = {
         if (reabrir) reabrir.style.display = this._leadCadastrado ? 'block' : 'none';
     },
 
-    abrirChatwootWidget() {
-        this._chatwootAberto = true;
-        this._fechamentoSolicitado = false;
+    sincronizarFechamentoChatwoot() {
+        this._fechamentoSolicitado = true;
+        this._chatwootAberto = false;
+        const btnRetorno = document.getElementById('btn-retornar-triagem-3d');
+        if (btnRetorno) btnRetorno.style.display = 'none';
+    },
 
-        const aplicar = () => {
-            if (window.$chatwoot && typeof window.$chatwoot.toggle === 'function') {
-                try { window.$chatwoot.toggle('open'); } catch (_) {}
-            }
-            const holder = document.querySelector('.woot-widget-holder');
-            if (holder) {
-                holder.classList.remove('chat-oculto', 'woot--hide', 'woot--close');
-                holder.classList.add('chat-ativo-visivel');
-                holder.style.setProperty('display', 'block', 'important');
-                holder.style.setProperty('visibility', 'visible', 'important');
-                holder.style.setProperty('opacity', '1', 'important');
-            }
+    abrirChatwootWidget() {
+        this._fechamentoSolicitado = false;
+        if (window.$chatwoot && typeof window.$chatwoot.toggle === 'function') {
+            this._chatwootAberto = true;
+            try { window.$chatwoot.toggle('open'); } catch (_) {}
             const btnRetorno = document.getElementById('btn-retornar-triagem-3d');
             if (btnRetorno) btnRetorno.style.display = 'flex';
-        };
-        aplicar();
-        setTimeout(aplicar, 350);
+        } else {
+            this._pendingOpen = true;
+        }
     },
 
     fecharChatwootWidget() {
-        this._fechamentoSolicitado = true;
-        this._chatwootAberto = false;
+        this.sincronizarFechamentoChatwoot();
         if (window.$chatwoot && typeof window.$chatwoot.toggle === 'function') {
             try { window.$chatwoot.toggle('close'); } catch (_) {}
         }
-        const holder = document.querySelector('.woot-widget-holder');
-        if (holder) {
-            holder.classList.remove('chat-ativo-visivel');
-            holder.classList.add('chat-oculto', 'woot--hide');
-            holder.style.setProperty('display', 'none', 'important');
-        }
-        const btnRetorno = document.getElementById('btn-retornar-triagem-3d');
-        if (btnRetorno) btnRetorno.style.display = 'none';
     },
 
     async enviarLeadPortal() {
@@ -780,6 +779,17 @@ const SiteSync = {
                 this._pendingOpen = false;
                 this.abrirChatwootWidget();
             }
+        });
+
+        window.addEventListener('chatwoot:closed', () => {
+            this.sincronizarFechamentoChatwoot();
+        });
+
+        window.addEventListener('chatwoot:opened', () => {
+            this._chatwootAberto = true;
+            this._fechamentoSolicitado = false;
+            const btnRetorno = document.getElementById('btn-retornar-triagem-3d');
+            if (btnRetorno) btnRetorno.style.display = 'flex';
         });
 
         const s = document.createElement('script');
