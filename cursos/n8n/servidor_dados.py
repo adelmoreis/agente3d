@@ -848,8 +848,30 @@ class H(BaseHTTPRequestHandler):
         data = open(f, 'rb').read()
         ct = mimetypes.guess_type(f)[0] or 'application/octet-stream'
         if ext in ('.html', '.js', '.css'): ct += '; charset=utf-8'
+        total = len(data)
+        rng = self.headers.get('Range')
+        if rng and rng.startswith('bytes='):
+            try:
+                spec = rng.split('=', 1)[1].split(',')[0].strip()
+                s_str, e_str = spec.split('-', 1)
+                start = int(s_str) if s_str else max(0, total - int(e_str))
+                end = int(e_str) if e_str else total - 1
+                start = max(0, min(start, total - 1))
+                end = max(start, min(end, total - 1))
+                chunk = data[start:end + 1]
+                self.send_response(206)
+                self.send_header('Content-Type', ct)
+                self.send_header('Accept-Ranges', 'bytes')
+                self.send_header('Content-Range', f'bytes {start}-{end}/{total}')
+                self.send_header('Content-Length', str(len(chunk)))
+                self.send_header('Cache-Control', 'no-cache')
+                self.send_header('Access-Control-Allow-Origin', '*')
+                self.end_headers(); self.wfile.write(chunk); return
+            except Exception:
+                pass
         self.send_response(200)
-        self.send_header('Content-Type', ct); self.send_header('Content-Length', str(len(data)))
+        self.send_header('Content-Type', ct); self.send_header('Content-Length', str(total))
+        self.send_header('Accept-Ranges', 'bytes')
         self.send_header('Cache-Control', 'no-cache')
         self.send_header('Access-Control-Allow-Origin', '*')
         self.end_headers(); self.wfile.write(data)
