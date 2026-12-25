@@ -182,13 +182,23 @@ input{font:inherit}
 
 /* Mentor */
 .mentor{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;width:min(360px,calc(100vw - 32px));display:flex;gap:10px;align-items:flex-end}
-.m-av{position:relative;width:84px;height:84px;flex:none;background:#fff;border:2px solid var(--info);border-radius:50%;overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center;transition:box-shadow .25s ease}
-.m-av.has-vid{width:98px;height:98px;background:#eef2f7}
-.m-av.has-vid.speaking{box-shadow:0 0 0 4px rgba(59,130,246,.22),var(--shadow)}
+.m-av{position:relative;width:84px;height:84px;flex:none;background:#fff;border:2px solid var(--info);border-radius:50%;overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center;transition:box-shadow .25s ease,border-color .25s ease}
+.m-av.has-photo{width:98px;height:98px;background:#eef2f7}
 .m-av svg{width:100%;height:100%}
-.m-av img.av-img,.m-av video.av-vid{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
-.m-av video.av-vid{position:absolute;inset:0;opacity:0;transition:opacity .25s ease;pointer-events:none}
-.m-av.speaking video.av-vid{opacity:1}
+.m-av img.av-img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;transition:transform .35s ease}
+.m-av.has-photo.speaking{border-color:#22c55e;animation:avPulse 1.35s ease-out infinite}
+.m-av.has-photo.speaking img.av-img{animation:avBreath 1.8s ease-in-out infinite}
+.m-av .av-eq{position:absolute;left:50%;bottom:5px;transform:translateX(-50%) translateY(6px);display:flex;align-items:flex-end;gap:2.5px;height:18px;padding:3px 7px;border-radius:99px;background:rgba(15,23,42,.82);backdrop-filter:blur(4px);box-shadow:0 2px 6px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.m-av.speaking .av-eq{opacity:1;transform:translateX(-50%) translateY(0)}
+.m-av .av-eq i{display:block;width:2.5px;height:4px;border-radius:99px;background:linear-gradient(180deg,#38bdf8,#22c55e)}
+.m-av.speaking .av-eq i:nth-child(1){animation:avEq .68s ease-in-out infinite .0s}
+.m-av.speaking .av-eq i:nth-child(2){animation:avEq .56s ease-in-out infinite .14s}
+.m-av.speaking .av-eq i:nth-child(3){animation:avEq .62s ease-in-out infinite .28s}
+.m-av.speaking .av-eq i:nth-child(4){animation:avEq .52s ease-in-out infinite .08s}
+.m-av.speaking .av-eq i:nth-child(5){animation:avEq .66s ease-in-out infinite .22s}
+@keyframes avPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.48),var(--shadow)}70%{box-shadow:0 0 0 11px rgba(34,197,94,0),var(--shadow)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0),var(--shadow)}}
+@keyframes avBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes avEq{0%,100%{height:4px}50%{height:12px}}
 .bubble .bx{position:absolute;top:4px;right:6px;border:0;background:none;font-size:22px;line-height:1;color:#b4232a;padding:2px 6px;border-radius:8px}
 .bubble .bx:hover{background:#fde8e8}
 .bubble.oops .who{padding-right:26px}
@@ -558,7 +568,8 @@ pre.js{margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#
 .mentor.min{width:auto}
 .mentor.min .bubble{display:none}
 .mentor.min .m-av{width:62px;height:62px;cursor:pointer}
-.mentor.min .m-av.has-vid{width:64px;height:64px}
+.mentor.min .m-av.has-photo{width:64px;height:64px}
+.mentor.min .m-av .av-eq{bottom:3px;height:14px;padding:2px 5px}
 .mentor.unread::after{content:'1';position:absolute;top:-4px;left:44px;background:#e5484d;color:#fff;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;animation:tdot 1s infinite}
 
 .win.cert .card{max-width:860px;width:100%;text-align:center;max-height:94vh;overflow:auto}
@@ -764,7 +775,7 @@ body{margin:0}
   .seg3{top:108px}
   .stat{border-right:0;border-bottom:1px solid var(--line)}
   .m-av{width:60px;height:60px}
-  .m-av.has-vid{width:74px;height:74px}
+  .m-av.has-photo{width:74px;height:74px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 
@@ -813,6 +824,7 @@ body{margin:0}
 <div id="mentor" class="mentor hidden" aria-live="polite"></div>
 
 <script src="conteudo.js"></script>
+<script src="audio/mentor/mapa.js"></script>
 <script>/* Banco de dados do curso: servidor (dados/banco.json) quando existir; senao, so neste navegador */
 (function(){
  if(window.claude&&window.claude.use)return;
@@ -896,31 +908,29 @@ var AVS=[
  {g:'m',p:1.15,r:1.12,n:'Trigger',i:'Mascote motivador',s:'<path d="M66 4L46 36H58L50 54L76 24H63Z" fill="#f5b83d"/><circle cx="60" cy="74" r="36" fill="#ffd166"/><circle cx="42" cy="84" r="6" fill="#ff9d7a" opacity=".6"/><circle cx="78" cy="84" r="6" fill="#ff9d7a" opacity=".6"/><circle class="eye" cx="47" cy="72" r="5" fill="#1a1740"/><circle class="eye" cx="73" cy="72" r="5" fill="#1a1740"/><path d="M47 88q13 12 26 0" stroke="#1a1740" stroke-width="3.5" fill="none" stroke-linecap="round"/>'},
  {g:'f',p:0.95,r:0.95,n:'Dra. Json',i:'Cientista calma',s:'<path d="M14 118Q14 90 40 86L80 86Q106 90 106 118Z" fill="#f4f2ff"/><path d="M50 86L60 102L70 86Z" fill="#c9c3ee"/><text x="60" y="114" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#6d46e8">{ }</text><circle cx="90" cy="24" r="11" fill="#3a2a5c"/><circle cx="60" cy="54" r="30" fill="#e8b48a"/><path d="M30 52Q30 20 60 20Q90 20 90 52Q80 38 60 38Q40 38 30 52Z" fill="#3a2a5c"/><circle cx="48" cy="56" r="9" fill="none" stroke="#1a1740" stroke-width="3"/><circle cx="72" cy="56" r="9" fill="none" stroke="#1a1740" stroke-width="3"/><path d="M57 56h6" stroke="#1a1740" stroke-width="3"/><circle class="eye" cx="48" cy="56" r="3" fill="#1a1740"/><circle class="eye" cx="72" cy="56" r="3" fill="#1a1740"/><path d="M50 72q10 8 20 0" stroke="#1a1740" stroke-width="3" fill="none" stroke-linecap="round"/>'},
  {g:'m',p:0.85,r:0.98,n:'Capitão Webhook',i:'Piloto aventureiro',s:'<path d="M60 22V8" stroke="#35d4ee" stroke-width="4" stroke-linecap="round"/><path d="M48 10q12-12 24 0" stroke="#3ddc9b" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M30 74Q30 104 60 106Q90 104 90 74Z" fill="#f1c9a5"/><path d="M20 70Q20 22 60 22Q100 22 100 70Z" fill="#35d4ee"/><rect x="20" y="64" width="80" height="12" rx="6" fill="#1a1740"/><rect x="30" y="38" width="60" height="28" rx="14" fill="#1a1740"/><circle class="eye" cx="48" cy="52" r="5.5" fill="#3ddc9b"/><circle class="eye" cx="72" cy="52" r="5.5" fill="#3ddc9b"/><path d="M48 90q12 10 24 0" stroke="#1a1740" stroke-width="3.5" fill="none" stroke-linecap="round"/>'},
- {g:'m',p:1,r:1.02,n:'Prof. Adelmo',i:'Mentor em vídeo',vid:'midia/mentor-adelmo.mp4',img:'midia/mentor-adelmo.jpg',s:''}
+ {g:'m',p:1,r:1.02,n:'Prof. Adelmo',i:'Mentor oficial',img:'midia/mentor-adelmo.jpg',s:''}
 ];
 var AV_ORDER=[5,0,1,2,3,4];
 function avHtml(a,live,label){
   if(a&&a.img){
     var alt=esc(label||a.n||'Mentor');
-    if(live&&a.vid)return '<img class="av-img" src="'+a.img+'" alt="'+alt+'"><video class="av-vid" src="'+a.vid+'" poster="'+a.img+'" muted loop playsinline preload="auto" aria-hidden="true"></video>';
+    if(live)return '<img class="av-img" src="'+a.img+'" alt="'+alt+'"><span class="av-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
     return '<img class="av-img" src="'+a.img+'" alt="'+alt+'">';
   }
   return '<svg viewBox="0 0 120 120" '+(label?'role="img" aria-label="'+esc(label)+'"':'aria-hidden="true"')+'>'+(a?a.s:'')+'</svg>';
 }
-var mvTimer=null;
+var mvTimer=null,mvSeq=0;
 function mentorVidPlay(ms){
   clearTimeout(mvTimer);mvTimer=null;
-  var av=document.getElementById('mav'),v=av&&av.querySelector('video.av-vid');
-  if(!av||!v)return;
+  var av=document.getElementById('mav');
+  if(!av||!av.classList.contains('has-photo'))return;
   av.classList.add('speaking');
-  try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){av.classList.remove('speaking');});}catch(e){}
   if(ms&&ms>0){mvTimer=setTimeout(mentorVidStop,ms);}
 }
 function mentorVidStop(){
   clearTimeout(mvTimer);mvTimer=null;
-  var av=document.getElementById('mav'),v=av&&av.querySelector('video.av-vid');
+  var av=document.getElementById('mav');
   if(av)av.classList.remove('speaking');
-  if(v){try{v.pause();}catch(e){}}
 }
 var IC={
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>',
@@ -1019,34 +1029,96 @@ function pickVoice(g){
   return {v:best,shift:g==='m'?0.78:1};
 }
 function vzClean(t){
-  return String(t).replace(/\{\{\s*([\s\S]*?)\s*\}\}/g,function(_,ex){if(!ex.trim())return ' ';return ' chaves duplas, '+ex.replace(/\$json/g,'json').replace(/\[(\d+)\]/g,' posição $1 ').replace(/\./g,' ponto ')+', fecha chaves, ';}).replace(/["“”]/g,'').replace(/\s+/g,' ');
+  return String(t).replace(/\[\[([^\]]+)\]\]/g,'$1').replace(/\{\{\s*([\s\S]*?)\s*\}\}/g,function(_,ex){if(!ex.trim())return ' ';return ' chaves duplas, '+ex.replace(/\$json/g,'json').replace(/\[(\d+)\]/g,' posição $1 ').replace(/\./g,' ponto ')+', fecha chaves, ';}).replace(/["“”]/g,'').replace(/\s+/g,' ');
+}
+var MAUD=null;
+function audioNorm(t){
+  var s=String(t||'').replace(/SEU_NOME/g,'');
+  if(S&&S.name){
+    var escN=String(S.name).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    if(escN)s=s.replace(new RegExp(',\\s*'+escN+'(?=[!.?])','gi'),'');
+  }
+  s=s.replace(/\bEu sou (Prof\. Adelmo|Capitão Webhook|Dra\. Json|Nodo|Fluxa|Trigger)\b/g,'Eu sou Prof. Adelmo');
+  s=s.replace(/\[\[([^\]]+)\]\]/g,'$1');
+  s=s.replace(/\s+([!.,?;:])/g,'$1').replace(/,\s*([!.?])/g,'$1').replace(/\s+/g,' ').trim().toLowerCase();
+  return s;
+}
+function audioHash(s){
+  var u=unescape(encodeURIComponent(s)),h=0x811c9dc5;
+  for(var i=0;i<u.length;i++){h^=u.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}
+  return 'm_'+('00000000'+h.toString(16)).slice(-8);
+}
+function audioKey(t){return audioHash(audioNorm(t));}
+function mentorAudioStop(){
+  if(MAUD){try{MAUD.onplay=MAUD.onended=MAUD.onerror=MAUD.ontimeupdate=null;MAUD.pause();MAUD.currentTime=0;}catch(e){}}
+  mentorVidStop();
+}
+function playMentorAudio(url,text,a){
+  try{
+    mvSeq++;var seq=mvSeq;
+    try{if(vzOK())speechSynthesis.cancel();}catch(e){}
+    mentorAudioStop();
+    if(!MAUD)MAUD=new Audio();
+    MAUD.src=url;
+    MAUD.playbackRate=Math.max(0.75,Math.min(1.5,S.vr||1));
+    MAUD.onplay=function(){
+      if(seq!==mvSeq)return;
+      if(NAR.t&&NAR.bp<0)NAR.t0=Date.now();
+      var ms=(MAUD.duration&&isFinite(MAUD.duration))?Math.ceil(MAUD.duration*1000/(MAUD.playbackRate||1))+600:45000;
+      mentorVidPlay(ms);
+    };
+    MAUD.ontimeupdate=function(){
+      if(seq!==mvSeq)return;
+      if(NAR.t&&MAUD.duration&&isFinite(MAUD.duration)&&MAUD.duration>0){
+        NAR.bp=Math.min(1,MAUD.currentTime/MAUD.duration);
+      }
+    };
+    MAUD.onended=function(){if(seq===mvSeq)mentorVidStop();};
+    MAUD.onerror=function(){
+      if(seq!==mvSeq)return;
+      mentorVidStop();
+      if(vzOK())speakText(text,a.g,a.p,a.r);
+    };
+    var pr=MAUD.play();
+    if(pr&&pr.catch)pr.catch(function(){if(seq===mvSeq)mentorVidStop();});
+    return true;
+  }catch(e){return false;}
 }
 function speakText(text,g,p,r){
   if(!vzOK())return;
+  mentorAudioStop();
   var pv=pickVoice(g||'f');
   try{speechSynthesis.cancel();}catch(e){}
   var u=new SpeechSynthesisUtterance(vzClean(text));u.lang='pt-BR';
   if(pv)u.voice=pv.v;
   u.pitch=Math.max(0.1,Math.min(2,(p||1)*(S.vp||1)*(pv?pv.shift:1)));u.rate=Math.max(0.5,Math.min(1.6,(r||1)*(S.vr||1)));
-  var cl=vzClean(text);
+  var cl=vzClean(text),seq=++mvSeq;
   u.onboundary=function(ev){if(NAR.t&&cl.length&&typeof ev.charIndex==='number'&&ev.charIndex>0)NAR.bp=Math.min(1,ev.charIndex/cl.length);};
-  u.onstart=function(){if(NAR.t&&NAR.bp<0)NAR.t0=Date.now();mentorVidPlay(Math.min(35000,Math.max(4000,cl.length*95)));};
-  u.onend=function(){mentorVidStop();};
-  u.onerror=function(){mentorVidStop();};
+  u.onstart=function(){if(seq!==mvSeq)return;if(NAR.t&&NAR.bp<0)NAR.t0=Date.now();mentorVidPlay(Math.min(45000,Math.max(4000,cl.length*110)));};
+  u.onend=function(){if(seq===mvSeq)mentorVidStop();};
+  u.onerror=function(){if(seq===mvSeq)mentorVidStop();};
   try{speechSynthesis.speak(u);}catch(e){}
 }
 function speakMentor(text){
-  if(!S.voice||!vzOK()||S.av<0)return;
+  if(!S.voice||S.av<0)return;
   var now=Date.now();if(text===VZS.last&&now-VZS.at<20000)return;
   VZS.last=text;VZS.at=now;
-  var a=AVS[S.av];speakText(text,a.g,a.p,a.r);
+  var a=AVS[S.av]||AVS[0];
+  var map=window.MENTOR_AUDIO;
+  if(map&&a.g==='m'){
+    var url=map[audioKey(text)];
+    if(url&&playMentorAudio(url,text,a))return;
+  }
+  if(!vzOK())return;
+  speakText(text,a.g,a.p,a.r);
 }
 function toggleVoice(){
   S.voice=!S.voice;save();
   $$('.vz').forEach(function(b){b.classList.toggle('on',S.voice);b.setAttribute('aria-pressed',String(S.voice));b.innerHTML=vzIcon();});
-  if(!vzOK()){S.voice=false;save();note('Este navegador não tem voz. O texto continua sempre na tela.');return;}
+  var hasMp3=!!(window.MENTOR_AUDIO&&Object.keys(window.MENTOR_AUDIO).length);
+  if(!vzOK()&&!hasMp3){S.voice=false;save();note('Este navegador não tem voz. O texto continua sempre na tela.');return;}
   if(S.voice){var p=$('.bubble p',mentorEl);VZS.last='';if(p)speakMentor(p.textContent);}
-  else{try{speechSynthesis.cancel();}catch(e){}mentorVidStop();}
+  else{mvSeq++;try{if(vzOK())speechSynthesis.cancel();}catch(e){}mentorAudioStop();}
 }
 
 var flowT=null;
@@ -1109,7 +1181,7 @@ function openSettings(){
   var cfgav=$('#cfgav',w);
   AV_ORDER.forEach(function(i){
     var a=AVS[i];if(!a)return;
-    var b=document.createElement('button');b.type='button';b.className='avopt'+(a.vid?' av-feat':'');b.setAttribute('aria-pressed',String(i===S.av));
+    var b=document.createElement('button');b.type='button';b.className='avopt'+(a.img?' av-feat':'');b.setAttribute('aria-pressed',String(i===S.av));
     b.innerHTML='<div class="pic">'+avHtml(a,false)+'</div><b>'+esc(a.n)+'</b><span>'+esc(a.i)+'</span>';
     b.addEventListener('click',function(){
       S.av=i;save();
@@ -1123,9 +1195,9 @@ function openSettings(){
   });
   $('#cv',w).addEventListener('click',function(){toggleVoice();this.classList.toggle('on',S.voice);this.setAttribute('aria-pressed',String(S.voice));});
   $('#ch',w).addEventListener('click',function(){S.hand=S.hand===false;save();this.classList.toggle('on',S.hand!==false);this.setAttribute('aria-pressed',String(S.hand!==false));});
-  var lo=$('#lo',w);if(lo)lo.addEventListener('click',function(){try{speechSynthesis.cancel();}catch(e){}w.remove();logout();});
-  $('#rs',w).addEventListener('click',function(){try{speechSynthesis.cancel();}catch(e){}w.remove();resetAll();});
-  $('#cx',w).addEventListener('click',function(){try{speechSynthesis.cancel();}catch(e){}w.remove();guide();});
+  var lo=$('#lo',w);if(lo)lo.addEventListener('click',function(){mvSeq++;try{speechSynthesis.cancel();}catch(e){}mentorAudioStop();w.remove();logout();});
+  $('#rs',w).addEventListener('click',function(){mvSeq++;try{speechSynthesis.cancel();}catch(e){}mentorAudioStop();w.remove();resetAll();});
+  $('#cx',w).addEventListener('click',function(){mvSeq++;try{speechSynthesis.cancel();}catch(e){}mentorAudioStop();w.remove();guide();});
   $('#cx',w).focus();
 }
 
@@ -1249,17 +1321,14 @@ function say(text,kind,mood,keepMs,cues){
   if(S.av<0){narrStop();mentorVidStop();mentorEl.classList.add('hidden');return;}
   var a=AVS[S.av]||AVS[0];
   mentorEl.classList.remove('hidden');
-  mentorEl.innerHTML='<div class="m-av'+(a.vid?' has-vid':'')+'" id="mav" data-mood="idle">'+avHtml(a,true,a.n)+'</div><div class="bubble '+(kind||'')+'"><div class="who">'+esc(a.n)+'</div><p></p>'+'<button type="button" class="vz'+(S.voice?' on':'')+'" data-act="voz" aria-pressed="'+S.voice+'" aria-label="Voz do mentor" title="Ligar ou desligar a voz">'+vzIcon()+'</button><button type="button" class="bm" aria-label="Minimizar o mentor" title="Minimizar (clique no mentor para abrir de novo). Arraste pelo nome para mover.">&minus;</button>'+(kind==='oops'?'<button type="button" class="bx" data-act="bclose" aria-label="Fechar aviso">&times;</button>':'')+'</div>';
+  mentorEl.innerHTML='<div class="m-av'+(a.img?' has-photo':'')+'" id="mav" data-mood="idle">'+avHtml(a,true,a.n)+'</div><div class="bubble '+(kind||'')+'"><div class="who">'+esc(a.n)+'</div><p></p>'+'<button type="button" class="vz'+(S.voice?' on':'')+'" data-act="voz" aria-pressed="'+S.voice+'" aria-label="Voz do mentor" title="Ligar ou desligar a voz">'+vzIcon()+'</button><button type="button" class="bm" aria-label="Minimizar o mentor" title="Minimizar (clique no mentor para abrir de novo). Arraste pelo nome para mover.">&minus;</button>'+(kind==='oops'?'<button type="button" class="bx" data-act="bclose" aria-label="Fechar aviso">&times;</button>':'')+'</div>';
   $('.bubble p',mentorEl).innerHTML=hl(text);
   if(kind==='oops')MM.min=false;else if(MM.min&&MM.last!==text)MM.unread=true;
   MM.last=text;mentorApply();
   if(NAR.text!==text)narrStop();
   if(cues)NAR.bp=-1;
+  mentorVidStop();
   speakMentor(text);
-  if(a.vid){
-    var dur=(S.voice&&vzOK())?Math.min(20000,Math.max(3200,String(text||'').length*85)):Math.min(7200,Math.max(2800,String(text||'').length*42));
-    mentorVidPlay(dur);
-  }
   if(cues)narrStart(text,cues);
   var av=$('#mav');
   requestAnimationFrame(function(){av.dataset.mood=mood||'talk';});
@@ -1396,8 +1465,8 @@ function onboardView(){
   var g=$('#avg');
   AV_ORDER.forEach(function(i){
     var a=AVS[i];if(!a)return;
-    var b=document.createElement('button');b.type='button';b.className='avopt'+(a.vid?' av-feat':'');b.setAttribute('aria-pressed',String(i===sel));
-    b.innerHTML='<div class="pic">'+avHtml(a,false)+'</div><b></b><span></span>'+(a.vid?'<em class="av-tag">Vídeo</em>':'');
+    var b=document.createElement('button');b.type='button';b.className='avopt'+(a.img?' av-feat':'');b.setAttribute('aria-pressed',String(i===sel));
+    b.innerHTML='<div class="pic">'+avHtml(a,false)+'</div><b></b><span></span>'+(a.img?'<em class="av-tag">Oficial</em>':'');
     $('b',b).textContent=a.n;$('span',b).textContent=a.i;
     b.addEventListener('click',function(){sel=i;$$('.avopt',g).forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');chk();});
     g.appendChild(b);
@@ -1744,7 +1813,7 @@ function homeClassic(){
     }).join('');
     return '<section class="hw'+(wOpen(w)?'':' soon')+'"><h3><i>'+w.n+'</i>Mundo '+w.n+' &middot; '+esc(w.t)+(wOpen(w)?'':'<small>'+wLabel(w)+'</small>')+'</h3><ul>'+its+'</ul></section>';
   }).join('');
-  root.innerHTML='<div class="home"><header class="hh">'+LOGO()+'<div class="hhr"><span class="hxp">'+(S.xp||0)+' XP</span>'+(CL&&CL.admin?'<button type="button" class="hbt pri" id="gbtn">Painel do gestor</button>':'')+'<button type="button" class="hbt" id="hap" title="Abrir a apostila, o material de apoio do curso">Apostila</button><button type="button" class="hbt" id="hvis" title="Trocar o visual da tela principal">Visual: Trilha</button><button type="button" class="hbt" id="hexit">Sair do curso</button></div></header>'+
+  root.innerHTML='<div class="home"><header class="hh">'+LOGO()+'<div class="hhr"><span class="hxp">'+(S.xp||0)+' XP</span>'+(CL&&CL.admin?'<button type="button" class="hbt pri" id="gbtn">Painel do gestor</button>':'')+'<button type="button" class="hbt" id="hcfg" title="Trocar o mentor e configurar voz">Trocar mentor</button><button type="button" class="hbt" id="hap" title="Abrir a apostila, o material de apoio do curso">Apostila</button><button type="button" class="hbt" id="hvis" title="Trocar o visual da tela principal">Visual: Trilha</button><button type="button" class="hbt" id="hexit">Sair do curso</button></div></header>'+
    '<div class="hhero"><div class="hcopy"><p class="hey">Bem-vindo(a), '+esc(S.name)+'</p><h1>Você vai aprender n8n <em>fazendo</em>.</h1><p class="hp">Em cada missão você monta um workflow de verdade, passo a passo, com o mentor te mostrando onde clicar. Sem risco de estragar nada.</p>'+
    goalBox()+'<div class="hbtns"><button class="btn big" type="button" id="hgo">'+hgoInfo().txt+'</button><button class="btn ghost" type="button" id="hsay">&#9654; Ouvir a apresentação</button>'+(S.cert?'<button class="btn ghost" type="button" id="hcert">Ver meu certificado</button>':'')+'</div></div>'+homeShot()+'</div>'+
    '<h2 class="hsum">O que você vai aprender</h2><div class="hgrid">'+cards+'</div></div>';
@@ -1883,6 +1952,8 @@ function homeWire(){
   if(q('hres4'))q('hres4').addEventListener('click',function(){window.RESN3=false;window.RESN4=true;resumoWin(null);});
   if(q('hres3'))q('hres3').addEventListener('click',function(){window.RESN4=false;window.RESN3=true;resumoWin(null);});
   if(q('gbtn'))q('gbtn').addEventListener('click',openGestor);
+  if(q('hcfg'))q('hcfg').addEventListener('click',openSettings);
+  var travEl=document.querySelector('.trav');if(travEl){travEl.style.cursor='pointer';travEl.addEventListener('click',openSettings);}
   if(q('hvis'))q('hvis').addEventListener('click',function(){setHV(HV==='painel'?'classic':'painel');});
   document.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){startWorldQuiz(+b.dataset.q);});});
   var qz=q('hquiz1');if(qz)qz.addEventListener('click',startQuiz);
@@ -1976,17 +2047,17 @@ function homePainel(){
     var tag=st==='cur'?'<span class="ztag cur">Você está aqui</span>':st==='done'?'<span class="ztag ok">Concluído</span>':st==='wait'?'<span class="ztag cur">Aguardando liberação</span>':'<span class="ztag">em breve</span>';
     return '<div class="zz '+(k%2?'r':'l')+' '+st+'"><div class="zc"><div class="zh"><h3>Mundo '+w.n+' &middot; '+esc(w.t)+'</h3>'+tag+'</div><ul>'+its+'</ul></div><div class="zd"><i>'+(st==='done'?'&#10003;':w.n)+'</i></div><div class="zs"></div></div>';
   }).join('');
-  root.innerHTML='<div class="tr"><div class="trb" aria-hidden="true"></div><div class="trw"><header class="trh">'+LOGO()+'<div class="hhr"><span class="hxp">'+xp+' XP</span>'+(CL&&CL.admin?'<button type="button" class="hbt pri" id="gbtn">Painel do gestor</button>':'')+'<button type="button" class="hbt" id="hap" title="Abrir a apostila, o material de apoio do curso">Apostila</button><button type="button" class="hbt" id="hvis" title="Trocar o visual da tela principal">Visual: Clássico</button><button type="button" class="hbt" id="hexit">Sair do curso</button></div></header>'+
+  root.innerHTML='<div class="tr"><div class="trb" aria-hidden="true"></div><div class="trw"><header class="trh">'+LOGO()+'<div class="hhr"><span class="hxp">'+xp+' XP</span>'+(CL&&CL.admin?'<button type="button" class="hbt pri" id="gbtn">Painel do gestor</button>':'')+'<button type="button" class="hbt" id="hcfg" title="Trocar o mentor e configurar voz">Trocar mentor</button><button type="button" class="hbt" id="hap" title="Abrir a apostila, o material de apoio do curso">Apostila</button><button type="button" class="hbt" id="hvis" title="Trocar o visual da tela principal">Visual: Clássico</button><button type="button" class="hbt" id="hexit">Sair do curso</button></div></header>'+
    '<section class="trhero"><div class="trc"><p class="hey">Bem-vindo(a), '+esc(S.name)+'</p><h1>Você vai aprender n8n <em>fazendo</em>.</h1><p class="hp">Em cada missão você monta um workflow de verdade, passo a passo, com o mentor te mostrando onde clicar. Sem risco de estragar nada.</p>'+
    goalBox()+'<div class="hbtns"><button class="btn big" type="button" id="hgo">'+hgoInfo().txt+'</button><button class="btn ghost" type="button" id="hsay">&#9654; Ouvir a apresentação</button>'+(S.cert?'<button class="btn ghost" type="button" id="hcert">Ver meu certificado</button>':'')+'</div>'+
    '<div class="trchips"><span><b>Nível '+L.n+'</b> '+esc(L.name)+'</span><span><b>'+m1+' de 4</b> no Mundo 1</span><span><b>'+esc(nm.k)+'</b> '+esc(nm.t)+'</span></div></div>'+
-   '<div class="trv">'+homeShot()+'<div class="trav" title="'+esc(av.n)+'">'+avHtml(av,false)+'</div><div class="trxp"><b>'+L.pct+'%</b><span>'+(L.next?'rumo a '+esc(L.next):'nível máximo')+'</span><i><u style="width:'+L.pct+'%"></u></i></div></div></section>'+
+   '<div class="trv">'+homeShot()+'<div class="trav" title="'+esc(av.n)+' — clique para trocar de mentor">'+avHtml(av,false)+'</div><div class="trxp"><b>'+L.pct+'%</b><span>'+(L.next?'rumo a '+esc(L.next):'nível máximo')+'</span><i><u style="width:'+L.pct+'%"></u></i></div></div></section>'+
    '<h2 class="hsum">O que você vai aprender</h2><section class="ztrail">'+stops+'</section></div></div>';
   homeWire();
 }
 function homeView(){if(HV==='classic')homeClassic();else homePainel();}
 function leaveCourse(){
-  try{speechSynthesis.cancel();}catch(e){}
+  mvSeq++;try{speechSynthesis.cancel();}catch(e){}mentorAudioStop();
   tourClean();
   tutorClose();
   if(CL.sid){logout();return;}
@@ -2021,7 +2092,7 @@ function homeSay(force){
   else tx+=' Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.';
   if(force){S.voice=true;VZS.last='';NAR.last='';}
   say(tx,'','talk');
-  if(force&&vzOK()){VZS.last='';speakMentor(tx);}
+  if(force){VZS.last='';speakMentor(tx);}
 }
 
 
@@ -2878,13 +2949,10 @@ function tourShow(){
     var el=$(st.sel);if(el)el.scrollIntoView({block:'center',behavior:'auto'});
     tourPlace();
     mentorEl.classList.remove('hidden','min','unread');
-    mentorEl.innerHTML='<div class="m-av'+(a.vid?' has-vid':'')+'" id="mav" data-mood="talk">'+avHtml(a,true,a.n)+'</div><div class="bubble"><div class="who">'+esc(a.n)+' · Tour '+(tour.i+1)+' de '+TOUR.length+'</div><p></p>'+'<button type="button" class="vz'+(S.voice?' on':'')+'" data-act="voz" aria-pressed="'+S.voice+'" aria-label="Voz do mentor" title="Ligar ou desligar a voz">'+vzIcon()+'</button>'+'<div class="acts"><button type="button" id="tBack"'+(tour.i===0?' disabled':'')+'>Voltar</button><button type="button" class="pri" id="tNext">'+(last?'Vamos lá':'Próximo')+'</button>'+(last?'':'<button type="button" id="tSkip">Pular</button>')+'</div></div>';
+    mentorEl.innerHTML='<div class="m-av'+(a.img?' has-photo':'')+'" id="mav" data-mood="talk">'+avHtml(a,true,a.n)+'</div><div class="bubble"><div class="who">'+esc(a.n)+' · Tour '+(tour.i+1)+' de '+TOUR.length+'</div><p></p>'+'<button type="button" class="vz'+(S.voice?' on':'')+'" data-act="voz" aria-pressed="'+S.voice+'" aria-label="Voz do mentor" title="Ligar ou desligar a voz">'+vzIcon()+'</button>'+'<div class="acts"><button type="button" id="tBack"'+(tour.i===0?' disabled':'')+'>Voltar</button><button type="button" class="pri" id="tNext">'+(last?'Vamos lá':'Próximo')+'</button>'+(last?'':'<button type="button" id="tSkip">Pular</button>')+'</div></div>';
     $('.bubble p',mentorEl).innerHTML=hl(st.t);
+    mentorVidStop();
     speakMentor(st.t);
-    if(a.vid){
-      var tdur=(S.voice&&vzOK())?Math.min(20000,Math.max(3200,String(st.t||'').length*85)):Math.min(7200,Math.max(2800,String(st.t||'').length*42));
-      mentorVidPlay(tdur);
-    }
     $('#tNext').addEventListener('click',function(){if(last)tourEnd();else{tour.i++;tourShow();}});
     $('#tBack').addEventListener('click',function(){if(tour.i>0){tour.i--;tourShow();}});
     var sk=$('#tSkip');if(sk)sk.addEventListener('click',tourEnd);

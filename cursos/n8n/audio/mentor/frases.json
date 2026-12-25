@@ -1,0 +1,2780 @@
+[
+  {
+    "key": "m_ae01c75e",
+    "file": "audio/mentor/m_ae01c75e.mp3",
+    "norm": "este navegador não tem voz. o texto continua sempre na tela.",
+    "tts": "Este navegador não tem voz. O texto continua sempre na tela."
+  },
+  {
+    "key": "m_999e6ab7",
+    "file": "audio/mentor/m_999e6ab7.mp3",
+    "norm": "viu os pontinhos andando pelas linhas? é o dado passando de um node para o próximo, como água por um cano.",
+    "tts": "Viu os pontinhos andando pelas linhas? É o dado passando de um node para o próximo, como água por um cano."
+  },
+  {
+    "key": "m_e1047d25",
+    "file": "audio/mentor/m_e1047d25.mp3",
+    "norm": "oi! missão de hoje: criar o seu primeiro workflow. clique no botão laranja \"create workflow\".",
+    "tts": "Oi! Missão de hoje: criar o seu primeiro workflow. Clique no botão laranja Create workflow."
+  },
+  {
+    "key": "m_b5e7d04b",
+    "file": "audio/mentor/m_b5e7d04b.mp3",
+    "norm": "o seu workflow do mundo 1 já está na lista. para praticar a missão 1.1, clique em create workflow (ou no próprio workflow) e use o + depois do gatilho.",
+    "tts": "O seu workflow do Mundo 1 já está na lista. Para praticar a Missão 1.1, clique em Create workflow (ou no próprio workflow) e use o + depois do gatilho."
+  },
+  {
+    "key": "m_6b7785e9",
+    "file": "audio/mentor/m_6b7785e9.mp3",
+    "norm": "aqui ficam os resultados de cada execução. como o workflow ainda está vazio, não tem nada. volte para a aba editor.",
+    "tts": "Aqui ficam os resultados de cada execução. Como o workflow ainda está vazio, não tem nada. Volte para a aba Editor."
+  },
+  {
+    "key": "m_f80b3144",
+    "file": "audio/mentor/m_f80b3144.mp3",
+    "norm": "boa! agora escolha \"edit fields\". é o node que cria ou muda campos nos seus dados.",
+    "tts": "Boa! Agora escolha Edit Fields. É o node que cria ou muda campos nos seus dados."
+  },
+  {
+    "key": "m_8f24b72d",
+    "file": "audio/mentor/m_8f24b72d.mp3",
+    "norm": "todo workflow começa por um gatilho (trigger), o que faz ele disparar. escolha \"trigger manually\": ele roda quando você clica em um botão.",
+    "tts": "Todo workflow começa por um gatilho (trigger), o que faz ele disparar. Escolha Trigger manually: ele roda quando você clica em um botão."
+  },
+  {
+    "key": "m_918ea5b3",
+    "file": "audio/mentor/m_918ea5b3.mp3",
+    "norm": "este é o editor, a tela onde você monta os workflows. está vazio. clique em \"add first step…\" para escolher o primeiro passo.",
+    "tts": "Este é o editor, a tela onde você monta os workflows. Está vazio. Clique em Add first step… para escolher o primeiro passo."
+  },
+  {
+    "key": "m_2def7b43",
+    "file": "audio/mentor/m_2def7b43.mp3",
+    "norm": "workflow criado! o nome dele é \"mundo 1 · meu primeiro workflow\" (no n8n de verdade o nome padrão é \"my workflow\", e você pode trocar quando quiser). neste curso, tudo fica neste workflow só, para a lista não encher.",
+    "tts": "Workflow criado! O nome dele é Mundo 1 · Meu primeiro workflow (no êne oito êne de verdade o nome padrão é My workflow, e você pode trocar quando quiser). Neste curso, tudo fica neste workflow só, para a lista não encher."
+  },
+  {
+    "key": "m_6fb6ab78",
+    "file": "audio/mentor/m_6fb6ab78.mp3",
+    "norm": "abri o seu workflow do mundo 1 de novo. é sempre o mesmo, para a lista não encher.",
+    "tts": "Abri o seu workflow do Mundo 1 de novo. É sempre o mesmo, para a lista não encher."
+  },
+  {
+    "key": "m_477fb929",
+    "file": "audio/mentor/m_477fb929.mp3",
+    "norm": "o mundo 2 está aguardando liberação do seu gestor.",
+    "tts": "O Mundo 2 está aguardando liberação do seu gestor."
+  },
+  {
+    "key": "m_eeae28c2",
+    "file": "audio/mentor/m_eeae28c2.mp3",
+    "norm": "o mundo 3 está aguardando liberação do seu gestor.",
+    "tts": "O Mundo 3 está aguardando liberação do seu gestor."
+  },
+  {
+    "key": "m_0fc8e6e7",
+    "file": "audio/mentor/m_0fc8e6e7.mp3",
+    "norm": "o mundo 4 está aguardando liberação do seu gestor.",
+    "tts": "O Mundo 4 está aguardando liberação do seu gestor."
+  },
+  {
+    "key": "m_a303865b",
+    "file": "audio/mentor/m_a303865b.mp3",
+    "norm": "parabéns! você concluiu o curso.",
+    "tts": "Parabéns! Você concluiu o curso."
+  },
+  {
+    "key": "m_8fb6cdc4",
+    "file": "audio/mentor/m_8fb6cdc4.mp3",
+    "norm": "boa!",
+    "tts": "Boa!"
+  },
+  {
+    "key": "m_088b40b5",
+    "file": "audio/mentor/m_088b40b5.mp3",
+    "norm": "faltou pouco. revise e tente de novo!",
+    "tts": "Faltou pouco. Revise e tente de novo!"
+  },
+  {
+    "key": "m_8fb920df",
+    "file": "audio/mentor/m_8fb920df.mp3",
+    "norm": "o mundo 2 está aguardando liberação do seu gestor. fale com seu gestor para liberar seu acesso.",
+    "tts": "O Mundo 2 está aguardando liberação do seu gestor. Fale com seu gestor para liberar seu acesso."
+  },
+  {
+    "key": "m_f48339e6",
+    "file": "audio/mentor/m_f48339e6.mp3",
+    "norm": "parabéns por concluir o mundo 2! o mundo 3 está aguardando liberação do seu gestor.",
+    "tts": "Parabéns por concluir o Mundo 2! O Mundo 3 está aguardando liberação do seu gestor."
+  },
+  {
+    "key": "m_a046f169",
+    "file": "audio/mentor/m_a046f169.mp3",
+    "norm": "incrível, mundo 3 concluído! o mundo 4 (agentes de ia) está aguardando liberação do seu gestor.",
+    "tts": "Incrível, Mundo 3 concluído! O Mundo 4 (Agentes de IA) está aguardando liberação do seu gestor."
+  },
+  {
+    "key": "m_1480efbf",
+    "file": "audio/mentor/m_1480efbf.mp3",
+    "norm": "parabéns! veja o resumo do que você aprendeu no mundo 3. leia com calma e, se quiser mais detalhes, abra a apostila.",
+    "tts": "Parabéns! Veja o resumo do que você aprendeu no Mundo 3. Leia com calma e, se quiser mais detalhes, abra a apostila."
+  },
+  {
+    "key": "m_882bdf69",
+    "file": "audio/mentor/m_882bdf69.mp3",
+    "norm": "parabéns! veja o resumo de tudo o que você aprendeu nos mundos 1 e 2. leia com calma e, se quiser mais detalhes, abra a apostila.",
+    "tts": "Parabéns! Veja o resumo de tudo o que você aprendeu nos Mundos 1 e 2. Leia com calma e, se quiser mais detalhes, abra a apostila."
+  },
+  {
+    "key": "m_1006e1d5",
+    "file": "audio/mentor/m_1006e1d5.mp3",
+    "norm": "primeiro clique em \"add field\". depois clique (ou arraste) o campo da esquerda para o valor.",
+    "tts": "Primeiro clique em Add Field. Depois clique (ou arraste) o campo da esquerda para o valor."
+  },
+  {
+    "key": "m_3fe0dd8f",
+    "file": "audio/mentor/m_3fe0dd8f.mp3",
+    "norm": "escrevi o caminho para você. agora clique em \"execute step\".",
+    "tts": "Escrevi o caminho para você. Agora clique em Execute step."
+  },
+  {
+    "key": "m_f7a5ae25",
+    "file": "audio/mentor/m_f7a5ae25.mp3",
+    "norm": "pronto, escrevi para você. agora clique em \"execute step\".",
+    "tts": "Pronto, escrevi para você. Agora clique em Execute step."
+  },
+  {
+    "key": "m_17f2d996",
+    "file": "audio/mentor/m_17f2d996.mp3",
+    "norm": "rodou, mas o edit fields ainda não tem nenhum campo. clique em \"add field\".",
+    "tts": "Rodou, mas o Edit Fields ainda não tem nenhum campo. Clique em Add Field."
+  },
+  {
+    "key": "m_f00d2aba",
+    "file": "audio/mentor/m_f00d2aba.mp3",
+    "norm": "um campo está sem nome. o quadro de cima é o nome e o de baixo é o valor. no quadro do nome escreva valor (primeiro campo) e pago (segundo campo).",
+    "tts": "Um campo está sem nome. O quadro de cima é o NOME e o de baixo é o VALOR. No quadro do NOME escreva valor (primeiro campo) e pago (segundo campo)."
+  },
+  {
+    "key": "m_83b7445b",
+    "file": "audio/mentor/m_83b7445b.mp3",
+    "norm": "o resultado veio vazio: o n8n não achou esse caminho. confira com o input: cliente, valor, pago.",
+    "tts": "O resultado veio vazio: o êne oito êne não achou esse caminho. Confira com o Input: cliente, valor, pago."
+  },
+  {
+    "key": "m_06ccb506",
+    "file": "audio/mentor/m_06ccb506.mp3",
+    "norm": "funcionou, mas o valor 15990 ainda é texto. abra a aba json do output: ele aparece \"15990\" entre aspas. troque o tipo deste campo de string para number e execute de novo.",
+    "tts": "Funcionou, mas o valor 15990 ainda é TEXTO. Abra a aba JSON do Output: ele aparece 15990 entre aspas. Troque o tipo deste campo de String para Number e execute de novo."
+  },
+  {
+    "key": "m_d082a996",
+    "file": "audio/mentor/m_d082a996.mp3",
+    "norm": "muito bem! mas repare: o cliente sumiu do output, porque o node só devolve os campos que você criou. ligue a chave \"include other input fields\" para manter os outros dados e execute de novo.",
+    "tts": "Muito bem! Mas repare: o cliente sumiu do Output, porque o node só devolve os campos que você criou. Ligue a chave Include Other Input Fields para manter os outros dados e execute de novo."
+  },
+  {
+    "key": "m_aa1e9ee7",
+    "file": "audio/mentor/m_aa1e9ee7.mp3",
+    "norm": "mundo 1 concluído! foi um começo e tanto.",
+    "tts": "Mundo 1 concluído! Foi um começo e tanto."
+  },
+  {
+    "key": "m_c806f5e3",
+    "file": "audio/mentor/m_c806f5e3.mp3",
+    "norm": "boa! você mandou bem no quiz.",
+    "tts": "Boa! Você mandou bem no quiz."
+  },
+  {
+    "key": "m_e820bfa1",
+    "file": "audio/mentor/m_e820bfa1.mp3",
+    "norm": "faltou pouco. releia as dicas das missões e tente de novo!",
+    "tts": "Faltou pouco. Releia as dicas das missões e tente de novo!"
+  },
+  {
+    "key": "m_ea057cf2",
+    "file": "audio/mentor/m_ea057cf2.mp3",
+    "norm": "missão 1.3 cumprida! você já sabe tratar tipos. agora vem o quiz do mundo 1.",
+    "tts": "Missão 1.3 cumprida! Você já sabe tratar tipos. Agora vem o quiz do Mundo 1."
+  },
+  {
+    "key": "m_b2aa3baa",
+    "file": "audio/mentor/m_b2aa3baa.mp3",
+    "norm": "missão 1.2 cumprida! o json não é mais um monstro: é só uma ficha com nomes e valores.",
+    "tts": "Missão 1.2 cumprida! O JSON não é mais um monstro: é só uma ficha com nomes e valores."
+  },
+  {
+    "key": "m_5714fb8c",
+    "file": "audio/mentor/m_5714fb8c.mp3",
+    "norm": "rodou, mas o edit fields ainda não tem nenhum campo para criar, então o output saiu vazio (\"this is an item, but it's empty\"). clique em \"add field\".",
+    "tts": "Rodou, mas o Edit Fields ainda não tem nenhum campo para criar, então o Output saiu vazio (This is an item, but it's empty). Clique em Add Field."
+  },
+  {
+    "key": "m_9cd291c8",
+    "file": "audio/mentor/m_9cd291c8.mp3",
+    "norm": "seu campo está sem nome, por isso a coluna saiu como \"empty\". o quadro de cima é o nome do campo e o de baixo é o valor. digite \"nome\" lá em cima.",
+    "tts": "Seu campo está sem nome, por isso a coluna saiu como empty. O quadro de cima é o NOME do campo e o de baixo é o VALOR. Digite nome lá em cima."
+  },
+  {
+    "key": "m_b93b95d8",
+    "file": "audio/mentor/m_b93b95d8.mp3",
+    "norm": "o n8n diferencia maiúscula de minúscula: \"nome\" não é \"nome\". use tudo minúsculo, sem espaço.",
+    "tts": "O êne oito êne diferencia maiúscula de minúscula: Nome não é nome. Use tudo minúsculo, sem espaço."
+  },
+  {
+    "key": "m_7c13da63",
+    "file": "audio/mentor/m_7c13da63.mp3",
+    "norm": "funcionou, o n8n aceita qualquer nome de campo. mas, para eu conferir a missão, use exatamente \"nome\". troque e execute de novo.",
+    "tts": "Funcionou, o êne oito êne aceita qualquer nome de campo. Mas, para eu conferir a missão, use exatamente nome. Troque e execute de novo."
+  },
+  {
+    "key": "m_f542a04a",
+    "file": "audio/mentor/m_f542a04a.mp3",
+    "norm": "o campo \"nome\" está certo, mas o valor não. nesta missão o valor é maria (o quadro de baixo). troque e clique em execute step de novo.",
+    "tts": "O campo nome está certo, mas o valor não. Nesta missão o valor é Maria (o quadro de baixo). Troque e clique em Execute step de novo."
+  },
+  {
+    "key": "m_a8bb7c71",
+    "file": "audio/mentor/m_a8bb7c71.mp3",
+    "norm": "o campo tem nome, mas o valor está vazio. digite maria no quadro de baixo.",
+    "tts": "O campo tem nome, mas o valor está vazio. Digite Maria no quadro de baixo."
+  },
+  {
+    "key": "m_c6415a8c",
+    "file": "audio/mentor/m_c6415a8c.mp3",
+    "norm": "com essa chave ligada, o node também deixa passar os campos que já vinham do input. aqui o input está vazio, então não muda nada.",
+    "tts": "Com essa chave ligada, o node também deixa passar os campos que já vinham do Input. Aqui o Input está vazio, então não muda nada."
+  },
+  {
+    "key": "m_45366880",
+    "file": "audio/mentor/m_45366880.mp3",
+    "norm": "pronto, preenchi para você: nome = maria. agora clique em \"execute step\".",
+    "tts": "Pronto, preenchi para você: nome = Maria. Agora clique em Execute step."
+  },
+  {
+    "key": "m_7d4c095e",
+    "file": "audio/mentor/m_7d4c095e.mp3",
+    "norm": "chegou um pedido novo. vamos tratar os dados dele. clique em \"execute previous nodes\" para o pedido chegar.",
+    "tts": "Chegou um pedido novo. Vamos tratar os dados dele. Clique em Execute previous nodes para o pedido chegar."
+  },
+  {
+    "key": "m_6cd69308",
+    "file": "audio/mentor/m_6cd69308.mp3",
+    "norm": "olhe o input: valor e pago chegaram como texto (t). desafio 1: guardar o valor como número. clique em add field. depois, no quadro do nome, escreva valor.",
+    "tts": "Olhe o Input: valor e pago chegaram como TEXTO (T). Desafio 1: guardar o valor como número. Clique em Add Field. Depois, no quadro do NOME, escreva valor."
+  },
+  {
+    "key": "m_60c1f25f",
+    "file": "audio/mentor/m_60c1f25f.mp3",
+    "norm": "este é o segundo edit fields. à esquerda vai chegar a ficha de um cliente. clique em \"execute previous nodes\" para ela chegar.",
+    "tts": "Este é o segundo Edit Fields. À esquerda vai chegar a ficha de um cliente. Clique em Execute previous nodes para ela chegar."
+  },
+  {
+    "key": "m_cfd11349",
+    "file": "audio/mentor/m_cfd11349.mp3",
+    "norm": "chegou! isso é um json: cada dado tem um nome (a chave) e um valor. repare que \"moto\" é uma caixa com outros dados dentro, e \"extras\" é uma lista. clique em \"add field\" para começar o desafio 1. depois, no quadro do nome, escreva telefone.",
+    "tts": "Chegou! Isso é um JSON: cada dado tem um nome (a chave) e um valor. Repare que moto é uma caixa com outros dados dentro, e extras é uma lista. Clique em Add Field para começar o desafio 1. Depois, no quadro do NOME, escreva telefone."
+  },
+  {
+    "key": "m_92e8197a",
+    "file": "audio/mentor/m_92e8197a.mp3",
+    "norm": "este é o node aberto. à esquerda entra o input, no meio ficam os parameters (o que o node faz) e à direita sai o output. o input está vazio. clique em \"execute previous nodes\" para o gatilho rodar.",
+    "tts": "Este é o node aberto. À esquerda entra o Input, no meio ficam os Parameters (o que o node faz) e à direita sai o Output. O Input está vazio. Clique em Execute previous nodes para o gatilho rodar."
+  },
+  {
+    "key": "m_809fbef4",
+    "file": "audio/mentor/m_809fbef4.mp3",
+    "norm": "o gatilho rodou e mandou um item vazio, sem nenhum campo dentro. agora diga ao edit fields o que criar: clique em \"add field\". depois, no quadro do nome escreva nome e, no quadro do valor, escreva maria.",
+    "tts": "O gatilho rodou e mandou um item vazio, sem nenhum campo dentro. Agora diga ao Edit Fields o que criar: clique em Add Field. Depois, no quadro do NOME escreva nome e, no quadro do VALOR, escreva Maria."
+  },
+  {
+    "key": "m_c2a5c6e3",
+    "file": "audio/mentor/m_c2a5c6e3.mp3",
+    "norm": "no quadro de cima (nome) escreva nome e, no de baixo (valor), escreva maria. depois clique em \"execute step\".",
+    "tts": "No quadro de cima (NOME) escreva nome e, no de baixo (VALOR), escreva Maria. Depois clique em Execute step."
+  },
+  {
+    "key": "m_c3a62786",
+    "file": "audio/mentor/m_c3a62786.mp3",
+    "norm": "funcionou! o que você fez: criou o campo \"nome\" com o valor maria, e o output mostra o resultado. o mesmo dado pode ser visto em 3 formatos: schema (lista), table (tabela) e json (como o n8n guarda por dentro). clique em table e depois em json para conhecer.",
+    "tts": "Funcionou! O que você fez: criou o campo nome com o valor Maria, e o Output mostra o resultado. O mesmo dado pode ser visto em 3 formatos: Schema (lista), Table (tabela) e JSON (como o êne oito êne guarda por dentro). Clique em Table e depois em JSON para conhecer."
+  },
+  {
+    "key": "m_eaf7c709",
+    "file": "audio/mentor/m_eaf7c709.mp3",
+    "norm": "pronto! você viu o mesmo dado de 3 jeitos: schema, table e json. é sempre a mesma informação, só muda como ela aparece. agora é só concluir a missão.",
+    "tts": "Pronto! Você viu o mesmo dado de 3 jeitos: Schema, Table e JSON. É sempre a mesma informação, só muda como ela aparece. Agora é só concluir a missão."
+  },
+  {
+    "key": "m_a454f6b7",
+    "file": "audio/mentor/m_a454f6b7.mp3",
+    "norm": "funcionou de novo! você já concluiu esta missão antes, por isso não ganha xp outra vez. feche o node no x, no canto de cima, para voltar ao editor.",
+    "tts": "Funcionou de novo! Você já concluiu esta missão antes, por isso não ganha XP outra vez. Feche o node no X, no canto de cima, para voltar ao editor."
+  },
+  {
+    "key": "m_27114919",
+    "file": "audio/mentor/m_27114919.mp3",
+    "norm": "missão 1.1: abrir um node por dentro. clique no + ao lado do gatilho e escolha o próximo node.",
+    "tts": "Missão 1.1: abrir um node por dentro. Clique no + ao lado do gatilho e escolha o próximo node."
+  },
+  {
+    "key": "m_80e6254f",
+    "file": "audio/mentor/m_80e6254f.mp3",
+    "norm": "missão 1.2: na 1.1 você aprendeu a abrir um node e ver o input e o output. agora vamos ler os dados que chegam, e para isso precisamos de dois edit fields ligados em sequência. clique no + e adicione o primeiro.",
+    "tts": "Missão 1.2: na 1.1 você aprendeu a abrir um node e ver o Input e o Output. Agora vamos ler os dados que chegam, e para isso precisamos de dois Edit Fields ligados em sequência. Clique no + e adicione o primeiro."
+  },
+  {
+    "key": "m_5197eae0",
+    "file": "audio/mentor/m_5197eae0.mp3",
+    "norm": "missão 1.3: na 1.2 você leu dados dentro do json. agora a pergunta é: de que tipo é cada dado, texto, número ou verdadeiro/falso? vamos precisar dos dois edit fields ligados em sequência de novo. clique no + e adicione o primeiro.",
+    "tts": "Missão 1.3: na 1.2 você leu dados dentro do JSON. Agora a pergunta é: de que tipo é cada dado, texto, número ou verdadeiro/falso? Vamos precisar dos dois Edit Fields ligados em sequência de novo. Clique no + e adicione o primeiro."
+  },
+  {
+    "key": "m_f80b311b",
+    "file": "audio/mentor/m_f80b311b.mp3",
+    "norm": "você já concluiu as três missões! clique no + para refazer os edit fields, ou volte à tela principal.",
+    "tts": "Você já concluiu as três missões! Clique no + para refazer os Edit Fields, ou volte à tela principal."
+  },
+  {
+    "key": "m_9801af12",
+    "file": "audio/mentor/m_9801af12.mp3",
+    "norm": "seu workflow já tem o edit fields ligado ao gatilho. dê dois cliques rápidos nele para abrir.",
+    "tts": "Seu workflow já tem o Edit Fields ligado ao gatilho. Dê dois cliques rápidos nele para abrir."
+  },
+  {
+    "key": "m_60c58477",
+    "file": "audio/mentor/m_60c58477.mp3",
+    "norm": "missão 1.2: agora o segundo edit fields. clique no + depois do primeiro.",
+    "tts": "Missão 1.2: agora o segundo Edit Fields. Clique no + depois do primeiro."
+  },
+  {
+    "key": "m_57cfbd36",
+    "file": "audio/mentor/m_57cfbd36.mp3",
+    "norm": "missão 1.3: chegou um pedido novo! o workflow precisa do segundo edit fields. clique no + depois do primeiro.",
+    "tts": "Missão 1.3: chegou um pedido novo! O workflow precisa do segundo Edit Fields. Clique no + depois do primeiro."
+  },
+  {
+    "key": "m_2bf5d735",
+    "file": "audio/mentor/m_2bf5d735.mp3",
+    "norm": "missões 1.1, 1.2 e 1.3 concluídas! falta o quiz do mundo 1: 5 perguntas, com 4 acertos você conclui o mundo.",
+    "tts": "Missões 1.1, 1.2 e 1.3 concluídas! Falta o quiz do Mundo 1: 5 perguntas, com 4 acertos você conclui o Mundo."
+  },
+  {
+    "key": "m_5a1efe5e",
+    "file": "audio/mentor/m_5a1efe5e.mp3",
+    "norm": "mundo 1 concluído! você pode refazer o quiz ou voltar ao início do curso.",
+    "tts": "Mundo 1 concluído! Você pode refazer o quiz ou voltar ao início do curso."
+  },
+  {
+    "key": "m_235157a5",
+    "file": "audio/mentor/m_235157a5.mp3",
+    "norm": "dê dois cliques rápidos no segundo edit fields para abrir ele.",
+    "tts": "Dê dois cliques rápidos no segundo Edit Fields para abrir ele."
+  },
+  {
+    "key": "m_2da77c4d",
+    "file": "audio/mentor/m_2da77c4d.mp3",
+    "norm": "missão 1.3: chegou um pedido novo! dê dois cliques no edit fields1 para tratar os dados dele.",
+    "tts": "Missão 1.3: chegou um pedido novo! Dê dois cliques no Edit Fields1 para tratar os dados dele."
+  },
+  {
+    "key": "m_b44e44ab",
+    "file": "audio/mentor/m_b44e44ab.mp3",
+    "norm": "missão 1.3 concluída! agora vem o quiz do mundo 1: 5 perguntas, com 4 acertos você conclui o mundo.",
+    "tts": "Missão 1.3 concluída! Agora vem o quiz do Mundo 1: 5 perguntas, com 4 acertos você conclui o Mundo."
+  },
+  {
+    "key": "m_75dc9d9f",
+    "file": "audio/mentor/m_75dc9d9f.mp3",
+    "norm": "rodou, mas o edit fields ainda não tem nenhum campo para criar. clique em \"add field\".",
+    "tts": "Rodou, mas o Edit Fields ainda não tem nenhum campo para criar. Clique em Add Field."
+  },
+  {
+    "key": "m_42f28f52",
+    "file": "audio/mentor/m_42f28f52.mp3",
+    "norm": "um campo está sem nome, por isso a coluna saiu como \"empty\". o quadro de cima é o nome do campo e o de baixo é o valor. escreva telefone, modelo ou acessorio no nome, conforme o desafio.",
+    "tts": "Um campo está sem nome, por isso a coluna saiu como empty. O quadro de cima é o NOME do campo e o de baixo é o VALOR. Escreva telefone, modelo ou acessorio no NOME, conforme o desafio."
+  },
+  {
+    "key": "m_1d22bc67",
+    "file": "audio/mentor/m_1d22bc67.mp3",
+    "norm": "o resultado veio vazio: o n8n não achou esse caminho nos dados. confira se escreveu igual ao que aparece no input (telefone, moto, modelo, extras...).",
+    "tts": "O resultado veio vazio: o êne oito êne não achou esse caminho nos dados. Confira se escreveu igual ao que aparece no Input (telefone, moto, modelo, extras...)."
+  },
+  {
+    "key": "m_09dabdb5",
+    "file": "audio/mentor/m_09dabdb5.mp3",
+    "norm": "isso pegou a caixa inteira, e não só um dado. entre nela com um ponto: {{ $json.moto.modelo }}.",
+    "tts": "Isso pegou a caixa inteira, e não só um dado. Entre nela com um ponto: chaves duplas, json ponto moto ponto modelo, fecha chaves."
+  },
+  {
+    "key": "m_4ce576ac",
+    "file": "audio/mentor/m_4ce576ac.mp3",
+    "norm": "pegou o segundo item da lista, \"seguro\". em listas a contagem começa do 0: o primeiro é [0].",
+    "tts": "Pegou o segundo item da lista, seguro. Em listas a contagem começa do 0: o primeiro é [0]."
+  },
+  {
+    "key": "m_a7415608",
+    "file": "audio/mentor/m_a7415608.mp3",
+    "norm": "missão 1.1 cumprida! agora você sabe onde fica o input, o output e como ver os dados de três jeitos.",
+    "tts": "Missão 1.1 cumprida! Agora você sabe onde fica o Input, o Output e como ver os dados de três jeitos."
+  },
+  {
+    "key": "m_f7774247",
+    "file": "audio/mentor/m_f7774247.mp3",
+    "norm": "boa! você acabou de fazer o que muita gente leva uma aula inteira para aprender.",
+    "tts": "Boa! Você acabou de fazer o que muita gente leva uma aula inteira para aprender."
+  },
+  {
+    "key": "m_f29ebc64",
+    "file": "audio/mentor/m_f29ebc64.mp3",
+    "norm": "por hoje, abra o edit fields com dois cliques.",
+    "tts": "Por hoje, abra o Edit Fields com dois cliques."
+  },
+  {
+    "key": "m_39adb61e",
+    "file": "audio/mentor/m_39adb61e.mp3",
+    "norm": "quer rever a apresentação desta tela? eu mostro de novo.",
+    "tts": "Quer rever a apresentação desta tela? Eu mostro de novo."
+  },
+  {
+    "key": "m_b7cca339",
+    "file": "audio/mentor/m_b7cca339.mp3",
+    "norm": "esse é só um exemplo para você ver como a lista fica cheia. vamos abrir um de verdade mais adiante.",
+    "tts": "Esse é só um exemplo para você ver como a lista fica cheia. Vamos abrir um de verdade mais adiante."
+  },
+  {
+    "key": "m_c02f6884",
+    "file": "audio/mentor/m_c02f6884.mp3",
+    "norm": "por hoje já temos dois nodes. abra o edit fields com dois cliques.",
+    "tts": "Por hoje já temos dois nodes. Abra o Edit Fields com dois cliques."
+  },
+  {
+    "key": "m_db97e975",
+    "file": "audio/mentor/m_db97e975.mp3",
+    "norm": "antes de abrir, uma ficha rápida sobre este node.",
+    "tts": "Antes de abrir, uma ficha rápida sobre este node."
+  },
+  {
+    "key": "m_0adec080",
+    "file": "audio/mentor/m_0adec080.mp3",
+    "norm": "mudou o campo. agora clique em execute step para testar de novo.",
+    "tts": "Mudou o campo. Agora clique em Execute step para testar de novo."
+  },
+  {
+    "key": "m_362313c0",
+    "file": "audio/mentor/m_362313c0.mp3",
+    "norm": "esse é o edit fields. à esquerda, no input, está o pedido que chegou. clique em \"add field\" para criar um campo.",
+    "tts": "Esse é o Edit Fields. À esquerda, no Input, está o pedido que chegou. Clique em Add Field para criar um campo."
+  },
+  {
+    "key": "m_ebb80e55",
+    "file": "audio/mentor/m_ebb80e55.mp3",
+    "norm": "o nome ainda não está certo. no quadro do nome, escreva exatamente cliente, tudo minúsculo.",
+    "tts": "O nome ainda não está certo. No quadro do NOME, escreva exatamente cliente, tudo minúsculo."
+  },
+  {
+    "key": "m_281bb603",
+    "file": "audio/mentor/m_281bb603.mp3",
+    "norm": "no quadro do nome, escreva cliente.",
+    "tts": "No quadro do NOME, escreva cliente."
+  },
+  {
+    "key": "m_e87ebdd7",
+    "file": "audio/mentor/m_e87ebdd7.mp3",
+    "norm": "o valor ainda não está completo. ele precisa ficar exatamente {{ $json.body.cliente }}, com {{ no começo e }} no fim. no quadro do valor, escreva {{ $json.body.cliente }}. o cliente está dentro da caixa \"body\", por isso o caminho passa por ela. se preferir, clique em \"cliente\", dentro de body, na esquerda.",
+    "tts": "O valor ainda não está completo. Ele precisa ficar exatamente chaves duplas, json ponto body ponto cliente, fecha chaves,, com chaves duplas, no começo e, fecha chaves, no fim. No quadro do VALOR, escreva chaves duplas, json ponto body ponto cliente, fecha chaves. O cliente está dentro da caixa body, por isso o caminho passa por ela. Se preferir, clique em cliente, dentro de body, na esquerda."
+  },
+  {
+    "key": "m_e3f72398",
+    "file": "audio/mentor/m_e3f72398.mp3",
+    "norm": "no quadro do valor, escreva {{ $json.body.cliente }}. o cliente está dentro da caixa \"body\", por isso o caminho passa por ela. se preferir, clique em \"cliente\", dentro de body, na esquerda.",
+    "tts": "No quadro do VALOR, escreva chaves duplas, json ponto body ponto cliente, fecha chaves. O cliente está dentro da caixa body, por isso o caminho passa por ela. Se preferir, clique em cliente, dentro de body, na esquerda."
+  },
+  {
+    "key": "m_1905a406",
+    "file": "audio/mentor/m_1905a406.mp3",
+    "norm": "agora clique em \"execute step\" para ver o resultado.",
+    "tts": "Agora clique em Execute step para ver o resultado."
+  },
+  {
+    "key": "m_a49c1c5e",
+    "file": "audio/mentor/m_a49c1c5e.mp3",
+    "norm": "chegou! repare que os dados do pedido ficaram dentro de \"body\". o resto (headers, params, query) é informação de como o pedido veio. veja em schema, table e json e depois feche o node no x.",
+    "tts": "Chegou! Repare que os dados do pedido ficaram dentro de body. O resto (headers, params, query) é informação de como o pedido veio. Veja em Schema, Table e JSON e depois feche o node no X."
+  },
+  {
+    "key": "m_585aad39",
+    "file": "audio/mentor/m_585aad39.mp3",
+    "norm": "o n8n está escutando o endereço de teste. agora o site vai mandar o pedido: clique em \"enviar pedido de teste\", no cartão do site.",
+    "tts": "O êne oito êne está escutando o endereço de teste. Agora o site vai mandar o pedido: clique em Enviar pedido de teste, no cartão do site."
+  },
+  {
+    "key": "m_4648291b",
+    "file": "audio/mentor/m_4648291b.mp3",
+    "norm": "este é o node webhook, a porta de entrada do workflow. o site de pedidos envia com post. no campo http method, troque de get para post.",
+    "tts": "Este é o node Webhook, a porta de entrada do workflow. O site de pedidos envia com POST. No campo HTTP Method, troque de GET para POST."
+  },
+  {
+    "key": "m_75e82243",
+    "file": "audio/mentor/m_75e82243.mp3",
+    "norm": "agora o path, o final do endereço. o site envia para o caminho \"pedido\". no campo path, escreva pedido.",
+    "tts": "Agora o Path, o final do endereço. O site envia para o caminho pedido. No campo Path, escreva pedido."
+  },
+  {
+    "key": "m_94ae35f0",
+    "file": "audio/mentor/m_94ae35f0.mp3",
+    "norm": "tudo certo: post e pedido. clique em \"listen for test event\". o n8n vai ficar esperando o pedido chegar.",
+    "tts": "Tudo certo: POST e pedido. Clique em Listen for test event. O êne oito êne vai ficar esperando o pedido chegar."
+  },
+  {
+    "key": "m_014f975e",
+    "file": "audio/mentor/m_014f975e.mp3",
+    "norm": "escolha \"edit fields\". ele vai pegar o cliente de dentro do pedido.",
+    "tts": "Escolha Edit Fields. Ele vai pegar o cliente de dentro do pedido."
+  },
+  {
+    "key": "m_60493e44",
+    "file": "audio/mentor/m_60493e44.mp3",
+    "norm": "escolha \"on webhook call\". é a porta de entrada: quando um site chama o endereço dele, o workflow começa sozinho.",
+    "tts": "Escolha On webhook call. É a porta de entrada: quando um site chama o endereço dele, o workflow começa sozinho."
+  },
+  {
+    "key": "m_df2c7b16",
+    "file": "audio/mentor/m_df2c7b16.mp3",
+    "norm": "missão 2.1: o pedido chega sozinho! no mundo 1 você clicava em execute para começar. agora um site vai mandar o pedido por um endereço chamado webhook. clique em \"add first step…\".",
+    "tts": "Missão 2.1: o pedido chega sozinho! No Mundo 1 você clicava em Execute para começar. Agora um site vai mandar o pedido por um endereço chamado webhook. Clique em Add first step…."
+  },
+  {
+    "key": "m_263e649d",
+    "file": "audio/mentor/m_263e649d.mp3",
+    "norm": "pronto, o node webhook está no canvas. dê dois cliques rápidos nele para abrir.",
+    "tts": "Pronto, o node Webhook está no canvas. Dê dois cliques rápidos nele para abrir."
+  },
+  {
+    "key": "m_5a72d9d2",
+    "file": "audio/mentor/m_5a72d9d2.mp3",
+    "norm": "o pedido chegou, mas o cliente está dentro de \"body\". vamos pegar de lá: clique no + para ligar um edit fields.",
+    "tts": "O pedido chegou, mas o cliente está dentro de body. Vamos pegar de lá: clique no + para ligar um Edit Fields."
+  },
+  {
+    "key": "m_43242452",
+    "file": "audio/mentor/m_43242452.mp3",
+    "norm": "dê dois cliques rápidos no edit fields para abrir.",
+    "tts": "Dê dois cliques rápidos no Edit Fields para abrir."
+  },
+  {
+    "key": "m_47537abd",
+    "file": "audio/mentor/m_47537abd.mp3",
+    "norm": "esse é o gatilho do mundo 1: você clica e o workflow roda. hoje queremos que o pedido chegue sozinho, vindo do site. escolha \"on webhook call\".",
+    "tts": "Esse é o gatilho do Mundo 1: você clica e o workflow roda. Hoje queremos que o pedido chegue sozinho, vindo do site. Escolha On webhook call."
+  },
+  {
+    "key": "m_a90543f6",
+    "file": "audio/mentor/m_a90543f6.mp3",
+    "norm": "esse gatilho ainda está trancado. ele libera na etapa \"\". hoje vamos de \"on webhook call\".",
+    "tts": "Esse gatilho ainda está trancado. Ele libera na etapa. Hoje vamos de On webhook call."
+  },
+  {
+    "key": "m_53d2f745",
+    "file": "audio/mentor/m_53d2f745.mp3",
+    "norm": "esse node ainda está trancado. ele libera na etapa \"\". hoje vamos de \"edit fields\".",
+    "tts": "Esse node ainda está trancado. Ele libera na etapa. Hoje vamos de Edit Fields."
+  },
+  {
+    "key": "m_0345ce45",
+    "file": "audio/mentor/m_0345ce45.mp3",
+    "norm": "o path está vazio. o n8n precisa saber o final do endereço para escutar. escreva pedido no quadro do path.",
+    "tts": "O Path está vazio. O êne oito êne precisa saber o final do endereço para escutar. Escreva pedido no quadro do Path."
+  },
+  {
+    "key": "m_ddb78238",
+    "file": "audio/mentor/m_ddb78238.mp3",
+    "norm": "o site mandou o pedido, mas ninguém estava escutando: o n8n respondeu 404 (não encontrei esse webhook). para o teste funcionar, primeiro clique em listen for test event e só depois envie o pedido.",
+    "tts": "O site mandou o pedido, mas ninguém estava escutando: o êne oito êne respondeu 404 (não encontrei esse webhook). Para o teste funcionar, primeiro clique em Listen for test event e só depois envie o pedido."
+  },
+  {
+    "key": "m_13cb58f3",
+    "file": "audio/mentor/m_13cb58f3.mp3",
+    "norm": "rodou, mas o edit fields ainda não tem nenhum campo, então o output saiu vazio. clique em \"add field\".",
+    "tts": "Rodou, mas o Edit Fields ainda não tem nenhum campo, então o Output saiu vazio. Clique em Add Field."
+  },
+  {
+    "key": "m_3da22a40",
+    "file": "audio/mentor/m_3da22a40.mp3",
+    "norm": "seu campo está sem nome. o quadro de cima é o nome do campo. escreva cliente lá.",
+    "tts": "Seu campo está sem nome. O quadro de cima é o NOME do campo. Escreva cliente lá."
+  },
+  {
+    "key": "m_2f30419a",
+    "file": "audio/mentor/m_2f30419a.mp3",
+    "norm": "o n8n diferencia maiúscula de minúscula: use tudo minúsculo, cliente.",
+    "tts": "O êne oito êne diferencia maiúscula de minúscula: use tudo minúsculo, cliente."
+  },
+  {
+    "key": "m_98c7f345",
+    "file": "audio/mentor/m_98c7f345.mp3",
+    "norm": "funcionou, mas para eu conferir a missão o nome do campo precisa ser exatamente cliente. troque e execute de novo.",
+    "tts": "Funcionou, mas para eu conferir a missão o nome do campo precisa ser exatamente cliente. Troque e execute de novo."
+  },
+  {
+    "key": "m_7bfcce7b",
+    "file": "audio/mentor/m_7bfcce7b.mp3",
+    "norm": "o campo tem nome, mas o valor está vazio. escreva {{ $json.body.cliente }} no quadro do valor.",
+    "tts": "O campo tem nome, mas o valor está vazio. Escreva chaves duplas, json ponto body ponto cliente, fecha chaves, no quadro do VALOR."
+  },
+  {
+    "key": "m_74c8426e",
+    "file": "audio/mentor/m_74c8426e.mp3",
+    "norm": "você digitou o nome na mão. a ideia é o n8n buscar sozinho: escreva {{ $json.body.cliente }}, ou clique em \"cliente\" dentro de body, na esquerda.",
+    "tts": "Você digitou o nome na mão. A ideia é o êne oito êne buscar sozinho: escreva chaves duplas, json ponto body ponto cliente, fecha chaves,, ou clique em cliente dentro de body, na esquerda."
+  },
+  {
+    "key": "m_08b2e5cf",
+    "file": "audio/mentor/m_08b2e5cf.mp3",
+    "norm": "o resultado veio [undefined]: o n8n não achou esse caminho. o cliente não está solto, ele está dentro da caixa \"body\". leia de fora para dentro: {{ $json.body.cliente }}.",
+    "tts": "O resultado veio [undefined]: o êne oito êne não achou esse caminho. O cliente não está solto, ele está dentro da caixa body. Leia de fora para dentro: chaves duplas, json ponto body ponto cliente, fecha chaves."
+  },
+  {
+    "key": "m_56bab941",
+    "file": "audio/mentor/m_56bab941.mp3",
+    "norm": "esse caminho existe, mas não é o do cliente. use {{ $json.body.cliente }}.",
+    "tts": "Esse caminho existe, mas não é o do cliente. Use chaves duplas, json ponto body ponto cliente, fecha chaves."
+  },
+  {
+    "key": "m_38d2d247",
+    "file": "audio/mentor/m_38d2d247.mp3",
+    "norm": "funcionou! o campo cliente trouxe carla dias, lido de dentro de body. é o mesmo caminho com ponto do mundo 1, agora em um pedido que veio de fora. clique em \"concluir a missão\".",
+    "tts": "Funcionou! O campo cliente trouxe Carla Dias, lido de dentro de body. É o mesmo caminho com ponto do Mundo 1, agora em um pedido que veio de fora. Clique em Concluir a missão."
+  },
+  {
+    "key": "m_896f0f36",
+    "file": "audio/mentor/m_896f0f36.mp3",
+    "norm": "missão 2.1 cumprida! o pedido chegou sozinho pelo webhook. na próxima missão vamos buscar dados na internet com o http request.",
+    "tts": "Missão 2.1 cumprida! O pedido chegou sozinho pelo webhook. Na próxima missão vamos buscar dados na internet com o HTTP Request."
+  },
+  {
+    "key": "m_7a2a0115",
+    "file": "audio/mentor/m_7a2a0115.mp3",
+    "norm": "o webhook já recebeu o pedido na missão 2.1. aqui o foco é o próximo node.",
+    "tts": "O Webhook já recebeu o pedido na Missão 2.1. Aqui o foco é o próximo node."
+  },
+  {
+    "key": "m_d9438fba",
+    "file": "audio/mentor/m_d9438fba.mp3",
+    "norm": "esse node já está pronto. abra o node novo, o que você acabou de ligar.",
+    "tts": "Esse node já está pronto. Abra o node novo, o que você acabou de ligar."
+  },
+  {
+    "key": "m_03adcf90",
+    "file": "audio/mentor/m_03adcf90.mp3",
+    "norm": "ligado! você já conhece este node da missão 1. dê dois cliques nele para abrir.",
+    "tts": "Ligado! Você já conhece este node da Missão 1. Dê dois cliques nele para abrir."
+  },
+  {
+    "key": "m_96e4699e",
+    "file": "audio/mentor/m_96e4699e.mp3",
+    "norm": "ligado! antes de abrir, uma ficha rápida sobre este node.",
+    "tts": "Ligado! Antes de abrir, uma ficha rápida sobre este node."
+  },
+  {
+    "key": "m_0929d832",
+    "file": "audio/mentor/m_0929d832.mp3",
+    "norm": "pronto, preenchi para você. agora clique em \"execute step\".",
+    "tts": "Pronto, preenchi para você. Agora clique em Execute step."
+  },
+  {
+    "key": "m_40b6d201",
+    "file": "audio/mentor/m_40b6d201.mp3",
+    "norm": "muito bem! o pedido ficou organizado: pago é true (boolean, sem aspas) e valor é 1500 (number, sem aspas), e o resto do pedido continua lá. é isso que vai alimentar a decisão do seu negócio. clique em \"continuar: decidir com o if\".",
+    "tts": "Muito bem! O pedido ficou organizado: pago é true (Boolean, sem aspas) e valor é 1500 (Number, sem aspas), e o resto do pedido continua lá. É isso que vai alimentar a decisão do seu negócio. Clique em Continuar: decidir com o If."
+  },
+  {
+    "key": "m_c32c7c48",
+    "file": "audio/mentor/m_c32c7c48.mp3",
+    "norm": "muito bem! pago agora é true (boolean) e valor é 1500 (number), os dois sem aspas, e o resto do pedido continua lá. clique em \"continuar: decidir com o if\".",
+    "tts": "Muito bem! pago agora é true (Boolean) e valor é 1500 (Number), os dois sem aspas, e o resto do pedido continua lá. Clique em Continuar: decidir com o If."
+  },
+  {
+    "key": "m_665f53db",
+    "file": "audio/mentor/m_665f53db.mp3",
+    "norm": "faltou criar o campo pago. em name, escreva exatamente pago, tudo minúsculo.",
+    "tts": "Faltou criar o campo pago. Em Name, escreva exatamente pago, tudo minúsculo."
+  },
+  {
+    "key": "m_8a7aa836",
+    "file": "audio/mentor/m_8a7aa836.mp3",
+    "norm": "faltou criar o campo pago. em name, escreva exatamente valor, tudo minúsculo.",
+    "tts": "Faltou criar o campo pago. Em Name, escreva exatamente valor, tudo minúsculo."
+  },
+  {
+    "key": "m_502e8cd4",
+    "file": "audio/mentor/m_502e8cd4.mp3",
+    "norm": "faltou criar o campo valor. em name, escreva exatamente pago, tudo minúsculo.",
+    "tts": "Faltou criar o campo valor. Em Name, escreva exatamente pago, tudo minúsculo."
+  },
+  {
+    "key": "m_d3806b77",
+    "file": "audio/mentor/m_d3806b77.mp3",
+    "norm": "faltou criar o campo valor. em name, escreva exatamente valor, tudo minúsculo.",
+    "tts": "Faltou criar o campo valor. Em Name, escreva exatamente valor, tudo minúsculo."
+  },
+  {
+    "key": "m_d308f87d",
+    "file": "audio/mentor/m_d308f87d.mp3",
+    "norm": "o value precisa ser a expressão completa: {{ $json.body.pago }} no campo pago e {{ $json.body.valor }} no campo valor. os dois estão dentro de body.",
+    "tts": "O Value precisa ser a expressão completa: chaves duplas, json ponto body ponto pago, fecha chaves, no campo pago e chaves duplas, json ponto body ponto valor, fecha chaves, no campo valor. Os dois estão dentro de body."
+  },
+  {
+    "key": "m_5859daeb",
+    "file": "audio/mentor/m_5859daeb.mp3",
+    "norm": "o pago saiu entre aspas: com o tipo string ele virou texto (\"true\"), e o if não consegue perguntar \"é verdadeiro?\" para um texto. troque o type do pago para boolean e execute de novo.",
+    "tts": "O pago saiu entre aspas: com o tipo String ele virou texto (true), e o If não consegue perguntar é verdadeiro? para um texto. Troque o Type do pago para Boolean e execute de novo."
+  },
+  {
+    "key": "m_1a582a68",
+    "file": "audio/mentor/m_1a582a68.mp3",
+    "norm": "o valor saiu entre aspas, ou seja, como texto, e texto não soma nem compara. troque o type do valor para number e execute de novo.",
+    "tts": "O valor saiu entre aspas, ou seja, como texto, e texto não soma nem compara. Troque o Type do valor para Number e execute de novo."
+  },
+  {
+    "key": "m_bf471f62",
+    "file": "audio/mentor/m_bf471f62.mp3",
+    "norm": "repare no output: o cliente, o cep e o resto do pedido sumiram. isso acontece porque o edit fields só devolve o que você criou, lembra da missão 1.3? ligue a chave \"include other input fields\" e execute de novo.",
+    "tts": "Repare no Output: o cliente, o CEP e o resto do pedido sumiram. Isso acontece porque o Edit Fields só devolve o que você criou, lembra da Missão 1.3? Ligue a chave Include Other Input Fields e execute de novo."
+  },
+  {
+    "key": "m_197a924c",
+    "file": "audio/mentor/m_197a924c.mp3",
+    "norm": "faltou a url, o endereço de onde buscar os dados. no campo url, escreva https://viacep.com.br/ws/{{ $json.body.cep }}/json/",
+    "tts": "Faltou a URL, o endereço de onde buscar os dados. No campo URL, escreva https://viacep.com.br/ws/ chaves duplas, json ponto body ponto cep, fecha chaves, /json/"
+  },
+  {
+    "key": "m_9706458e",
+    "file": "audio/mentor/m_9706458e.mp3",
+    "norm": "todo endereço começa com https://. repare na mensagem em vermelho: faltou o começo da url.",
+    "tts": "Todo endereço começa com https://. Repare na mensagem em vermelho: faltou o começo da URL."
+  },
+  {
+    "key": "m_2a0a81e9",
+    "file": "audio/mentor/m_2a0a81e9.mp3",
+    "norm": "o n8n não conseguiu falar com esse endereço. confira se está escrito viacep.com.br, sem erro de digitação.",
+    "tts": "O êne oito êne não conseguiu falar com esse endereço. Confira se está escrito viacep.com.br, sem erro de digitação."
+  },
+  {
+    "key": "m_9594f38e",
+    "file": "audio/mentor/m_9594f38e.mp3",
+    "norm": "erro 405: o método não é aceito. para buscar dados, o método certo é get. troque o method.",
+    "tts": "Erro 405: o método não é aceito. Para buscar dados, o método certo é GET. Troque o Method."
+  },
+  {
+    "key": "m_73516c4a",
+    "file": "audio/mentor/m_73516c4a.mp3",
+    "norm": "erro 400: o endereço está fora do formato. ele precisa ser https://viacep.com.br/ws/cep/json/, com /json/ no final.",
+    "tts": "Erro 400: o endereço está fora do formato. Ele precisa ser https://viacep.com.br/ws/CEP/json/, com /json/ no final."
+  },
+  {
+    "key": "m_fc8b1b2d",
+    "file": "audio/mentor/m_fc8b1b2d.mp3",
+    "norm": "erro 400: o cep veio vazio, porque o n8n não achou o caminho da expressão. o cep está dentro de body: use {{ $json.body.cep }}.",
+    "tts": "Erro 400: o CEP veio vazio, porque o êne oito êne não achou o caminho da expressão. O CEP está dentro de body: use chaves duplas, json ponto body ponto cep, fecha chaves."
+  },
+  {
+    "key": "m_ef6ec1d6",
+    "file": "audio/mentor/m_ef6ec1d6.mp3",
+    "norm": "erro 400: esse cep não funciona. em vez de digitar o cep, use a expressão {{ $json.body.cep }}: o n8n pega o do pedido.",
+    "tts": "Erro 400: esse CEP não funciona. Em vez de digitar o CEP, use a expressão chaves duplas, json ponto body ponto cep, fecha chaves,: o êne oito êne pega o do pedido."
+  },
+  {
+    "key": "m_a789d97f",
+    "file": "audio/mentor/m_a789d97f.mp3",
+    "norm": "funcionou, mas você digitou o cep na mão. todo pedido buscaria o mesmo endereço. troque o número por {{ $json.body.cep }} para o n8n usar o cep de cada pedido.",
+    "tts": "Funcionou, mas você digitou o CEP na mão. Todo pedido buscaria o mesmo endereço. Troque o número por chaves duplas, json ponto body ponto cep, fecha chaves, para o êne oito êne usar o CEP de cada pedido."
+  },
+  {
+    "key": "m_8a4fc322",
+    "file": "audio/mentor/m_8a4fc322.mp3",
+    "norm": "deu certo! o viacep respondeu com status 200 e trouxe o endereço. só que repare: na resposta veio apenas o endereço, e o pedido de carla dias ficou para trás. vamos juntar os dois. clique em \"continuar: juntar com o merge\".",
+    "tts": "Deu certo! O ViaCEP respondeu com status 200 e trouxe o endereço. Só que repare: na resposta veio apenas o endereço, e o pedido de Carla Dias ficou para trás. Vamos juntar os dois. Clique em Continuar: juntar com o Merge."
+  },
+  {
+    "key": "m_a05ab661",
+    "file": "audio/mentor/m_a05ab661.mp3",
+    "norm": "deu certo! o viacep respondeu com status 200 (200 significa \"tudo certo\") e trouxe o endereço do cep do pedido. se o endereço não existisse, viria 404, \"não encontrei\". clique em \"concluir a missão\".",
+    "tts": "Deu certo! O ViaCEP respondeu com status 200 (200 significa tudo certo) e trouxe o endereço do CEP do pedido. Se o endereço não existisse, viria 404, não encontrei. Clique em Concluir a missão."
+  },
+  {
+    "key": "m_ee267002",
+    "file": "audio/mentor/m_ee267002.mp3",
+    "norm": "deu certo! só o pedido pago chegou até aqui, e você descobriu para onde entregar, buscando o endereço pelo cep. é assim que a sua automação vai agir só no que vale a pena. clique em \"concluir o projeto\".",
+    "tts": "Deu certo! Só o pedido pago chegou até aqui, e você descobriu para onde entregar, buscando o endereço pelo CEP. É assim que a sua automação vai agir só no que vale a pena. Clique em Concluir o projeto."
+  },
+  {
+    "key": "m_c318ff6a",
+    "file": "audio/mentor/m_c318ff6a.mp3",
+    "norm": "deu certo! só o pedido pago chegou até aqui, e o viacep trouxe o endereço dele. seu fluxo completo funciona. clique em \"concluir o projeto\".",
+    "tts": "Deu certo! Só o pedido pago chegou até aqui, e o ViaCEP trouxe o endereço dele. Seu fluxo completo funciona. Clique em Concluir o projeto."
+  },
+  {
+    "key": "m_49349dd0",
+    "file": "audio/mentor/m_49349dd0.mp3",
+    "norm": "o value 1 está vazio, então o if não tem o que perguntar. escreva {{ $json.body.pago }}.",
+    "tts": "O Value 1 está vazio, então o If não tem o que perguntar. Escreva chaves duplas, json ponto body ponto pago, fecha chaves."
+  },
+  {
+    "key": "m_56720398",
+    "file": "audio/mentor/m_56720398.mp3",
+    "norm": "perfeito! o pedido está pago, então saiu pelo true. é assim que a sua automação vai separar o que pode seguir para entrega do que ainda precisa de cobrança. só o true continua, e é nele que vamos buscar o endereço. clique em \"continuar: buscar o endereço\".",
+    "tts": "Perfeito! O pedido está pago, então saiu pelo True. É assim que a sua automação vai separar o que pode seguir para entrega do que ainda precisa de cobrança. Só o True continua, e é nele que vamos buscar o endereço. Clique em Continuar: buscar o endereço."
+  },
+  {
+    "key": "m_676dbde2",
+    "file": "audio/mentor/m_676dbde2.mp3",
+    "norm": "perfeito! o pedido está pago, então saiu pelo true. só o true continua, e é nele que vamos buscar o endereço. clique em \"continuar: buscar o endereço\".",
+    "tts": "Perfeito! O pedido está pago, então saiu pelo True. Só o True continua, e é nele que vamos buscar o endereço. Clique em Continuar: buscar o endereço."
+  },
+  {
+    "key": "m_810032a7",
+    "file": "audio/mentor/m_810032a7.mp3",
+    "norm": "perfeito! o pedido está pago (pago = true), então saiu pelo caminho true. troque para false branch e veja que lá não tem nada. é assim que o if separa os pedidos. clique em \"continuar\".",
+    "tts": "Perfeito! O pedido está pago (pago = true), então saiu pelo caminho True. Troque para False Branch e veja que lá não tem nada. É assim que o If separa os pedidos. Clique em Continuar."
+  },
+  {
+    "key": "m_c9521a93",
+    "file": "audio/mentor/m_c9521a93.mp3",
+    "norm": "faltaram as chaves duplas, então o n8n tratou o que você escreveu como texto comum. escreva {{ $json.body.pago }}, com {{ no começo e }} no fim.",
+    "tts": "Faltaram as chaves duplas, então o êne oito êne tratou o que você escreveu como texto comum. Escreva chaves duplas, json ponto body ponto pago, fecha chaves,, com chaves duplas, no começo e, fecha chaves, no fim."
+  },
+  {
+    "key": "m_799fd75b",
+    "file": "audio/mentor/m_799fd75b.mp3",
+    "norm": "o pedido caiu no false porque o n8n não achou esse campo: pago está dentro de \"body\". use {{ $json.body.pago }}.",
+    "tts": "O pedido caiu no False porque o êne oito êne não achou esse campo: pago está dentro de body. Use chaves duplas, json ponto body ponto pago, fecha chaves."
+  },
+  {
+    "key": "m_4ba22a8f",
+    "file": "audio/mentor/m_4ba22a8f.mp3",
+    "norm": "você perguntou \"não foi pago?\", por isso o pedido (que está pago) foi para o false. troque o operador para is true.",
+    "tts": "Você perguntou NÃO foi pago?, por isso o pedido (que está pago) foi para o False. Troque o operador para is true."
+  },
+  {
+    "key": "m_2f7d0a6c",
+    "file": "audio/mentor/m_2f7d0a6c.mp3",
+    "norm": "o pago de dentro de body continua sendo texto. use o campo pago que você acabou de criar no edit fields, que é boolean: {{ $json.pago }}. troque e execute de novo.",
+    "tts": "O pago de dentro de body continua sendo texto. Use o campo pago que você acabou de criar no Edit Fields, que é Boolean: chaves duplas, json ponto pago, fecha chaves. Troque e execute de novo."
+  },
+  {
+    "key": "m_efd61560",
+    "file": "audio/mentor/m_efd61560.mp3",
+    "norm": "funciona, mas para a missão use a pergunta: {{ $json.body.pago }} com o operador \"is true\".",
+    "tts": "Funciona, mas para a missão use a pergunta: chaves duplas, json ponto body ponto pago, fecha chaves, com o operador is true."
+  },
+  {
+    "key": "m_00dbaebe",
+    "file": "audio/mentor/m_00dbaebe.mp3",
+    "norm": "isso! pix saiu pelo output 0, a primeira regra. clique em \"testar com outro pedido (boleto)\" na esquerda para ver o que acontece quando nenhuma regra serve. depois, clique em \"concluir a missão\".",
+    "tts": "Isso! Pix saiu pelo Output 0, a primeira regra. Clique em Testar com outro pedido (boleto) na esquerda para ver o que acontece quando nenhuma regra serve. Depois, clique em Concluir a missão."
+  },
+  {
+    "key": "m_7ea8acc9",
+    "file": "audio/mentor/m_7ea8acc9.mp3",
+    "norm": "o pedido com boleto não bate com pix nem com cartao, então caiu no fallback: a saída para tudo que não tem regra. ela evita que um pedido se perca. clique em \"voltar ao pedido com pix\" e execute de novo para concluir.",
+    "tts": "O pedido com boleto não bate com pix nem com cartao, então caiu no Fallback: a saída para tudo que não tem regra. Ela evita que um pedido se perca. Clique em Voltar ao pedido com Pix e execute de novo para concluir."
+  },
+  {
+    "key": "m_82072965",
+    "file": "audio/mentor/m_82072965.mp3",
+    "norm": "o pedido caiu no fallback porque o n8n não achou o campo: a forma de pagamento está dentro de \"body\". use {{ $json.body.pagamento }} nas duas regras.",
+    "tts": "O pedido caiu no Fallback porque o êne oito êne não achou o campo: a forma de pagamento está dentro de body. Use chaves duplas, json ponto body ponto pagamento, fecha chaves, nas duas regras."
+  },
+  {
+    "key": "m_04d232aa",
+    "file": "audio/mentor/m_04d232aa.mp3",
+    "norm": "o pedido caiu no fallback: nenhuma regra bateu. confira o value 2 das regras: na regra 1 escreva pix e na regra 2 escreva cartao, tudo minúsculo e sem acento (o n8n diferencia maiúscula de minúscula).",
+    "tts": "O pedido caiu no Fallback: nenhuma regra bateu. Confira o Value 2 das regras: na Regra 1 escreva pix e na Regra 2 escreva cartao, tudo minúsculo e sem acento (o êne oito êne diferencia maiúscula de minúscula)."
+  },
+  {
+    "key": "m_7aec05c8",
+    "file": "audio/mentor/m_7aec05c8.mp3",
+    "norm": "a regra 1 ainda está incompleta: no value 2 dela escreva pix, tudo minúsculo.",
+    "tts": "A Regra 1 ainda está incompleta: no Value 2 dela escreva pix, tudo minúsculo."
+  },
+  {
+    "key": "m_8610ba10",
+    "file": "audio/mentor/m_8610ba10.mp3",
+    "norm": "confira o value 1 das duas regras: os dois precisam ser {{ $json.body.pagamento }}.",
+    "tts": "Confira o Value 1 das duas regras: os dois precisam ser chaves duplas, json ponto body ponto pagamento, fecha chaves."
+  },
+  {
+    "key": "m_c9cea00f",
+    "file": "audio/mentor/m_c9cea00f.mp3",
+    "norm": "o combine by está em \"matching fields\", que junta pedaços que têm um campo igual nos dois lados. aqui as fichas não têm campo em comum. troque para position.",
+    "tts": "O Combine By está em Matching Fields, que junta pedaços que têm um campo igual nos dois lados. Aqui as fichas não têm campo em comum. Troque para Position."
+  },
+  {
+    "key": "m_0a20d841",
+    "file": "audio/mentor/m_0a20d841.mp3",
+    "norm": "saíram 0 itens. matching fields só junta quando o campo tem o mesmo valor dos dois lados, e o cep do pedido (40010000) não é igual ao do viacep (40010-000). troque o combine by para position.",
+    "tts": "Saíram 0 itens. Matching Fields só junta quando o campo tem o mesmo valor dos dois lados, e o cep do pedido (40010000) não é igual ao do ViaCEP (40010-000). Troque o Combine By para Position."
+  },
+  {
+    "key": "m_cb578d10",
+    "file": "audio/mentor/m_cb578d10.mp3",
+    "norm": "append só empilha: saíram 2 itens separados, um com o pedido e outro com o endereço. queremos uma ficha só. no campo mode, escolha combine.",
+    "tts": "Append só empilha: saíram 2 itens separados, um com o pedido e outro com o endereço. Queremos uma ficha só. No campo Mode, escolha Combine."
+  },
+  {
+    "key": "m_95521838",
+    "file": "audio/mentor/m_95521838.mp3",
+    "norm": "choose branch escolhe um dos lados e joga o outro fora. saiu só o pedido. troque para combine.",
+    "tts": "Choose Branch escolhe um dos lados e joga o outro fora. Saiu só o pedido. Troque para Combine."
+  },
+  {
+    "key": "m_3caa60c6",
+    "file": "audio/mentor/m_3caa60c6.mp3",
+    "norm": "all possible combinations cruza tudo com tudo. funciona aqui porque só tem 1 item de cada lado, mas o certo para juntar ficha com ficha é position.",
+    "tts": "All Possible Combinations cruza tudo com tudo. Funciona aqui porque só tem 1 item de cada lado, mas o certo para juntar ficha com ficha é Position."
+  },
+  {
+    "key": "m_9416cfb9",
+    "file": "audio/mentor/m_9416cfb9.mp3",
+    "norm": "uma ficha só: o pedido de carla e o endereço dela juntos. combine por position junta o 1º item de um lado com o 1º do outro. clique em \"concluir a missão\".",
+    "tts": "Uma ficha só: o pedido de Carla e o endereço dela juntos. Combine por Position junta o 1º item de um lado com o 1º do outro. Clique em Concluir a missão."
+  },
+  {
+    "key": "m_f545902e",
+    "file": "audio/mentor/m_f545902e.mp3",
+    "norm": "todo plano de automação responde a quatro perguntas, e você acabou de responder todas montando o fluxo. olhe como cada node responde a uma delas.",
+    "tts": "Todo plano de automação responde a quatro perguntas, e você acabou de responder todas montando o fluxo. Olhe como cada node responde a uma delas."
+  },
+  {
+    "key": "m_183e4fab",
+    "file": "audio/mentor/m_183e4fab.mp3",
+    "norm": "coloquei o exemplo de uma loja. leia cada resposta e troque pelo que acontece no seu negócio.",
+    "tts": "Coloquei o exemplo de uma loja. Leia cada resposta e troque pelo que acontece no seu negócio."
+  },
+  {
+    "key": "m_2fc09422",
+    "file": "audio/mentor/m_2fc09422.mp3",
+    "norm": "plano salvo! guarde ele: é o ponto de partida da automação que você vai montar no projeto final.",
+    "tts": "Plano salvo! Guarde ele: é o ponto de partida da automação que você vai montar no projeto final."
+  },
+  {
+    "key": "m_02b2b37e",
+    "file": "audio/mentor/m_02b2b37e.mp3",
+    "norm": "projeto concluído! agora o mais importante: escreva o plano da automação do seu negócio.",
+    "tts": "Projeto concluído! Agora o mais importante: escreva o plano da automação do seu negócio."
+  },
+  {
+    "key": "m_3628d9ed",
+    "file": "audio/mentor/m_3628d9ed.mp3",
+    "norm": "projeto concluído! você montou um fluxo completo. falta só o quiz do mundo 2.",
+    "tts": "Projeto concluído! Você montou um fluxo completo. Falta só o quiz do Mundo 2."
+  },
+  {
+    "key": "m_0f5d57c4",
+    "file": "audio/mentor/m_0f5d57c4.mp3",
+    "norm": "missão 2.2 cumprida! você buscou dados na internet e juntou com o pedido. próxima: decidir com if e switch.",
+    "tts": "Missão 2.2 cumprida! Você buscou dados na internet e juntou com o pedido. Próxima: decidir com If e Switch."
+  },
+  {
+    "key": "m_50313023",
+    "file": "audio/mentor/m_50313023.mp3",
+    "norm": "missão 2.3 cumprida! agora falta só o quiz do mundo 2 para fechar o mundo.",
+    "tts": "Missão 2.3 cumprida! Agora falta só o quiz do Mundo 2 para fechar o Mundo."
+  },
+  {
+    "key": "m_02137554",
+    "file": "audio/mentor/m_02137554.mp3",
+    "norm": "chegou um pedido novo, agora pago no boleto. clique em execute step.",
+    "tts": "Chegou um pedido novo, agora pago no boleto. Clique em Execute step."
+  },
+  {
+    "key": "m_b3c88c23",
+    "file": "audio/mentor/m_b3c88c23.mp3",
+    "norm": "voltamos ao pedido com pix. clique em execute step.",
+    "tts": "Voltamos ao pedido com Pix. Clique em Execute step."
+  },
+  {
+    "key": "m_1dea0fee",
+    "file": "audio/mentor/m_1dea0fee.mp3",
+    "norm": "o node já está ligado. abra ele com dois cliques.",
+    "tts": "O node já está ligado. Abra ele com dois cliques."
+  },
+  {
+    "key": "m_af72e35b",
+    "file": "audio/mentor/m_af72e35b.mp3",
+    "norm": "dê dois cliques rápidos neste node para abrir ele.",
+    "tts": "Dê dois cliques rápidos neste node para abrir ele."
+  },
+  {
+    "key": "m_9b102b6a",
+    "file": "audio/mentor/m_9b102b6a.mp3",
+    "norm": "por hoje já temos os dois nodes. abra o edit fields com dois cliques.",
+    "tts": "Por hoje já temos os dois nodes. Abra o Edit Fields com dois cliques."
+  },
+  {
+    "key": "m_c11b2059",
+    "file": "audio/mentor/m_c11b2059.mp3",
+    "norm": "primeiro faça o webhook receber o pedido. abra o node com dois cliques.",
+    "tts": "Primeiro faça o Webhook receber o pedido. Abra o node com dois cliques."
+  },
+  {
+    "key": "m_e9be8c55",
+    "file": "audio/mentor/m_e9be8c55.mp3",
+    "norm": "antes de ligar o próximo node, o webhook precisa receber o pedido. abra ele com dois cliques.",
+    "tts": "Antes de ligar o próximo node, o Webhook precisa receber o pedido. Abra ele com dois cliques."
+  },
+  {
+    "key": "m_dfaa8681",
+    "file": "audio/mentor/m_dfaa8681.mp3",
+    "norm": "pronto, preenchi para você: cliente = {{ $json.body.cliente }}. agora clique em \"execute step\".",
+    "tts": "Pronto, preenchi para você: cliente = chaves duplas, json ponto body ponto cliente, fecha chaves. Agora clique em Execute step."
+  },
+  {
+    "key": "m_d7c2576e",
+    "file": "audio/mentor/m_d7c2576e.mp3",
+    "norm": "você mudou o path, então o n8n parou de escutar. quando terminar de escrever, clique em listen for test event de novo.",
+    "tts": "Você mudou o Path, então o êne oito êne parou de escutar. Quando terminar de escrever, clique em Listen for test event de novo."
+  },
+  {
+    "key": "m_560200be",
+    "file": "audio/mentor/m_560200be.mp3",
+    "norm": "você mudou o method, então o n8n parou de escutar. clique em listen for test event de novo.",
+    "tts": "Você mudou o Method, então o êne oito êne parou de escutar. Clique em Listen for test event de novo."
+  },
+  {
+    "key": "m_6c4b4a5b",
+    "file": "audio/mentor/m_6c4b4a5b.mp3",
+    "norm": "este gatilho já está pronto. aqui o foco é o node novo.",
+    "tts": "Este gatilho já está pronto. Aqui o foco é o node novo."
+  },
+  {
+    "key": "m_c785a53a",
+    "file": "audio/mentor/m_c785a53a.mp3",
+    "norm": "funcionou! o pedido de bruno lima não parou o workflow: saiu pela aba error, com a mensagem do problema no campo error. agora é só ligar um aviso nessa saída. clique em \"continuar: avisar a equipe\".",
+    "tts": "Funcionou! O pedido de Bruno Lima não parou o workflow: saiu pela aba Error, com a mensagem do problema no campo error. Agora é só ligar um aviso nessa saída. Clique em Continuar: avisar a equipe."
+  },
+  {
+    "key": "m_f0d86480",
+    "file": "audio/mentor/m_f0d86480.mp3",
+    "norm": "deu erro 400, e o node ficou vermelho: o cep 1234 não tem 8 números. com \"stop workflow\", o n8n para tudo, e ninguém fica sabendo. para o fluxo continuar, abra a aba settings do node e mude o on error.",
+    "tts": "Deu erro 400, e o node ficou vermelho: o CEP 1234 não tem 8 números. Com Stop Workflow, o êne oito êne para tudo, e ninguém fica sabendo. Para o fluxo continuar, abra a aba Settings do node e mude o On Error."
+  },
+  {
+    "key": "m_d8acd11e",
+    "file": "audio/mentor/m_d8acd11e.mp3",
+    "norm": "com \"continue\" o erro foi ignorado: o pedido seguiu como se estivesse tudo certo, e ninguém foi avisado. queremos separar o erro. em on error, escolha continue (using error output).",
+    "tts": "Com Continue o erro foi ignorado: o pedido seguiu como se estivesse tudo certo, e ninguém foi avisado. Queremos separar o erro. Em On Error, escolha Continue (using error output)."
+  },
+  {
+    "key": "m_e4dbe7b4",
+    "file": "audio/mentor/m_e4dbe7b4.mp3",
+    "norm": "faltou o https:// no começo da url.",
+    "tts": "Faltou o https:// no começo da URL."
+  },
+  {
+    "key": "m_504764f6",
+    "file": "audio/mentor/m_504764f6.mp3",
+    "norm": "o n8n não conseguiu falar com esse endereço. confira se está escrito viacep.com.br.",
+    "tts": "O êne oito êne não conseguiu falar com esse endereço. Confira se está escrito viacep.com.br."
+  },
+  {
+    "key": "m_2c582e26",
+    "file": "audio/mentor/m_2c582e26.mp3",
+    "norm": "erro 405: para buscar dados o método certo é get.",
+    "tts": "Erro 405: para buscar dados o método certo é GET."
+  },
+  {
+    "key": "m_2c251ed3",
+    "file": "audio/mentor/m_2c251ed3.mp3",
+    "norm": "erro 400: o endereço precisa ser https://viacep.com.br/ws/cep/json/, com /json/ no final.",
+    "tts": "Erro 400: o endereço precisa ser https://viacep.com.br/ws/CEP/json/, com /json/ no final."
+  },
+  {
+    "key": "m_c2e909b0",
+    "file": "audio/mentor/m_c2e909b0.mp3",
+    "norm": "erro 400: o cep não chegou certo. use a expressão {{ $json.cep }} na url, para o n8n pegar o cep de cada pedido.",
+    "tts": "Erro 400: o CEP não chegou certo. Use a expressão chaves duplas, json ponto cep, fecha chaves, na URL, para o êne oito êne pegar o CEP de cada pedido."
+  },
+  {
+    "key": "m_c4b688be",
+    "file": "audio/mentor/m_c4b688be.mp3",
+    "norm": "funcionou, mas você digitou o cep na mão: todo pedido buscaria o mesmo endereço. use {{ $json.cep }}.",
+    "tts": "Funcionou, mas você digitou o CEP na mão: todo pedido buscaria o mesmo endereço. Use chaves duplas, json ponto cep, fecha chaves."
+  },
+  {
+    "key": "m_4f560a5a",
+    "file": "audio/mentor/m_4f560a5a.mp3",
+    "norm": "deu certo! o viacep respondeu para o primeiro pedido, o da carla: salvador/ba. quando o fluxo rodar inteiro, o mesmo vale para os outros dois. clique em \"continuar: a pausa entre rodadas\".",
+    "tts": "Deu certo! O ViaCEP respondeu para o primeiro pedido, o da Carla: Salvador/BA. Quando o fluxo rodar inteiro, o mesmo vale para os outros dois. Clique em Continuar: a pausa entre rodadas."
+  },
+  {
+    "key": "m_226fac3a",
+    "file": "audio/mentor/m_226fac3a.mp3",
+    "norm": "deu certo! o sub-workflow buscar cep está pronto: recebe um cep e devolve o endereço. clique em \"continuar: usar no workflow principal\".",
+    "tts": "Deu certo! O sub-workflow Buscar CEP está pronto: recebe um cep e devolve o endereço. Clique em Continuar: usar no workflow principal."
+  },
+  {
+    "key": "m_a6209b82",
+    "file": "audio/mentor/m_a6209b82.mp3",
+    "norm": "o chat id está vazio. escreva 123456789, o id do grupo da equipe.",
+    "tts": "O Chat ID está vazio. Escreva 123456789, o ID do grupo da equipe."
+  },
+  {
+    "key": "m_e0416f36",
+    "file": "audio/mentor/m_e0416f36.mp3",
+    "norm": "esse chat id não é o do grupo da equipe. use 123456789.",
+    "tts": "Esse Chat ID não é o do grupo da equipe. Use 123456789."
+  },
+  {
+    "key": "m_244be23c",
+    "file": "audio/mentor/m_244be23c.mp3",
+    "norm": "a mensagem está vazia. escreva o text do aviso.",
+    "tts": "A mensagem está vazia. Escreva o Text do aviso."
+  },
+  {
+    "key": "m_3ce9ab62",
+    "file": "audio/mentor/m_3ce9ab62.mp3",
+    "norm": "a mensagem foi, mas sem o nome do cliente. acrescente {{ $json.body.cliente }} ao text, para a equipe saber de quem é o pedido.",
+    "tts": "A mensagem foi, mas sem o nome do cliente. Acrescente chaves duplas, json ponto body ponto cliente, fecha chaves, ao Text, para a equipe saber de quem é o pedido."
+  },
+  {
+    "key": "m_8ea7c4fd",
+    "file": "audio/mentor/m_8ea7c4fd.mp3",
+    "norm": "a mensagem foi, mas sem o motivo do erro. acrescente {{ $json.error }} ao text.",
+    "tts": "A mensagem foi, mas sem o motivo do erro. Acrescente chaves duplas, json ponto error, fecha chaves, ao Text."
+  },
+  {
+    "key": "m_b68e9ef3",
+    "file": "audio/mentor/m_b68e9ef3.mp3",
+    "norm": "neste campo vai só o caminho, sem {{ }}. escreva body.pedidos.",
+    "tts": "Neste campo vai só o caminho, sem. Escreva body.pedidos."
+  },
+  {
+    "key": "m_447d0485",
+    "file": "audio/mentor/m_447d0485.mp3",
+    "norm": "esse campo não é uma lista, então não tem o que separar. a lista é body.pedidos.",
+    "tts": "Esse campo não é uma lista, então não tem o que separar. A lista é body.pedidos."
+  },
+  {
+    "key": "m_6cd00f82",
+    "file": "audio/mentor/m_6cd00f82.mp3",
+    "norm": "o campo está vazio. escreva body.pedidos.",
+    "tts": "O campo está vazio. Escreva body.pedidos."
+  },
+  {
+    "key": "m_189c845f",
+    "file": "audio/mentor/m_189c845f.mp3",
+    "norm": "o n8n não achou esse campo no pedido. a lista está dentro de body e se chama pedidos: body.pedidos.",
+    "tts": "O êne oito êne não achou esse campo no pedido. A lista está dentro de body e se chama pedidos: body.pedidos."
+  },
+  {
+    "key": "m_e65f62ff",
+    "file": "audio/mentor/m_e65f62ff.mp3",
+    "norm": "saíram itens, mas o caminho não é o da lista de pedidos. use body.pedidos.",
+    "tts": "Saíram itens, mas o caminho não é o da lista de pedidos. Use body.pedidos."
+  },
+  {
+    "key": "m_80bb0159",
+    "file": "audio/mentor/m_80bb0159.mp3",
+    "norm": "pronto! agora são 3 itens, um por pedido. antes era 1 item com uma lista dentro. clique em \"continuar: um pedido por vez\".",
+    "tts": "Pronto! Agora são 3 itens, um por pedido. Antes era 1 item com uma lista dentro. Clique em Continuar: um pedido por vez."
+  },
+  {
+    "key": "m_dfbf4ab2",
+    "file": "audio/mentor/m_dfbf4ab2.mp3",
+    "norm": "o batch size precisa ser um número, de 1 para cima. escreva 1.",
+    "tts": "O Batch Size precisa ser um número, de 1 para cima. Escreva 1."
+  },
+  {
+    "key": "m_743de480",
+    "file": "audio/mentor/m_743de480.mp3",
+    "norm": "veja: pela saída loop saiu só o primeiro pedido, o da carla. a saída done está vazia porque ainda faltam pedidos. tudo o que você ligar no loop se repete para cada pedido. clique em \"continuar: buscar o cep de cada pedido\".",
+    "tts": "Veja: pela saída Loop saiu só o primeiro pedido, o da Carla. A saída Done está vazia porque ainda faltam pedidos. Tudo o que você ligar no Loop se repete para cada pedido. Clique em Continuar: buscar o CEP de cada pedido."
+  },
+  {
+    "key": "m_e8ef795c",
+    "file": "audio/mentor/m_e8ef795c.mp3",
+    "norm": "o wait amount precisa ser um número, de 1 para cima. escreva 1.",
+    "tts": "O Wait Amount precisa ser um número, de 1 para cima. Escreva 1."
+  },
+  {
+    "key": "m_bde7a517",
+    "file": "audio/mentor/m_bde7a517.mp3",
+    "norm": "certo! o wait segura 1 segundo e devolve o pedido ao loop, que entrega o próximo. clique em \"continuar: rodar o workflow inteiro\".",
+    "tts": "Certo! O Wait segura 1 segundo e devolve o pedido ao Loop, que entrega o próximo. Clique em Continuar: rodar o workflow inteiro."
+  },
+  {
+    "key": "m_0059b2f4",
+    "file": "audio/mentor/m_0059b2f4.mp3",
+    "norm": "escolha qual workflow chamar. em workflow, selecione buscar cep.",
+    "tts": "Escolha qual workflow chamar. Em Workflow, selecione Buscar CEP."
+  },
+  {
+    "key": "m_331075df",
+    "file": "audio/mentor/m_331075df.mp3",
+    "norm": "esse workflow só manda alertas, não busca cep. em workflow, escolha buscar cep.",
+    "tts": "Esse workflow só manda alertas, não busca CEP. Em Workflow, escolha Buscar CEP."
+  },
+  {
+    "key": "m_0a96f3a2",
+    "file": "audio/mentor/m_0a96f3a2.mp3",
+    "norm": "esse workflow só calcula frete. em workflow, escolha buscar cep.",
+    "tts": "Esse workflow só calcula frete. Em Workflow, escolha Buscar CEP."
+  },
+  {
+    "key": "m_ca73f3b3",
+    "file": "audio/mentor/m_ca73f3b3.mp3",
+    "norm": "o pedido da carla foi para o sub-workflow buscar cep e voltou com o endereço, sem você copiar nenhum node. clique em \"continuar: rodar o workflow inteiro\".",
+    "tts": "O pedido da Carla foi para o sub-workflow Buscar CEP e voltou com o endereço, sem você copiar nenhum node. Clique em Continuar: rodar o workflow inteiro."
+  },
+  {
+    "key": "m_303e4bdc",
+    "file": "audio/mentor/m_303e4bdc.mp3",
+    "norm": "executou! os 3 pedidos passaram um por vez pelo sub-workflow buscar cep, com 1 segundo de pausa entre eles. os 3 endereços saíram pela saída done. repare nos logs, embaixo. clique em \"concluir a missão\".",
+    "tts": "Executou! Os 3 pedidos passaram um por vez pelo sub-workflow Buscar CEP, com 1 segundo de pausa entre eles. Os 3 endereços saíram pela saída Done. Repare nos Logs, embaixo. Clique em Concluir a missão."
+  },
+  {
+    "key": "m_9834dc96",
+    "file": "audio/mentor/m_9834dc96.mp3",
+    "norm": "executou! o loop entregou um pedido por vez, o http request buscou o endereço e o wait esperou 1 segundo antes da próxima rodada. no fim, os 3 itens saíram pela saída done. repare nos logs, embaixo. clique em \"concluir a missão\".",
+    "tts": "Executou! O Loop entregou um pedido por vez, o HTTP Request buscou o endereço e o Wait esperou 1 segundo antes da próxima rodada. No fim, os 3 itens saíram pela saída Done. Repare nos Logs, embaixo. Clique em Concluir a missão."
+  },
+  {
+    "key": "m_2b35049b",
+    "file": "audio/mentor/m_2b35049b.mp3",
+    "norm": "veja só: o agente conversou, mas respondeu que não consegue consultar ceps. ele só tem o cérebro, nenhuma ferramenta. é como contratar alguém inteligente e não dar acesso a nada. apareceu um + tool embaixo do ai agent. clique nele.",
+    "tts": "Veja só: o agente conversou, mas respondeu que não consegue consultar CEPs. Ele só tem o cérebro, nenhuma ferramenta. É como contratar alguém inteligente e não dar acesso a nada. Apareceu um + Tool embaixo do AI Agent. Clique nele."
+  },
+  {
+    "key": "m_88eb43c2",
+    "file": "audio/mentor/m_88eb43c2.mp3",
+    "norm": "funcionou! repare nos passos embaixo da resposta: o agente decidiu sozinho usar a ferramenta buscar_cep, que é o seu sub-workflow da missão 3.3. ninguém mandou ele fazer isso. clique em \"concluir a missão\".",
+    "tts": "Funcionou! Repare nos passos embaixo da resposta: o agente decidiu sozinho usar a ferramenta buscar_cep, que é o seu sub-workflow da Missão 3.3. Ninguém mandou ele fazer isso. Clique em Concluir a missão."
+  },
+  {
+    "key": "m_7b8de5ea",
+    "file": "audio/mentor/m_7b8de5ea.mp3",
+    "norm": "o agente respondeu, mas hoje queremos ver ele lidar com um cep. use o botão com a pergunta do cep.",
+    "tts": "O agente respondeu, mas hoje queremos ver ele lidar com um CEP. Use o botão com a pergunta do CEP."
+  },
+  {
+    "key": "m_13fe59c1",
+    "file": "audio/mentor/m_13fe59c1.mp3",
+    "norm": "para o agente usar a ferramenta, a pergunta precisa ter um cep com 8 números, como 40010000.",
+    "tts": "Para o agente usar a ferramenta, a pergunta precisa ter um CEP com 8 números, como 40010000."
+  },
+  {
+    "key": "m_cde07cf2",
+    "file": "audio/mentor/m_cde07cf2.mp3",
+    "norm": "viu? acabei de me apresentar e, na mensagem seguinte, o agente já esqueceu o meu nome. sem memória, cada mensagem é uma conversa nova. embaixo do ai agent há um + memory. clique nele.",
+    "tts": "Viu? Acabei de me apresentar e, na mensagem seguinte, o agente já esqueceu o meu nome. Sem memória, cada mensagem é uma conversa nova. Embaixo do AI Agent há um + Memory. Clique nele."
+  },
+  {
+    "key": "m_fddcd44a",
+    "file": "audio/mentor/m_fddcd44a.mp3",
+    "norm": "a memória só guarda as mensagens depois que ela foi ligada. mande de novo: \"oi, meu nome é bruno\" e depois \"qual é o meu nome?\".",
+    "tts": "A memória só guarda as mensagens depois que ela foi ligada. Mande de novo: Oi, meu nome é Bruno e depois Qual é o meu nome?."
+  },
+  {
+    "key": "m_bdbb9dc5",
+    "file": "audio/mentor/m_bdbb9dc5.mp3",
+    "norm": "agora ele lembrou do meu nome! a simple memory devolveu a conversa ao agente a cada mensagem. só falta uma coisa: hoje o agente responde com texto livre, e o próximo node não sabe pegar um pedaço dele. clique em \"continuar: resposta em formato fixo\".",
+    "tts": "Agora ele lembrou do meu nome! A Simple Memory devolveu a conversa ao agente a cada mensagem. Só falta uma coisa: hoje o agente responde com texto livre, e o próximo node não sabe pegar um pedaço dele. Clique em Continuar: resposta em formato fixo."
+  },
+  {
+    "key": "m_8f6e234d",
+    "file": "audio/mentor/m_8f6e234d.mp3",
+    "norm": "anotado pela memória. agora pergunte: \"qual é o meu nome?\".",
+    "tts": "Anotado pela memória. Agora pergunte: Qual é o meu nome?."
+  },
+  {
+    "key": "m_a224635c",
+    "file": "audio/mentor/m_a224635c.mp3",
+    "norm": "olha só: em vez de texto solto, o agente respondeu com campos fixos, cliente e mensagem. agora o próximo node consegue pegar cada um com {{ $json.output.mensagem }}, como em qualquer outro dado do n8n. clique em \"concluir a missão\".",
+    "tts": "Olha só: em vez de texto solto, o agente respondeu com campos fixos, cliente e mensagem. Agora o próximo node consegue pegar cada um com chaves duplas, json ponto output ponto mensagem, fecha chaves,, como em qualquer outro dado do êne oito êne. Clique em Concluir a missão."
+  },
+  {
+    "key": "m_180ae7f4",
+    "file": "audio/mentor/m_180ae7f4.mp3",
+    "norm": "esse node já está pronto desde a missão anterior. abra o que você acabou de ligar.",
+    "tts": "Esse node já está pronto desde a missão anterior. Abra o que você acabou de ligar."
+  },
+  {
+    "key": "m_78a9855b",
+    "file": "audio/mentor/m_78a9855b.mp3",
+    "norm": "conectado! uma ficha rápida sobre este sub-node.",
+    "tts": "Conectado! Uma ficha rápida sobre este sub-node."
+  },
+  {
+    "key": "m_9c8e6106",
+    "file": "audio/mentor/m_9c8e6106.mp3",
+    "norm": "pronto, preenchi para você. agora clique no botão de testar.",
+    "tts": "Pronto, preenchi para você. Agora clique no botão de testar."
+  },
+  {
+    "key": "m_1a6490b6",
+    "file": "audio/mentor/m_1a6490b6.mp3",
+    "norm": "o agente respondeu, mas o prompt não usa os dados do pedido: cada pedido receberia o mesmo texto. use {{ $json.body.cliente }} e {{ $json.body.valor }}.",
+    "tts": "O agente respondeu, mas o prompt não usa os dados do pedido: cada pedido receberia o mesmo texto. Use chaves duplas, json ponto body ponto cliente, fecha chaves, e chaves duplas, json ponto body ponto valor, fecha chaves."
+  },
+  {
+    "key": "m_5055dc0e",
+    "file": "audio/mentor/m_5055dc0e.mp3",
+    "norm": "deu erro: o agente não tem cérebro ainda. o n8n avisa \"a chat model sub-node must be connected\". feche este node e clique no + chat model, embaixo do ai agent.",
+    "tts": "Deu erro: o agente não tem cérebro ainda. O êne oito êne avisa A Chat Model sub-node must be connected. Feche este node e clique no + Chat Model, embaixo do AI Agent."
+  },
+  {
+    "key": "m_b8c5d325",
+    "file": "audio/mentor/m_b8c5d325.mp3",
+    "norm": "o agente rodou, mas ainda não sabe quem ele é. escreva a system message.",
+    "tts": "O agente rodou, mas ainda não sabe quem ele é. Escreva a System Message."
+  },
+  {
+    "key": "m_04156bab",
+    "file": "audio/mentor/m_04156bab.mp3",
+    "norm": "o context window length precisa ser um número de 1 a 20. escreva 5.",
+    "tts": "O Context Window Length precisa ser um número de 1 a 20. Escreva 5."
+  },
+  {
+    "key": "m_2be42083",
+    "file": "audio/mentor/m_2be42083.mp3",
+    "norm": "funcionou, mas você digitou o valor na mão: todo pedido seria considerado pago. use {{ $json.body.pago }}.",
+    "tts": "Funcionou, mas você digitou o valor na mão: todo pedido seria considerado pago. Use chaves duplas, json ponto body ponto pago, fecha chaves."
+  },
+  {
+    "key": "m_acb9f1c3",
+    "file": "audio/mentor/m_acb9f1c3.mp3",
+    "norm": "a mensagem foi, mas não é a que o agente escreveu. use {{ $json.output.mensagem }}.",
+    "tts": "A mensagem foi, mas não é a que o agente escreveu. Use chaves duplas, json ponto output ponto mensagem, fecha chaves."
+  },
+  {
+    "key": "m_0529cfc8",
+    "file": "audio/mentor/m_0529cfc8.mp3",
+    "norm": "veja nos logs: o pedido não estava pago, saiu pela saída false e o agente e o telegram nem rodaram. ninguém foi avisado à toa. quando quiser, clique em \"concluir o projeto\".",
+    "tts": "Veja nos Logs: o pedido não estava pago, saiu pela saída false e o agente e o Telegram nem rodaram. Ninguém foi avisado à toa. Quando quiser, clique em Concluir o projeto."
+  },
+  {
+    "key": "m_8ffeaeec",
+    "file": "audio/mentor/m_8ffeaeec.mp3",
+    "norm": "executou! o pedido de bruno chegou pelo webhook, o if viu que estava pago, o agente escreveu a confirmação e o telegram mandou para a equipe. repare nos logs, embaixo. se quiser, teste também com um pedido não pago. clique em \"concluir o projeto\".",
+    "tts": "Executou! O pedido de Bruno chegou pelo Webhook, o If viu que estava pago, o agente escreveu a confirmação e o Telegram mandou para a equipe. Repare nos Logs, embaixo. Se quiser, teste também com um pedido não pago. Clique em Concluir o projeto."
+  },
+  {
+    "key": "m_bdd11fb8",
+    "file": "audio/mentor/m_bdd11fb8.mp3",
+    "norm": "isso mesmo. dê dois cliques no ai agent.",
+    "tts": "Isso mesmo. Dê dois cliques no AI Agent."
+  },
+  {
+    "key": "m_416005dd",
+    "file": "audio/mentor/m_416005dd.mp3",
+    "norm": "calma: antes do formato, vamos resolver a memória. feche este node e siga o que o mentor pediu.",
+    "tts": "Calma: antes do formato, vamos resolver a memória. Feche este node e siga o que o mentor pediu."
+  },
+  {
+    "key": "m_67d2a61a",
+    "file": "audio/mentor/m_67d2a61a.mp3",
+    "norm": "neste projeto o formato fixo já vem ligado, como você fez na missão 4.2.",
+    "tts": "Neste projeto o formato fixo já vem ligado, como você fez na Missão 4.2."
+  },
+  {
+    "key": "m_9eb4fd09",
+    "file": "audio/mentor/m_9eb4fd09.mp3",
+    "norm": "ligado! apareceu um novo espaço, o output parser, embaixo do agente. feche este node e clique no + output parser.",
+    "tts": "Ligado! Apareceu um novo espaço, o Output Parser, embaixo do agente. Feche este node e clique no + Output Parser."
+  },
+  {
+    "key": "m_853d3a66",
+    "file": "audio/mentor/m_853d3a66.mp3",
+    "norm": "este node já está ligado. abra ele com dois cliques.",
+    "tts": "Este node já está ligado. Abra ele com dois cliques."
+  },
+  {
+    "key": "m_07ebaf0b",
+    "file": "audio/mentor/m_07ebaf0b.mp3",
+    "norm": "antes da ferramenta, vamos testar o agente no chat.",
+    "tts": "Antes da ferramenta, vamos testar o agente no chat."
+  },
+  {
+    "key": "m_e91e20db",
+    "file": "audio/mentor/m_e91e20db.mp3",
+    "norm": "esse espaço fica para depois. siga o que o mentor pediu agora.",
+    "tts": "Esse espaço fica para depois. Siga o que o mentor pediu agora."
+  },
+  {
+    "key": "m_b0c7488a",
+    "file": "audio/mentor/m_b0c7488a.mp3",
+    "norm": "dê dois cliques rápidos neste sub-node para abrir ele.",
+    "tts": "Dê dois cliques rápidos neste sub-node para abrir ele."
+  },
+  {
+    "key": "m_64aad0bd",
+    "file": "audio/mentor/m_64aad0bd.mp3",
+    "norm": "whatsapp aberto com a mensagem pronta. é só clicar em enviar lá.",
+    "tts": "WhatsApp aberto com a mensagem pronta. É só clicar em enviar lá."
+  },
+  {
+    "key": "m_1260781d",
+    "file": "audio/mentor/m_1260781d.mp3",
+    "norm": "seu programa de e-mail abriu com a mensagem pronta. é só enviar.",
+    "tts": "Seu programa de e-mail abriu com a mensagem pronta. É só enviar."
+  },
+  {
+    "key": "m_2e988f46",
+    "file": "audio/mentor/m_2e988f46.mp3",
+    "norm": "não consegui copiar. selecione o texto e copie.",
+    "tts": "Não consegui copiar. Selecione o texto e copie."
+  },
+  {
+    "key": "m_8b6a3600",
+    "file": "audio/mentor/m_8b6a3600.mp3",
+    "norm": "enviado ao n8n. se a automação estiver ativa, o aluno recebe o e-mail e o whatsapp em instantes.",
+    "tts": "Enviado ao êne oito êne. Se a automação estiver ativa, o aluno recebe o e-mail e o WhatsApp em instantes."
+  },
+  {
+    "key": "m_deec05e3",
+    "file": "audio/mentor/m_deec05e3.mp3",
+    "norm": "menu da esquerda. overview é a tela inicial, personal é a sua pasta e chat é um recurso novo para conversar com ia.",
+    "tts": "Menu da esquerda. Overview é a tela inicial, Personal é a sua pasta e Chat é um recurso novo para conversar com IA."
+  },
+  {
+    "key": "m_a7393a52",
+    "file": "audio/mentor/m_a7393a52.mp3",
+    "norm": "embaixo ficam templates (workflows prontos), insights (números), help (ajuda) e settings (configurações). hoje você não precisa de nenhum deles.",
+    "tts": "Embaixo ficam Templates (workflows prontos), Insights (números), Help (ajuda) e Settings (configurações). Hoje você não precisa de nenhum deles."
+  },
+  {
+    "key": "m_82621db7",
+    "file": "audio/mentor/m_82621db7.mp3",
+    "norm": "estes cinco números resumem tudo que rodou: execuções, as que falharam, a taxa de falhas, o tempo economizado e o tempo médio de cada execução.",
+    "tts": "Estes cinco números resumem tudo que rodou: execuções, as que falharam, a taxa de falhas, o tempo economizado e o tempo médio de cada execução."
+  },
+  {
+    "key": "m_afe00b08",
+    "file": "audio/mentor/m_afe00b08.mp3",
+    "norm": "as abas. workflows são as suas automações. credentials guardam senhas e chaves dos apps. executions é o histórico do que rodou. variables guardam valores reutilizáveis. data tables são tabelas dentro do n8n.",
+    "tts": "As abas. Workflows são as suas automações. Credentials guardam senhas e chaves dos apps. Executions é o histórico do que rodou. Variables guardam valores reutilizáveis. Data tables são tabelas dentro do êne oito êne."
+  },
+  {
+    "key": "m_f86837b5",
+    "file": "audio/mentor/m_f86837b5.mp3",
+    "norm": "a lista dos seus workflows. a etiqueta published quer dizer que ele está ligado e rodando sozinho. os outros ainda não estão publicados.",
+    "tts": "A lista dos seus workflows. A etiqueta Published quer dizer que ele está ligado e rodando sozinho. Os outros ainda não estão publicados."
+  },
+  {
+    "key": "m_88dac7b9",
+    "file": "audio/mentor/m_88dac7b9.mp3",
+    "norm": "a busca acha um workflow pelo nome, e a ordenação muda a ordem da lista, por exemplo pelos mais recentes.",
+    "tts": "A busca acha um workflow pelo nome, e a ordenação muda a ordem da lista, por exemplo pelos mais recentes."
+  },
+  {
+    "key": "m_340e6482",
+    "file": "audio/mentor/m_340e6482.mp3",
+    "norm": "este é o botão que vamos usar agora. tudo no n8n começa por ele. pronto para criar o seu primeiro workflow?",
+    "tts": "Este é o botão que vamos usar agora. Tudo no êne oito êne começa por ele. Pronto para criar o seu primeiro workflow?"
+  },
+  {
+    "key": "m_42b6cf75",
+    "file": "audio/mentor/m_42b6cf75.mp3",
+    "norm": "no alto fica o nome do workflow. depois você pode renomear. o \"+ add tag\" cria uma etiqueta para organizar quando você tiver muitos workflows.",
+    "tts": "No alto fica o nome do workflow. Depois você pode renomear. O + Add tag cria uma etiqueta para organizar quando você tiver muitos workflows."
+  },
+  {
+    "key": "m_0fdbc6e7",
+    "file": "audio/mentor/m_0fdbc6e7.mp3",
+    "norm": "publish liga o workflow. enquanto não publicar, ele é só um rascunho e roda quando você clica. publicado, ele roda sozinho, no horário ou no evento que você definir.",
+    "tts": "Publish liga o workflow. Enquanto não publicar, ele é só um rascunho e roda quando você clica. Publicado, ele roda sozinho, no horário ou no evento que você definir."
+  },
+  {
+    "key": "m_d2a74c88",
+    "file": "audio/mentor/m_d2a74c88.mp3",
+    "norm": "o relógio mostra as versões antigas, para voltar atrás se você errar. os três pontinhos têm opções, como renomear e baixar o workflow.",
+    "tts": "O relógio mostra as versões antigas, para voltar atrás se você errar. Os três pontinhos têm opções, como renomear e baixar o workflow."
+  },
+  {
+    "key": "m_a09ad9fe",
+    "file": "audio/mentor/m_a09ad9fe.mp3",
+    "norm": "editor é onde você monta. executions é o histórico de resultados deste workflow. evaluations é para testar ia, ignore por enquanto.",
+    "tts": "Editor é onde você monta. Executions é o histórico de resultados deste workflow. Evaluations é para testar IA, ignore por enquanto."
+  },
+  {
+    "key": "m_b4e529da",
+    "file": "audio/mentor/m_b4e529da.mp3",
+    "norm": "à direita: o + abre a lista de nodes, a lupa procura, o papel cria um post-it de anotação e o último abre um painel lateral.",
+    "tts": "À direita: o + abre a lista de nodes, a lupa procura, o papel cria um post-it de anotação e o último abre um painel lateral."
+  },
+  {
+    "key": "m_9a189a2c",
+    "file": "audio/mentor/m_9a189a2c.mp3",
+    "norm": "embaixo à esquerda: enquadrar tudo na tela, aproximar, afastar e mudar o jeito de mover o canvas, que é a área onde ficam os nodes. ajuda quando o workflow crescer.",
+    "tts": "Embaixo à esquerda: enquadrar tudo na tela, aproximar, afastar e mudar o jeito de mover o canvas, que é a área onde ficam os nodes. Ajuda quando o workflow crescer."
+  },
+  {
+    "key": "m_a88ab72d",
+    "file": "audio/mentor/m_a88ab72d.mp3",
+    "norm": "aqui embaixo ficam os logs: o resultado de cada passo quando o workflow roda. agora está vazio porque ainda não rodamos nada.",
+    "tts": "Aqui embaixo ficam os Logs: o resultado de cada passo quando o workflow roda. Agora está vazio porque ainda não rodamos nada."
+  },
+  {
+    "key": "m_ef1d0571",
+    "file": "audio/mentor/m_ef1d0571.mp3",
+    "norm": "e aqui começa tudo: todo workflow precisa de um primeiro passo. pronto para escolher o seu?",
+    "tts": "E aqui começa tudo: todo workflow precisa de um primeiro passo. Pronto para escolher o seu?"
+  },
+  {
+    "key": "m_c547fe2b",
+    "file": "audio/mentor/m_c547fe2b.mp3",
+    "norm": "n8nai.agente3d.net",
+    "tts": "n8nai.agente3d.net"
+  },
+  {
+    "key": "m_afd071e5",
+    "file": "audio/mentor/m_afd071e5.mp3",
+    "norm": "test",
+    "tts": "test"
+  },
+  {
+    "key": "m_b787a1d2",
+    "file": "audio/mentor/m_b787a1d2.mp3",
+    "norm": "+(6+depth*20)+",
+    "tts": "+(6+depth*20)+"
+  },
+  {
+    "key": "m_bd7a67a1",
+    "file": "audio/mentor/m_bd7a67a1.mp3",
+    "norm": "edit fields (set)",
+    "tts": "Edit Fields (Set)"
+  },
+  {
+    "key": "m_b0113ae0",
+    "file": "audio/mentor/m_b0113ae0.mp3",
+    "norm": "http request",
+    "tts": "HTTP Request"
+  },
+  {
+    "key": "m_93e05f71",
+    "file": "audio/mentor/m_93e05f71.mp3",
+    "norm": "switch",
+    "tts": "Switch"
+  },
+  {
+    "key": "m_b9764627",
+    "file": "audio/mentor/m_b9764627.mp3",
+    "norm": "merge",
+    "tts": "Merge"
+  },
+  {
+    "key": "m_f9316cf4",
+    "file": "audio/mentor/m_f9316cf4.mp3",
+    "norm": "code",
+    "tts": "Code"
+  },
+  {
+    "key": "m_850bbbe7",
+    "file": "audio/mentor/m_850bbbe7.mp3",
+    "norm": "loop over items (split in batches)",
+    "tts": "Loop Over Items (Split in Batches)"
+  },
+  {
+    "key": "m_892e4ca0",
+    "file": "audio/mentor/m_892e4ca0.mp3",
+    "norm": "wait",
+    "tts": "Wait"
+  },
+  {
+    "key": "m_f4e949ea",
+    "file": "audio/mentor/m_f4e949ea.mp3",
+    "norm": "edit fields",
+    "tts": "Edit Fields"
+  },
+  {
+    "key": "m_4db211e5",
+    "file": "audio/mentor/m_4db211e5.mp3",
+    "norm": "true",
+    "tts": "true"
+  },
+  {
+    "key": "m_0b069958",
+    "file": "audio/mentor/m_0b069958.mp3",
+    "norm": "false",
+    "tts": "false"
+  },
+  {
+    "key": "m_17c16538",
+    "file": "audio/mentor/m_17c16538.mp3",
+    "norm": "string",
+    "tts": "String"
+  },
+  {
+    "key": "m_5d40ea3e",
+    "file": "audio/mentor/m_5d40ea3e.mp3",
+    "norm": "pix",
+    "tts": "pix"
+  },
+  {
+    "key": "m_89cfba1f",
+    "file": "audio/mentor/m_89cfba1f.mp3",
+    "norm": "cartao",
+    "tts": "cartao"
+  },
+  {
+    "key": "m_e27c17bb",
+    "file": "audio/mentor/m_e27c17bb.mp3",
+    "norm": "fallback",
+    "tts": "fallback"
+  },
+  {
+    "key": "m_65f46ebf",
+    "file": "audio/mentor/m_65f46ebf.mp3",
+    "norm": "boolean",
+    "tts": "Boolean"
+  },
+  {
+    "key": "m_1bd670a0",
+    "file": "audio/mentor/m_1bd670a0.mp3",
+    "norm": "number",
+    "tts": "Number"
+  },
+  {
+    "key": "m_3b4d5213",
+    "file": "audio/mentor/m_3b4d5213.mp3",
+    "norm": "split out",
+    "tts": "Split Out"
+  },
+  {
+    "key": "m_e76f8d56",
+    "file": "audio/mentor/m_e76f8d56.mp3",
+    "norm": "telegram",
+    "tts": "Telegram"
+  },
+  {
+    "key": "m_e1ddbe45",
+    "file": "audio/mentor/m_e1ddbe45.mp3",
+    "norm": "execute workflow",
+    "tts": "Execute Workflow"
+  },
+  {
+    "key": "m_d5c5d748",
+    "file": "audio/mentor/m_d5c5d748.mp3",
+    "norm": "telegram (send a text message)",
+    "tts": "Telegram (Send a text message)"
+  },
+  {
+    "key": "m_199f242e",
+    "file": "audio/mentor/m_199f242e.mp3",
+    "norm": "manda uma mensagem de texto para uma pessoa ou um grupo do telegram.",
+    "tts": "Manda uma mensagem de texto para uma pessoa ou um grupo do Telegram."
+  },
+  {
+    "key": "m_867318b4",
+    "file": "audio/mentor/m_867318b4.mp3",
+    "norm": "pega uma lista que veio dentro de um item e transforma cada elemento da lista em um item separado.",
+    "tts": "Pega uma lista que veio dentro de um item e transforma cada elemento da lista em um item separado."
+  },
+  {
+    "key": "m_30ac8dc0",
+    "file": "audio/mentor/m_30ac8dc0.mp3",
+    "norm": "entrega os itens em lotes e repete os passos ligados a ele, uma rodada para cada lote, até acabar.",
+    "tts": "Entrega os itens em lotes e repete os passos ligados a ele, uma rodada para cada lote, até acabar."
+  },
+  {
+    "key": "m_20fa0754",
+    "file": "audio/mentor/m_20fa0754.mp3",
+    "norm": "faz o workflow esperar um tempo antes de continuar.",
+    "tts": "Faz o workflow esperar um tempo antes de continuar."
+  },
+  {
+    "key": "m_6e5a6988",
+    "file": "audio/mentor/m_6e5a6988.mp3",
+    "norm": "chama outro workflow como se fosse uma peça, entrega os dados para ele e traz o resultado de volta.",
+    "tts": "Chama outro workflow como se fosse uma peça, entrega os dados para ele e traz o resultado de volta."
+  },
+  {
+    "key": "m_fa557bfd",
+    "file": "audio/mentor/m_fa557bfd.mp3",
+    "norm": "when executed by another workflow",
+    "tts": "When Executed by Another Workflow"
+  },
+  {
+    "key": "m_271bdb4a",
+    "file": "audio/mentor/m_271bdb4a.mp3",
+    "norm": "é o gatilho dos sub-workflows: ele espera até que outro workflow chame este, pelo node execute workflow.",
+    "tts": "É o gatilho dos sub-workflows: ele espera até que outro workflow chame este, pelo node Execute Workflow."
+  },
+  {
+    "key": "m_3a5fbf10",
+    "file": "audio/mentor/m_3a5fbf10.mp3",
+    "norm": "success",
+    "tts": "Success"
+  },
+  {
+    "key": "m_21918751",
+    "file": "audio/mentor/m_21918751.mp3",
+    "norm": "error",
+    "tts": "Error"
+  },
+  {
+    "key": "m_ddef486b",
+    "file": "audio/mentor/m_ddef486b.mp3",
+    "norm": "loop",
+    "tts": "loop"
+  },
+  {
+    "key": "m_26f38071",
+    "file": "audio/mentor/m_26f38071.mp3",
+    "norm": "done",
+    "tts": "done"
+  },
+  {
+    "key": "m_66b6cdea",
+    "file": "audio/mentor/m_66b6cdea.mp3",
+    "norm": "seconds",
+    "tts": "seconds"
+  },
+  {
+    "key": "m_87b82de3",
+    "file": "audio/mentor/m_87b82de3.mp3",
+    "norm": "split",
+    "tts": "split"
+  },
+  {
+    "key": "m_30a3b66e",
+    "file": "audio/mentor/m_30a3b66e.mp3",
+    "norm": "clique em \"execute step\" para o n8n fazer o pedido ao viacep.",
+    "tts": "Clique em Execute step para o êne oito êne fazer o pedido ao ViaCEP."
+  },
+  {
+    "key": "m_3dd7eb9d",
+    "file": "audio/mentor/m_3dd7eb9d.mp3",
+    "norm": "clique em \"execute step\" e veja por qual caminho o pedido sai: true ou false.",
+    "tts": "Clique em Execute step e veja por qual caminho o pedido sai: True ou False."
+  },
+  {
+    "key": "m_c5deb7a0",
+    "file": "audio/mentor/m_c5deb7a0.mp3",
+    "norm": "clique em \"execute step\" para ver as duas fichas virarem uma.",
+    "tts": "Clique em Execute step para ver as duas fichas virarem uma."
+  },
+  {
+    "key": "m_708f350d",
+    "file": "audio/mentor/m_708f350d.mp3",
+    "norm": "agora o node tem uma saída especial para os erros. clique em \"execute step\" de novo e veja o pedido de bruno sair pela aba error.",
+    "tts": "Agora o node tem uma saída especial para os erros. Clique em Execute step de novo e veja o pedido de Bruno sair pela aba Error."
+  },
+  {
+    "key": "m_a7e797ae",
+    "file": "audio/mentor/m_a7e797ae.mp3",
+    "norm": "o chat id do grupo da equipe é exatamente 123456789.",
+    "tts": "O Chat ID do grupo da equipe é exatamente 123456789."
+  },
+  {
+    "key": "m_579d539a",
+    "file": "audio/mentor/m_579d539a.mp3",
+    "norm": "falta o nome do cliente na mensagem. acrescente {{ $json.body.cliente }}: o n8n pega o nome do pedido que deu problema.",
+    "tts": "Falta o nome do cliente na mensagem. Acrescente chaves duplas, json ponto body ponto cliente, fecha chaves,: o êne oito êne pega o nome do pedido que deu problema."
+  },
+  {
+    "key": "m_72cce07b",
+    "file": "audio/mentor/m_72cce07b.mp3",
+    "norm": "clique em \"execute step\" para enviar o aviso para a equipe.",
+    "tts": "Clique em Execute step para enviar o aviso para a equipe."
+  },
+  {
+    "key": "m_1a97ada0",
+    "file": "audio/mentor/m_1a97ada0.mp3",
+    "norm": "clique em \"execute step\" e veja a lista virar 3 itens separados.",
+    "tts": "Clique em Execute step e veja a lista virar 3 itens separados."
+  },
+  {
+    "key": "m_09c9aabb",
+    "file": "audio/mentor/m_09c9aabb.mp3",
+    "norm": "clique em \"execute step\" e veja o primeiro pedido sair pela saída loop.",
+    "tts": "Clique em Execute step e veja o primeiro pedido sair pela saída Loop."
+  },
+  {
+    "key": "m_f146b425",
+    "file": "audio/mentor/m_f146b425.mp3",
+    "norm": "clique em \"execute step\" para buscar o endereço do primeiro pedido.",
+    "tts": "Clique em Execute step para buscar o endereço do primeiro pedido."
+  },
+  {
+    "key": "m_5c1e7e9c",
+    "file": "audio/mentor/m_5c1e7e9c.mp3",
+    "norm": "uma pausa curta basta: 1 segundo. deixe o wait amount em 1 e o wait unit em seconds.",
+    "tts": "Uma pausa curta basta: 1 segundo. Deixe o Wait Amount em 1 e o Wait Unit em Seconds."
+  },
+  {
+    "key": "m_e2bdcac9",
+    "file": "audio/mentor/m_e2bdcac9.mp3",
+    "norm": "clique em \"execute step\" para testar a pausa.",
+    "tts": "Clique em Execute step para testar a pausa."
+  },
+  {
+    "key": "m_79bbadd1",
+    "file": "audio/mentor/m_79bbadd1.mp3",
+    "norm": "clique em \"execute step\": o n8n entrega o pedido para o sub-workflow e traz o endereço de volta.",
+    "tts": "Clique em Execute step: o êne oito êne entrega o pedido para o sub-workflow e traz o endereço de volta."
+  },
+  {
+    "key": "m_24dab3ba",
+    "file": "audio/mentor/m_24dab3ba.mp3",
+    "norm": "agora clique em \"execute step\" e veja o que acontece.",
+    "tts": "Agora clique em Execute step e veja o que acontece."
+  },
+  {
+    "key": "m_9c340a8f",
+    "file": "audio/mentor/m_9c340a8f.mp3",
+    "norm": "aqui está o ai agent da missão anterior. ligue o botão require specific output format: ele obriga o agente a responder em campos fixos.",
+    "tts": "Aqui está o AI Agent da missão anterior. Ligue o botão Require Specific Output Format: ele obriga o agente a responder em campos fixos."
+  },
+  {
+    "key": "m_73c9f0c1",
+    "file": "audio/mentor/m_73c9f0c1.mp3",
+    "norm": "clique em \"execute step\" para o agente responder já no formato fixo.",
+    "tts": "Clique em Execute step para o agente responder já no formato fixo."
+  },
+  {
+    "key": "m_bc31565a",
+    "file": "audio/mentor/m_bc31565a.mp3",
+    "norm": "falta o nome do cliente no prompt. acrescente {{ $json.body.cliente }}.",
+    "tts": "Falta o nome do cliente no prompt. Acrescente chaves duplas, json ponto body ponto cliente, fecha chaves."
+  },
+  {
+    "key": "m_0ce4ed82",
+    "file": "audio/mentor/m_0ce4ed82.mp3",
+    "norm": "falta o valor do pedido no prompt. acrescente {{ $json.body.valor }}.",
+    "tts": "Falta o valor do pedido no prompt. Acrescente chaves duplas, json ponto body ponto valor, fecha chaves."
+  },
+  {
+    "key": "m_27a2f7e1",
+    "file": "audio/mentor/m_27a2f7e1.mp3",
+    "norm": "clique em \"execute step\".",
+    "tts": "Clique em Execute step."
+  },
+  {
+    "key": "m_b749a856",
+    "file": "audio/mentor/m_b749a856.mp3",
+    "norm": "clique em \"testar memória\".",
+    "tts": "Clique em Testar memória."
+  },
+  {
+    "key": "m_d12b833c",
+    "file": "audio/mentor/m_d12b833c.mp3",
+    "norm": "clique em \"testar ferramenta\".",
+    "tts": "Clique em Testar ferramenta."
+  },
+  {
+    "key": "m_c33211f1",
+    "file": "audio/mentor/m_c33211f1.mp3",
+    "norm": "clique em \"testar formato\".",
+    "tts": "Clique em Testar formato."
+  },
+  {
+    "key": "m_451b8486",
+    "file": "audio/mentor/m_451b8486.mp3",
+    "norm": "clique em \"execute step\" e veja o pedido sair pela saída true.",
+    "tts": "Clique em Execute step e veja o pedido sair pela saída true."
+  },
+  {
+    "key": "m_6c60a13a",
+    "file": "audio/mentor/m_6c60a13a.mp3",
+    "norm": "este é o telegram da missão 3.1. chat id do grupo da equipe: 123456789.",
+    "tts": "Este é o Telegram da Missão 3.1. Chat ID do grupo da equipe: 123456789."
+  },
+  {
+    "key": "m_c4804a72",
+    "file": "audio/mentor/m_c4804a72.mp3",
+    "norm": "clique em \"execute step\" para enviar a mensagem.",
+    "tts": "Clique em Execute step para enviar a mensagem."
+  },
+  {
+    "key": "m_d598da01",
+    "file": "audio/mentor/m_d598da01.mp3",
+    "norm": "o ai agent entrou no fluxo. dê dois cliques nele para abrir.",
+    "tts": "O AI Agent entrou no fluxo. Dê dois cliques nele para abrir."
+  },
+  {
+    "key": "m_e418258b",
+    "file": "audio/mentor/m_e418258b.mp3",
+    "norm": "dê dois cliques no chat model para ver como ele está configurado.",
+    "tts": "Dê dois cliques no Chat Model para ver como ele está configurado."
+  },
+  {
+    "key": "m_28356127",
+    "file": "audio/mentor/m_28356127.mp3",
+    "norm": "dê dois cliques na ferramenta para configurar.",
+    "tts": "Dê dois cliques na ferramenta para configurar."
+  },
+  {
+    "key": "m_8f2c449e",
+    "file": "audio/mentor/m_8f2c449e.mp3",
+    "norm": "pronto! mande de novo a pergunta do cep no chat e veja o agente usar a ferramenta sozinho.",
+    "tts": "Pronto! Mande de novo a pergunta do CEP no chat e veja o agente usar a ferramenta sozinho."
+  },
+  {
+    "key": "m_38cfe975",
+    "file": "audio/mentor/m_38cfe975.mp3",
+    "norm": "dê dois cliques na simple memory para configurar.",
+    "tts": "Dê dois cliques na Simple Memory para configurar."
+  },
+  {
+    "key": "m_dd36fc56",
+    "file": "audio/mentor/m_dd36fc56.mp3",
+    "norm": "agora pergunte: \"qual é o meu nome?\".",
+    "tts": "Agora pergunte: Qual é o meu nome?."
+  },
+  {
+    "key": "m_b84a6778",
+    "file": "audio/mentor/m_b84a6778.mp3",
+    "norm": "agora o formato da resposta. dê dois cliques no ai agent.",
+    "tts": "Agora o formato da resposta. Dê dois cliques no AI Agent."
+  },
+  {
+    "key": "m_a46700b4",
+    "file": "audio/mentor/m_a46700b4.mp3",
+    "norm": "dê dois cliques no output parser para definir os campos.",
+    "tts": "Dê dois cliques no Output Parser para definir os campos."
+  },
+  {
+    "key": "m_3e6a8934",
+    "file": "audio/mentor/m_3e6a8934.mp3",
+    "norm": "dê dois cliques no if para configurar a pergunta.",
+    "tts": "Dê dois cliques no If para configurar a pergunta."
+  },
+  {
+    "key": "m_68d7af67",
+    "file": "audio/mentor/m_68d7af67.mp3",
+    "norm": "pedido pago segue pela saída true. clique no + dela e ligue o ai agent.",
+    "tts": "Pedido pago segue pela saída true. Clique no + dela e ligue o AI Agent."
+  },
+  {
+    "key": "m_8b5c9da0",
+    "file": "audio/mentor/m_8b5c9da0.mp3",
+    "norm": "dê dois cliques no ai agent para dizer o que ele deve escrever.",
+    "tts": "Dê dois cliques no AI Agent para dizer o que ele deve escrever."
+  },
+  {
+    "key": "m_091faf8c",
+    "file": "audio/mentor/m_091faf8c.mp3",
+    "norm": "falta enviar a mensagem que o agente escreveu. clique no + depois do ai agent e ligue o telegram.",
+    "tts": "Falta enviar a mensagem que o agente escreveu. Clique no + depois do AI Agent e ligue o Telegram."
+  },
+  {
+    "key": "m_1cdfd245",
+    "file": "audio/mentor/m_1cdfd245.mp3",
+    "norm": "dê dois cliques no telegram para configurar.",
+    "tts": "Dê dois cliques no Telegram para configurar."
+  },
+  {
+    "key": "m_9964e225",
+    "file": "audio/mentor/m_9964e225.mp3",
+    "norm": "<svg viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentcolor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"m4 4h16v12h9l-5 4zm8 9h8m8 12h5\"/></svg>",
+    "tts": "<svg viewBox=0 0 24 24 fill=none stroke=currentColor stroke-width=1.8 stroke-linejoin=round><path d=M4 4h16v12H9l-5 4zM8 9h8M8 12h5/></svg>"
+  },
+  {
+    "key": "m_36feb0f5",
+    "file": "audio/mentor/m_36feb0f5.mp3",
+    "norm": "missão 3.1 cumprida! agora o seu workflow não quebra no escuro: ele avisa quando algo falha. na próxima, a loja manda vários pedidos de uma vez e vamos tratar um por um com o loop.",
+    "tts": "Missão 3.1 cumprida! Agora o seu workflow não quebra no escuro: ele avisa quando algo falha. Na próxima, a loja manda vários pedidos de uma vez e vamos tratar um por um com o Loop."
+  },
+  {
+    "key": "m_b0b65f10",
+    "file": "audio/mentor/m_b0b65f10.mp3",
+    "norm": "missão 3.2 cumprida! você tratou vários pedidos de uma vez, no ritmo seguro. na próxima vamos guardar a busca de cep em um workflow separado, para reaproveitar.",
+    "tts": "Missão 3.2 cumprida! Você tratou vários pedidos de uma vez, no ritmo seguro. Na próxima vamos guardar a busca de CEP em um workflow separado, para reaproveitar."
+  },
+  {
+    "key": "m_7cc38994",
+    "file": "audio/mentor/m_7cc38994.mp3",
+    "norm": "missão 3.3 cumprida! seu fluxo ficou organizado em partes que podem ser reaproveitadas. falta só o quiz do mundo 3.",
+    "tts": "Missão 3.3 cumprida! Seu fluxo ficou organizado em partes que podem ser reaproveitadas. Falta só o quiz do Mundo 3."
+  },
+  {
+    "key": "m_b9db5835",
+    "file": "audio/mentor/m_b9db5835.mp3",
+    "norm": "missão 4.1 cumprida! seu agente já conversa e usa uma ferramenta que você mesmo criou. na próxima ele vai ganhar memória e aprender a responder em campos fixos.",
+    "tts": "Missão 4.1 cumprida! Seu agente já conversa e usa uma ferramenta que você mesmo criou. Na próxima ele vai ganhar memória e aprender a responder em campos fixos."
+  },
+  {
+    "key": "m_64611720",
+    "file": "audio/mentor/m_64611720.mp3",
+    "norm": "missão 4.2 cumprida! o agente lembra da conversa e responde em campos que os outros nodes sabem usar. falta o projeto final, que junta tudo.",
+    "tts": "Missão 4.2 cumprida! O agente lembra da conversa e responde em campos que os outros nodes sabem usar. Falta o projeto final, que junta tudo."
+  },
+  {
+    "key": "m_a2cef297",
+    "file": "audio/mentor/m_a2cef297.mp3",
+    "norm": "projeto final concluído! você montou uma automação completa, com decisão, ia e aviso, usando o que aprendeu em todos os mundos. falta só o quiz final, que vale o certificado.",
+    "tts": "Projeto final concluído! Você montou uma automação completa, com decisão, IA e aviso, usando o que aprendeu em todos os mundos. Falta só o quiz final, que vale o certificado."
+  },
+  {
+    "key": "m_c2481c4a",
+    "file": "audio/mentor/m_c2481c4a.mp3",
+    "norm": "oi! eu sou prof. adelmo. você vai montar workflows de verdade no n8n, um passo de cada vez. dê uma olhada no sumário e clique em começar.",
+    "tts": "Oi! Eu sou Professor Adelmo. Você vai montar workflows de verdade no êne oito êne, um passo de cada vez. Dê uma olhada no sumário e clique em Começar."
+  },
+  {
+    "key": "m_8e84a3a1",
+    "file": "audio/mentor/m_8e84a3a1.mp3",
+    "norm": "oi! eu sou prof. adelmo. você vai montar workflows de verdade no n8n, um passo de cada vez. dê uma olhada no sumário e clique em começar. escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Oi! Eu sou Professor Adelmo. Você vai montar workflows de verdade no êne oito êne, um passo de cada vez. Dê uma olhada no sumário e clique em Começar. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_a58f0577",
+    "file": "audio/mentor/m_a58f0577.mp3",
+    "norm": "oi! eu sou prof. adelmo. você vai montar workflows de verdade no n8n, um passo de cada vez. dê uma olhada no sumário e clique em começar. seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Oi! Eu sou Professor Adelmo. Você vai montar workflows de verdade no êne oito êne, um passo de cada vez. Dê uma olhada no sumário e clique em Começar. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_a9f3fd22",
+    "file": "audio/mentor/m_a9f3fd22.mp3",
+    "norm": "oi! eu sou prof. adelmo. você vai montar workflows de verdade no n8n, um passo de cada vez. dê uma olhada no sumário e clique em começar. seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Oi! Eu sou Professor Adelmo. Você vai montar workflows de verdade no êne oito êne, um passo de cada vez. Dê uma olhada no sumário e clique em Começar. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_770a14de",
+    "file": "audio/mentor/m_770a14de.mp3",
+    "norm": "oi! eu sou prof. adelmo. você vai montar workflows de verdade no n8n, um passo de cada vez. dê uma olhada no sumário e clique em começar. seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Oi! Eu sou Professor Adelmo. Você vai montar workflows de verdade no êne oito êne, um passo de cada vez. Dê uma olhada no sumário e clique em Começar. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_4569ff60",
+    "file": "audio/mentor/m_4569ff60.mp3",
+    "norm": "oi! eu sou prof. adelmo. você vai montar workflows de verdade no n8n, um passo de cada vez. dê uma olhada no sumário e clique em começar. seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Oi! Eu sou Professor Adelmo. Você vai montar workflows de verdade no êne oito êne, um passo de cada vez. Dê uma olhada no sumário e clique em Começar. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_602312c6",
+    "file": "audio/mentor/m_602312c6.mp3",
+    "norm": "oi! eu sou prof. adelmo. você vai montar workflows de verdade no n8n, um passo de cada vez. dê uma olhada no sumário e clique em começar. o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Oi! Eu sou Professor Adelmo. Você vai montar workflows de verdade no êne oito êne, um passo de cada vez. Dê uma olhada no sumário e clique em Começar. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_ae7d1643",
+    "file": "audio/mentor/m_ae7d1643.mp3",
+    "norm": "oi! aqui está o sumário. você já tem missões feitas. clique em continuar de onde parei.",
+    "tts": "Oi! Aqui está o sumário. Você já tem missões feitas. Clique em Continuar de onde parei."
+  },
+  {
+    "key": "m_122d6810",
+    "file": "audio/mentor/m_122d6810.mp3",
+    "norm": "oi! aqui está o sumário. você já tem missões feitas. clique em continuar de onde parei. escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Oi! Aqui está o sumário. Você já tem missões feitas. Clique em Continuar de onde parei. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_9b74a95a",
+    "file": "audio/mentor/m_9b74a95a.mp3",
+    "norm": "oi! aqui está o sumário. você já tem missões feitas. clique em continuar de onde parei. seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Oi! Aqui está o sumário. Você já tem missões feitas. Clique em Continuar de onde parei. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_3d2c4d67",
+    "file": "audio/mentor/m_3d2c4d67.mp3",
+    "norm": "oi! aqui está o sumário. você já tem missões feitas. clique em continuar de onde parei. seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Oi! Aqui está o sumário. Você já tem missões feitas. Clique em Continuar de onde parei. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_f32c1e39",
+    "file": "audio/mentor/m_f32c1e39.mp3",
+    "norm": "oi! aqui está o sumário. você já tem missões feitas. clique em continuar de onde parei. seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Oi! Aqui está o sumário. Você já tem missões feitas. Clique em Continuar de onde parei. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_eb292827",
+    "file": "audio/mentor/m_eb292827.mp3",
+    "norm": "oi! aqui está o sumário. você já tem missões feitas. clique em continuar de onde parei. seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Oi! Aqui está o sumário. Você já tem missões feitas. Clique em Continuar de onde parei. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_002941df",
+    "file": "audio/mentor/m_002941df.mp3",
+    "norm": "oi! aqui está o sumário. você já tem missões feitas. clique em continuar de onde parei. o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Oi! Aqui está o sumário. Você já tem missões feitas. Clique em Continuar de onde parei. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_9454471d",
+    "file": "audio/mentor/m_9454471d.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 já está concluído. agora o seu mentor vai liberar o mundo 2 para você.",
+    "tts": "Que bom te ver de volta! O Mundo 1 já está concluído. Agora o seu mentor vai liberar o Mundo 2 para você."
+  },
+  {
+    "key": "m_6a0cb95e",
+    "file": "audio/mentor/m_6a0cb95e.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 já está concluído. agora o seu mentor vai liberar o mundo 2 para você. escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Que bom te ver de volta! O Mundo 1 já está concluído. Agora o seu mentor vai liberar o Mundo 2 para você. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_fbd3f46c",
+    "file": "audio/mentor/m_fbd3f46c.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 já está concluído. agora o seu mentor vai liberar o mundo 2 para você. seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Que bom te ver de volta! O Mundo 1 já está concluído. Agora o seu mentor vai liberar o Mundo 2 para você. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_d13a3e79",
+    "file": "audio/mentor/m_d13a3e79.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 já está concluído. agora o seu mentor vai liberar o mundo 2 para você. seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Que bom te ver de volta! O Mundo 1 já está concluído. Agora o seu mentor vai liberar o Mundo 2 para você. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_30fccc9b",
+    "file": "audio/mentor/m_30fccc9b.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 já está concluído. agora o seu mentor vai liberar o mundo 2 para você. seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Que bom te ver de volta! O Mundo 1 já está concluído. Agora o seu mentor vai liberar o Mundo 2 para você. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_76d9eb69",
+    "file": "audio/mentor/m_76d9eb69.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 já está concluído. agora o seu mentor vai liberar o mundo 2 para você. seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Que bom te ver de volta! O Mundo 1 já está concluído. Agora o seu mentor vai liberar o Mundo 2 para você. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_707ed5dd",
+    "file": "audio/mentor/m_707ed5dd.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 já está concluído. agora o seu mentor vai liberar o mundo 2 para você. o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Que bom te ver de volta! O Mundo 1 já está concluído. Agora o seu mentor vai liberar o Mundo 2 para você. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_1e988b31",
+    "file": "audio/mentor/m_1e988b31.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 está concluído e o seu mentor liberou o mundo 2. clique em \"começar a missão 2.1\".",
+    "tts": "Que bom te ver de volta! O Mundo 1 está concluído e o seu mentor liberou o Mundo 2. Clique em Começar a Missão 2.1."
+  },
+  {
+    "key": "m_23a99d02",
+    "file": "audio/mentor/m_23a99d02.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 está concluído e o seu mentor liberou o mundo 2. clique em \"começar a missão 2.1\". escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Que bom te ver de volta! O Mundo 1 está concluído e o seu mentor liberou o Mundo 2. Clique em Começar a Missão 2.1. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_2bab35d8",
+    "file": "audio/mentor/m_2bab35d8.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 está concluído e o seu mentor liberou o mundo 2. clique em \"começar a missão 2.1\". seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Que bom te ver de volta! O Mundo 1 está concluído e o seu mentor liberou o Mundo 2. Clique em Começar a Missão 2.1. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_3ff1ac35",
+    "file": "audio/mentor/m_3ff1ac35.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 está concluído e o seu mentor liberou o mundo 2. clique em \"começar a missão 2.1\". seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Que bom te ver de volta! O Mundo 1 está concluído e o seu mentor liberou o Mundo 2. Clique em Começar a Missão 2.1. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_ef49cec7",
+    "file": "audio/mentor/m_ef49cec7.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 está concluído e o seu mentor liberou o mundo 2. clique em \"começar a missão 2.1\". seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Que bom te ver de volta! O Mundo 1 está concluído e o seu mentor liberou o Mundo 2. Clique em Começar a Missão 2.1. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_6cfeaef5",
+    "file": "audio/mentor/m_6cfeaef5.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 está concluído e o seu mentor liberou o mundo 2. clique em \"começar a missão 2.1\". seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Que bom te ver de volta! O Mundo 1 está concluído e o seu mentor liberou o Mundo 2. Clique em Começar a Missão 2.1. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_e1a84729",
+    "file": "audio/mentor/m_e1a84729.mp3",
+    "norm": "que bom te ver de volta! o mundo 1 está concluído e o seu mentor liberou o mundo 2. clique em \"começar a missão 2.1\". o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Que bom te ver de volta! O Mundo 1 está concluído e o seu mentor liberou o Mundo 2. Clique em Começar a Missão 2.1. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_84fc6a3b",
+    "file": "audio/mentor/m_84fc6a3b.mp3",
+    "norm": "boa! a missão 2.1 já está concluída. clique em \"começar a missão 2.2\" para continuar.",
+    "tts": "Boa! A missão 2.1 já está concluída. Clique em Começar a Missão 2.2 para continuar."
+  },
+  {
+    "key": "m_a5db6148",
+    "file": "audio/mentor/m_a5db6148.mp3",
+    "norm": "boa! a missão 2.1 já está concluída. clique em \"começar a missão 2.2\" para continuar. escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Boa! A missão 2.1 já está concluída. Clique em Começar a Missão 2.2 para continuar. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_ad6ac012",
+    "file": "audio/mentor/m_ad6ac012.mp3",
+    "norm": "boa! a missão 2.1 já está concluída. clique em \"começar a missão 2.2\" para continuar. seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Boa! A missão 2.1 já está concluída. Clique em Começar a Missão 2.2 para continuar. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_fe1c398f",
+    "file": "audio/mentor/m_fe1c398f.mp3",
+    "norm": "boa! a missão 2.1 já está concluída. clique em \"começar a missão 2.2\" para continuar. seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Boa! A missão 2.1 já está concluída. Clique em Começar a Missão 2.2 para continuar. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_0aee86a1",
+    "file": "audio/mentor/m_0aee86a1.mp3",
+    "norm": "boa! a missão 2.1 já está concluída. clique em \"começar a missão 2.2\" para continuar. seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Boa! A missão 2.1 já está concluída. Clique em Começar a Missão 2.2 para continuar. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_c97adf8f",
+    "file": "audio/mentor/m_c97adf8f.mp3",
+    "norm": "boa! a missão 2.1 já está concluída. clique em \"começar a missão 2.2\" para continuar. seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Boa! A missão 2.1 já está concluída. Clique em Começar a Missão 2.2 para continuar. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_bb2103e7",
+    "file": "audio/mentor/m_bb2103e7.mp3",
+    "norm": "boa! a missão 2.1 já está concluída. clique em \"começar a missão 2.2\" para continuar. o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Boa! A missão 2.1 já está concluída. Clique em Começar a Missão 2.2 para continuar. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_f86add49",
+    "file": "audio/mentor/m_f86add49.mp3",
+    "norm": "boa! a missão 2.2 já está concluída. clique em \"começar a missão 2.3\" para continuar.",
+    "tts": "Boa! A missão 2.2 já está concluída. Clique em Começar a Missão 2.3 para continuar."
+  },
+  {
+    "key": "m_374379ba",
+    "file": "audio/mentor/m_374379ba.mp3",
+    "norm": "boa! a missão 2.2 já está concluída. clique em \"começar a missão 2.3\" para continuar. escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Boa! A missão 2.2 já está concluída. Clique em Começar a Missão 2.3 para continuar. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_67bece50",
+    "file": "audio/mentor/m_67bece50.mp3",
+    "norm": "boa! a missão 2.2 já está concluída. clique em \"começar a missão 2.3\" para continuar. seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Boa! A missão 2.2 já está concluída. Clique em Começar a Missão 2.3 para continuar. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_e9d6183d",
+    "file": "audio/mentor/m_e9d6183d.mp3",
+    "norm": "boa! a missão 2.2 já está concluída. clique em \"começar a missão 2.3\" para continuar. seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Boa! A missão 2.2 já está concluída. Clique em Começar a Missão 2.3 para continuar. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_cd2a36ef",
+    "file": "audio/mentor/m_cd2a36ef.mp3",
+    "norm": "boa! a missão 2.2 já está concluída. clique em \"começar a missão 2.3\" para continuar. seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Boa! A missão 2.2 já está concluída. Clique em Começar a Missão 2.3 para continuar. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_de2933fd",
+    "file": "audio/mentor/m_de2933fd.mp3",
+    "norm": "boa! a missão 2.2 já está concluída. clique em \"começar a missão 2.3\" para continuar. seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Boa! A missão 2.2 já está concluída. Clique em Começar a Missão 2.3 para continuar. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_1521f811",
+    "file": "audio/mentor/m_1521f811.mp3",
+    "norm": "boa! a missão 2.2 já está concluída. clique em \"começar a missão 2.3\" para continuar. o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Boa! A missão 2.2 já está concluída. Clique em Começar a Missão 2.3 para continuar. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_b931a83d",
+    "file": "audio/mentor/m_b931a83d.mp3",
+    "norm": "boa! as missões 2.1 e 2.2 já estão concluídas. clique em \"começar a missão 2.3\" para continuar.",
+    "tts": "Boa! As missões 2.1 e 2.2 já estão concluídas. Clique em Começar a Missão 2.3 para continuar."
+  },
+  {
+    "key": "m_5fd78e7e",
+    "file": "audio/mentor/m_5fd78e7e.mp3",
+    "norm": "boa! as missões 2.1 e 2.2 já estão concluídas. clique em \"começar a missão 2.3\" para continuar. escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Boa! As missões 2.1 e 2.2 já estão concluídas. Clique em Começar a Missão 2.3 para continuar. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_4fd7cd4c",
+    "file": "audio/mentor/m_4fd7cd4c.mp3",
+    "norm": "boa! as missões 2.1 e 2.2 já estão concluídas. clique em \"começar a missão 2.3\" para continuar. seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Boa! As missões 2.1 e 2.2 já estão concluídas. Clique em Começar a Missão 2.3 para continuar. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_0e0b7d59",
+    "file": "audio/mentor/m_0e0b7d59.mp3",
+    "norm": "boa! as missões 2.1 e 2.2 já estão concluídas. clique em \"começar a missão 2.3\" para continuar. seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Boa! As missões 2.1 e 2.2 já estão concluídas. Clique em Começar a Missão 2.3 para continuar. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_d41225bb",
+    "file": "audio/mentor/m_d41225bb.mp3",
+    "norm": "boa! as missões 2.1 e 2.2 já estão concluídas. clique em \"começar a missão 2.3\" para continuar. seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Boa! As missões 2.1 e 2.2 já estão concluídas. Clique em Começar a Missão 2.3 para continuar. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_356f5d89",
+    "file": "audio/mentor/m_356f5d89.mp3",
+    "norm": "boa! as missões 2.1 e 2.2 já estão concluídas. clique em \"começar a missão 2.3\" para continuar. seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Boa! As missões 2.1 e 2.2 já estão concluídas. Clique em Começar a Missão 2.3 para continuar. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_d14c463d",
+    "file": "audio/mentor/m_d14c463d.mp3",
+    "norm": "boa! as missões 2.1 e 2.2 já estão concluídas. clique em \"começar a missão 2.3\" para continuar. o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Boa! As missões 2.1 e 2.2 já estão concluídas. Clique em Começar a Missão 2.3 para continuar. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_248789b3",
+    "file": "audio/mentor/m_248789b3.mp3",
+    "norm": "muito bem! você concluiu as missões 2.1, 2.2 e 2.3. falta o projeto do mundo 2, em que você junta tudo em um fluxo só. clique em \"começar o projeto do mundo 2\".",
+    "tts": "Muito bem! Você concluiu as missões 2.1, 2.2 e 2.3. Falta o projeto do Mundo 2, em que você junta tudo em um fluxo só. Clique em Começar o projeto do Mundo 2."
+  },
+  {
+    "key": "m_fa346800",
+    "file": "audio/mentor/m_fa346800.mp3",
+    "norm": "muito bem! você concluiu as missões 2.1, 2.2 e 2.3. falta o projeto do mundo 2, em que você junta tudo em um fluxo só. clique em \"começar o projeto do mundo 2\". escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Muito bem! Você concluiu as missões 2.1, 2.2 e 2.3. Falta o projeto do Mundo 2, em que você junta tudo em um fluxo só. Clique em Começar o projeto do Mundo 2. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_eef2888a",
+    "file": "audio/mentor/m_eef2888a.mp3",
+    "norm": "muito bem! você concluiu as missões 2.1, 2.2 e 2.3. falta o projeto do mundo 2, em que você junta tudo em um fluxo só. clique em \"começar o projeto do mundo 2\". seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Muito bem! Você concluiu as missões 2.1, 2.2 e 2.3. Falta o projeto do Mundo 2, em que você junta tudo em um fluxo só. Clique em Começar o projeto do Mundo 2. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_6e7489f7",
+    "file": "audio/mentor/m_6e7489f7.mp3",
+    "norm": "muito bem! você concluiu as missões 2.1, 2.2 e 2.3. falta o projeto do mundo 2, em que você junta tudo em um fluxo só. clique em \"começar o projeto do mundo 2\". seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Muito bem! Você concluiu as missões 2.1, 2.2 e 2.3. Falta o projeto do Mundo 2, em que você junta tudo em um fluxo só. Clique em Começar o projeto do Mundo 2. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_eecdbba9",
+    "file": "audio/mentor/m_eecdbba9.mp3",
+    "norm": "muito bem! você concluiu as missões 2.1, 2.2 e 2.3. falta o projeto do mundo 2, em que você junta tudo em um fluxo só. clique em \"começar o projeto do mundo 2\". seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Muito bem! Você concluiu as missões 2.1, 2.2 e 2.3. Falta o projeto do Mundo 2, em que você junta tudo em um fluxo só. Clique em Começar o projeto do Mundo 2. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_6c7051d7",
+    "file": "audio/mentor/m_6c7051d7.mp3",
+    "norm": "muito bem! você concluiu as missões 2.1, 2.2 e 2.3. falta o projeto do mundo 2, em que você junta tudo em um fluxo só. clique em \"começar o projeto do mundo 2\". seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Muito bem! Você concluiu as missões 2.1, 2.2 e 2.3. Falta o projeto do Mundo 2, em que você junta tudo em um fluxo só. Clique em Começar o projeto do Mundo 2. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_f5d25ccf",
+    "file": "audio/mentor/m_f5d25ccf.mp3",
+    "norm": "muito bem! você concluiu as missões 2.1, 2.2 e 2.3. falta o projeto do mundo 2, em que você junta tudo em um fluxo só. clique em \"começar o projeto do mundo 2\". o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Muito bem! Você concluiu as missões 2.1, 2.2 e 2.3. Falta o projeto do Mundo 2, em que você junta tudo em um fluxo só. Clique em Começar o projeto do Mundo 2. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_cf359d21",
+    "file": "audio/mentor/m_cf359d21.mp3",
+    "norm": "parabéns! o projeto do mundo 2 está concluído. falta só o quiz do mundo 2 para fechar o mundo. clique em \"fazer o quiz do mundo 2\".",
+    "tts": "Parabéns! O projeto do Mundo 2 está concluído. Falta só o quiz do Mundo 2 para fechar o Mundo. Clique em Fazer o quiz do Mundo 2."
+  },
+  {
+    "key": "m_2105ab72",
+    "file": "audio/mentor/m_2105ab72.mp3",
+    "norm": "parabéns! o projeto do mundo 2 está concluído. falta só o quiz do mundo 2 para fechar o mundo. clique em \"fazer o quiz do mundo 2\". escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Parabéns! O projeto do Mundo 2 está concluído. Falta só o quiz do Mundo 2 para fechar o Mundo. Clique em Fazer o quiz do Mundo 2. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_c5f05cc8",
+    "file": "audio/mentor/m_c5f05cc8.mp3",
+    "norm": "parabéns! o projeto do mundo 2 está concluído. falta só o quiz do mundo 2 para fechar o mundo. clique em \"fazer o quiz do mundo 2\". seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Parabéns! O projeto do Mundo 2 está concluído. Falta só o quiz do Mundo 2 para fechar o Mundo. Clique em Fazer o quiz do Mundo 2. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_5eebd7c5",
+    "file": "audio/mentor/m_5eebd7c5.mp3",
+    "norm": "parabéns! o projeto do mundo 2 está concluído. falta só o quiz do mundo 2 para fechar o mundo. clique em \"fazer o quiz do mundo 2\". seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Parabéns! O projeto do Mundo 2 está concluído. Falta só o quiz do Mundo 2 para fechar o Mundo. Clique em Fazer o quiz do Mundo 2. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_c805ed37",
+    "file": "audio/mentor/m_c805ed37.mp3",
+    "norm": "parabéns! o projeto do mundo 2 está concluído. falta só o quiz do mundo 2 para fechar o mundo. clique em \"fazer o quiz do mundo 2\". seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Parabéns! O projeto do Mundo 2 está concluído. Falta só o quiz do Mundo 2 para fechar o Mundo. Clique em Fazer o quiz do Mundo 2. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_c51b34e5",
+    "file": "audio/mentor/m_c51b34e5.mp3",
+    "norm": "parabéns! o projeto do mundo 2 está concluído. falta só o quiz do mundo 2 para fechar o mundo. clique em \"fazer o quiz do mundo 2\". seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Parabéns! O projeto do Mundo 2 está concluído. Falta só o quiz do Mundo 2 para fechar o Mundo. Clique em Fazer o quiz do Mundo 2. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_f767b359",
+    "file": "audio/mentor/m_f767b359.mp3",
+    "norm": "parabéns! o projeto do mundo 2 está concluído. falta só o quiz do mundo 2 para fechar o mundo. clique em \"fazer o quiz do mundo 2\". o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Parabéns! O projeto do Mundo 2 está concluído. Falta só o quiz do Mundo 2 para fechar o Mundo. Clique em Fazer o quiz do Mundo 2. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_bb744e67",
+    "file": "audio/mentor/m_bb744e67.mp3",
+    "norm": "parabéns! você concluiu o mundo 2 e o mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. clique em \"começar a missão 3.1\".",
+    "tts": "Parabéns! Você concluiu o Mundo 2 e o Mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. Clique em Começar a Missão 3.1."
+  },
+  {
+    "key": "m_fcc71484",
+    "file": "audio/mentor/m_fcc71484.mp3",
+    "norm": "parabéns! você concluiu o mundo 2 e o mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. clique em \"começar a missão 3.1\". escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Parabéns! Você concluiu o Mundo 2 e o Mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. Clique em Começar a Missão 3.1. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_cd1b4916",
+    "file": "audio/mentor/m_cd1b4916.mp3",
+    "norm": "parabéns! você concluiu o mundo 2 e o mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. clique em \"começar a missão 3.1\". seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Parabéns! Você concluiu o Mundo 2 e o Mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. Clique em Começar a Missão 3.1. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_bc6185b3",
+    "file": "audio/mentor/m_bc6185b3.mp3",
+    "norm": "parabéns! você concluiu o mundo 2 e o mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. clique em \"começar a missão 3.1\". seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Parabéns! Você concluiu o Mundo 2 e o Mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. Clique em Começar a Missão 3.1. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_518a8f65",
+    "file": "audio/mentor/m_518a8f65.mp3",
+    "norm": "parabéns! você concluiu o mundo 2 e o mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. clique em \"começar a missão 3.1\". seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Parabéns! Você concluiu o Mundo 2 e o Mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. Clique em Começar a Missão 3.1. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_4085c143",
+    "file": "audio/mentor/m_4085c143.mp3",
+    "norm": "parabéns! você concluiu o mundo 2 e o mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. clique em \"começar a missão 3.1\". seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Parabéns! Você concluiu o Mundo 2 e o Mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. Clique em Começar a Missão 3.1. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_e52f2b5b",
+    "file": "audio/mentor/m_e52f2b5b.mp3",
+    "norm": "parabéns! você concluiu o mundo 2 e o mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. clique em \"começar a missão 3.1\". o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Parabéns! Você concluiu o Mundo 2 e o Mundo 3 já está aberto: ele continua a história do pedido, agora para quando algo dá errado. Clique em Começar a Missão 3.1. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_bcb8a92d",
+    "file": "audio/mentor/m_bcb8a92d.mp3",
+    "norm": "muito bem! a missão 3.1 já está concluída. clique em \"começar a missão 3.2\" para continuar.",
+    "tts": "Muito bem! A missão 3.1 já está concluída. Clique em Começar a Missão 3.2 para continuar."
+  },
+  {
+    "key": "m_5d765a6e",
+    "file": "audio/mentor/m_5d765a6e.mp3",
+    "norm": "muito bem! a missão 3.1 já está concluída. clique em \"começar a missão 3.2\" para continuar. escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Muito bem! A missão 3.1 já está concluída. Clique em Começar a Missão 3.2 para continuar. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_9431acfc",
+    "file": "audio/mentor/m_9431acfc.mp3",
+    "norm": "muito bem! a missão 3.1 já está concluída. clique em \"começar a missão 3.2\" para continuar. seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Muito bem! A missão 3.1 já está concluída. Clique em Começar a Missão 3.2 para continuar. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_d2f472a9",
+    "file": "audio/mentor/m_d2f472a9.mp3",
+    "norm": "muito bem! a missão 3.1 já está concluída. clique em \"começar a missão 3.2\" para continuar. seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Muito bem! A missão 3.1 já está concluída. Clique em Começar a Missão 3.2 para continuar. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_0bf9186b",
+    "file": "audio/mentor/m_0bf9186b.mp3",
+    "norm": "muito bem! a missão 3.1 já está concluída. clique em \"começar a missão 3.2\" para continuar. seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Muito bem! A missão 3.1 já está concluída. Clique em Começar a Missão 3.2 para continuar. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_122e3979",
+    "file": "audio/mentor/m_122e3979.mp3",
+    "norm": "muito bem! a missão 3.1 já está concluída. clique em \"começar a missão 3.2\" para continuar. seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Muito bem! A missão 3.1 já está concluída. Clique em Começar a Missão 3.2 para continuar. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_f1983ead",
+    "file": "audio/mentor/m_f1983ead.mp3",
+    "norm": "muito bem! a missão 3.1 já está concluída. clique em \"começar a missão 3.2\" para continuar. o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Muito bem! A missão 3.1 já está concluída. Clique em Começar a Missão 3.2 para continuar. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_98747bf2",
+    "file": "audio/mentor/m_98747bf2.mp3",
+    "norm": "muito bem! as missões 3.1 e 3.2 já estão concluídas. clique em \"começar a missão 3.3\" para continuar.",
+    "tts": "Muito bem! As missões 3.1 e 3.2 já estão concluídas. Clique em Começar a Missão 3.3 para continuar."
+  },
+  {
+    "key": "m_d1e81689",
+    "file": "audio/mentor/m_d1e81689.mp3",
+    "norm": "muito bem! as missões 3.1 e 3.2 já estão concluídas. clique em \"começar a missão 3.3\" para continuar. escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Muito bem! As missões 3.1 e 3.2 já estão concluídas. Clique em Começar a Missão 3.3 para continuar. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_5f83fb3f",
+    "file": "audio/mentor/m_5f83fb3f.mp3",
+    "norm": "muito bem! as missões 3.1 e 3.2 já estão concluídas. clique em \"começar a missão 3.3\" para continuar. seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Muito bem! As missões 3.1 e 3.2 já estão concluídas. Clique em Começar a Missão 3.3 para continuar. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_47acfc7a",
+    "file": "audio/mentor/m_47acfc7a.mp3",
+    "norm": "muito bem! as missões 3.1 e 3.2 já estão concluídas. clique em \"começar a missão 3.3\" para continuar. seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Muito bem! As missões 3.1 e 3.2 já estão concluídas. Clique em Começar a Missão 3.3 para continuar. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_d0a06196",
+    "file": "audio/mentor/m_d0a06196.mp3",
+    "norm": "muito bem! as missões 3.1 e 3.2 já estão concluídas. clique em \"começar a missão 3.3\" para continuar. seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Muito bem! As missões 3.1 e 3.2 já estão concluídas. Clique em Começar a Missão 3.3 para continuar. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_7b66b478",
+    "file": "audio/mentor/m_7b66b478.mp3",
+    "norm": "muito bem! as missões 3.1 e 3.2 já estão concluídas. clique em \"começar a missão 3.3\" para continuar. seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Muito bem! As missões 3.1 e 3.2 já estão concluídas. Clique em Começar a Missão 3.3 para continuar. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_f8d3e11e",
+    "file": "audio/mentor/m_f8d3e11e.mp3",
+    "norm": "muito bem! as missões 3.1 e 3.2 já estão concluídas. clique em \"começar a missão 3.3\" para continuar. o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Muito bem! As missões 3.1 e 3.2 já estão concluídas. Clique em Começar a Missão 3.3 para continuar. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_69905552",
+    "file": "audio/mentor/m_69905552.mp3",
+    "norm": "parabéns! as três missões do mundo 3 estão concluídas. falta só o quiz do mundo 3 para fechar o mundo. clique em \"fazer o quiz do mundo 3\".",
+    "tts": "Parabéns! As três missões do Mundo 3 estão concluídas. Falta só o quiz do Mundo 3 para fechar o Mundo. Clique em Fazer o quiz do Mundo 3."
+  },
+  {
+    "key": "m_ac5078e9",
+    "file": "audio/mentor/m_ac5078e9.mp3",
+    "norm": "parabéns! as três missões do mundo 3 estão concluídas. falta só o quiz do mundo 3 para fechar o mundo. clique em \"fazer o quiz do mundo 3\". escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Parabéns! As três missões do Mundo 3 estão concluídas. Falta só o quiz do Mundo 3 para fechar o Mundo. Clique em Fazer o quiz do Mundo 3. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_c878825f",
+    "file": "audio/mentor/m_c878825f.mp3",
+    "norm": "parabéns! as três missões do mundo 3 estão concluídas. falta só o quiz do mundo 3 para fechar o mundo. clique em \"fazer o quiz do mundo 3\". seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Parabéns! As três missões do Mundo 3 estão concluídas. Falta só o quiz do Mundo 3 para fechar o Mundo. Clique em Fazer o quiz do Mundo 3. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_fa07321a",
+    "file": "audio/mentor/m_fa07321a.mp3",
+    "norm": "parabéns! as três missões do mundo 3 estão concluídas. falta só o quiz do mundo 3 para fechar o mundo. clique em \"fazer o quiz do mundo 3\". seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Parabéns! As três missões do Mundo 3 estão concluídas. Falta só o quiz do Mundo 3 para fechar o Mundo. Clique em Fazer o quiz do Mundo 3. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_f8f999f6",
+    "file": "audio/mentor/m_f8f999f6.mp3",
+    "norm": "parabéns! as três missões do mundo 3 estão concluídas. falta só o quiz do mundo 3 para fechar o mundo. clique em \"fazer o quiz do mundo 3\". seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Parabéns! As três missões do Mundo 3 estão concluídas. Falta só o quiz do Mundo 3 para fechar o Mundo. Clique em Fazer o quiz do Mundo 3. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_02e45a58",
+    "file": "audio/mentor/m_02e45a58.mp3",
+    "norm": "parabéns! as três missões do mundo 3 estão concluídas. falta só o quiz do mundo 3 para fechar o mundo. clique em \"fazer o quiz do mundo 3\". seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Parabéns! As três missões do Mundo 3 estão concluídas. Falta só o quiz do Mundo 3 para fechar o Mundo. Clique em Fazer o quiz do Mundo 3. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_54bf8bbe",
+    "file": "audio/mentor/m_54bf8bbe.mp3",
+    "norm": "parabéns! as três missões do mundo 3 estão concluídas. falta só o quiz do mundo 3 para fechar o mundo. clique em \"fazer o quiz do mundo 3\". o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Parabéns! As três missões do Mundo 3 estão concluídas. Falta só o quiz do Mundo 3 para fechar o Mundo. Clique em Fazer o quiz do Mundo 3. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_1d06bfb2",
+    "file": "audio/mentor/m_1d06bfb2.mp3",
+    "norm": "parabéns! você concluiu o mundo 3 e o mundo 4 já está aberto: o último. agora o pedido ganha inteligência: você vai montar um agente de ia que usa o buscar cep que você criou. clique em \"começar a missão 4.1\".",
+    "tts": "Parabéns! Você concluiu o Mundo 3 e o Mundo 4 já está aberto: o último. Agora o pedido ganha inteligência: você vai montar um Agente de IA que usa o Buscar CEP que você criou. Clique em Começar a Missão 4.1."
+  },
+  {
+    "key": "m_b78b4249",
+    "file": "audio/mentor/m_b78b4249.mp3",
+    "norm": "parabéns! você concluiu o mundo 3 e o mundo 4 já está aberto: o último. agora o pedido ganha inteligência: você vai montar um agente de ia que usa o buscar cep que você criou. clique em \"começar a missão 4.1\". escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Parabéns! Você concluiu o Mundo 3 e o Mundo 4 já está aberto: o último. Agora o pedido ganha inteligência: você vai montar um Agente de IA que usa o Buscar CEP que você criou. Clique em Começar a Missão 4.1. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_8668b97f",
+    "file": "audio/mentor/m_8668b97f.mp3",
+    "norm": "parabéns! você concluiu o mundo 3 e o mundo 4 já está aberto: o último. agora o pedido ganha inteligência: você vai montar um agente de ia que usa o buscar cep que você criou. clique em \"começar a missão 4.1\". seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Parabéns! Você concluiu o Mundo 3 e o Mundo 4 já está aberto: o último. Agora o pedido ganha inteligência: você vai montar um Agente de IA que usa o Buscar CEP que você criou. Clique em Começar a Missão 4.1. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_d36333ba",
+    "file": "audio/mentor/m_d36333ba.mp3",
+    "norm": "parabéns! você concluiu o mundo 3 e o mundo 4 já está aberto: o último. agora o pedido ganha inteligência: você vai montar um agente de ia que usa o buscar cep que você criou. clique em \"começar a missão 4.1\". seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Parabéns! Você concluiu o Mundo 3 e o Mundo 4 já está aberto: o último. Agora o pedido ganha inteligência: você vai montar um Agente de IA que usa o Buscar CEP que você criou. Clique em Começar a Missão 4.1. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_8b627bd6",
+    "file": "audio/mentor/m_8b627bd6.mp3",
+    "norm": "parabéns! você concluiu o mundo 3 e o mundo 4 já está aberto: o último. agora o pedido ganha inteligência: você vai montar um agente de ia que usa o buscar cep que você criou. clique em \"começar a missão 4.1\". seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Parabéns! Você concluiu o Mundo 3 e o Mundo 4 já está aberto: o último. Agora o pedido ganha inteligência: você vai montar um Agente de IA que usa o Buscar CEP que você criou. Clique em Começar a Missão 4.1. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_44372ab8",
+    "file": "audio/mentor/m_44372ab8.mp3",
+    "norm": "parabéns! você concluiu o mundo 3 e o mundo 4 já está aberto: o último. agora o pedido ganha inteligência: você vai montar um agente de ia que usa o buscar cep que você criou. clique em \"começar a missão 4.1\". seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Parabéns! Você concluiu o Mundo 3 e o Mundo 4 já está aberto: o último. Agora o pedido ganha inteligência: você vai montar um Agente de IA que usa o Buscar CEP que você criou. Clique em Começar a Missão 4.1. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_5d8185de",
+    "file": "audio/mentor/m_5d8185de.mp3",
+    "norm": "parabéns! você concluiu o mundo 3 e o mundo 4 já está aberto: o último. agora o pedido ganha inteligência: você vai montar um agente de ia que usa o buscar cep que você criou. clique em \"começar a missão 4.1\". o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Parabéns! Você concluiu o Mundo 3 e o Mundo 4 já está aberto: o último. Agora o pedido ganha inteligência: você vai montar um Agente de IA que usa o Buscar CEP que você criou. Clique em Começar a Missão 4.1. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_183c6666",
+    "file": "audio/mentor/m_183c6666.mp3",
+    "norm": "muito bem! a missão 4.1 já está concluída. clique em \"começar a missão 4.2\" para dar memória ao agente.",
+    "tts": "Muito bem! A missão 4.1 já está concluída. Clique em Começar a Missão 4.2 para dar memória ao agente."
+  },
+  {
+    "key": "m_e5d12c2d",
+    "file": "audio/mentor/m_e5d12c2d.mp3",
+    "norm": "muito bem! a missão 4.1 já está concluída. clique em \"começar a missão 4.2\" para dar memória ao agente. escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Muito bem! A missão 4.1 já está concluída. Clique em Começar a Missão 4.2 para dar memória ao agente. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_f0d365cb",
+    "file": "audio/mentor/m_f0d365cb.mp3",
+    "norm": "muito bem! a missão 4.1 já está concluída. clique em \"começar a missão 4.2\" para dar memória ao agente. seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Muito bem! A missão 4.1 já está concluída. Clique em Começar a Missão 4.2 para dar memória ao agente. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_2a2a2af6",
+    "file": "audio/mentor/m_2a2a2af6.mp3",
+    "norm": "muito bem! a missão 4.1 já está concluída. clique em \"começar a missão 4.2\" para dar memória ao agente. seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Muito bem! A missão 4.1 já está concluída. Clique em Começar a Missão 4.2 para dar memória ao agente. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_b708fe02",
+    "file": "audio/mentor/m_b708fe02.mp3",
+    "norm": "muito bem! a missão 4.1 já está concluída. clique em \"começar a missão 4.2\" para dar memória ao agente. seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Muito bem! A missão 4.1 já está concluída. Clique em Começar a Missão 4.2 para dar memória ao agente. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_04a5de24",
+    "file": "audio/mentor/m_04a5de24.mp3",
+    "norm": "muito bem! a missão 4.1 já está concluída. clique em \"começar a missão 4.2\" para dar memória ao agente. seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Muito bem! A missão 4.1 já está concluída. Clique em Começar a Missão 4.2 para dar memória ao agente. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_7fa960ea",
+    "file": "audio/mentor/m_7fa960ea.mp3",
+    "norm": "muito bem! a missão 4.1 já está concluída. clique em \"começar a missão 4.2\" para dar memória ao agente. o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Muito bem! A missão 4.1 já está concluída. Clique em Começar a Missão 4.2 para dar memória ao agente. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_a0f64649",
+    "file": "audio/mentor/m_a0f64649.mp3",
+    "norm": "muito bem! as missões 4.1 e 4.2 já estão concluídas. falta o projeto final, em que você junta tudo o que aprendeu. clique em \"começar o projeto final\".",
+    "tts": "Muito bem! As missões 4.1 e 4.2 já estão concluídas. Falta o projeto final, em que você junta tudo o que aprendeu. Clique em Começar o projeto final."
+  },
+  {
+    "key": "m_1f510aba",
+    "file": "audio/mentor/m_1f510aba.mp3",
+    "norm": "muito bem! as missões 4.1 e 4.2 já estão concluídas. falta o projeto final, em que você junta tudo o que aprendeu. clique em \"começar o projeto final\". escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Muito bem! As missões 4.1 e 4.2 já estão concluídas. Falta o projeto final, em que você junta tudo o que aprendeu. Clique em Começar o projeto final. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_58d7d750",
+    "file": "audio/mentor/m_58d7d750.mp3",
+    "norm": "muito bem! as missões 4.1 e 4.2 já estão concluídas. falta o projeto final, em que você junta tudo o que aprendeu. clique em \"começar o projeto final\". seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Muito bem! As missões 4.1 e 4.2 já estão concluídas. Falta o projeto final, em que você junta tudo o que aprendeu. Clique em Começar o projeto final. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_daef213d",
+    "file": "audio/mentor/m_daef213d.mp3",
+    "norm": "muito bem! as missões 4.1 e 4.2 já estão concluídas. falta o projeto final, em que você junta tudo o que aprendeu. clique em \"começar o projeto final\". seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Muito bem! As missões 4.1 e 4.2 já estão concluídas. Falta o projeto final, em que você junta tudo o que aprendeu. Clique em Começar o projeto final. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_ed63e9ef",
+    "file": "audio/mentor/m_ed63e9ef.mp3",
+    "norm": "muito bem! as missões 4.1 e 4.2 já estão concluídas. falta o projeto final, em que você junta tudo o que aprendeu. clique em \"começar o projeto final\". seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Muito bem! As missões 4.1 e 4.2 já estão concluídas. Falta o projeto final, em que você junta tudo o que aprendeu. Clique em Começar o projeto final. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_39cb3efd",
+    "file": "audio/mentor/m_39cb3efd.mp3",
+    "norm": "muito bem! as missões 4.1 e 4.2 já estão concluídas. falta o projeto final, em que você junta tudo o que aprendeu. clique em \"começar o projeto final\". seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Muito bem! As missões 4.1 e 4.2 já estão concluídas. Falta o projeto final, em que você junta tudo o que aprendeu. Clique em Começar o projeto final. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_1d4c3111",
+    "file": "audio/mentor/m_1d4c3111.mp3",
+    "norm": "muito bem! as missões 4.1 e 4.2 já estão concluídas. falta o projeto final, em que você junta tudo o que aprendeu. clique em \"começar o projeto final\". o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Muito bem! As missões 4.1 e 4.2 já estão concluídas. Falta o projeto final, em que você junta tudo o que aprendeu. Clique em Começar o projeto final. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_4b7905d7",
+    "file": "audio/mentor/m_4b7905d7.mp3",
+    "norm": "parabéns! o projeto final está concluído. falta só o quiz final, com 15 perguntas, para você receber o certificado. clique em \"fazer o quiz final\".",
+    "tts": "Parabéns! O projeto final está concluído. Falta só o quiz final, com 15 perguntas, para você receber o certificado. Clique em Fazer o quiz final."
+  },
+  {
+    "key": "m_de1c2d74",
+    "file": "audio/mentor/m_de1c2d74.mp3",
+    "norm": "parabéns! o projeto final está concluído. falta só o quiz final, com 15 perguntas, para você receber o certificado. clique em \"fazer o quiz final\". escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Parabéns! O projeto final está concluído. Falta só o quiz final, com 15 perguntas, para você receber o certificado. Clique em Fazer o quiz final. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_fee33d06",
+    "file": "audio/mentor/m_fee33d06.mp3",
+    "norm": "parabéns! o projeto final está concluído. falta só o quiz final, com 15 perguntas, para você receber o certificado. clique em \"fazer o quiz final\". seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Parabéns! O projeto final está concluído. Falta só o quiz final, com 15 perguntas, para você receber o certificado. Clique em Fazer o quiz final. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_516a7483",
+    "file": "audio/mentor/m_516a7483.mp3",
+    "norm": "parabéns! o projeto final está concluído. falta só o quiz final, com 15 perguntas, para você receber o certificado. clique em \"fazer o quiz final\". seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Parabéns! O projeto final está concluído. Falta só o quiz final, com 15 perguntas, para você receber o certificado. Clique em Fazer o quiz final. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_1c43bc15",
+    "file": "audio/mentor/m_1c43bc15.mp3",
+    "norm": "parabéns! o projeto final está concluído. falta só o quiz final, com 15 perguntas, para você receber o certificado. clique em \"fazer o quiz final\". seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Parabéns! O projeto final está concluído. Falta só o quiz final, com 15 perguntas, para você receber o certificado. Clique em Fazer o quiz final. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_00941ef3",
+    "file": "audio/mentor/m_00941ef3.mp3",
+    "norm": "parabéns! o projeto final está concluído. falta só o quiz final, com 15 perguntas, para você receber o certificado. clique em \"fazer o quiz final\". seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Parabéns! O projeto final está concluído. Falta só o quiz final, com 15 perguntas, para você receber o certificado. Clique em Fazer o quiz final. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_333ddb8b",
+    "file": "audio/mentor/m_333ddb8b.mp3",
+    "norm": "parabéns! o projeto final está concluído. falta só o quiz final, com 15 perguntas, para você receber o certificado. clique em \"fazer o quiz final\". o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Parabéns! O projeto final está concluído. Falta só o quiz final, com 15 perguntas, para você receber o certificado. Clique em Fazer o quiz final. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_6bffb570",
+    "file": "audio/mentor/m_6bffb570.mp3",
+    "norm": "parabéns! você concluiu o curso inteiro. seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. a apostila continua sempre à mão.",
+    "tts": "Parabéns! Você concluiu o curso inteiro. Seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. A apostila continua sempre à mão."
+  },
+  {
+    "key": "m_2191763b",
+    "file": "audio/mentor/m_2191763b.mp3",
+    "norm": "parabéns! você concluiu o curso inteiro. seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. a apostila continua sempre à mão. escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio.",
+    "tts": "Parabéns! Você concluiu o curso inteiro. Seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. A apostila continua sempre à mão. Escolha o seu objetivo logo acima do botão: aprender a ferramenta ou automatizar o seu negócio."
+  },
+  {
+    "key": "m_602deb55",
+    "file": "audio/mentor/m_602deb55.mp3",
+    "norm": "parabéns! você concluiu o curso inteiro. seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. a apostila continua sempre à mão. seu objetivo é automatizar o seu negócio: no fim do mundo 2 você escreve o plano da sua automação.",
+    "tts": "Parabéns! Você concluiu o curso inteiro. Seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. A apostila continua sempre à mão. Seu objetivo é automatizar o seu negócio: no fim do Mundo 2 você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_90455df8",
+    "file": "audio/mentor/m_90455df8.mp3",
+    "norm": "parabéns! você concluiu o curso inteiro. seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. a apostila continua sempre à mão. seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação.",
+    "tts": "Parabéns! Você concluiu o curso inteiro. Seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. A apostila continua sempre à mão. Seu objetivo é automatizar o seu negócio: ao fim do projeto você escreve o plano da sua automação."
+  },
+  {
+    "key": "m_d211d31c",
+    "file": "audio/mentor/m_d211d31c.mp3",
+    "norm": "parabéns! você concluiu o curso inteiro. seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. a apostila continua sempre à mão. seu objetivo é dominar a ferramenta: no fim do mundo 2 você faz um projeto completo.",
+    "tts": "Parabéns! Você concluiu o curso inteiro. Seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. A apostila continua sempre à mão. Seu objetivo é dominar a ferramenta: no fim do Mundo 2 você faz um projeto completo."
+  },
+  {
+    "key": "m_76cd3586",
+    "file": "audio/mentor/m_76cd3586.mp3",
+    "norm": "parabéns! você concluiu o curso inteiro. seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. a apostila continua sempre à mão. seu objetivo é dominar a ferramenta: o projeto é o seu teste final do mundo 2.",
+    "tts": "Parabéns! Você concluiu o curso inteiro. Seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. A apostila continua sempre à mão. Seu objetivo é dominar a ferramenta: o projeto é o seu teste final do Mundo 2."
+  },
+  {
+    "key": "m_f5ed39a0",
+    "file": "audio/mentor/m_f5ed39a0.mp3",
+    "norm": "parabéns! você concluiu o curso inteiro. seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. a apostila continua sempre à mão. o plano da sua automação está salvo: abra em \"ver o plano da minha automação\".",
+    "tts": "Parabéns! Você concluiu o curso inteiro. Seu certificado de participação está disponível, e você pode rever qualquer missão pelo sumário. A apostila continua sempre à mão. O plano da sua automação está salvo: abra em Ver o plano da minha automação."
+  },
+  {
+    "key": "m_f3ca5443",
+    "file": "audio/mentor/m_f3ca5443.mp3",
+    "norm": "parabéns! você concluiu o mundo 2!",
+    "tts": "Parabéns! Você concluiu o Mundo 2!"
+  },
+  {
+    "key": "m_57cd3046",
+    "file": "audio/mentor/m_57cd3046.mp3",
+    "norm": "parabéns! você concluiu o mundo 3!",
+    "tts": "Parabéns! Você concluiu o Mundo 3!"
+  }
+]

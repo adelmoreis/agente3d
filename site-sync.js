@@ -43,7 +43,8 @@ const DEFAULT_SITE_SETTINGS = {
     lukeUrl: 'luke.html',
     advogadosUrl: 'advogados.html',
     cursoVpsUrl: 'curso-vps.html',
-    cursoN8nUrl: 'curso-n8n.html'
+    cursoN8nUrl: 'curso-n8n.html',
+    cursoClaudeUrl: 'curso-claude.html'
 };
 
 const SiteSync = {
@@ -939,6 +940,18 @@ const SiteSync = {
         document.querySelectorAll('a[data-project="curso-n8n"]').forEach(a => {
             a.href = targetCursoN8nUrl;
             if (targetCursoN8nUrl.startsWith('http')) {
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+            } else {
+                a.removeAttribute('target');
+                a.removeAttribute('rel');
+            }
+        });
+
+        const targetCursoClaudeUrl = settings.cursoClaudeUrl || 'curso-claude.html';
+        document.querySelectorAll('a[data-project="curso-claude"]').forEach(a => {
+            a.href = targetCursoClaudeUrl;
+            if (targetCursoClaudeUrl.startsWith('http')) {
                 a.target = '_blank';
                 a.rel = 'noopener noreferrer';
             } else {

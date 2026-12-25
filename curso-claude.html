@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentes com o Claude · Academia Agente3D | Vitrine de Projetos 3Dígitos</title>
+    <meta name="description" content="Case oficial 3Dígitos: plataforma interativa Agentes com o Claude em produção (cursoclaude.agente3d.net), com 3 Mundos, 21 aulas curtas com cenas animadas, simulador em tela cheia do Claude, mentor com voz, jogos de segurança, glossário e certificado.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#10b981',
+                        brandGreenDark: '#047857',
+                        brandOrange: '#f97316',
+                        brandOrangeDark: '#c2410c',
+                        claudeBlue: '#1746c7',
+                        claudeGold: '#ffc53a'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    <script src="site-sync.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brandOrange selection:text-white">
+
+    <!-- Topbar / Navbar de Navegação da Vitrine -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <a href="index.html" class="flex items-center gap-2.5 group" title="Agente3D · Automação e Academia de Agentes (IA)">
+                    <div class="h-11 sm:h-12 overflow-hidden flex items-end shrink-0">
+                        <img src="logo-transparent.png" alt="3Dígitos" class="h-16 sm:h-[72px] w-auto object-contain transition group-hover:scale-105">
+                    </div>
+                    <span class="w-[2px] h-8 rounded-full bg-gradient-to-b from-brandOrange via-amber-400 to-brandGreen shrink-0"></span>
+                    <div class="flex flex-col justify-center leading-none">
+                        <span class="text-[9.5px] sm:text-[10.5px] font-black uppercase tracking-[0.15em] text-brandGreenDark">Automação</span>
+                        <div class="flex items-center gap-1 mt-0.5">
+                            <span class="text-[10px] sm:text-[11px] font-bold text-slate-700 whitespace-nowrap">e Academia de Agentes</span>
+                            <span class="px-1.5 py-[1px] rounded text-[8.5px] font-black bg-gradient-to-r from-brandOrange to-amber-500 text-white">IA</span>
+                        </div>
+                    </div>
+                </a>
+                <span class="text-gray-300 hidden lg:inline">|</span>
+                <span class="text-xs font-bold text-gray-500 uppercase tracking-wider hidden lg:inline">Vitrine Oficial de Projetos</span>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <a href="index.html#projetos" class="text-xs sm:text-sm font-bold text-gray-600 hover:text-brandOrange transition flex items-center px-3 sm:px-4 py-2 rounded-xl hover:bg-gray-50">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Voltar à Vitrine
+                </a>
+                <a href="https://cursoclaude.agente3d.net/#dentro" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center space-x-1.5 text-xs sm:text-sm font-extrabold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3.5 py-2 rounded-xl transition">
+                    <span>📋 Ver 21 Aulas</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <a href="https://cursoclaude.agente3d.net" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-claudeBlue to-blue-600 hover:from-blue-700 hover:to-blue-800 text-white font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl transition shadow-md hover:shadow-lg flex items-center space-x-2">
+                    <span>🤖 Acessar Portal do Curso</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Showcase do Projeto -->
+    <section class="relative bg-gradient-to-br from-slate-950 via-[#0d225e] to-slate-900 text-white py-16 sm:py-20 lg:py-28 overflow-hidden">
+        <div class="absolute -top-32 -right-32 w-96 h-96 bg-blue-500/25 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-amber-400/20 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffc53a_1px,transparent_1px)] [background-size:22px_22px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Informações e Apresentação do Case -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-extrabold text-amber-300 border border-white/20 shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span class="uppercase tracking-widest">Novo Sistema no Ar • cursoclaude.agente3d.net</span>
+                    </div>
+
+                    <!-- Selo de Domínio Oficial -->
+                    <div class="flex justify-center lg:justify-start">
+                        <a href="https://cursoclaude.agente3d.net" target="_blank" rel="noopener noreferrer" title="Acessar cursoclaude.agente3d.net" class="bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-xl border border-white/80 inline-flex items-center space-x-3 hover:scale-105 transition group">
+                            <img src="curso-claude-assets/icone-192.png" alt="Agentes com o Claude" class="w-10 h-10 rounded-xl shadow object-cover">
+                            <div class="text-left">
+                                <span class="block text-xs font-black text-gray-900 leading-tight">Agentes com o Claude · Academia Agente3D</span>
+                                <span class="block text-[11px] font-bold text-claudeBlue">cursoclaude.agente3d.net ↗</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                        Agentes com o <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400">
+                            Claude na Prática
+                        </span>
+                    </h1>
+
+                    <p class="text-gray-200 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Novo sistema educacional interativo da <strong>Academia Agente3D</strong> em produção: um agente é uma IA que não só responde — ela faz o trabalho em etapas, com as suas regras. Aprenda do zero com <strong>3 Mundos</strong>, <strong>21 aulas curtas com cenas animadas</strong>, <strong>simulador em tela cheia do Claude</strong>, mentor que fala em português, jogos de segurança e certificado.
+                    </p>
+
+                    <!-- Selos Tecnológicos Utilizados -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-2 pt-1">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">🖥️ Simulador do Claude</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">📚 3 Mundos · 21 Aulas</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">🎙️ Mentor com Voz PT-BR</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">🧩 Skills & Plugins</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">🛡️ Jogos de Segurança</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-white border border-white/15">🏆 Prova & Certificado</span>
+                    </div>
+
+                    <!-- Botões de Ação Principais -->
+                    <div class="pt-4 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <a href="https://cursoclaude.agente3d.net" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 bg-gradient-to-r from-amber-400 to-brandOrange hover:from-amber-500 hover:to-orange-600 text-slate-950 font-black text-sm sm:text-base rounded-2xl shadow-xl hover:shadow-amber-400/30 transform hover:-translate-y-0.5 transition duration-300 flex items-center justify-center space-x-2">
+                            <span>🚀 Acessar Agentes com o Claude</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                        <a href="https://cursoclaude.agente3d.net/#entrar" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 bg-brandGreen hover:bg-brandGreenDark text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-lg transition flex items-center justify-center space-x-2">
+                            <span>🔑 Entrar como Aluno</span>
+                        </a>
+                        <a href="https://wa.me/5574998161911?text=Ol%C3%A1!%20Quero%20saber%20mais%20e%20garantir%20acesso%20ao%20curso%20Agentes%20com%20o%20Claude%20(cursoclaude.agente3d.net)." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base rounded-2xl border border-white/20 transition flex items-center justify-center space-x-2">
+                            <span>💬 Falar com o Gestor</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card Visual / Simulador Oficial + Métricas -->
+                <div class="lg:col-span-5 space-y-5">
+                    <a href="https://cursoclaude.agente3d.net" target="_blank" rel="noopener noreferrer" class="block relative bg-white/10 p-3 rounded-3xl backdrop-blur-xl border border-white/20 shadow-2xl hover:border-amber-400/70 transition group">
+                        <div class="rounded-2xl overflow-hidden shadow-2xl relative aspect-[16/10] bg-slate-900">
+                            <img src="curso-claude-assets/simulador.webp" alt="Tela real do Simulador do curso Agentes com o Claude" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700">
+                        </div>
+                        <div class="mt-3 flex items-center justify-between px-2 text-xs">
+                            <span class="font-bold text-amber-300">Simulador Claude em tela cheia</span>
+                            <span class="text-gray-300">Passo a passo destacado ↗</span>
+                        </div>
+                    </a>
+
+                    <!-- Métricas do Projeto -->
+                    <div class="grid grid-cols-4 gap-2.5 text-center">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3">
+                            <span class="block text-2xl font-black text-amber-300">3</span>
+                            <span class="text-[11px] text-gray-200 font-semibold">Mundos</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3">
+                            <span class="block text-2xl font-black text-emerald-300">21</span>
+                            <span class="text-[11px] text-gray-200 font-semibold">Aulas Curtas</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3">
+                            <span class="block text-2xl font-black text-sky-300">100%</span>
+                            <span class="text-[11px] text-gray-200 font-semibold">Simulador</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3">
+                            <span class="block text-2xl font-black text-orange-300">Zero</span>
+                            <span class="text-[11px] text-gray-200 font-semibold">Código</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Links Oficiais em Produção -->
+    <section class="py-16 bg-gradient-to-br from-blue-50 via-white to-amber-50 border-b border-blue-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-black uppercase tracking-widest text-claudeBlue bg-blue-100 px-3.5 py-1 rounded-full">AMBIENTES PUBLICADOS NO AR</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 mt-3">Acesse o Ecossistema Agentes com o Claude</h2>
+                <p class="text-gray-600 text-sm sm:text-base mt-2">
+                    Conheça a apresentação completa do treinamento, explore a grade das 21 aulas ou acesse diretamente o ambiente do aluno em <strong>cursoclaude.agente3d.net</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+
+                <!-- Link 1: Capa Oficial -->
+                <a href="https://cursoclaude.agente3d.net/#capa" target="_blank" rel="noopener noreferrer" class="bg-white p-7 rounded-3xl shadow-sm hover:shadow-xl border border-gray-200 hover:border-claudeBlue transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-claudeBlue flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                                🤖
+                            </div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Online · SSL</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-gray-900 group-hover:text-claudeBlue transition">Capa & Apresentação Oficial</h3>
+                        <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                            Conheça a metodologia de padaria de bairro com cenas animadas, o mentor com voz em português, o robô ajudante e a demonstração visual do simulador do Claude.
+                        </p>
+                        <p class="mt-3 text-[11px] font-mono text-claudeBlue bg-blue-50 px-2.5 py-1.5 rounded-lg truncate">https://cursoclaude.agente3d.net</p>
+                    </div>
+                    <div class="mt-5 flex items-center text-xs font-extrabold text-claudeBlue">
+                        <span>Abrir Capa do Curso</span>
+                        <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </a>
+
+                <!-- Link 2: Grade Completa -->
+                <a href="https://cursoclaude.agente3d.net/#dentro" target="_blank" rel="noopener noreferrer" class="bg-white p-7 rounded-3xl shadow-sm hover:shadow-xl border border-gray-200 hover:border-brandOrange transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                                🗺️
+                            </div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">3 Mundos · 21 Aulas</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-gray-900 group-hover:text-brandOrange transition">O Que Tem Dentro do Curso</h3>
+                        <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                            Veja a ementa completa do zero ao projeto final: de entender o que é um agente até criar Skills, instalar Plugins, agendar tarefas, usar Claude Duet e montar seu agente completo.
+                        </p>
+                        <p class="mt-3 text-[11px] font-mono text-brandOrangeDark bg-orange-50 px-2.5 py-1.5 rounded-lg truncate">https://cursoclaude.agente3d.net/#dentro</p>
+                    </div>
+                    <div class="mt-5 flex items-center text-xs font-extrabold text-brandOrange">
+                        <span>Explorar os 3 Mundos</span>
+                        <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </a>
+
+                <!-- Link 3: Portal do Aluno -->
+                <a href="https://cursoclaude.agente3d.net/#entrar" target="_blank" rel="noopener noreferrer" class="bg-white p-7 rounded-3xl shadow-sm hover:shadow-xl border border-gray-200 hover:border-brandGreen transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brandGreen flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                                🖥️
+                            </div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Ambiente do Aluno</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-gray-900 group-hover:text-brandGreen transition">Área do Aluno & Simulador</h3>
+                        <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                            Cada aluno acessa com seu usuário e senha individuais, acompanha o progresso salvo, pratica no simulador em tela cheia, consulta o glossário e realiza a prova com certificado.
+                        </p>
+                        <p class="mt-3 text-[11px] font-mono text-brandGreenDark bg-emerald-50 px-2.5 py-1.5 rounded-lg truncate">https://cursoclaude.agente3d.net/#entrar</p>
+                    </div>
+                    <div class="mt-5 flex items-center text-xs font-extrabold text-brandGreen">
+                        <span>Acessar Portal do Aluno</span>
+                        <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Os 3 Mundos e 21 Aulas -->
+    <section class="py-20 bg-slate-950 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-black uppercase tracking-widest text-amber-300 bg-amber-400/15 border border-amber-400/30 px-4 py-1.5 rounded-full">
+                    Grade Curricular Completa · Sem Precisar Programar
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black mt-4 tracking-tight">
+                    3 Mundos · 21 Aulas Curtas e Práticas
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-3">
+                    Cada mundo prepara para o próximo: primeiro a explicação com exemplos do dia a dia, depois a prática no simulador do Claude e uma conferência ao final de cada aula.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Mundo 1 -->
+                <div class="bg-slate-900/90 border border-slate-800 hover:border-blue-400/60 rounded-3xl p-7 transition flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-blue-500/20 text-sky-300 text-xs font-black mb-3">Mundo 1 · Aulas 1 a 7</span>
+                        <h3 class="font-extrabold text-xl text-white mb-2">Entenda os agentes</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-5">O que é um agente, como ele pensa e como pedir do jeito certo.</p>
+                        <ol class="space-y-2 text-sm text-gray-200 list-decimal pl-5">
+                            <li>O que é um agente</li>
+                            <li>Conversa, automação ou agente?</li>
+                            <li>Como o agente trabalha</li>
+                            <li>As peças de um agente</li>
+                            <li>Peça do jeito certo</li>
+                            <li>Agentes no dia a dia</li>
+                            <li>Use com segurança</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Mundo 2 -->
+                <div class="bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 rounded-3xl p-7 transition flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-amber-400/20 text-amber-300 text-xs font-black mb-3">Mundo 2 · Aulas 8 a 14</span>
+                        <h3 class="font-extrabold text-xl text-white mb-2">Use bem o Claude</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-5">O que é o Claude, como deixar tudo organizado e para que serve cada função.</p>
+                        <ol start="8" class="space-y-2 text-sm text-gray-200 list-decimal pl-5">
+                            <li>O que é o Claude</li>
+                            <li>Conheça o aplicativo Claude</li>
+                            <li>Deixe o Claude organizado</li>
+                            <li>Ensine o Claude sobre você</li>
+                            <li>Conectores e permissões</li>
+                            <li>Crie a sua primeira Skill</li>
+                            <li>Plugins: instale e configure</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Mundo 3 -->
+                <div class="bg-slate-900/90 border border-slate-800 hover:border-brandGreen/60 rounded-3xl p-7 transition flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-brandGreen/20 text-emerald-300 text-xs font-black mb-3">Mundo 3 · Aulas 15 a 21</span>
+                        <h3 class="font-extrabold text-xl text-white mb-2">Agentes com o Claude</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-5">Trabalhos maiores, com projetos, rotinas, um plugin seu e um agente completo.</p>
+                        <ol start="15" class="space-y-2 text-sm text-gray-200 list-decimal pl-5">
+                            <li>Agente em ação no Claude</li>
+                            <li>Dirija um trabalho grande</li>
+                            <li>Projetos e tarefas agendadas</li>
+                            <li>Construa o seu plugin</li>
+                            <li>Novidades: Claude Duet e mais</li>
+                            <li>Gaste menos e resolva problemas</li>
+                            <li>Monte o seu agente completo</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais & Experiência Pedagógica -->
+    <section class="py-20 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-black uppercase tracking-widest text-claudeBlue bg-blue-50 px-4 py-1.5 rounded-full border border-blue-200">
+                    Metodologia Interativa Agente3D
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-3">Como Você Treina Dentro da Plataforma</h2>
+                <p class="text-sm sm:text-base text-gray-600 mt-2">Um ambiente seguro pensado para iniciantes: sem termos complicados, sem risco de errar e com acompanhamento por voz em português.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-blue-50/70 p-4 rounded-3xl border border-blue-200/80 shadow-lg">
+                        <img src="curso-claude-assets/simulador.webp" alt="Simulador do Claude destacando o próximo clique" class="w-full h-auto rounded-2xl shadow-sm">
+                    </div>
+                    <div class="bg-slate-900 text-white p-5 rounded-2xl flex items-center gap-4 shadow-md">
+                        <img src="curso-claude-assets/mentor.webp" alt="Mentor do curso Agentes com o Claude" class="w-16 h-16 rounded-full border-2 border-amber-400 shrink-0 object-cover bg-white">
+                        <div>
+                            <strong class="block text-sm font-extrabold text-amber-300">Seu Mentor + Robô Ajudante</strong>
+                            <p class="text-xs text-gray-300 mt-0.5 leading-relaxed">O mentor explica cada aula com voz em português enquanto o ajudante animado demonstra o agente trabalhando passo a passo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-blue-300 hover:bg-white hover:shadow-lg transition">
+                        <div class="text-2xl mb-3">🖥️</div>
+                        <h3 class="font-bold text-gray-900 text-base mb-1.5">Simulador em Tela Cheia</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">O botão certo fica destacado em azul e a faixa amarela indica cada passo. Se errar, tenta de novo na hora: nada sai do simulador.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-amber-300 hover:bg-white hover:shadow-lg transition">
+                        <div class="text-2xl mb-3">🧩</div>
+                        <h3 class="font-bold text-gray-900 text-base mb-1.5">Skills, Plugins e Tarefas</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">Aprenda os recursos mais atuais do Claude: memória sobre você, conectores, permissões, Skills, Plugins, Projetos, Cowork e Claude Duet.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-emerald-300 hover:bg-white hover:shadow-lg transition">
+                        <div class="text-2xl mb-3">🛡️</div>
+                        <h3 class="font-bold text-gray-900 text-base mb-1.5">Jogos de Segurança & Glossário</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">Exercícios interativos ensinam a revisar permissões e evitar vazamentos de dados, com glossário claro sempre à mão.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-orange-300 hover:bg-white hover:shadow-lg transition">
+                        <div class="text-2xl mb-3">🏆</div>
+                        <h3 class="font-bold text-gray-900 text-base mb-1.5">Projeto Final & Certificado</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">No encerramento do Mundo 3, você monta o seu próprio agente completo, realiza a prova final e recebe seu certificado de participação.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-slate-900 via-[#0d225e] to-slate-900 rounded-3xl p-8 sm:p-12 text-white border border-blue-400/35 shadow-2xl">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="space-y-3 text-center lg:text-left">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold uppercase">
+                            ✨ Novo Treinamento · Academia Agente3D
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black">Pronto para criar agentes de IA com o Claude praticando?</h2>
+                        <p class="text-gray-300 text-sm max-w-xl">
+                            Acesse agora o novo sistema em <strong>cursoclaude.agente3d.net</strong> ou fale direto com a equipe 3Dígitos no WhatsApp para liberar seu acesso de aluno e conhecer combos com n8n e VPS.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col gap-3 w-full lg:w-auto shrink-0">
+                        <a href="https://cursoclaude.agente3d.net" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 bg-gradient-to-r from-amber-400 to-brandOrange hover:from-amber-500 hover:to-orange-600 text-slate-950 font-black rounded-xl shadow-lg transition text-center text-sm">
+                            🚀 Abrir cursoclaude.agente3d.net ↗
+                        </a>
+                        <a href="https://wa.me/5574998161911?text=Ol%C3%A1!%20Quero%20liberar%20meu%20acesso%20ao%20curso%20Agentes%20com%20o%20Claude%20(cursoclaude.agente3d.net)." target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 bg-brandGreen hover:bg-brandGreenDark text-white font-extrabold rounded-xl shadow-lg transition text-center text-sm">
+                            💬 Solicitar Acesso pelo WhatsApp
+                        </a>
+                        <a href="index.html#blog" class="px-7 py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl border border-white/20 transition text-center text-xs">
+                            📰 Ler Matéria Completa no Blog
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-gray-950 text-gray-500 py-10 border-t border-gray-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <img src="logo-transparent.png" alt="3Dígitos" class="h-9 w-auto object-contain">
+                <span>© 2026 3Dígitos Tecnologia e Automações IA · Agente3D. Curso independente, sem vínculo com a Anthropic.</span>
+            </div>
+            <a href="index.html" class="text-gray-400 hover:text-brandOrange font-semibold transition">
+                Voltar para a página inicial &rarr;
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>

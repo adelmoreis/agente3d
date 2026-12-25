@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091538"/>
+      <stop offset="55%" stop-color="#14379e"/>
+      <stop offset="100%" stop-color="#0b1f54"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd25a"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1030" cy="110" r="240" fill="#ffc53a" opacity="0.14"/>
+  <circle cx="140" cy="540" r="220" fill="#10b981" opacity="0.14"/>
+  <g opacity="0.12" stroke="#93c5fd" stroke-width="1">
+    <path d="M0 120H1200M0 240H1200M0 360H1200M0 480H1200"/>
+    <path d="M180 0V630M360 0V630M540 0V630M720 0V630M900 0V630M1080 0V630"/>
+  </g>
+
+  <!-- Pill topo -->
+  <rect x="74" y="64" width="370" height="40" rx="20" fill="#ffffff" fill-opacity="0.12" stroke="#ffc53a" stroke-opacity="0.55"/>
+  <circle cx="98" cy="84" r="6" fill="#34d399"/>
+  <text x="116" y="90" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="800" fill="#fde68a" letter-spacing="1.2">ACADEMIA AGENTE3D · CLAUDE IA</text>
+
+  <!-- Titulo principal -->
+  <text x="74" y="182" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="54" font-weight="900" fill="#ffffff">Skills, Plugins &amp;</text>
+  <text x="74" y="248" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="54" font-weight="900" fill="url(#gold)">Agentes no Claude</text>
+  <text x="74" y="304" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="500" fill="#dbeafe">Como transformar conversas comuns em rotinas reais,</text>
+  <text x="74" y="338" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="500" fill="#dbeafe">com conectores, projetos, tarefas agendadas e segurança.</text>
+
+  <!-- 4 Cards de pilares -->
+  <g transform="translate(74, 386)">
+    <rect x="0" y="0" width="242" height="106" rx="18" fill="#0f172a" fill-opacity="0.72" stroke="#60a5fa" stroke-opacity="0.45"/>
+    <text x="20" y="38" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" fill="#fde68a">1. Skills</text>
+    <text x="20" y="66" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#cbd5e1">Regras e atalhos /</text>
+    <text x="20" y="88" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#cbd5e1">para repetir tarefas</text>
+
+    <rect x="262" y="0" width="242" height="106" rx="18" fill="#0f172a" fill-opacity="0.72" stroke="#60a5fa" stroke-opacity="0.45"/>
+    <text x="282" y="38" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" fill="#93c5fd">2. Conectores</text>
+    <text x="282" y="66" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#cbd5e1">Integrações com</text>
+    <text x="282" y="88" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#cbd5e1">permissões seguras</text>
+
+    <rect x="524" y="0" width="242" height="106" rx="18" fill="#0f172a" fill-opacity="0.72" stroke="#60a5fa" stroke-opacity="0.45"/>
+    <text x="544" y="38" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" fill="#6ee7b7">3. Plugins</text>
+    <text x="544" y="66" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#cbd5e1">Instale, configure</text>
+    <text x="544" y="88" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#cbd5e1">e construa o seu</text>
+
+    <rect x="786" y="0" width="266" height="106" rx="18" fill="#0f172a" fill-opacity="0.72" stroke="#ffc53a" stroke-opacity="0.65"/>
+    <text x="806" y="38" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" fill="#fdba74">4. Rotinas &amp; Duet</text>
+    <text x="806" y="66" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#cbd5e1">Projetos, Cowork e</text>
+    <text x="806" y="88" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#cbd5e1">agente completo</text>
+  </g>
+
+  <!-- Rodape URL -->
+  <rect x="74" y="528" width="440" height="48" rx="14" fill="url(#green)"/>
+  <text x="102" y="559" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="900" fill="#052e16">cursoclaude.agente3d.net</text>
+  <text x="540" y="559" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#e2e8f0">3 Mundos · 21 Aulas · Simulador Prático · Certificado</text>
+
+  <!-- Robo ajudante estilizado na direita -->
+  <g transform="translate(860, 74) scale(1.85)">
+    <ellipse cx="60" cy="145" rx="34" ry="5" fill="#061238" opacity=".45"/>
+    <path d="M60 8v14" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="60" cy="8" r="7" fill="#f97316"/>
+    <rect x="41" y="122" width="13" height="20" rx="6" fill="#1e40af"/>
+    <rect x="66" y="122" width="13" height="20" rx="6" fill="#1e40af"/>
+    <path d="M94 88q18 4 14-18" stroke="#f59e0b" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M27 88q-15 8-12 24" stroke="#f59e0b" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <rect x="26" y="74" width="68" height="54" rx="18" fill="#ffc53a"/>
+    <rect x="39" y="82" width="42" height="34" rx="8" fill="#ffffff"/>
+    <rect x="50" y="101" width="20" height="10" rx="4" fill="#bfdbfe"/>
+    <rect x="17" y="21" width="86" height="58" rx="24" fill="#ffc53a"/>
+    <rect x="27" y="33" width="66" height="35" rx="17" fill="#0f235c"/>
+    <circle cx="46" cy="49" r="6" fill="#ffffff"/>
+    <circle cx="74" cy="49" r="6" fill="#ffffff"/>
+    <path d="M53 58q7 6 14 0" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
