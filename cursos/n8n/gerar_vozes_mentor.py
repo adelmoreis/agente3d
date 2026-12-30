@@ -49,6 +49,18 @@ def norm_key_text(text: str) -> str:
         s = re.sub(r"\bEu sou " + re.escape(mn) + r"\b", "Eu sou Prof. Adelmo", s)
     # Remove marcadores visuais [[...]]
     s = re.sub(r"\[\[([^\]]+)\]\]", r"\1", s)
+    # Normalizacoes de frases com valores digitados pelo aluno (identico ao JS)
+    s = re.sub(r"Seu resultado: [^.]+\. Como o valor virou número", "Seu resultado ficou pronto. Como o valor virou número", s, flags=re.I)
+    s = re.sub(r"devolveu 3 campos: [^.]+\. Cada \{\{ \}\} foi trocado", "devolveu 3 campos. Cada {{ }} foi trocado", s, flags=re.I)
+    s = re.sub(r'A equipe recebeu: "[^"]*"\. Assim, o erro não passa batido', "A equipe recebeu o aviso. Assim, o erro não passa batido", s, flags=re.I)
+    s = re.sub(r'escreve "[^"]*" como texto\.', "escreve esse valor como texto.", s, flags=re.I)
+    s = re.sub(r'escreve "[^"]*" literalmente no resultado\.', "escreve esse valor literalmente no resultado.", s, flags=re.I)
+    s = re.sub(r'Você escreveu "[^"]*"\.', "Corrija esse campo.", s, flags=re.I)
+    s = re.sub(r"lembrar das últimas \d+ mensagens\.", "lembrar das últimas mensagens.", s, flags=re.I)
+    s = re.sub(r'O campo "[^"]*" guarda true como TEXTO\.', "Esse campo guarda true como TEXTO.", s, flags=re.I)
+    s = re.sub(r'mesma etiqueta \("[^"]*"\)', "mesma etiqueta", s, flags=re.I)
+    s = re.sub(r"só aceita [A-Z]+, mas o site envia com POST\.", "aceita outro método, mas o site envia com POST.", s, flags=re.I)
+    s = re.sub(r'mas o seu Path está "[^"]*"\.', "mas o seu Path está diferente.", s, flags=re.I)
     # Limpa espacos e pontuacao duplicada antes de pontuacao final
     s = re.sub(r"\s+([!.,?;:])", r"\1", s)
     s = re.sub(r",\s*([!.?])", r"\1", s)
@@ -299,9 +311,109 @@ def extract_all_phrases(html: str) -> dict[str, dict]:
     }
     raw_phrases: list[str] = []
 
-    # 1. Todas as chamadas say(), oops(), note()
-    for arg in extract_call_arg0(html, ["say", "oops", "note"]):
+    # 1. Todas as chamadas say(), oops(), note(), cont()
+    for arg in extract_call_arg0(html, ["say", "oops", "note", "cont"]):
         raw_phrases.extend(parse_js_expr_to_variants(arg, consts))
+
+    # 1b. Todas as fichas dos nodes (fichaSpeakText(f)) — usadas no painel lateral e antes de abrir cada no
+    def _extract_fichas_spoken(src: str) -> list[str]:
+        out_f = []
+        # Extrai cada entrada {t:..., what:..., why:..., ex:[...]} de FICHAS
+        for fm in re.finditer(
+            r"(?:^|\n)\s*(?:FICHAS\.)?(\w+)\s*[:=]\s*\{t:('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"),what:('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"),why:('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"),ex:\[([^\]]+)\]",
+            src,
+        ):
+            t_v = unescape_js_str(fm.group(2)[1:-1])
+            w_v = unescape_js_str(fm.group(3)[1:-1])
+            y_v = unescape_js_str(fm.group(4)[1:-1])
+            ex_list = [unescape_js_str(em.group(1)[1:-1]) for em in re.finditer(r"('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\")", fm.group(5))]
+            ex_txt = (" Exemplos de uso: " + " ".join(ex_list)) if ex_list else ""
+            out_f.append(f"Antes de abrir o node {t_v}. {w_v} {y_v}{ex_txt}")
+        return out_f
+
+    raw_phrases.extend(_extract_fichas_spoken(html))
+
+    # 1c. Desafios dinamicos da Missao 1.2 (nextChallenge) e Missao 1.3 (m13Step)
+    m12_txts = [
+        "Os campos estão prontos. Clique em Execute step e confira o resultado no Output.",
+        "Desafio 1: pegar o telefone do cliente. No quadro do NOME, escreva telefone. No quadro do VALOR, escreva {{ $json.telefone }} (ou arraste o campo telefone, da esquerda, até lá). Depois clique em Execute step.",
+    ]
+    for add in ["No campo novo", "Clique em Add Field e, no novo campo"]:
+        m12_txts.append(f'Desafio 2: pegar o modelo da moto. O modelo está dentro de "moto". {add}, escreva modelo no quadro do NOME e {{{{ $json.moto.modelo }}}} no quadro do VALOR.')
+        m12_txts.append(f'Desafio 3: pegar o primeiro acessório da lista "extras". Em listas a contagem começa do 0. {add}, escreva acessorio no quadro do NOME e {{{{ $json.extras[0] }}}} no quadro do VALOR.')
+    for pre in ["", "Isso! "]:
+        for t in m12_txts:
+            raw_phrases.append(pre + t)
+
+    m13_txts = [
+        'Desafio 3: o Output perdeu o cliente. Ligue a chave "Include Other Input Fields" para manter os outros dados, e execute de novo.',
+    ]
+    for nm, tipo, n, tipo_txt in [
+        ("valor", "Number", 1, "de String para Number"),
+        ("pago", "Boolean", 2, "para Boolean"),
+    ]:
+        ex = "{{ $json." + nm + " }}"
+        m13_txts.extend([
+            f"Desafio {n}: no campo novo, no quadro do NOME, escreva {nm}. No quadro do VALOR, escreva {ex}. Depois troque o tipo (à direita do nome) {tipo_txt} e clique em Execute step.",
+            f"Desafio {n}: clique em Add Field e, no quadro do NOME, escreva {nm}. No quadro do VALOR, escreva {ex}. Depois troque o tipo (à direita do nome) {tipo_txt} e clique em Execute step.",
+            f"O campo {nm} já está criado. Falta o quadro do VALOR dele: escreva {ex}.",
+            f"O campo {nm} já está pronto, não precisa criar de novo. Agora troque o tipo dele (à direita do nome) {tipo_txt}. Depois clique em Execute step.",
+            f"O campo {nm} está certo e já é {tipo}. Clique em Execute step para conferir o resultado.",
+        ])
+    for pre3 in ["", "Isso! "]:
+        for t in m13_txts:
+            raw_phrases.append(pre3 + t)
+
+    # 1d. Frases normalizadas de feedback com valores dinamicos (M1, M2, M3, M4)
+    raw_phrases.extend([
+        'Olhe a aba JSON do Output, destacada. Repare: texto vem entre aspas, número e true/false vêm sem aspas. Seu resultado ficou pronto. Como o valor virou número, agora dá para somar e comparar. E o Include Other Input Fields manteve o cliente. Entendeu? Então é só concluir.',
+        'Olhe o Output, o quadro destacado à direita: é o resultado do seu node. Você pediu 3 dados e o n8n devolveu 3 campos. Cada {{ }} foi trocado pelo valor que chegou no Input. Quando entender, clique em "Entendi, concluir missão".',
+        'Dois campos estão com a mesma etiqueta, e o último apaga o primeiro. Dê um nome diferente para cada um: valor e pago.',
+        'Faltaram as chaves duplas {{ }}. Sem elas o n8n escreve esse valor como texto.',
+        'Faltaram as chaves duplas {{ }}. Sem elas, o n8n entende como texto simples e escreve esse valor literalmente no resultado.',
+        'Esse campo guarda true como TEXTO. Troque o tipo para Boolean (verdadeiro/falso) e execute de novo.',
+        'O n8n respondeu 404: este webhook aceita outro método, mas o site envia com POST. É como bater na porta errada. Troque o HTTP Method para POST, clique em Listen for test event e mande o pedido de novo.',
+        'O n8n respondeu 404: o site envia para o final "pedido", mas o seu Path está diferente. O endereço precisa ser igual nos dois lados. Escreva pedido no Path, clique em Listen for test event e mande o pedido de novo.',
+        'A Regra 2 ainda está incompleta: no Value 2 dela escreva cartao, sem acento e tudo minúsculo. Corrija esse campo.',
+        'Aviso enviado! A equipe recebeu o aviso. Assim, o erro não passa batido: o pedido de Bruno é tratado e todo mundo sabe. Clique em "Continuar".',
+        'Memória ligada: o agente vai lembrar das últimas mensagens. Feche este node e teste de novo no chat. Clique em "Continuar".',
+        'O agente escreveu: "Olá, Bruno Lima! Recebemos o seu pedido de R$ 800 e o pagamento foi confirmado. Obrigado pela compra!". Repare que a resposta saiu em campos fixos, cliente e mensagem, por causa do Output Parser que já estava ligado. Clique em "Continuar: enviar no Telegram".',
+    ])
+
+    # 1e. Perguntas do plano de automacao (PLF em m24Plan)
+    for pm in re.finditer(r"\['[a-z]','((?:\\.|[^'\\])*)','((?:\\.|[^'\\])*)','((?:\\.|[^'\\])*)','", html):
+        raw_phrases.append(f"{unescape_js_str(pm.group(1))} {unescape_js_str(pm.group(2))} Por exemplo: {unescape_js_str(pm.group(3))}.")
+
+    # 1f. Erros de validacao do Mundo 4 (err:{m:'...'})
+    for em in re.finditer(r"err:\{[^}]*?m:'((?:\\.|[^'\\])*)'", html):
+        msg = unescape_js_str(em.group(1))
+        raw_phrases.append(msg)
+        raw_phrases.append("O prompt não funcionou: " + msg)
+        raw_phrases.append("Deu erro: " + msg + " Feche este node e conecte o Output Parser.")
+        raw_phrases.append(msg + " Escreva {{ $json.body.pago }}.")
+
+    # 1g. Respostas curtas do Tutor (TFAQ)
+    m_tfaq = re.search(r"var TFAQ=\{[\s\S]*?\n\};", html)
+    if m_tfaq:
+        for am in re.finditer(r",a:'((?:\\.|[^'\\])*)'", m_tfaq.group(0)):
+            ans = unescape_js_str(am.group(1))
+            if len(ans) < 260 and "\n" not in ans:
+                raw_phrases.append(ans)
+
+    # 1h. Mensagens de selecao incorreta de nodes (M2, M3, M4)
+    for n2n in ["HTTP Request", "Edit Fields", "If", "Switch", "Merge"]:
+        raw_phrases.append(f'Esse node é bom, mas fica para outra missão. Para o que estamos montando agora, escolha "{n2n}".')
+    for n3n in ["Telegram", "Split Out", "Loop Over Items", "Wait", "Execute Workflow", "HTTP Request"]:
+        raw_phrases.append(f'Esse node é bom, mas hoje não é o que a missão pede. Para o que estamos montando agora, escolha "{n3n}".')
+    for n4n in ["AI Agent", "If", "Telegram"]:
+        raw_phrases.append(f'Esse node é bom, mas hoje não é o que a missão pede. Escolha "{n4n}".')
+    for n4s, extra in [
+        ("OpenAI Chat Model", ""),
+        ("Simple Memory", ""),
+        ("Structured Output Parser", ""),
+        ("Call n8n Workflow Tool", " Queremos reaproveitar o Buscar CEP que você criou na Missão 3.3."),
+    ]:
+        raw_phrases.append(f'Esse sub-node existe, mas hoje queremos outro: escolha "{n4s}".{extra}')
 
     # 2. TOURS (list e editor)
     m_tours = re.search(r"var TOURS=\{[\s\S]*?\n\};", html)

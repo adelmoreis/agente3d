@@ -44,7 +44,9 @@ const DEFAULT_SITE_SETTINGS = {
     advogadosUrl: 'advogados.html',
     cursoVpsUrl: 'curso-vps.html',
     cursoN8nUrl: 'curso-n8n.html',
-    cursoClaudeUrl: 'curso-claude.html'
+    cursoClaudeUrl: 'curso-claude.html',
+    cursoGoogleUrl: 'curso-google.html',
+    prospeccaoAtivaUrl: 'prospeccao-ativa.html'
 };
 
 const SiteSync = {
@@ -952,6 +954,30 @@ const SiteSync = {
         document.querySelectorAll('a[data-project="curso-claude"]').forEach(a => {
             a.href = targetCursoClaudeUrl;
             if (targetCursoClaudeUrl.startsWith('http')) {
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+            } else {
+                a.removeAttribute('target');
+                a.removeAttribute('rel');
+            }
+        });
+
+        const targetCursoGoogleUrl = settings.cursoGoogleUrl || 'curso-google.html';
+        document.querySelectorAll('a[data-project="curso-google"]').forEach(a => {
+            a.href = targetCursoGoogleUrl;
+            if (targetCursoGoogleUrl.startsWith('http')) {
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+            } else {
+                a.removeAttribute('target');
+                a.removeAttribute('rel');
+            }
+        });
+
+        const targetProspeccaoAtivaUrl = settings.prospeccaoAtivaUrl || 'prospeccao-ativa.html';
+        document.querySelectorAll('a[data-project="prospeccao-ativa"]').forEach(a => {
+            a.href = targetProspeccaoAtivaUrl;
+            if (targetProspeccaoAtivaUrl.startsWith('http')) {
                 a.target = '_blank';
                 a.rel = 'noopener noreferrer';
             } else {

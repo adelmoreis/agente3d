@@ -753,6 +753,45 @@ body{margin:0}
 @keyframes nudge{50%{transform:translateX(5px)}}
 .fanim .chip.a{animation:slidea 2.4s ease-in-out infinite}
 @keyframes slidea{0%,100%{transform:translateX(0);opacity:1}50%{transform:translateX(6px);opacity:.7}}
+.ficha .fhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ficha .fhear{border:1px solid #d5d2f7;background:#f5f4ff;color:#473cc9;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ficha .fhear:hover{background:#eae7ff}
+/* Painel lateral no canvas: explicacao e exemplos antes de abrir o no */
+.nside{position:absolute;left:16px;top:56px;z-index:12;width:min(300px,calc(100% - 32px));max-height:calc(100% - 134px);overflow-y:auto;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border:1.5px solid #d8d5f5;border-radius:16px;box-shadow:0 12px 32px rgba(24,24,60,.11);padding:14px 15px;text-align:left;animation:nsideIn .25s ease-out}
+.nside::before{content:"";position:absolute;left:0;right:0;top:0;height:3.5px;background:linear-gradient(90deg,#ff6d5a,#5b4ee8,#12b76a);border-radius:16px 16px 0 0}
+@keyframes nsideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.nside.min{width:auto;max-width:calc(100% - 32px);padding:8px 13px;overflow:hidden;cursor:pointer}
+.nside.min .ns-body,.nside.min .ns-ft,.nside.min .ns-tabs{display:none}
+.ns-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ns-id{display:flex;align-items:center;gap:9px;min-width:0}
+.ns-ic{width:34px;height:34px;border-radius:10px;background:#f4f3ff;border:1px solid #dbd8f8;display:grid;place-items:center;flex:none;color:#4c41cc}
+.ns-ic svg{width:18px;height:18px}
+.ns-k{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0b7a47;line-height:1.2}
+.ns-t{font-size:14px;font-weight:800;color:var(--fg);margin:2px 0 0;line-height:1.25}
+.ns-acts{display:flex;gap:5px;flex:none}
+.ns-btn{border:1px solid var(--line);background:#fff;color:var(--mut);border-radius:99px;width:28px;height:28px;display:grid;place-items:center;padding:0;cursor:pointer;font-size:15px;line-height:1}
+.ns-btn:hover{background:#f4f3ff;color:#4c41cc;border-color:#c9c4f6}
+.nside.min .ns-k{display:none}
+.nside.min .ns-t{font-size:12.5px;margin:0;white-space:nowrap}
+.nside.min .ns-ic{width:26px;height:26px;border-radius:8px}
+.nside.min .ns-ic svg{width:14px;height:14px}
+.ns-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 2px}
+.ns-tab{border:1px solid var(--line);background:#fafafa;color:var(--mut);border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer}
+.ns-tab:hover{border-color:#b7b2f2;color:#3d34b8}
+.ns-tab.on{background:#eeecff;border-color:#5b4ee8;color:#3d34b8}
+.ns-body{margin-top:10px;display:grid;gap:9px}
+.ns-flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:#f8f8fc;border:1px solid #e7e6f5;border-radius:10px;padding:7px 8px;font-size:11px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#3b3b4a}
+.ns-flow span{background:#fff;border:1px solid #dfe0ea;border-radius:6px;padding:2px 7px}
+.ns-flow span.out{border-color:#9fe0be;background:#eefaf3;color:#0b6b3a;font-weight:700}
+.ns-sec b{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#d95b00;margin-bottom:3px}
+.ns-sec p{margin:0;font-size:12.5px;line-height:1.42;color:#2b2b36}
+.ns-ex{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:5px}
+.ns-ex li{display:flex;gap:7px;align-items:flex-start;background:#f7f8fc;border:1px solid #e6e8f4;border-radius:9px;padding:6px 8px;font-size:12px;line-height:1.38;color:#2e3242}
+.ns-ex li::before{content:"✓";flex:none;width:16px;height:16px;border-radius:50%;background:#e6f7ee;color:#0b7a47;font-size:10.5px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.ns-ft{margin-top:10px;padding-top:9px;border-top:1px solid #ececf3;font-size:11.5px;color:var(--mut);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ns-ft .ns-open{border:0;background:var(--brand);color:#fff;border-radius:8px;padding:6px 11px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ns-ft .ns-open:hover{background:var(--brand-d)}
+@media (max-width:820px){.nside{top:110px;max-height:calc(100% - 184px)}}
 /* Tour */
 .icons{display:flex;gap:4px}
 #shield{position:fixed;inset:0;z-index:54}
@@ -1040,6 +1079,17 @@ function audioNorm(t){
   }
   s=s.replace(/\bEu sou (Prof\. Adelmo|Capitão Webhook|Dra\. Json|Nodo|Fluxa|Trigger)\b/g,'Eu sou Prof. Adelmo');
   s=s.replace(/\[\[([^\]]+)\]\]/g,'$1');
+  s=s.replace(/Seu resultado: [^.]+\. Como o valor virou número/i,'Seu resultado ficou pronto. Como o valor virou número');
+  s=s.replace(/devolveu 3 campos: [^.]+\. Cada \{\{ \}\} foi trocado/i,'devolveu 3 campos. Cada {{ }} foi trocado');
+  s=s.replace(/A equipe recebeu: "[^"]*"\. Assim, o erro não passa batido/i,'A equipe recebeu o aviso. Assim, o erro não passa batido');
+  s=s.replace(/escreve "[^"]*" como texto\./i,'escreve esse valor como texto.');
+  s=s.replace(/escreve "[^"]*" literalmente no resultado\./i,'escreve esse valor literalmente no resultado.');
+  s=s.replace(/Você escreveu "[^"]*"\./i,'Corrija esse campo.');
+  s=s.replace(/lembrar das últimas \d+ mensagens\./i,'lembrar das últimas mensagens.');
+  s=s.replace(/O campo "[^"]*" guarda true como TEXTO\./i,'Esse campo guarda true como TEXTO.');
+  s=s.replace(/mesma etiqueta \("[^"]*"\)/i,'mesma etiqueta');
+  s=s.replace(/só aceita [A-Z]+, mas o site envia com POST\./i,'aceita outro método, mas o site envia com POST.');
+  s=s.replace(/mas o seu Path está "[^"]*"\./i,'mas o seu Path está diferente.');
   s=s.replace(/\s+([!.,?;:])/g,'$1').replace(/,\s*([!.?])/g,'$1').replace(/\s+/g,' ').trim().toLowerCase();
   return s;
 }
@@ -1607,7 +1657,7 @@ function navBtns(){
   }catch(e){}
 }
 setInterval(function(){if(document.getElementById('navb'))navBtns();},400);
-function route(){route0();navAfter();}
+function route(){route0();renderNodeSideGuide();navAfter();}
 function route0(){
   if(GLOGIN){window.location.replace('gestor.html');return;}
   if(V.view!=='list'&&V.view!=='editor')tourClean();
@@ -2335,6 +2385,7 @@ function tbtnSync(){
 
 /* ---------- Fichas dos nodes ---------- */
 var FICHAS={
+ trig:{t:"Trigger manually (When clicking 'Execute workflow')",what:'É o gatilho manual: um botão de partida que faz o workflow rodar toda vez que você clica em "Execute workflow".',why:'Use quando quiser testar um fluxo passo a passo com segurança antes de ligar em um site ou WhatsApp, ou para rotinas que você só quer disparar quando clicar no botão.',ex:['Testar um workflow novo passo a passo enquanto aprende ou constrói.','Rodar um relatório ou backup na hora em que você clicar para executar.','Fazer uma importação pontual de dados (ex.: processar uma lista uma única vez).'],a:'seu clique',b:'workflow começa'},
  http:{t:'HTTP Request',what:'É o node que faz o n8n acessar um endereço da internet, como se fosse um navegador, e trazer a resposta para dentro do workflow.',why:'Muitos serviços entregam dados por um endereço (uma API). Com o HTTP Request você busca esses dados: CEP, cotação, clima, lista de produtos. O método GET significa "buscar"; POST significa "enviar".',ex:['Buscar o endereço de um CEP no ViaCEP.','Consultar a cotação do dólar.','Enviar um pedido para o sistema de um fornecedor (método POST).'],a:'CEP 40010000',b:'rua, bairro, cidade'},
  if:{t:'If',what:'Faz uma pergunta de sim ou não sobre os dados e divide o caminho em dois: true (sim) e false (não).',why:'Nem todo pedido deve seguir o mesmo caminho. Com o If, o pedido pago segue para a entrega e o não pago segue para a cobrança.',ex:['O pedido foi pago? Sim: separar. Não: cobrar.','O valor é maior que 1000? Sim: avisar o gerente.','O cliente tem e-mail? Não: pedir o e-mail.'],a:'pago: true',b:'saída True'},
  switch:{t:'Switch',what:'Parecido com o If, mas com várias saídas. Cada regra leva a uma saída diferente, e o Fallback pega o que não bateu com nenhuma regra.',why:'Quando existem mais de dois caminhos (pix, cartão, boleto…), o Switch resolve numa só caixa, sem empilhar vários Ifs.',ex:['Pagamento pix vai para um caminho e cartão para outro.','Prioridade alta, média ou baixa de um chamado.','Fallback: o pedido que não é pix nem cartão não se perde.'],a:'pagamento: pix',b:'Output 0'},
@@ -2344,25 +2395,142 @@ var FICHAS={
  edit:{t:'Edit Fields (Set)',what:'Cria ou muda campos nos seus dados.',why:'É como preencher ou corrigir uma ficha de cadastro: você escolhe o campo e o valor que ele deve ter.',ex:['Chega "Maria Silva" num campo só e você cria o campo primeiro_nome com "Maria".','Chega o telefone sem o código do país e você monta o campo certo para mandar no WhatsApp.','Chega um cliente da loja de motos e você cria o campo moto_de_interesse.'],a:'nome: Maria Silva',b:'primeiro_nome: Maria'},
  json:{t:'Expressões: ler dados do node anterior',what:'Uma expressão é um pedacinho entre {{ }} que busca um valor nos dados que chegaram.',why:'Em vez de digitar o telefone na mão, você escreve {{ $json.telefone }} e o n8n pega o telefone de cada cliente sozinho.',ex:['{{ $json.nome }} pega o nome do cliente que chegou.','{{ $json.moto.modelo }} entra na caixa "moto" e pega o modelo.','{{ $json.extras[0] }} pega o primeiro item de uma lista (a contagem começa no 0).'],a:'telefone: 11 99999-1234',b:'{{ $json.telefone }}'}
 };
+function fichaIcon(key){
+  var map={trig:IC.cur,hook:IC.hook,http:IC.globe,if:IC.branch,switch:IC.branch,merge:IC.merge,tg:IC.send,split:IC.split,loop:IC.loop,wait:IC.clock,exwf:IC.exwf,extr:IC.exwf,chat:IC.msg,agent:IC.bot,model:IC.chip,mem:IC.mem,tool:IC.tool,parser:IC.json};
+  return map[key]||IC.edit;
+}
+function fichaSpeakText(f){
+  if(!f)return '';
+  var ex=(f.ex&&f.ex.length)?(' Exemplos de uso: '+f.ex.join(' ')):'';
+  return 'Antes de abrir o node '+f.t+'. '+f.what+' '+f.why+ex;
+}
+var NSIDE={min:null,pick:null,ctx:''};
+function canvasNodeItems(){
+  var items=[];
+  if(V.view==='editor'&&V.tab==='editor'){
+    if(V.trig)items.push({k:'trig',label:'Gatilho manual',open:null});
+    if(V.ed)items.push({k:'edit',label:'Edit Fields',open:function(){var el=$('#nodeEdit');if(el)openByEl(el);}});
+    if(V.ed2){
+      var k2=(V.ed2.mission==='13'||(S.m12&&!S.m13))?'tipos':'json';
+      items.push({k:k2,label:'Edit Fields1',open:function(){var el=$('#nodeEd2');if(el)openByEl(el);}});
+    }
+  }else if(V.view==='m21'&&V.m21&&V.tab==='editor'){
+    if(V.m21.trig)items.push({k:'hook',label:'Webhook',open:function(){m21OpenHook();}});
+    if(V.m21.ed)items.push({k:'edit',label:'Edit Fields',open:function(){m21OpenEdit();}});
+  }else if(V.view==='m2'&&V.m2&&V.tab==='editor'){
+    (V.m2.nodes||[]).forEach(function(n){
+      if(FICHAS[n.type])items.push({k:n.type,label:N2NAME[n.type]||n.type,open:function(){m2OpenNode(n.id);},pending:!n.ck});
+    });
+  }else if(V.view==='m3'&&V.m3&&V.tab==='editor'){
+    (V.m3.nodes||[]).forEach(function(n){
+      if(FICHAS[n.type])items.push({k:n.type,label:N3NAME[n.type]||n.type,open:function(){m3OpenNode(n.id);},pending:!n.ck});
+    });
+  }else if(V.view==='m4'&&V.m4&&V.tab==='editor'){
+    (V.m4.nodes||[]).forEach(function(n){
+      if(FICHAS[n.type])items.push({k:n.type,label:n.name||N4NAME[n.type]||n.type,open:function(){m4OpenNode(n.id,false);},pending:!n.ck});
+    });
+    var subs=V.m4.subs||{};
+    ['model','mem','tool','parser'].forEach(function(sk){
+      if(subs[sk]&&FICHAS[sk])items.push({k:sk,label:subs[sk].name||sk,open:function(){m4OpenNode(sk,true);},pending:!subs[sk].ck});
+    });
+  }
+  return items;
+}
+function renderNodeSideGuide(overrideKey){
+  var old=document.getElementById('nodeGuideSide');if(old)old.remove();
+  if(!S.logged||S.av<0||tour.on||V.nv)return;
+  if(V.panel||(V.m21&&V.m21.panel)||(V.m2&&V.m2.panel)||(V.m3&&V.m3.panel)||(V.m4&&V.m4.panel))return;
+  var canvas=document.querySelector('.canvas');if(!canvas)return;
+  var items=canvasNodeItems();
+  if(!items.length)return;
+  var ctx=V.view+'|'+items.map(function(x){return x.k;}).join(',');
+  if(overrideKey){NSIDE.pick=overrideKey;NSIDE.ctx=ctx;}
+  else if(NSIDE.ctx!==ctx){NSIDE.pick=null;NSIDE.ctx=ctx;}
+  var active=null;
+  if(NSIDE.pick){active=items.filter(function(x){return x.k===NSIDE.pick;})[0]||null;}
+  if(!active){
+    var pend=items.filter(function(x){return x.pending;});
+    active=pend.length?pend[pend.length-1]:items[items.length-1];
+  }
+  var f=FICHAS[active.k];if(!f)return;
+  var isMin=(NSIDE.min!==null)?NSIDE.min:(window.innerWidth<1020);
+  var box=document.createElement('aside');
+  box.id='nodeGuideSide';
+  box.className='nside'+(isMin?' min':'');
+  box.setAttribute('aria-label','Explicação e exemplos do node');
+  var tabsHtml=items.length>1?'<div class="ns-tabs">'+items.map(function(it){return '<button type="button" class="ns-tab'+(it.k===active.k?' on':'')+'" data-nsk="'+it.k+'">'+esc(it.label)+'</button>';}).join('')+'</div>':'';
+  var ftHtml=active.open
+    ?'<span>Dê 2 cliques no nó ou:</span><button type="button" class="ns-open" id="nsOpenBtn">Abrir nó &rarr;</button>'
+    :'<span>Gatilho manual: clique no <b>+</b> ao lado dele para adicionar o próximo nó.</span>';
+  box.innerHTML=
+    '<div class="ns-top">'+
+      '<div class="ns-id"><div class="ns-ic" aria-hidden="true">'+fichaIcon(active.k)+'</div><div><div class="ns-k">Antes de abrir · Guia do nó</div><h3 class="ns-t">'+(isMin?'Ver exemplos: '+esc(active.label):esc(f.t))+'</h3></div></div>'+
+      '<div class="ns-acts">'+(isMin?'':'<button type="button" class="ns-btn" id="nsHear" title="Ouvir explicação e exemplos" aria-label="Ouvir explicação">&#128266;</button>')+'<button type="button" class="ns-btn" id="nsMin" title="'+(isMin?'Abrir explicação e exemplos':'Recolher guia')+'" aria-label="'+(isMin?'Expandir guia':'Recolher guia')+'">'+(isMin?'+':'&minus;')+'</button></div>'+
+    '</div>'+
+    tabsHtml+
+    '<div class="ns-body">'+
+      '<div class="ns-flow" aria-hidden="true"><span>'+esc(f.a)+'</span>&#10142;<b>'+esc(active.label)+'</b>&#10142;<span class="out">'+esc(f.b)+'</span></div>'+
+      '<div class="ns-sec"><b>O que é este nó</b><p>'+esc(f.what)+'</p></div>'+
+      '<div class="ns-sec"><b>Em quais situações usar</b><p>'+esc(f.why)+'</p></div>'+
+      '<div class="ns-sec"><b>Exemplos práticos</b><ul class="ns-ex">'+f.ex.map(function(x){return '<li><span>'+esc(x)+'</span></li>';}).join('')+'</ul></div>'+
+    '</div>'+
+    '<div class="ns-ft">'+ftHtml+'</div>';
+  canvas.appendChild(box);
+  if(isMin){
+    box.addEventListener('click',function(){NSIDE.min=false;renderNodeSideGuide(active.k);});
+  }else{
+    $('#nsMin',box).addEventListener('click',function(ev){ev.stopPropagation();NSIDE.min=true;renderNodeSideGuide(active.k);});
+    var hb=$('#nsHear',box);
+    if(hb)hb.addEventListener('click',function(ev){ev.stopPropagation();S.voice=true;save();VZS.last='';speakMentor(fichaSpeakText(f));});
+    var ob=$('#nsOpenBtn',box);
+    if(ob&&active.open)ob.addEventListener('click',function(ev){ev.stopPropagation();active.open();});
+    $$('.ns-tab',box).forEach(function(tb){tb.addEventListener('click',function(ev){ev.stopPropagation();renderNodeSideGuide(tb.dataset.nsk);});});
+  }
+}
 function showFicha(key,cb){
   var f=FICHAS[key];if(!f){cb();return;}
   if(key==='edit')S.fe=true;else if(key==='tipos')S.ft=true;else if(key==='hook')S.fh=true;else if(key==='json')S.fj=true;save();pulse('');
+  NSIDE.pick=key;
   var w=document.createElement('div');w.className='win ficha';
-  w.innerHTML='<div class="card"><div class="fk">Ficha do node</div><h2></h2><div class="fanim" aria-hidden="true"><span class="chip a"></span><span class="arr">&#10142;</span><span class="box">'+IC.edit+'</span><span class="arr">&#10142;</span><span class="chip b"></span></div><dl><dt>O que é</dt><dd class="w"></dd><dt>Para que serve</dt><dd class="y"></dd><dt>Exemplos</dt><dd><ul class="ex"></ul></dd></dl><button class="btn full" type="button" id="fok">Entendi, abrir o node</button></div>';
+  w.innerHTML='<div class="card"><div class="fhead"><div class="fk">Antes de abrir · Ficha do node</div><button type="button" class="fhear" id="fhear">&#128266; Ouvir explicação</button></div><h2></h2><div class="fanim" aria-hidden="true"><span class="chip a"></span><span class="arr">&#10142;</span><span class="box">'+IC.edit+'</span><span class="arr">&#10142;</span><span class="chip b"></span></div><dl><dt>O que é</dt><dd class="w"></dd><dt>Em quais situações usar</dt><dd class="y"></dd><dt>Exemplos práticos</dt><dd><ul class="ex"></ul></dd></dl><button class="btn full" type="button" id="fok">Entendi, abrir o node</button></div>';
   $('h2',w).textContent=f.t;$('.w',w).textContent=f.what;$('.y',w).textContent=f.why;
   $('.chip.a',w).textContent=f.a;$('.chip.b',w).textContent=f.b;
   f.ex.forEach(function(x){var li=document.createElement('li');li.textContent=x;$('.ex',w).appendChild(li);});
-  var _fi={hook:IC.hook,http:IC.globe,if:IC.branch,switch:IC.branch,merge:IC.merge,tg:IC.send,split:IC.split,loop:IC.loop,wait:IC.clock,exwf:IC.exwf,extr:IC.exwf,chat:IC.msg,agent:IC.bot,model:IC.chip,mem:IC.mem,tool:IC.tool,parser:IC.json};if(_fi[key])$('.box',w).innerHTML=_fi[key];
+  $('.box',w).innerHTML=fichaIcon(key);
   document.body.appendChild(w);$('#fok',w).focus();
-  $('#fok',w).addEventListener('click',function(){w.remove();cb();});
+  if(S.voice){VZS.last='';speakMentor(fichaSpeakText(f));}
+  $('#fhear',w).addEventListener('click',function(){S.voice=true;save();VZS.last='';speakMentor(fichaSpeakText(f));});
+  $('#fok',w).addEventListener('click',function(){mvSeq++;try{if(vzOK())speechSynthesis.cancel();}catch(e){}mentorAudioStop();w.remove();cb();});
 }
 function openByEl(el){
   var n=el.closest('#nodeEd2')?V.ed2:V.ed;if(!n)return;
   if(n===V.ed2&&S.m12&&!S.m13&&n.mission!=='13'){n=V.ed2=newEd13();}
   V.cur=n;
+  if(n===V.ed&&!S.fe){V.nv=false;route();showFicha('edit',function(){V.nv=true;route();});return;}
+  if(n===V.ed2&&n.mission!=='13'&&!S.fj){V.nv=false;route();showFicha('json',function(){V.nv=true;route();});return;}
   if(n===V.ed2&&n.mission==='13'&&!S.ft){V.nv=false;route();showFicha('tipos',function(){V.nv=true;route();});return;}
   V.nv=true;route();
 }
+document.addEventListener('click',function(ev){
+  if(!S.logged||S.av<0||tour.on||V.nv)return;
+  var t=ev.target;if(!t||!t.closest||t.closest('#nodeGuideSide'))return;
+  var k=null;
+  if(t.closest('#theNode'))k='trig';
+  else if(t.closest('#nodeEdit')||t.closest('#m21Edit'))k='edit';
+  else if(t.closest('#nodeEd2'))k=(V.ed2&&(V.ed2.mission==='13'||(S.m12&&!S.m13)))?'tipos':'json';
+  else if(t.closest('#m21Node'))k='hook';
+  else{
+    var n2=t.closest('[data-m2n]');
+    if(n2&&V.m2){var nd2=(V.m2.nodes||[]).filter(function(x){return x.id===n2.dataset.m2n;})[0];if(nd2)k=nd2.type;}
+    var n3=t.closest('[data-m3n]');
+    if(n3&&V.m3){var nd3=(V.m3.nodes||[]).filter(function(x){return x.id===n3.dataset.m3n;})[0];if(nd3)k=nd3.type;}
+    var n4=t.closest('[data-m4n]');
+    if(n4&&V.m4){var nd4=(V.m4.nodes||[]).filter(function(x){return x.id===n4.dataset.m4n;})[0];if(nd4)k=nd4.type;}
+    var s4=t.closest('[data-m4s]');
+    if(s4&&V.m4)k=s4.dataset.m4s;
+  }
+  if(k&&FICHAS[k]){NSIDE.min=false;renderNodeSideGuide(k);}
+},true);
 function insertPath(p){
   var e=V.cur;
   if(!e.fields.length){note('Primeiro clique em "Add Field". Depois clique (ou arraste) o campo da esquerda para o valor.');pulse('#addField');return;}

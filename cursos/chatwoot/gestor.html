@@ -250,10 +250,16 @@
       flex-shrink: 0;
     }
     .course-pill.active .pill-icon { background: rgba(255, 255, 255, 0.12); }
-    .pill-info { flex: 1; }
+    .pill-info { flex: 1; min-width: 0; }
+    .pill-info small { overflow-wrap: anywhere; }
     .pill-info b { display: block; font-size: 15px; color: #fff; margin-bottom: 2px; }
     .pill-info small { font-size: 12px; color: var(--text-muted); display: block; }
+    .course-filter-banner { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px; padding:10px 14px; border-radius:12px; background:rgba(139,92,246,.12); border:1px solid rgba(139,92,246,.35); font-size:13.5px; color:#e9e4ff; }
+    .course-filter-banner[hidden] { display:none; }
+    .course-filter-banner b { color:#fff; }
     .pill-badge {
+      white-space: nowrap;
+      flex-shrink: 0;
       font-size: 12px;
       font-weight: 700;
       padding: 4px 10px;
@@ -600,6 +606,197 @@
       cursor: pointer;
     }
     .close-btn:hover { color: #fff; }
+
+    /* Modal Editar Aluno — Layout Limpo em Abas */
+    #modal-edit .modal-box {
+      max-width: 880px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-height: 92vh;
+    }
+    .em-head {
+      padding: 20px 26px 0;
+      background: linear-gradient(180deg, rgba(139,92,246,0.09), rgba(15,23,42,0.02));
+      border-bottom: 1px solid var(--border);
+      flex: none;
+    }
+    .em-head .modal-header { margin-bottom: 10px; }
+    .em-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .em-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .em-chip.ok { background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.35); color: #6ee7b7; }
+    .em-chip.off { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.35); color: #fca5a5; }
+    .em-chip.n8n { background: rgba(139,92,246,0.16); border-color: rgba(139,92,246,0.4); color: #ddd6fe; }
+    .em-chip.cw { background: rgba(14,165,233,0.16); border-color: rgba(14,165,233,0.4); color: #bae6fd; }
+    .em-chip.vps { background: rgba(249,115,22,0.16); border-color: rgba(249,115,22,0.4); color: #fed7aa; }
+    .em-chip.cla { background: rgba(59,130,246,0.18); border-color: rgba(59,130,246,0.45); color: #bfdbfe; }
+    .em-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: -1px;
+    }
+    .em-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px 10px 0 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .18s ease;
+    }
+    .em-tab:hover { color: #fff; background: rgba(255,255,255,0.04); }
+    .em-tab.active {
+      color: #fff;
+      background: var(--surface);
+      border-color: var(--border);
+      border-bottom-color: var(--purple);
+    }
+    #form-edit-student {
+      padding: 20px 26px 0;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    #form-edit-student > * { flex-shrink: 0; }
+    #form-edit-student .em-hidden { display: none !important; }
+    .em-courses-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)) !important;
+      gap: 10px !important;
+    }
+    .em-courses-grid > label {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .em-courses-grid > label:has(input:checked) {
+      background: rgba(139,92,246,0.10);
+      border-color: rgba(139,92,246,0.45);
+    }
+    .em-courses-grid > label:hover {
+      border-color: rgba(139,92,246,0.45);
+      background: rgba(255,255,255,0.055);
+    }
+    .em-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 2px 0 14px;
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .em-subbar-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      padding-left: 4px;
+    }
+    .em-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .em-subtab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-card);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .16s ease;
+    }
+    .em-subtab:hover { color: #fff; border-color: rgba(255,255,255,0.28); }
+    .em-subtab.active {
+      color: #fff;
+      background: rgba(139,92,246,0.24);
+      border-color: rgba(139,92,246,0.75);
+      box-shadow: 0 2px 10px rgba(139,92,246,0.2);
+    }
+    .em-subtab .em-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #64748b;
+    }
+    .em-subtab .em-dot.on { background: #10b981; box-shadow: 0 0 0 2px rgba(16,185,129,0.22); }
+    .em-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .em-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .em-footer {
+      position: sticky;
+      bottom: 0;
+      margin: auto -26px 0;
+      padding: 14px 26px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 10;
+    }
+    .em-empty-course {
+      background: var(--surface-card);
+      border: 1px dashed rgba(249,115,22,0.45);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    @media (max-width: 760px) {
+      .em-grid-2 { grid-template-columns: 1fr; }
+      .em-head { padding: 16px 16px 0; }
+      #form-edit-student { padding: 16px 16px 0; }
+      .em-footer { margin: auto -16px 0; padding: 12px 16px; }
+    }
 
     /* Progress bar */
     .prog-bar {
@@ -982,7 +1179,7 @@
           <div class="pill-icon">⚡</div>
           <div class="pill-info">
             <b>Visão Consolidada</b>
-            <small>Total somado de ambos os cursos</small>
+            <small>Todos os cursos somados</small>
           </div>
           <span class="pill-badge" id="badge-total-students">0 alunos</span>
         </div>
@@ -1006,6 +1203,10 @@
           </div>
           <span class="pill-badge" id="badge-cw-students">0 alunos</span>
         </div>
+      </div>
+      <div class="course-filter-banner" id="course-filter-banner" hidden>
+        <span>🔎 Mostrando só <b id="cfb-nome"></b> em todas as abas (alunos, vendas, prazos e dúvidas).</span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="setCourseFilter('combo')">⚡ Ver todos os cursos</button>
       </div>
     </section>
 
@@ -1270,6 +1471,9 @@
           </p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-purple btn-sm" onclick="openSalesPdfModal()" title="Monte um relatório com filtros e salve em PDF">
+            📄 Relatório em PDF
+          </button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="exportSalesReportCSV()">
             📥 Baixar Relatório (CSV)
           </button>
@@ -1283,7 +1487,7 @@
       <div class="sales-kpi-grid">
         <div class="sales-kpi-card" style="border-color:rgba(139, 92, 246, 0.3);">
           <div class="sales-kpi-val" id="kpi-sales-revenue">R$ 0,00</div>
-          <div class="sales-kpi-lbl">💰 Faturamento Total Bruto</div>
+          <div class="sales-kpi-lbl">💰 Faturamento (já sem as devoluções)</div>
           <div class="sales-kpi-sub" id="kpi-sales-count">0 vendas confirmadas</div>
         </div>
 
@@ -1315,6 +1519,18 @@
           <div class="sales-kpi-val" id="kpi-sales-boleto-val" style="color:#fde68a;">R$ 0,00</div>
           <div class="sales-kpi-lbl">📄 Boletos Bancários</div>
           <div class="sales-kpi-sub" id="kpi-sales-boleto-sub">0 compensados</div>
+        </div>
+
+        <div class="sales-kpi-card" style="border-color:rgba(249,115,22,0.35);">
+          <div class="sales-kpi-val" id="kpi-sales-vps-val" style="color:#fdba74;">R$ 0,00</div>
+          <div class="sales-kpi-lbl">🚀 Curso VPS (Hostinger + Coolify)</div>
+          <div class="sales-kpi-sub" id="kpi-sales-vps-sub">0 vendas</div>
+        </div>
+
+        <div class="sales-kpi-card" style="border-color:rgba(239,68,68,0.35);">
+          <div class="sales-kpi-val" id="kpi-sales-dev-val" style="color:#fca5a5;">R$ 0,00</div>
+          <div class="sales-kpi-lbl">↩️ Devoluções (Estornos)</div>
+          <div class="sales-kpi-sub" id="kpi-sales-dev-sub">Nenhuma devolução</div>
         </div>
       </div>
 
@@ -1400,6 +1616,7 @@
                 <option value="n8n">🟣 Academia n8n (R$ 88,20)</option>
                 <option value="chatwoot">💬 Academia Chatwoot (R$ 88,20)</option>
                 <option value="combo" selected>⚡ Combo n8n + Chatwoot (R$ 147,00)</option>
+                <option value="vps">🚀 Curso VPS · Hostinger + Coolify (informe o valor)</option>
               </select>
             </div>
             <div class="form-group">
@@ -1587,7 +1804,7 @@
 
         <!-- Filtros Rápidos de Venda -->
         <div class="sales-filters-bar" id="sales-filter-buttons">
-          <button type="button" class="sales-filter-btn active" data-filter="all" onclick="setSalesFilter('all')">Todos (<span id="flt-cnt-all">0</span>)</button>
+          <button type="button" class="sales-filter-btn active" data-filter="all" onclick="setSalesFilter('all')">Todos (<span id="sflt-cnt-all">0</span>)</button>
           <button type="button" class="sales-filter-btn pix" data-filter="pix" onclick="setSalesFilter('pix')">🟢 PIX (<span id="flt-cnt-pix">0</span>)</button>
           <button type="button" class="sales-filter-btn cartao-parc" data-filter="cartao_parcelado" onclick="setSalesFilter('cartao_parcelado')">💳 Cartão Parcelado (<span id="flt-cnt-cartao-parc">0</span>)</button>
           <button type="button" class="sales-filter-btn cartao-vista" data-filter="cartao_vista" onclick="setSalesFilter('cartao_vista')">💳 Cartão 1x (<span id="flt-cnt-cartao-vista">0</span>)</button>
@@ -1595,6 +1812,8 @@
           <button type="button" class="sales-filter-btn" data-filter="course_n8n" onclick="setSalesFilter('course_n8n')">🟣 n8n</button>
           <button type="button" class="sales-filter-btn" data-filter="course_cw" onclick="setSalesFilter('course_cw')">💬 Chatwoot</button>
           <button type="button" class="sales-filter-btn" data-filter="course_combo" onclick="setSalesFilter('course_combo')">⚡ Combo</button>
+          <button type="button" class="sales-filter-btn" data-filter="course_vps" onclick="setSalesFilter('course_vps')">🚀 Curso VPS (<span id="flt-cnt-vps">0</span>)</button>
+          <button type="button" class="sales-filter-btn" data-filter="devolucoes" onclick="setSalesFilter('devolucoes')" style="border-color:rgba(248,113,113,.45)">↩️ Devoluções (<span id="flt-cnt-dev">0</span>)</button>
         </div>
 
         <div class="table-responsive">
@@ -1812,59 +2031,65 @@
   <!-- MODAL: EDITAR ALUNO & CURSOS -->
   <div id="modal-edit" class="modal-overlay" style="display:none;">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="edit-modal-title">Editar Aluno</h3>
-        <button class="close-btn" onclick="closeEditModal()">&times;</button>
+      <div class="em-head">
+        <div class="modal-header">
+          <h3 id="edit-modal-title">Editar Aluno</h3>
+          <button class="close-btn" onclick="closeEditModal()">&times;</button>
+        </div>
+        <div id="em-summary" class="em-summary"></div>
+        <div class="em-tabs" role="tablist">
+          <button type="button" class="em-tab active" data-em-tab-btn="cursos" onclick="emSwitchTab('cursos')">🎓 Cursos &amp; Mundos</button>
+          <button type="button" class="em-tab" data-em-tab-btn="dados" onclick="emSwitchTab('dados')">👤 Dados &amp; Login</button>
+          <button type="button" class="em-tab" data-em-tab-btn="prazo" onclick="emSwitchTab('prazo')">⏱️ Prazo &amp; Cobrança</button>
+        </div>
       </div>
+
       <form id="form-edit-student">
         <input type="hidden" id="edit-id">
         <input type="hidden" id="edit-source-course">
 
-        <div class="form-group" style="margin-bottom:12px;">
-          <label>Nome Completo</label>
-          <input type="text" id="edit-name" required>
-        </div>
-        <div class="form-grid" style="margin-bottom:12px;">
-          <div class="form-group">
-            <label>E-mail</label>
-            <input type="email" id="edit-email">
+        <!-- ABA 1: CURSOS & MUNDOS (organizado sem poluição visual) -->
+        <div id="em-courses-card" data-em-tab="cursos" class="em-card" style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <label style="font-weight:700; color:#fff; margin:0; font-size:14px;">🎓 Cursos Liberados para este Aluno</label>
+            <span style="font-size:11.5px; color:var(--text-muted);">Mesma senha e prazo em todos os cursos marcados</span>
           </div>
-          <div class="form-group">
-            <label>WhatsApp</label>
-            <input type="tel" id="edit-phone">
-          </div>
-        </div>
-
-        <!-- Seletor de Cursos Liberados com Checkboxes -->
-        <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
-          <label style="font-weight:700; color:#fff; display:block; margin-bottom:8px; font-size:14px;">🎓 Cursos Liberados para este Aluno:</label>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Marque ou desmarque para conceder ou revogar o acesso em cada curso. Se marcar ambos, o aluno vira Combo e usa a mesma senha em ambos!</p>
-          
-          <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="em-courses-grid">
             <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
               <input type="checkbox" id="edit-course-n8n" style="width:18px; height:18px; accent-color:var(--purple);">
               <div>
                 <b style="color:#c4b5fd;">🟣 Academia n8n</b>
-                <small style="color:var(--text-muted); display:block; font-size:11.5px;">Acesso ao simulador e missões de automação com n8n.</small>
+                <small style="color:var(--text-muted); display:block; font-size:11.5px;">Simulador e missões de automação com n8n.</small>
               </div>
             </label>
             <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
               <input type="checkbox" id="edit-course-cw" style="width:18px; height:18px; accent-color:var(--blue);">
               <div>
                 <b style="color:#7dd3fc;">💬 Academia Chatwoot</b>
-                <small style="color:var(--text-muted); display:block; font-size:11.5px;">Acesso ao simulador de canais, atendimento e CRM Chatwoot.</small>
+                <small style="color:var(--text-muted); display:block; font-size:11.5px;">Simulador de canais, atendimento e CRM.</small>
               </div>
             </label>
           </div>
         </div>
 
-        <!-- Seletor de Mundos Liberados com Checkboxes -->
-        <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
+        <!-- Seletor limpo de área do curso (mostra um curso por vez ou todos) -->
+        <div id="em-subbar" data-em-tab="cursos" class="em-subbar">
+          <span class="em-subbar-lbl">Área do curso:</span>
+          <div class="em-subtabs">
+            <button type="button" class="em-subtab active" data-em-course-btn="n8n" onclick="emSwitchCourse('n8n')"><span class="em-dot" id="em-dot-n8n"></span>🟣 Academia n8n</button>
+            <button type="button" class="em-subtab" data-em-course-btn="vps" onclick="emSwitchCourse('vps')"><span class="em-dot" id="em-dot-vps"></span>🚀 Curso VPS</button>
+            <button type="button" class="em-subtab" data-em-course-btn="claude" onclick="emSwitchCourse('claude')"><span class="em-dot" id="em-dot-claude"></span>🤖 Curso Claude</button>
+            <button type="button" class="em-subtab" data-em-course-btn="all" onclick="emSwitchCourse('all')">📋 Ver Todos</button>
+          </div>
+        </div>
+
+        <!-- Seletor de Mundos — Academia n8n (filho direto do form para compatibilidade com scripts VPS/Claude) -->
+        <div id="edit-n8n-box" data-em-tab="cursos" data-em-course="n8n" class="em-card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-            <label style="font-weight:700; color:#fff; font-size:14px; margin:0;">🗺️ Liberação de Mundos (Módulos):</label>
+            <label style="font-weight:700; color:#fff; font-size:14px; margin:0;">🟣 Liberação de Mundos · Academia n8n</label>
             <span id="edit-mundos-badge" class="badge" style="background:rgba(99,102,241,0.2); color:#a5b4fc;">Configuração de Acesso</span>
           </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Defina quais mundos estão disponíveis para o aluno estudar. Você pode liberar mundo por mundo ou liberar todos de uma vez.</p>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Defina quais mundos do curso n8n estão liberados para o aluno estudar.</p>
 
           <!-- Destaque: Liberar Todos -->
           <div style="background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.3); border-radius:8px; padding:10px 14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -1875,7 +2100,7 @@
             <span style="font-size:11px; color:#c4b5fd;">(Mundos 1, 2, 3 e 4)</span>
           </div>
 
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
             <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#fff; cursor:not-allowed; opacity:0.85;">
               <input type="checkbox" id="edit-world-m1" checked disabled style="accent-color:#10b981; width:16px; height:16px;">
               <span><b>Mundo 1</b> (Primeiros passos · Padrão)</span>
@@ -1895,102 +2120,134 @@
           </div>
         </div>
 
-        <div class="form-grid" style="margin-bottom:16px;">
-          <div class="form-group">
-            <label>Usuário de Acesso (Login)</label>
-            <input type="text" id="edit-user" style="font-family:var(--font-mono);" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex: sandra">
-            <small style="color:var(--text-dim); font-size:11.5px; margin-top:2px; display:block;">Sem espaços ou acentos. Letras minúsculas recomendadas (ex: sandra).</small>
-          </div>
-          <div class="form-group">
-            <label>Senha de Acesso</label>
-            <div style="display:flex; gap:6px;">
-              <input type="text" id="edit-pass" style="font-family:var(--font-mono);">
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-gen-pass" title="Gerar nova senha">🎲</button>
-            </div>
-          </div>
+        <div id="em-vps-empty" class="em-empty-course em-hidden">
+          <div style="font-size:14px; font-weight:700; color:#fdba74; margin-bottom:6px;">🚀 Curso VPS desmarcado para este aluno</div>
+          <p style="margin:0 0 12px;">Ative o Curso VPS acima para liberar os 7 mundos e escolher o tipo de acesso (curso e/ou apostila).</p>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="emEnableVpsNow()">✅ Ativar Curso VPS agora</button>
         </div>
 
-        <!-- CONTROLE E AMPLIAÇÃO DE PRAZO DO ALUNO -->
-        <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-            <label style="font-weight:700; color:#fff; font-size:14px; margin:0;">⏱️ Prazo de Acesso & Expiração:</label>
-            <span id="edit-prazo-badge" class="badge badge-prazo-ok">Calculando...</span>
+        <!-- ABA 2: DADOS PESSOAIS, LOGIN E STATUS -->
+        <div id="em-pane-dados" data-em-tab="dados" class="em-hidden">
+          <div class="em-grid-2">
+            <div class="em-card" style="margin-bottom:0;">
+              <label style="font-weight:700; color:#fff; display:block; margin-bottom:12px; font-size:14px;">👤 Dados do Aluno</label>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label>Nome Completo</label>
+                <input type="text" id="edit-name" required>
+              </div>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label>E-mail</label>
+                <input type="email" id="edit-email">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>WhatsApp</label>
+                <input type="tel" id="edit-phone">
+              </div>
+            </div>
+
+            <div class="em-card" style="margin-bottom:0;">
+              <label style="font-weight:700; color:#fff; display:block; margin-bottom:12px; font-size:14px;">🔑 Acesso &amp; Status</label>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label>Usuário de Acesso (Login)</label>
+                <input type="text" id="edit-user" style="font-family:var(--font-mono);" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex: sandra">
+                <small style="color:var(--text-dim); font-size:11.5px; margin-top:2px; display:block;">Sem espaços ou acentos. Letras minúsculas recomendadas.</small>
+              </div>
+              <div class="form-group" style="margin-bottom:12px;">
+                <label>Senha de Acesso</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="edit-pass" style="font-family:var(--font-mono);">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-gen-pass" title="Gerar nova senha">🎲</button>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Status do Aluno</label>
+                <select id="edit-status">
+                  <option value="ativo">🟢 Ativo (Acesso Liberado)</option>
+                  <option value="bloqueado">🔴 Bloqueado (Sem Acesso)</option>
+                </select>
+              </div>
+            </div>
           </div>
 
-          <div id="edit-prazo-info-box" class="prazo-preview-box prazo-preview-ok" style="margin-bottom:12px;">
-            <span id="edit-prazo-info-icon">🟢</span>
-            <div id="edit-prazo-info-text">Carregando prazo...</div>
-          </div>
-
-          <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">
-            ⚡ <b>Ampliar / Estender Prazo com 1 clique</b> (prorroga a partir de hoje ou soma ao prazo atual):
-          </label>
-          <div class="prazo-preset-bar">
-            <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(15)">+15 dias</button>
-            <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(30)">+30 dias</button>
-            <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(60)">+60 dias</button>
-            <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(90)">+90 dias</button>
-            <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(180)">+6 meses</button>
-            <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(365)">+1 ano</button>
-            <button type="button" class="prazo-preset-btn" onclick="setEditPrazoLifetime()">♾️ Tornar Vitalício</button>
-          </div>
-
-          <div class="form-grid" style="margin-top:10px; margin-bottom:0;">
+          <div class="em-card" style="margin-top:16px;">
             <div class="form-group" style="margin-bottom:0;">
-              <label style="font-size:12px;">Data Limite (ou escolha no calendário):</label>
-              <input type="date" id="edit-until" onchange="onEditPrazoDateChange()">
-            </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label style="font-size:12px;">Ação ao Expirar:</label>
-              <select id="edit-expire-action">
-                <option value="warn">Apenas alertar no painel (meta de estudo)</option>
-                <option value="block">Bloquear acesso após expirar prazo</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="edit-unblock-prompt" style="display:none; margin-top:12px; padding:10px 14px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); border-radius:6px;">
-            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#6ee7b7; cursor:pointer;">
-              <input type="checkbox" id="edit-auto-unblock" checked style="accent-color:#10b981; width:16px; height:16px;">
-              <b>Desbloquear e reativar acesso do aluno imediatamente ao salvar novo prazo</b>
-            </label>
-          </div>
-        </div>
-
-        <!-- Condições Comerciais e Cobrança no Modal de Edição -->
-        <div style="background:var(--surface-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
-          <label style="font-weight:700; color:#fff; display:block; margin-bottom:8px; font-size:14px;">💳 Condições Comerciais & Cobrança:</label>
-          <div class="form-grid" style="margin-bottom:0;">
-            <div class="form-group" style="margin-bottom:0;">
-              <label>Tipo de Cobrança</label>
-              <select id="edit-plan">
-                <option value="paid">Pagamento Único</option>
-                <option value="free">Cortesia (Acesso Gratuito)</option>
-                <option value="custom">Valor Personalizado</option>
-              </select>
-            </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label>Valor (R$)</label>
-              <input type="number" step="0.01" id="edit-val" value="88.20">
-              <small id="edit-val-tip" style="color:var(--text-dim); font-size:11px; margin-top:3px; display:block;"></small>
+              <label>📝 Observação Interna</label>
+              <textarea id="edit-note" rows="3" placeholder="Anotações internas sobre este aluno..."></textarea>
             </div>
           </div>
         </div>
 
-        <div class="form-group" style="margin-bottom:16px;">
-          <label>Status do Aluno</label>
-          <select id="edit-status">
-            <option value="ativo">🟢 Ativo (Acesso Liberado)</option>
-            <option value="bloqueado">🔴 Bloqueado (Sem Acesso)</option>
-          </select>
+        <!-- ABA 3: PRAZO & COBRANÇA -->
+        <div id="em-pane-prazo" data-em-tab="prazo" class="em-hidden">
+          <div class="em-grid-2">
+            <!-- CONTROLE E AMPLIAÇÃO DE PRAZO DO ALUNO -->
+            <div class="em-card" style="margin-bottom:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+                <label style="font-weight:700; color:#fff; font-size:14px; margin:0;">⏱️ Prazo de Acesso &amp; Expiração</label>
+                <span id="edit-prazo-badge" class="badge badge-prazo-ok">Calculando...</span>
+              </div>
+
+              <div id="edit-prazo-info-box" class="prazo-preview-box prazo-preview-ok" style="margin-bottom:12px;">
+                <span id="edit-prazo-info-icon">🟢</span>
+                <div id="edit-prazo-info-text">Carregando prazo...</div>
+              </div>
+
+              <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:6px;">
+                ⚡ <b>Ampliar / Estender Prazo com 1 clique</b>:
+              </label>
+              <div class="prazo-preset-bar">
+                <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(15)">+15 dias</button>
+                <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(30)">+30 dias</button>
+                <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(60)">+60 dias</button>
+                <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(90)">+90 dias</button>
+                <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(180)">+6 meses</button>
+                <button type="button" class="prazo-preset-btn" onclick="addDaysToEditPrazo(365)">+1 ano</button>
+                <button type="button" class="prazo-preset-btn" onclick="setEditPrazoLifetime()">♾️ Tornar Vitalício</button>
+              </div>
+
+              <div class="form-grid" style="margin-top:10px; margin-bottom:0;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label style="font-size:12px;">Data Limite:</label>
+                  <input type="date" id="edit-until" onchange="onEditPrazoDateChange()">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label style="font-size:12px;">Ação ao Expirar:</label>
+                  <select id="edit-expire-action">
+                    <option value="warn">Apenas alertar no painel (meta de estudo)</option>
+                    <option value="block">Bloquear acesso após expirar prazo</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="edit-unblock-prompt" style="display:none; margin-top:12px; padding:10px 14px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); border-radius:6px;">
+                <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#6ee7b7; cursor:pointer;">
+                  <input type="checkbox" id="edit-auto-unblock" checked style="accent-color:#10b981; width:16px; height:16px;">
+                  <b>Desbloquear e reativar acesso do aluno imediatamente ao salvar novo prazo</b>
+                </label>
+              </div>
+            </div>
+
+            <!-- Condições Comerciais e Cobrança no Modal de Edição -->
+            <div class="em-card" style="margin-bottom:0;">
+              <label style="font-weight:700; color:#fff; display:block; margin-bottom:12px; font-size:14px;">💳 Condições Comerciais &amp; Cobrança</label>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label>Tipo de Cobrança</label>
+                <select id="edit-plan">
+                  <option value="paid">Pagamento Único</option>
+                  <option value="free">Cortesia (Acesso Gratuito)</option>
+                  <option value="custom">Valor Personalizado</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Valor (R$)</label>
+                <input type="number" step="0.01" id="edit-val" value="88.20">
+                <small id="edit-val-tip" style="color:var(--text-dim); font-size:11px; margin-top:4px; display:block;"></small>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="form-group" style="margin-bottom:20px;">
-          <label>Observação Interna</label>
-          <textarea id="edit-note" rows="2"></textarea>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="em-footer">
           <button type="button" class="btn btn-danger btn-sm" id="btn-delete-student">Remover Aluno</button>
           <div style="display:flex; gap:10px;">
             <button type="button" class="btn btn-ghost" onclick="closeEditModal()">Cancelar</button>
@@ -2691,16 +2948,43 @@
     }
 
     /* ---------- Renderização Principal da Interface ---------- */
+    /* Filtro por curso (09/12): clicar num cartão do topo mostra só aquele curso em todas as abas */
+    const CURSO_NOMES = { n8n: 'a Academia n8n', chatwoot: 'a Academia Chatwoot', vps: 'a Academia VPS' };
+    function cursoOk(s) {
+      const c = DB.filterCourse;
+      if (c === 'n8n') return !!s.hasN8N;
+      if (c === 'chatwoot') return !!s.hasCW;
+      if (c === 'vps') return !!(window.CoolifyGestor && window.CoolifyGestor.temVps && window.CoolifyGestor.temVps(s));
+      return true;
+    }
+    function vendaOk(v) {
+      const c = DB.filterCourse;
+      if (c === 'n8n') return v.course === 'n8n' || v.course === 'combo';
+      if (c === 'chatwoot') return v.course === 'chatwoot' || v.course === 'combo';
+      if (c === 'vps') return v.course === 'vps';
+      return true;
+    }
+    window.setCourseFilter = function(c) {
+      DB.filterCourse = c || 'combo';
+      document.querySelectorAll('.course-pill').forEach(x => x.classList.toggle('active', x.dataset.course === DB.filterCourse));
+      const bn = document.getElementById('course-filter-banner');
+      if (bn) { bn.hidden = DB.filterCourse === 'combo'; const n = document.getElementById('cfb-nome'); if (n) n.textContent = CURSO_NOMES[DB.filterCourse] || ''; }
+      const tabCool = document.getElementById('tab-view-coolify');
+      if (DB.filterCourse !== 'vps' && tabCool && tabCool.style.display !== 'none') switchTab('geral');
+      renderAll();
+    };
+
     function renderAll() {
-      const allStudents = getUnifiedStudents();
+      const todosAlunos = getUnifiedStudents();
+      const allStudents = todosAlunos.filter(cursoOk);
       const n8nOnly = allStudents.filter(s => s.hasN8N && !s.hasCW);
       const cwOnly  = allStudents.filter(s => !s.hasN8N && s.hasCW);
       const combo   = allStudents.filter(s => s.hasN8N && s.hasCW);
 
       // Atualiza Badges de Alunos no Hero
-      document.getElementById('badge-total-students').textContent = `${allStudents.length} aluno${allStudents.length === 1 ? '' : 's'}`;
-      document.getElementById('badge-n8n-students').textContent = `${allStudents.filter(s => s.hasN8N).length} aluno${allStudents.filter(s => s.hasN8N).length === 1 ? '' : 's'}`;
-      document.getElementById('badge-cw-students').textContent = `${allStudents.filter(s => s.hasCW).length} aluno${allStudents.filter(s => s.hasCW).length === 1 ? '' : 's'}`;
+      document.getElementById('badge-total-students').textContent = `${todosAlunos.length} aluno${todosAlunos.length === 1 ? '' : 's'}`;
+      document.getElementById('badge-n8n-students').textContent = `${todosAlunos.filter(s => s.hasN8N).length} aluno${todosAlunos.filter(s => s.hasN8N).length === 1 ? '' : 's'}`;
+      document.getElementById('badge-cw-students').textContent = `${todosAlunos.filter(s => s.hasCW).length} aluno${todosAlunos.filter(s => s.hasCW).length === 1 ? '' : 's'}`;
 
       // Tab Counters
       const freeCount = allStudents.filter(s => (s.plan === 'free' || Number(s.val) === 0)).length;
@@ -2740,6 +3024,7 @@
       // Filtro de Curso Selecionado no Topo
       if (DB.filterCourse === 'n8n') filtered = filtered.filter(s => s.hasN8N);
       else if (DB.filterCourse === 'chatwoot') filtered = filtered.filter(s => s.hasCW);
+      else if (DB.filterCourse === 'vps') filtered = filtered.filter(cursoOk);
 
       // Filtro das Abas Internas
       if (DB.filterType === 'n8n') filtered = filtered.filter(s => s.hasN8N && !s.hasCW);
@@ -2884,6 +3169,9 @@
       const valInput = document.getElementById('sale-val');
       if (c === 'combo') {
         valInput.value = '147.00';
+      } else if (c === 'vps') {
+        valInput.value = localStorage.getItem('a3d_preco_vps') || '';
+        valInput.placeholder = 'Valor do Curso VPS';
       } else {
         valInput.value = '88.20';
       }
@@ -2949,6 +3237,10 @@
         list = list.filter(v => v.course === 'chatwoot');
       } else if (activeSalesFilter === 'course_combo') {
         list = list.filter(v => v.course === 'combo');
+      } else if (activeSalesFilter === 'course_vps') {
+        list = list.filter(v => v.course === 'vps');
+      } else if (activeSalesFilter === 'devolucoes') {
+        list = list.filter(v => v.estorno);
       }
 
       if (q) {
@@ -2972,6 +3264,7 @@
         let prodBadge = `<span class="badge badge-combo">⚡ Combo n8n + CW</span>`;
         if (v.course === 'chatwoot') prodBadge = `<span class="badge badge-cw">💬 Academia Chatwoot</span>`;
         else if (v.course === 'n8n') prodBadge = `<span class="badge badge-n8n">🟣 Academia n8n</span>`;
+        else if (v.course === 'vps') prodBadge = `<span class="badge" style="background:rgba(249,115,22,.18);color:#fdba74;border:1px solid rgba(249,115,22,.45)">🚀 Curso VPS</span>`;
 
         const val = (+v.valor || 88.20).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         const dt = (v.pagoEm || v.ts) ? new Date(v.pagoEm || v.ts).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'Hoje';
@@ -3001,6 +3294,10 @@
         if (v.status === 'aguardando_compensacao' || v.status === 'pendente') {
           statusBadge = `<span class="badge" style="background:rgba(245,158,11,0.2); color:#fde68a; border:1px solid rgba(245,158,11,0.5);">⏳ Aguardando Boleto</span>`;
         }
+        if (v.estorno) {
+          const ev = (+v.estorno.valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+          statusBadge = `<span class="badge" style="background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid rgba(239,68,68,0.5);">↩️ ${v.estorno.parcial ? 'Devolução parcial' : 'Devolvido'}</span><div style="font-size:11px; color:var(--text-muted); margin-top:4px;">${ev} em ${new Date(v.estorno.em).toLocaleDateString('pt-BR')}${v.estorno.motivo ? '<br>' + escapeHtml(v.estorno.motivo) : ''}</div>`;
+        }
 
         // Ações
         let actionBtns = `
@@ -3018,6 +3315,9 @@
           `;
         }
 
+        actionBtns += v.estorno ? `
+            <button class="btn btn-ghost btn-sm" onclick="undoRefund('${v.id}')" title="Desfazer o registro da devolução">↩️ Desfazer</button>` : `
+            <button class="btn btn-ghost btn-sm" style="color:#fca5a5; border-color:rgba(239,68,68,.5);" onclick="openRefundModal('${v.id}')" title="Registrar devolução (estorno) desta venda">↩️ Estorno</button>`;
         actionBtns += `
             <button class="btn btn-ghost btn-sm" style="color:#f87171;" onclick="deleteSaleRecord('${v.id}', '${v.course}')" title="Excluir registro de venda">
               🗑️
@@ -3060,7 +3360,7 @@
         }
       });
 
-      currentSalesList = Array.from(salesMap.values());
+      currentSalesList = Array.from(salesMap.values()).filter(vendaOk);
       currentSalesList.sort((a,b) => (b.pagoEm || b.ts || 0) - (a.pagoEm || a.ts || 0));
 
       const totalCount = currentSalesList.length;
@@ -3079,16 +3379,23 @@
       const courseRev = {
         n8n: 0,
         chatwoot: 0,
-        combo: 0
+        combo: 0,
+        vps: 0
       };
+      const dev = { count: 0, total: 0 };
+      let vpsCount = 0;
 
       currentSalesList.forEach(v => {
-        const val = (+v.valor || 0);
+        const bruto = (+v.valor || 0);
+        const devolvido = v.estorno ? Math.min(+v.estorno.valor || 0, bruto) : 0;
+        if (v.estorno) { dev.count++; dev.total += devolvido; }
+        const val = bruto - devolvido; /* receita líquida: já desconta as devoluções */
         totalRevenue += val;
 
         // Curso
         if (v.course === 'chatwoot') courseRev.chatwoot += val;
         else if (v.course === 'combo') courseRev.combo += val;
+        else if (v.course === 'vps') { courseRev.vps += val; vpsCount++; }
         else courseRev.n8n += val;
 
         // Método
@@ -3152,11 +3459,18 @@
       }
 
       // Atualiza Contadores dos Filtros
-      document.getElementById('flt-cnt-all').textContent = totalCount;
+      document.getElementById('sflt-cnt-all').textContent = totalCount;
       document.getElementById('flt-cnt-pix').textContent = stats.pix.count;
       document.getElementById('flt-cnt-cartao-parc').textContent = stats.cartao_parcelado.count;
       document.getElementById('flt-cnt-cartao-vista').textContent = stats.cartao_vista.count;
       document.getElementById('flt-cnt-boleto').textContent = stats.boleto.count;
+      const setTxt = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+      const brl = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      setTxt('flt-cnt-vps', vpsCount); setTxt('flt-cnt-dev', dev.count);
+      setTxt('kpi-sales-dev-val', brl(dev.total));
+      setTxt('kpi-sales-dev-sub', dev.count ? `${dev.count} devoluç${dev.count === 1 ? 'ão' : 'ões'} · ${totalCount ? Math.round(dev.count / totalCount * 100) : 0}% das vendas` : 'Nenhuma devolução');
+      setTxt('kpi-sales-vps-val', brl(courseRev.vps));
+      setTxt('kpi-sales-vps-sub', `${vpsCount} venda${vpsCount === 1 ? '' : 's'}${vpsCount ? ' · ticket médio ' + brl(courseRev.vps / vpsCount) : ''}`);
 
       // Renderiza Tabela de Relatório Analítico
       renderSalesReportTable(stats, totalCount, totalRevenue);
@@ -3362,14 +3676,15 @@
       const courses = [
         { name: 'Academia n8n', key: 'n8n', rev: courseRev.n8n, color: '#8b5cf6' },
         { name: 'Academia CW', key: 'chatwoot', rev: courseRev.chatwoot, color: '#0284c7' },
-        { name: 'Combo (Ambos)', key: 'combo', rev: courseRev.combo, color: '#f59e0b' }
+        { name: 'Combo (Ambos)', key: 'combo', rev: courseRev.combo, color: '#f59e0b' },
+        { name: 'Curso VPS', key: 'vps', rev: courseRev.vps || 0, color: '#f97316' }
       ];
 
       const maxRev = Math.max(...courses.map(c => c.rev), 100);
       const chartBottom = h - 35;
       const chartTop = 30;
       const chartHeight = chartBottom - chartTop;
-      const barWidth = 60;
+      const barWidth = courses.length > 3 ? 48 : 60;
       const spacing = (w - (courses.length * barWidth)) / (courses.length + 1);
 
       courses.forEach((c, i) => {
@@ -3419,7 +3734,7 @@
         alert('Nenhuma venda registrada para exportar.');
         return;
       }
-      const headers = ['ID Venda', 'Data', 'Cliente', 'Email', 'WhatsApp', 'Curso', 'Forma de Pagamento', 'Parcelas', 'Valor Total (R$)', 'Status', 'Obs'];
+      const headers = ['ID Venda', 'Data', 'Cliente', 'Email', 'WhatsApp', 'Curso', 'Forma de Pagamento', 'Parcelas', 'Valor Total (R$)', 'Status', 'Obs', 'Devolvido (R$)', 'Data da devolução', 'Motivo da devolução'];
       const rows = currentSalesList.map(v => [
         `"${v.id || ''}"`,
         `"${new Date(v.pagoEm || v.ts || Date.now()).toLocaleDateString('pt-BR')}"`,
@@ -3431,7 +3746,10 @@
         `"${v.parcelas || 1}"`,
         `"${(+v.valor || 0).toFixed(2)}"`,
         `"${v.status || 'pago'}"`,
-        `"${(v.note || '').replace(/"/g, '""')}"`
+        `"${(v.note || '').replace(/"/g, '""')}"`,
+        `"${v.estorno ? (+v.estorno.valor || 0).toFixed(2) : ''}"`,
+        `"${v.estorno ? new Date(v.estorno.em).toLocaleDateString('pt-BR') : ''}"`,
+        `"${v.estorno ? (v.estorno.motivo || '').replace(/"/g, '""') : ''}"`
       ]);
 
       const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\r\n');
@@ -3487,6 +3805,245 @@
       }
     };
 
+    /* =========================================================================
+       RELATÓRIO EM PDF (09/12) · escolha período, curso, forma e seções;
+       abre uma página pronta para imprimir ou "Salvar como PDF".
+       ========================================================================= */
+    const RP_CURSOS = { n8n: ['🟣 Academia n8n', '#8b5cf6'], chatwoot: ['💬 Academia Chatwoot', '#0284c7'], combo: ['⚡ Combo n8n + CW', '#f59e0b'], vps: ['🚀 Curso VPS', '#f97316'] };
+    const RP_FORMAS = { pix: ['PIX', '#10b981'], cartao_parcelado: ['Cartão parcelado', '#8b5cf6'], cartao_vista: ['Cartão à vista', '#0ea5e9'], boleto: ['Boleto', '#eab308'], outro: ['Outro', '#94a3b8'] };
+    const rpForma = v => v.forma === 'pix' ? 'pix' : (v.forma === 'cartao_parcelado' || (v.forma === 'cartao' && v.parcelas > 1)) ? 'cartao_parcelado' : (v.forma === 'cartao_vista' || v.forma === 'cartao') ? 'cartao_vista' : v.forma === 'boleto' ? 'boleto' : 'outro';
+    const rpCurso = v => RP_CURSOS[v.course] ? v.course : 'n8n';
+    const rpData = v => v.pagoEm || v.ts || 0;
+    const rpBRL = n => (+n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const rpDia = t => new Date(t).toLocaleDateString('pt-BR');
+    const rpISO = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
+
+    window.openSalesPdfModal = function() {
+      document.getElementById('rp-ov')?.remove();
+      const hoje = new Date();
+      const chk = (n, v, t, on) => `<label style="display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.04);cursor:pointer;font-size:13px"><input type="checkbox" name="${n}" value="${v}" ${on === false ? '' : 'checked'} style="accent-color:#8b5cf6;width:16px;height:16px">${t}</label>`;
+      document.body.insertAdjacentHTML('beforeend', `
+        <div id="rp-ov" style="position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto">
+          <div class="card" style="max-width:760px;width:100%;margin:0">
+            <div class="card-title">📄 Relatório de Vendas em PDF</div>
+            <div class="card-desc" style="margin-bottom:16px">Escolha o período e os filtros. O relatório abre numa aba nova, pronto para <b>Salvar como PDF</b> ou imprimir.</div>
+            <label style="font-size:12px;color:var(--text-muted)">Período</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px" id="rp-atalhos">
+              ${[['mes', 'Este mês'], ['mespass', 'Mês passado'], ['30', 'Últimos 30 dias'], ['90', 'Últimos 90 dias'], ['ano', 'Este ano'], ['tudo', 'Tudo']].map(([k, t]) => `<button type="button" class="sales-filter-btn${k === 'mes' ? ' active' : ''}" data-rp="${k}">${t}</button>`).join('')}
+            </div>
+            <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+              <div class="form-group"><label>De</label><input type="date" id="rp-de"></div>
+              <div class="form-group"><label>Até</label><input type="date" id="rp-ate" value="${rpISO(hoje)}"></div>
+            </div>
+            <label style="font-size:12px;color:var(--text-muted)">Cursos</label>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;margin:6px 0 12px">${Object.entries(RP_CURSOS).map(([k, [t]]) => chk('rp-c', k, t)).join('')}</div>
+            <label style="font-size:12px;color:var(--text-muted)">Formas de pagamento</label>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0 12px">${Object.entries(RP_FORMAS).map(([k, [t]]) => chk('rp-f', k, t)).join('')}</div>
+            <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+              <div class="form-group"><label>Situação</label><select id="rp-st"><option value="todas">Todas as vendas</option><option value="pagas">Só pagas (sem devolução)</option><option value="pend">Só pendentes (boleto)</option><option value="dev">Só devoluções</option></select></div>
+              <div class="form-group"><label>Cliente (opcional)</label><input type="text" id="rp-q" placeholder="Nome, e-mail ou WhatsApp"></div>
+            </div>
+            <label style="font-size:12px;color:var(--text-muted)">O que incluir no relatório</label>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px;margin:6px 0 16px">
+              ${chk('rp-s', 'resumo', '📌 Resumo executivo e números')}${chk('rp-s', 'insights', '💡 Análise automática (insights)')}${chk('rp-s', 'evol', '📈 Evolução no tempo')}${chk('rp-s', 'cursos', '🎓 Vendas por curso')}${chk('rp-s', 'formas', '💳 Vendas por forma de pagamento')}${chk('rp-s', 'semana', '📅 Melhores dias da semana')}${chk('rp-s', 'clientes', '🏅 Maiores clientes')}${chk('rp-s', 'dev', '↩️ Devoluções')}${chk('rp-s', 'lista', '📋 Lista completa das vendas')}
+            </div>
+            <div class="form-group"><label>Observação do gestor (sai na capa, opcional)</label><input type="text" id="rp-obs" placeholder="Ex.: Fechamento de dezembro para a reunião de sócios"></div>
+            <p id="rp-msg" style="font-size:12.5px;color:#fde68a;min-height:18px;margin:4px 0 10px"></p>
+            <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost" onclick="document.getElementById('rp-ov').remove()">Cancelar</button><button class="btn btn-purple" id="rp-go">📄 Gerar relatório</button></div>
+          </div>
+        </div>`);
+      const setPer = k => {
+        const h = new Date(); let de = null, ate = h;
+        if (k === 'mes') de = new Date(h.getFullYear(), h.getMonth(), 1);
+        else if (k === 'mespass') { de = new Date(h.getFullYear(), h.getMonth() - 1, 1); ate = new Date(h.getFullYear(), h.getMonth(), 0); }
+        else if (k === '30' || k === '90') de = new Date(h.getTime() - (+k - 1) * 864e5);
+        else if (k === 'ano') de = new Date(h.getFullYear(), 0, 1);
+        document.getElementById('rp-de').value = de ? rpISO(de) : '';
+        document.getElementById('rp-ate').value = k === 'tudo' ? '' : rpISO(ate);
+        document.querySelectorAll('#rp-atalhos button').forEach(b => b.classList.toggle('active', b.dataset.rp === k));
+      };
+      document.querySelectorAll('#rp-atalhos button').forEach(b => b.onclick = () => setPer(b.dataset.rp));
+      setPer('mes');
+      document.getElementById('rp-go').onclick = () => {
+        const vals = n => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
+        const o = { de: document.getElementById('rp-de').value, ate: document.getElementById('rp-ate').value, cursos: vals('rp-c'), formas: vals('rp-f'), st: document.getElementById('rp-st').value, q: document.getElementById('rp-q').value.trim().toLowerCase(), sec: vals('rp-s'), obs: document.getElementById('rp-obs').value.trim(), per: document.querySelector('#rp-atalhos .active')?.textContent || '' };
+        if (!o.cursos.length || !o.formas.length) { document.getElementById('rp-msg').textContent = 'Marque pelo menos um curso e uma forma de pagamento.'; return; }
+        if (!o.sec.length) { document.getElementById('rp-msg').textContent = 'Marque pelo menos uma seção para incluir.'; return; }
+        const w = window.open('', '_blank');
+        if (!w) { document.getElementById('rp-msg').textContent = 'O navegador bloqueou a aba nova. Libere pop-ups para este site e tente de novo.'; return; }
+        w.document.open(); w.document.write(buildSalesReportHTML(o)); w.document.close();
+        document.getElementById('rp-ov').remove();
+      };
+    };
+
+    function rpFiltra(o, de, ate) {
+      return currentSalesList.filter(v => {
+        const t = rpData(v);
+        if (de && t < de) return false;
+        if (ate && t > ate) return false;
+        if (!o.cursos.includes(rpCurso(v))) return false;
+        if (!o.formas.includes(rpForma(v))) return false;
+        if (o.st === 'pagas' && (v.estorno || v.status === 'aguardando_compensacao' || v.status === 'pendente')) return false;
+        if (o.st === 'pend' && !(v.status === 'aguardando_compensacao' || v.status === 'pendente')) return false;
+        if (o.st === 'dev' && !v.estorno) return false;
+        if (o.q && ![v.nome, v.email, v.telefone].join(' ').toLowerCase().includes(o.q)) return false;
+        return true;
+      });
+    }
+    function rpMetricas(L) {
+      const m = { n: L.length, bruto: 0, dev: 0, nDev: 0, pend: 0, nPend: 0, cursos: {}, formas: {}, semana: [0, 0, 0, 0, 0, 0, 0], semanaN: [0, 0, 0, 0, 0, 0, 0], clientes: {} };
+      L.forEach(v => {
+        const b = +v.valor || 0, d = v.estorno ? Math.min(+v.estorno.valor || 0, b) : 0, liq = b - d;
+        m.bruto += b; m.dev += d; if (v.estorno) m.nDev++;
+        if (v.status === 'aguardando_compensacao' || v.status === 'pendente') { m.pend += b; m.nPend++; }
+        const c = rpCurso(v), f = rpForma(v);
+        (m.cursos[c] = m.cursos[c] || { n: 0, v: 0 }); m.cursos[c].n++; m.cursos[c].v += liq;
+        (m.formas[f] = m.formas[f] || { n: 0, v: 0 }); m.formas[f].n++; m.formas[f].v += liq;
+        const wd = new Date(rpData(v)).getDay(); m.semana[wd] += liq; m.semanaN[wd]++;
+        const k = (v.email || v.telefone || v.nome || '?').toLowerCase();
+        (m.clientes[k] = m.clientes[k] || { nome: v.nome || 'Cliente', n: 0, v: 0 }); m.clientes[k].n++; m.clientes[k].v += liq;
+      });
+      m.liq = m.bruto - m.dev; m.ticket = m.n ? m.liq / m.n : 0;
+      return m;
+    }
+    function rpBarras(itens, cor) { /* barras horizontais em SVG */
+      const max = Math.max(...itens.map(i => i.v), 1), h = itens.length * 34 + 6;
+      return `<svg viewBox="0 0 640 ${h}" width="100%" role="img">${itens.map((i, k) => { const w = Math.max(i.v / max * 300, i.v > 0 ? 4 : 0), y = k * 34 + 4; return `<text x="0" y="${y + 18}" font-size="13" fill="#334155">${i.t}</text><rect x="170" y="${y + 4}" width="300" height="20" rx="6" fill="#f1f5f9"/><rect x="170" y="${y + 4}" width="${w}" height="20" rx="6" fill="${i.c || cor}"/><text x="${176 + w}" y="${y + 19}" font-size="12" font-weight="700" fill="#0f172a">${i.l}</text>`; }).join('')}</svg>`;
+    }
+    function rpRosca(itens) {
+      const tot = itens.reduce((a, i) => a + i.v, 0) || 1; let ang = -Math.PI / 2; const R = 70, r = 44, cx = 90, cy = 90;
+      const arcs = itens.filter(i => i.v > 0).map(i => { const a = i.v / tot * Math.PI * 2, a2 = ang + a, big = a > Math.PI ? 1 : 0, p = (rr, aa) => `${cx + rr * Math.cos(aa)} ${cy + rr * Math.sin(aa)}`; const d = a >= Math.PI * 2 - 1e-6 ? `M ${cx} ${cy - R} A ${R} ${R} 0 1 1 ${cx - .01} ${cy - R} L ${cx - .01} ${cy - r} A ${r} ${r} 0 1 0 ${cx} ${cy - r} Z` : `M ${p(R, ang)} A ${R} ${R} 0 ${big} 1 ${p(R, a2)} L ${p(r, a2)} A ${r} ${r} 0 ${big} 0 ${p(r, ang)} Z`; ang = a2; return `<path d="${d}" fill="${i.c}"/>`; }).join('');
+      return `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 180 180" width="170" height="170">${arcs}<text x="90" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${itens.reduce((a, i) => a + i.n, 0)}</text><text x="90" y="106" text-anchor="middle" font-size="11" fill="#64748b">vendas</text></svg><div style="display:grid;gap:6px;font-size:13px">${itens.map(i => `<div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${i.c};margin-right:6px"></span><b>${i.t}</b> · ${i.n} venda${i.n === 1 ? '' : 's'} · ${rpBRL(i.v)} (${Math.round(i.v / tot * 100)}%)</div>`).join('')}</div></div>`;
+    }
+    function rpEvolucao(L, de, ate) {
+      if (!L.length) return '<p class="muted">Sem vendas no período.</p>';
+      const t0 = de || Math.min(...L.map(rpData)), t1 = ate || Math.max(...L.map(rpData)), dias = (t1 - t0) / 864e5;
+      const porMes = dias > 62, chave = t => { const d = new Date(t); return porMes ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}` : rpISO(d); };
+      const B = new Map(); for (let t = t0; t <= t1 + 1; t += porMes ? 864e5 * 28 : 864e5) B.set(chave(t), 0);
+      B.set(chave(t1), B.get(chave(t1)) || 0);
+      L.forEach(v => { const k = chave(rpData(v)); B.set(k, (B.get(k) || 0) + (+v.valor || 0) - (v.estorno ? +v.estorno.valor || 0 : 0)); });
+      const pts = [...B.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1), max = Math.max(...pts.map(p => p[1]), 1), W = 640, H = 200, n = pts.length, bw = Math.max(2, Math.min(36, (W - 40) / n - 3));
+      const lab = k => porMes ? ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][+k.slice(5) - 1] + '/' + k.slice(2, 4) : k.slice(8) + '/' + k.slice(5, 7);
+      const passo = Math.ceil(n / 12);
+      return `<svg viewBox="0 0 ${W} ${H + 30}" width="100%" role="img"><line x1="30" y1="${H}" x2="${W}" y2="${H}" stroke="#cbd5e1"/>${pts.map(([k, v], i) => { const x = 34 + i * ((W - 40) / n), h = v / max * (H - 30); return `<rect x="${x}" y="${H - h}" width="${bw}" height="${h}" rx="3" fill="#8b5cf6"/>${v > 0 && n <= 16 ? `<text x="${x + bw / 2}" y="${H - h - 4}" font-size="10" text-anchor="middle" fill="#334155">${v >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v)}</text>` : ''}${i % passo === 0 ? `<text x="${x + bw / 2}" y="${H + 16}" font-size="10" text-anchor="middle" fill="#64748b">${lab(k)}</text>` : ''}`; }).join('')}</svg><p class="muted">Faturamento líquido ${porMes ? 'por mês' : 'por dia'}.</p>`;
+    }
+
+    function buildSalesReportHTML(o) {
+      const de = o.de ? Date.parse(o.de + 'T00:00:00') : 0, ate = o.ate ? Date.parse(o.ate + 'T23:59:59') : 0;
+      const L = rpFiltra(o, de, ate).sort((a, b) => rpData(a) - rpData(b)), M = rpMetricas(L);
+      /* período anterior, do mesmo tamanho, para comparar */
+      let comp = null;
+      if (de && ate) { const len = ate - de; const P = rpMetricas(rpFiltra(o, de - len - 1000, de - 1000)); comp = P; }
+      const var_ = (a, b) => b ? Math.round((a - b) / b * 100) : null;
+      const seta = p => p == null ? '' : `<span class="${p >= 0 ? 'up' : 'down'}">${p >= 0 ? '▲' : '▼'} ${Math.abs(p)}%</span>`;
+      const tem = s => o.sec.includes(s);
+      const perTxt = (o.de ? rpDia(de) : 'início') + ' a ' + (o.ate ? rpDia(ate) : 'hoje');
+      const filtros = [o.cursos.length === 4 ? 'Todos os cursos' : o.cursos.map(c => RP_CURSOS[c][0]).join(', '), o.formas.length === 5 ? 'Todas as formas' : o.formas.map(f => RP_FORMAS[f][0]).join(', '), { todas: 'Todas as situações', pagas: 'Só pagas', pend: 'Só pendentes', dev: 'Só devoluções' }[o.st], o.q ? 'Cliente: ' + o.q : ''].filter(Boolean);
+      const cursoIt = Object.entries(RP_CURSOS).filter(([k]) => o.cursos.includes(k)).map(([k, [t, c]]) => ({ t, c, n: (M.cursos[k] || {}).n || 0, v: (M.cursos[k] || {}).v || 0 }));
+      const formaIt = Object.entries(RP_FORMAS).filter(([k]) => o.formas.includes(k)).map(([k, [t, c]]) => ({ t, c, n: (M.formas[k] || {}).n || 0, v: (M.formas[k] || {}).v || 0 }));
+      const DS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+      /* insights automáticos */
+      const ins = [];
+      if (M.n) {
+        const cTop = [...cursoIt].sort((a, b) => b.v - a.v)[0], fTop = [...formaIt].sort((a, b) => b.n - a.n)[0];
+        const dTop = M.semana.indexOf(Math.max(...M.semana));
+        if (cTop && cTop.v > 0) ins.push(`🎓 <b>${cTop.t}</b> é o carro-chefe: ${Math.round(cTop.v / (M.liq || 1) * 100)}% do faturamento do período.`);
+        if (fTop && fTop.n > 0) ins.push(`💳 Os clientes preferem <b>${fTop.t}</b> (${Math.round(fTop.n / M.n * 100)}% das vendas). Deixe essa opção bem visível na página de vendas.`);
+        if (M.semanaN[dTop]) ins.push(`📅 <b>${DS[dTop]}</b> é o dia que mais vende. Bom dia para disparar campanhas e mensagens.`);
+        if (comp && comp.n) { const p = var_(M.liq, comp.liq); ins.push(p >= 0 ? `📈 O faturamento <b>cresceu ${p}%</b> em relação ao período anterior do mesmo tamanho.` : `📉 O faturamento <b>caiu ${Math.abs(p)}%</b> em relação ao período anterior. Vale revisar anúncios e ofertas.`); }
+        else if (comp && !comp.n) ins.push('🚀 Não houve vendas no período anterior: este período é todo crescimento.');
+        const taxa = M.nDev / M.n * 100;
+        ins.push(M.nDev ? (taxa > 10 ? `⚠️ A taxa de devolução está em <b>${taxa.toFixed(1)}%</b>, acima dos 10% considerados saudáveis. Veja os motivos na seção de devoluções.` : `↩️ Taxa de devolução de <b>${taxa.toFixed(1)}%</b>: dentro do saudável (até 10%).`) : '✅ Nenhuma devolução no período.');
+        if (M.nPend) ins.push(`⏳ Há <b>${M.nPend} boleto${M.nPend > 1 ? 's' : ''}</b> aguardando compensação (${rpBRL(M.pend)}). Acompanhe para liberar o acesso quando pagar.`);
+        const vps = M.cursos.vps; if (vps && vps.n) ins.push(`🚀 O Curso VPS já soma <b>${vps.n} venda${vps.n > 1 ? 's' : ''}</b> (${rpBRL(vps.v)}), ticket médio de ${rpBRL(vps.v / vps.n)}.`);
+      }
+      const clientes = Object.values(M.clientes).sort((a, b) => b.v - a.v).slice(0, 10);
+      const devs = L.filter(v => v.estorno);
+      const logo = location.origin + '/favicon.png';
+      const sec = (t, h) => `<section><h2>${t}</h2>${h}</section>`;
+      return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório de Vendas · ${perTxt}</title><style>
+        *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f172a;background:#e2e8f0}
+        .bar{position:sticky;top:0;display:flex;gap:10px;justify-content:center;padding:12px;background:#1e1b4b;z-index:5}.bar button{font:inherit;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:#8b5cf6;color:#fff;font-weight:700}.bar .g{background:#ffffff22}
+        .pg{max-width:900px;margin:18px auto;background:#fff;padding:36px 44px;border-radius:14px;box-shadow:0 10px 40px #0002}
+        .capa{background:linear-gradient(135deg,#1e1b4b,#4c1d95 60%,#7c3aed);color:#fff;border-radius:16px;padding:34px;display:grid;gap:10px;margin-bottom:26px}
+        .capa img{width:54px;height:54px;border-radius:12px;background:#fff2;padding:6px}.capa h1{margin:0;font-size:30px}.capa .sub{opacity:.85}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:3px 10px;font-size:12px}
+        h2{font-size:18px;margin:28px 0 12px;padding-bottom:6px;border-bottom:2px solid #ede9fe;color:#4c1d95}
+        .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px}.kpi b{display:block;font-size:20px}.kpi small{color:#64748b;font-size:12px}
+        .up{color:#059669;font-weight:700;font-size:12px}.down{color:#dc2626;font-weight:700;font-size:12px}
+        .ins{display:grid;gap:8px;margin:0;padding:0;list-style:none}.ins li{background:#f5f3ff;border-left:4px solid #8b5cf6;border-radius:8px;padding:10px 12px;font-size:14px}
+        table{width:100%;border-collapse:collapse;font-size:12.5px}th{text-align:left;background:#f8fafc;color:#475569;font-weight:600}th,td{padding:7px 8px;border-bottom:1px solid #eef2f7;vertical-align:top}td.r,th.r{text-align:right}tfoot td{font-weight:800;background:#faf5ff}
+        .muted{color:#64748b;font-size:12px}.tag{display:inline-block;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700}.foot{margin-top:30px;padding-top:12px;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:11px;display:flex;justify-content:space-between}
+        section{break-inside:avoid}.lista{break-inside:auto}
+        @media print{@page{size:A4;margin:12mm}body{background:#fff}.bar{display:none}.pg{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}.capa,.ins li,tfoot td,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+      </style></head><body>
+      <div class="bar"><button onclick="print()">🖨️ Salvar como PDF / Imprimir</button><button class="g" onclick="close()">Fechar</button></div>
+      <div class="pg">
+        <div class="capa"><img src="${logo}" alt="" onerror="this.remove()"><div class="sub">Agente3D · Painel do Gestor</div><h1>Relatório de Vendas</h1><div class="sub">${perTxt}${o.per && o.per !== 'Tudo' ? ' · ' + o.per : ''} · gerado em ${new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</div><div class="chips">${filtros.map(f => `<span>${escapeHtml(f)}</span>`).join('')}</div>${o.obs ? `<div style="margin-top:6px;font-size:14px">📝 ${escapeHtml(o.obs)}</div>` : ''}</div>
+        ${tem('resumo') ? sec('📌 Resumo executivo', `<div class="kpis">
+          <div class="kpi"><b>${rpBRL(M.liq)}</b><small>Faturamento líquido ${comp ? seta(var_(M.liq, comp.liq)) : ''}</small></div>
+          <div class="kpi"><b>${M.n}</b><small>Vendas ${comp ? seta(var_(M.n, comp.n)) : ''}</small></div>
+          <div class="kpi"><b>${rpBRL(M.ticket)}</b><small>Ticket médio</small></div>
+          <div class="kpi"><b>${rpBRL(M.bruto)}</b><small>Faturamento bruto</small></div>
+          <div class="kpi"><b style="color:#dc2626">${rpBRL(M.dev)}</b><small>Devolvido · ${M.nDev} venda${M.nDev === 1 ? '' : 's'}</small></div>
+          <div class="kpi"><b style="color:#b45309">${rpBRL(M.pend)}</b><small>Boletos pendentes · ${M.nPend}</small></div></div>${comp ? `<p class="muted">Setas comparam com o período anterior do mesmo tamanho (${comp.n} venda${comp.n === 1 ? '' : 's'}, ${rpBRL(comp.liq)}).</p>` : ''}`) : ''}
+        ${tem('insights') ? sec('💡 Análise automática', M.n ? `<ul class="ins">${ins.map(i => `<li>${i}</li>`).join('')}</ul>` : '<p class="muted">Sem vendas com esses filtros.</p>') : ''}
+        ${tem('evol') ? sec('📈 Evolução no tempo', rpEvolucao(L, de, ate)) : ''}
+        ${tem('cursos') ? sec('🎓 Vendas por curso', rpBarras(cursoIt.map(i => ({ t: i.t.replace(/^\S+\s/, ''), v: i.v, c: i.c, l: `${rpBRL(i.v)} · ${i.n} venda${i.n === 1 ? '' : 's'}` })), '#8b5cf6') + `<table><thead><tr><th>Curso</th><th class="r">Vendas</th><th class="r">Faturamento</th><th class="r">Ticket médio</th><th class="r">% do total</th></tr></thead><tbody>${cursoIt.map(i => `<tr><td>${i.t}</td><td class="r">${i.n}</td><td class="r">${rpBRL(i.v)}</td><td class="r">${rpBRL(i.n ? i.v / i.n : 0)}</td><td class="r">${M.liq ? Math.round(i.v / M.liq * 100) : 0}%</td></tr>`).join('')}</tbody></table>`) : ''}
+        ${tem('formas') ? sec('💳 Vendas por forma de pagamento', rpRosca(formaIt)) : ''}
+        ${tem('semana') ? sec('📅 Melhores dias da semana', rpBarras(DS.map((d, i) => ({ t: d, v: M.semana[i], l: `${rpBRL(M.semana[i])} · ${M.semanaN[i]}` })), '#0ea5e9')) : ''}
+        ${tem('clientes') ? sec('🏅 Maiores clientes', clientes.length ? `<table><thead><tr><th>#</th><th>Cliente</th><th class="r">Compras</th><th class="r">Total</th></tr></thead><tbody>${clientes.map((c, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(c.nome)}</td><td class="r">${c.n}</td><td class="r">${rpBRL(c.v)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Sem clientes no período.</p>') : ''}
+        ${tem('dev') ? sec('↩️ Devoluções', devs.length ? `<table><thead><tr><th>Data</th><th>Cliente</th><th>Curso</th><th>Como</th><th>Motivo</th><th class="r">Valor</th></tr></thead><tbody>${devs.map(v => `<tr><td>${rpDia(v.estorno.em)}</td><td>${escapeHtml(v.nome || '')}</td><td>${RP_CURSOS[rpCurso(v)][0]}</td><td>${{ pix: 'PIX', cartao: 'Cartão', mp: 'Mercado Pago', outro: 'Outro' }[v.estorno.forma] || ''}</td><td>${escapeHtml(v.estorno.motivo || '—')}</td><td class="r">${rpBRL(v.estorno.valor)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="5">Total devolvido</td><td class="r">${rpBRL(M.dev)}</td></tr></tfoot></table>` : '<p class="muted">✅ Nenhuma devolução com esses filtros.</p>') : ''}
+        ${tem('lista') ? `<section class="lista"><h2>📋 Lista completa das vendas (${L.length})</h2>${L.length ? `<table><thead><tr><th>Data</th><th>Cliente</th><th>Curso</th><th>Forma</th><th>Situação</th><th class="r">Valor</th></tr></thead><tbody>${L.map(v => { const f = rpForma(v); const sit = v.estorno ? `<span class="tag" style="background:#fee2e2;color:#b91c1c">Devolvido ${rpBRL(v.estorno.valor)}</span>` : (v.status === 'aguardando_compensacao' || v.status === 'pendente') ? '<span class="tag" style="background:#fef3c7;color:#92400e">Pendente</span>' : '<span class="tag" style="background:#dcfce7;color:#166534">Pago</span>'; return `<tr><td>${rpDia(rpData(v))}</td><td>${escapeHtml(v.nome || '')}<div class="muted">${escapeHtml(v.email || '')}</div></td><td>${RP_CURSOS[rpCurso(v)][0]}</td><td>${RP_FORMAS[f][0]}${f === 'cartao_parcelado' ? ' ' + (v.parcelas || 2) + 'x' : ''}</td><td>${sit}</td><td class="r">${rpBRL(v.valor)}</td></tr>`; }).join('')}</tbody><tfoot><tr><td colspan="5">Total bruto · líquido ${rpBRL(M.liq)}</td><td class="r">${rpBRL(M.bruto)}</td></tr></tfoot></table>` : '<p class="muted">Nenhuma venda com esses filtros.</p>'}</section>` : ''}
+        <div class="foot"><span>Agente3D · Relatório gerado pelo Painel do Gestor</span><span>Documento interno: contém dados de clientes. Não compartilhe.</span></div>
+      </div></body></html>`;
+    }
+
+    /* ---------- Devoluções (estornos) · 09/12 ----------
+       A venda continua no histórico, marcada como devolvida; o faturamento já desconta o valor devolvido. */
+    async function saveSaleDoc(sale) {
+      const put = (base, tok) => fetch(`${base}/api/doc?path=vendas/${sale.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Token': tok }, body: JSON.stringify(sale) }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); });
+      const jobs = [];
+      if ((sale.course === 'chatwoot' || sale.course === 'combo') && AUTH.tokenCW && DB.cw.sales && DB.cw.sales[sale.id]) jobs.push(put(CW_BASE, AUTH.tokenCW));
+      if (sale.course !== 'chatwoot' && AUTH.tokenN8N && DB.n8n.sales && DB.n8n.sales[sale.id]) jobs.push(put(N8N_BASE, AUTH.tokenN8N));
+      if (!jobs.length && AUTH.tokenN8N) jobs.push(put(sale.course === 'chatwoot' && AUTH.tokenCW ? CW_BASE : N8N_BASE, sale.course === 'chatwoot' && AUTH.tokenCW ? AUTH.tokenCW : AUTH.tokenN8N));
+      await Promise.all(jobs);
+    }
+    window.openRefundModal = function(saleId) {
+      const v = currentSalesList.find(s => s.id === saleId);
+      if (!v) return;
+      const total = (+v.valor || 0);
+      document.getElementById('refund-ov')?.remove();
+      document.body.insertAdjacentHTML('beforeend', `
+        <div id="refund-ov" style="position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;">
+          <div class="card" style="max-width:480px; width:100%; margin:0;">
+            <div class="card-title">↩️ Registrar devolução (estorno)</div>
+            <div class="card-desc" style="margin-bottom:14px;">${escapeHtml(v.nome || 'Cliente')} · ${total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
+            <div class="form-group"><label>Valor devolvido (R$)</label><input type="number" id="ref-val" step="0.01" min="0.01" max="${total}" value="${total.toFixed(2)}"><small style="color:var(--text-muted)">Menor que o total = devolução parcial.</small></div>
+            <div class="form-group"><label>Data da devolução</label><input type="date" id="ref-date" value="${new Date().toISOString().slice(0,10)}"></div>
+            <div class="form-group"><label>Como foi devolvido</label><select id="ref-how"><option value="pix">PIX de volta ao aluno</option><option value="cartao">Estorno no cartão</option><option value="mp">Estorno pelo Mercado Pago</option><option value="outro">Outro</option></select></div>
+            <div class="form-group"><label>Motivo (o que o aluno pediu)</label><input type="text" id="ref-why" placeholder="Ex.: desistiu dentro dos 7 dias de garantia"></div>
+            <p style="font-size:12px; color:#fde68a; margin:6px 0 14px;">⚠️ Isto só registra a devolução no painel. O dinheiro você devolve no banco ou no Mercado Pago. Se o aluno não vai mais estudar, bloqueie o acesso dele na aba Alunos.</p>
+            <div style="display:flex; justify-content:flex-end; gap:10px;"><button class="btn btn-ghost" onclick="document.getElementById('refund-ov').remove()">Cancelar</button><button class="btn btn-purple" id="ref-ok">Registrar devolução</button></div>
+          </div>
+        </div>`);
+      document.getElementById('ref-ok').onclick = async () => {
+        const valor = parseFloat(document.getElementById('ref-val').value) || 0;
+        if (valor <= 0 || valor > total + 0.001) { alert('O valor devolvido precisa ser maior que zero e no máximo o valor da venda.'); return; }
+        const d = document.getElementById('ref-date').value;
+        const sale = Object.assign({}, v);
+        sale.estorno = { valor: +valor.toFixed(2), parcial: valor < total - 0.001, em: d ? Date.parse(d + 'T12:00:00') : Date.now(), forma: document.getElementById('ref-how').value, motivo: document.getElementById('ref-why').value.trim(), registradoEm: Date.now() };
+        try { await saveSaleDoc(sale); document.getElementById('refund-ov').remove(); showToast('Devolução registrada. ↩️'); await loadData(); }
+        catch (err) { alert('Erro ao registrar a devolução: ' + err.message); }
+      };
+    };
+    window.undoRefund = async function(saleId) {
+      const v = currentSalesList.find(s => s.id === saleId);
+      if (!v || !confirm('Desfazer o registro da devolução desta venda? Ela volta a contar no faturamento.')) return;
+      const sale = Object.assign({}, v); delete sale.estorno;
+      try { await saveSaleDoc(sale); showToast('Devolução desfeita.'); await loadData(); }
+      catch (err) { alert('Erro: ' + err.message); }
+    };
+
     // Submissão do Form de Venda Manual
     window.submitSaleRecord = async function(redirectEnroll = true) {
       const course = document.getElementById('sale-course').value;
@@ -3494,7 +4051,11 @@
       const email  = document.getElementById('sale-email').value.trim();
       const fone   = document.getElementById('sale-phone').value.trim();
       const forma  = document.getElementById('sale-method').value;
-      const valor  = parseFloat(document.getElementById('sale-val').value) || (course === 'combo' ? 147.00 : 88.20);
+      const valor  = parseFloat(document.getElementById('sale-val').value) || (course === 'combo' ? 147.00 : course === 'vps' ? 0 : 88.20);
+      if (course === 'vps') {
+        if (!(valor > 0)) { alert('Informe o valor pago pelo Curso VPS.'); document.getElementById('sale-val').focus(); return; }
+        try { localStorage.setItem('a3d_preco_vps', valor.toFixed(2)); } catch (e) {}
+      }
       const note   = document.getElementById('sale-note')?.value.trim() || '';
 
       if (!nome) {
@@ -4371,6 +4932,9 @@
       const allDuvidas = [];
       Object.entries(DB.n8n.duvidas).forEach(([id, d]) => allDuvidas.push({ ...d, id, course: 'n8n' }));
       Object.entries(DB.cw.duvidas).forEach(([id, d]) => allDuvidas.push({ ...d, id, course: 'chatwoot' }));
+      if (DB.filterCourse === 'n8n' || DB.filterCourse === 'chatwoot' || DB.filterCourse === 'vps') {
+        const keep = allDuvidas.filter(d => d.course === DB.filterCourse); allDuvidas.length = 0; keep.forEach(d => allDuvidas.push(d));
+      }
 
       document.getElementById('tab-cnt-duvidas').textContent = allDuvidas.length;
       if (!allDuvidas.length) {
@@ -4942,6 +5506,10 @@
 
     /* Prepara cadastro vindo de uma venda */
     window.prepareEnrollFromSale = function(nome, email, fone, course) {
+      if (course === 'vps' && window.CoolifyGestor && window.CoolifyGestor.novo) {
+        const v = currentSalesList.find(x => x.course === 'vps' && x.nome === nome);
+        return window.CoolifyGestor.novo({ nome, email, fone, valor: v ? v.valor : '' });
+      }
       switchTab('add');
       document.getElementById('add-name').value = nome;
       document.getElementById('add-email').value = email;
@@ -5147,7 +5715,18 @@
 
     /* Backups JSON */
     document.getElementById('btn-bk-n8n').addEventListener('click', () => {
-      window.open(`${N8N_BASE}/api/backup?token=${AUTH.tokenN8N}`, '_blank');
+      /* o servidor só aceita o acesso pelo cabeçalho X-Token, nunca pelo endereço */
+      fetch(`${N8N_BASE}/api/backup`, { headers: { 'X-Token': AUTH.tokenN8N }, cache: 'no-store' })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(b => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(b);
+          a.download = `copia-curso-n8n-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+          showToast('Backup do n8n baixado.', 'success');
+        })
+        .catch(() => showToast('Não consegui baixar o backup. Saia do Painel, entre de novo e tente outra vez.', 'error'));
     });
     document.getElementById('btn-bk-cw').addEventListener('click', () => {
       window.open(`${CW_BASE}/api/backup?token=${AUTH.tokenCW}`, '_blank');
@@ -5173,12 +5752,8 @@
 
     /* Seletor Master de Cursos (Hero) */
     document.querySelectorAll('.course-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('.course-pill').forEach(x => x.classList.remove('active'));
-        pill.classList.add('active');
-        DB.filterCourse = pill.dataset.course;
-        renderStudentTable(getUnifiedStudents());
-      });
+      if (pill.dataset.course === 'coolify') return; /* o cartão do VPS tem o próprio clique (gestor-coolify.js) */
+      pill.addEventListener('click', () => setCourseFilter(pill.dataset.course));
     });
 
     /* Filtros Rápidos de Alunos */
@@ -5290,6 +5865,155 @@
       document.getElementById('dashboard-section').style.display = 'none';
       document.getElementById('login-section').style.display = 'block';
       await checkAdminSetupMode();
+    })();
+  </script>
+  <!-- Academia Curso VPS (Coolify + Meta Ads): aba, cartão e status do curso -->
+  <script src="https://cursovps.agente3d.net/gestor-coolify.js"></script>
+  <!-- Curso Agentes com o Claude: aba, cartão e status do curso -->
+  <script src="https://cursoclaude.agente3d.net/gestor-claude.js"></script>
+  <!-- Controlador das abas limpas do Modal Editar Aluno (compatível com n8n, Chatwoot, VPS e Claude) -->
+  <script>
+    (function() {
+      let emTab = 'cursos';
+      let emCourse = 'n8n';
+
+      function emSyncSummary() {
+        const name = (document.getElementById('edit-name') || {}).value || '';
+        const titleEl = document.getElementById('edit-modal-title');
+        if (titleEl) titleEl.textContent = name ? ('Editar Aluno · ' + name) : 'Editar Aluno';
+
+        const n8nOn = !!(document.getElementById('edit-course-n8n') || {}).checked;
+        const cwOn  = !!(document.getElementById('edit-course-cw') || {}).checked;
+        const vpsOn = !!(document.getElementById('edit-course-vps') || {}).checked;
+        const claOn = !!(document.getElementById('edit-course-claude') || {}).checked;
+        const status = (document.getElementById('edit-status') || {}).value || 'ativo';
+
+        const dot = (id, on) => { const el = document.getElementById(id); if (el) el.classList.toggle('on', !!on); };
+        dot('em-dot-n8n', n8nOn);
+        dot('em-dot-vps', vpsOn);
+        dot('em-dot-claude', claOn);
+
+        const sum = document.getElementById('em-summary');
+        if (!sum) return;
+        const chips = [];
+        chips.push(`<span class="em-chip ${status === 'ativo' ? 'ok' : 'off'}">${status === 'ativo' ? '🟢 Ativo' : '🔴 Bloqueado'}</span>`);
+        if (n8nOn) chips.push('<span class="em-chip n8n">🟣 n8n</span>');
+        if (cwOn)  chips.push('<span class="em-chip cw">💬 Chatwoot</span>');
+        if (vpsOn) chips.push('<span class="em-chip vps">🚀 VPS</span>');
+        if (claOn) chips.push('<span class="em-chip cla">🤖 Claude</span>');
+        const prazoBadge = document.getElementById('edit-prazo-badge');
+        if (prazoBadge && prazoBadge.textContent) {
+          chips.push(`<span class="em-chip">⏱️ ${prazoBadge.textContent}</span>`);
+        }
+        sum.innerHTML = chips.join('');
+      }
+
+      function emApplyLayout() {
+        document.querySelectorAll('.em-tab').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-em-tab-btn') === emTab);
+        });
+        document.querySelectorAll('.em-subtab').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-em-course-btn') === emCourse);
+        });
+
+        const showCursos = (emTab === 'cursos');
+        const showDados  = (emTab === 'dados');
+        const showPrazo  = (emTab === 'prazo');
+
+        const toggle = (id, show) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('em-hidden', !show);
+        };
+
+        toggle('em-courses-card', showCursos);
+        toggle('em-subbar', showCursos);
+        toggle('em-pane-dados', showDados);
+        toggle('em-pane-prazo', showPrazo);
+
+        const vpsOn = !!(document.getElementById('edit-course-vps') || {}).checked;
+        const vpsBox = document.getElementById('edit-vps-box');
+        const claBox = document.getElementById('edit-claude-box');
+
+        toggle('edit-n8n-box', showCursos && (emCourse === 'n8n' || emCourse === 'all'));
+        if (vpsBox) {
+          const showVps = showCursos && (emCourse === 'vps' || emCourse === 'all');
+          vpsBox.classList.toggle('em-hidden', !showVps);
+        }
+        toggle('em-vps-empty', showCursos && emCourse === 'vps' && !vpsOn);
+
+        if (claBox) {
+          const showCla = showCursos && (emCourse === 'claude' || emCourse === 'all');
+          claBox.classList.toggle('em-hidden', !showCla);
+        }
+
+        emSyncSummary();
+      }
+
+      window.emSwitchTab = function(tab) {
+        emTab = tab || 'cursos';
+        emApplyLayout();
+        const form = document.getElementById('form-edit-student');
+        if (form) form.scrollTop = 0;
+      };
+
+      window.emSwitchCourse = function(course) {
+        emCourse = course || 'n8n';
+        emApplyLayout();
+      };
+
+      window.emEnableVpsNow = function() {
+        const cb = document.getElementById('edit-course-vps');
+        if (cb) {
+          cb.checked = true;
+          cb.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        emApplyLayout();
+      };
+
+      // Escuta mudanças nos campos do formulário para manter chips e sub-abas sempre sincronizados
+      const form = document.getElementById('form-edit-student');
+      if (form) {
+        form.addEventListener('change', () => setTimeout(emApplyLayout, 20));
+        form.addEventListener('input', () => emSyncSummary());
+        // Se algum campo obrigatório em outra aba estiver vazio ao salvar, muda para a aba dele automaticamente
+        form.addEventListener('invalid', (ev) => {
+          const target = ev.target;
+          const pane = target && target.closest ? target.closest('[data-em-tab]') : null;
+          if (pane) {
+            const tab = pane.getAttribute('data-em-tab');
+            if (tab && tab !== emTab) {
+              emTab = tab;
+              emApplyLayout();
+              setTimeout(() => { try { target.focus(); } catch (e) {} }, 20);
+            }
+          }
+        }, true);
+      }
+
+      // Observa abertura do modal e injeção dinâmica das caixas VPS/Claude
+      const modal = document.getElementById('modal-edit');
+      if (modal) {
+        new MutationObserver(() => {
+          if (modal.style.display === 'flex') {
+            // Detecta qual aba ou filtro de curso o gestor estava olhando no painel principal
+            const activeMainTab = document.querySelector('.tab-btn.active');
+            const tabKey = activeMainTab ? (activeMainTab.getAttribute('data-tab') || '') : '';
+            const filterCourse = (typeof DB !== 'undefined' && DB && DB.filterCourse) ? DB.filterCourse : '';
+            emTab = 'cursos';
+            if (tabKey.indexOf('vps') >= 0 || tabKey.indexOf('coolify') >= 0 || filterCourse === 'vps') emCourse = 'vps';
+            else if (tabKey.indexOf('claude') >= 0 || filterCourse === 'claude') emCourse = 'claude';
+            else emCourse = 'n8n';
+            setTimeout(emApplyLayout, 40);
+            setTimeout(emApplyLayout, 220);
+          }
+        }).observe(modal, { attributes: true, attributeFilter: ['style'] });
+      }
+
+      if (form) {
+        new MutationObserver(() => {
+          setTimeout(emApplyLayout, 20);
+        }).observe(form, { childList: true });
+      }
     })();
   </script>
 </body>

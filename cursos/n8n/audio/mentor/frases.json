@@ -1332,10 +1332,40 @@
     "tts": "O agente rodou, mas ainda não sabe quem ele é. Escreva a System Message."
   },
   {
+    "key": "m_b8e553e3",
+    "file": "audio/mentor/m_b8e553e3.mp3",
+    "norm": "o agente respondeu. agora é só testar no chat. feche este node e mande a pergunta do cep lá embaixo. clique em \"continuar\".",
+    "tts": "O agente respondeu. Agora é só testar no chat. Feche este node e mande a pergunta do CEP lá embaixo. Clique em Continuar."
+  },
+  {
+    "key": "m_58c50667",
+    "file": "audio/mentor/m_58c50667.mp3",
+    "norm": "agora o agente responde com os campos cliente e mensagem. feche este node e teste no chat. clique em \"continuar\".",
+    "tts": "Agora o agente responde com os campos cliente e mensagem. Feche este node e teste no chat. Clique em Continuar."
+  },
+  {
+    "key": "m_a396c4b7",
+    "file": "audio/mentor/m_a396c4b7.mp3",
+    "norm": "cérebro conectado! o agente agora sabe pensar, mas ainda não conhece nada da loja. feche este node e vamos testar no chat, embaixo. clique em \"continuar\".",
+    "tts": "Cérebro conectado! O agente agora sabe pensar, mas ainda não conhece nada da loja. Feche este node e vamos testar no chat, embaixo. Clique em Continuar."
+  },
+  {
     "key": "m_04156bab",
     "file": "audio/mentor/m_04156bab.mp3",
     "norm": "o context window length precisa ser um número de 1 a 20. escreva 5.",
     "tts": "O Context Window Length precisa ser um número de 1 a 20. Escreva 5."
+  },
+  {
+    "key": "m_503d00cf",
+    "file": "audio/mentor/m_503d00cf.mp3",
+    "norm": "ferramenta pronta: o agente sabe que existe o buscar_cep e para que serve. feche este node e mande a pergunta do cep no chat. clique em \"continuar\".",
+    "tts": "Ferramenta pronta: o agente sabe que existe o buscar_cep e para que serve. Feche este node e mande a pergunta do CEP no chat. Clique em Continuar."
+  },
+  {
+    "key": "m_f868e90e",
+    "file": "audio/mentor/m_f868e90e.mp3",
+    "norm": "formato definido: cliente e mensagem. feche este node e teste no chat. clique em \"continuar\".",
+    "tts": "Formato definido: cliente e mensagem. Feche este node e teste no chat. Clique em Continuar."
   },
   {
     "key": "m_2be42083",
@@ -1344,10 +1374,22 @@
     "tts": "Funcionou, mas você digitou o valor na mão: todo pedido seria considerado pago. Use chaves duplas, json ponto body ponto pago, fecha chaves."
   },
   {
+    "key": "m_af248908",
+    "file": "audio/mentor/m_af248908.mp3",
+    "norm": "o pedido de bruno saiu pela saída true: está pago. se o pagamento não estivesse confirmado, ele sairia pela false e nada seria enviado. clique em \"continuar: o agente escreve a mensagem\".",
+    "tts": "O pedido de Bruno saiu pela saída true: está pago. Se o pagamento não estivesse confirmado, ele sairia pela false e nada seria enviado. Clique em Continuar: o agente escreve a mensagem."
+  },
+  {
     "key": "m_acb9f1c3",
     "file": "audio/mentor/m_acb9f1c3.mp3",
     "norm": "a mensagem foi, mas não é a que o agente escreveu. use {{ $json.output.mensagem }}.",
     "tts": "A mensagem foi, mas não é a que o agente escreveu. Use chaves duplas, json ponto output ponto mensagem, fecha chaves."
+  },
+  {
+    "key": "m_b93b53a4",
+    "file": "audio/mentor/m_b93b53a4.mp3",
+    "norm": "enviado! a equipe recebeu a mensagem escrita pelo agente. falta rodar o fluxo inteiro. clique em \"continuar: executar o workflow\".",
+    "tts": "Enviado! A equipe recebeu a mensagem escrita pelo agente. Falta rodar o fluxo inteiro. Clique em Continuar: executar o workflow."
   },
   {
     "key": "m_0529cfc8",
@@ -1432,6 +1474,882 @@
     "file": "audio/mentor/m_8b6a3600.mp3",
     "norm": "enviado ao n8n. se a automação estiver ativa, o aluno recebe o e-mail e o whatsapp em instantes.",
     "tts": "Enviado ao êne oito êne. Se a automação estiver ativa, o aluno recebe o e-mail e o WhatsApp em instantes."
+  },
+  {
+    "key": "m_804e8fe7",
+    "file": "audio/mentor/m_804e8fe7.mp3",
+    "norm": "antes de abrir o node trigger manually (when clicking 'execute workflow'). é o gatilho manual: um botão de partida que faz o workflow rodar toda vez que você clica em \"execute workflow\". use quando quiser testar um fluxo passo a passo com segurança antes de ligar em um site ou whatsapp, ou para rotinas que você só quer disparar quando clicar no botão. exemplos de uso: testar um workflow novo passo a passo enquanto aprende ou constrói. rodar um relatório ou backup na hora em que você clicar para executar. fazer uma importação pontual de dados (ex.: processar uma lista uma única vez).",
+    "tts": "Antes de abrir o node Trigger manually (When clicking 'Execute workflow'). É o gatilho manual: um botão de partida que faz o workflow rodar toda vez que você clica em Execute workflow. Use quando quiser testar um fluxo passo a passo com segurança antes de ligar em um site ou WhatsApp, ou para rotinas que você só quer disparar quando clicar no botão. Exemplos de uso: Testar um workflow novo passo a passo enquanto aprende ou constrói. Rodar um relatório ou backup na hora em que você clicar para executar. Fazer uma importação pontual de dados (ex.: processar uma lista uma única vez)."
+  },
+  {
+    "key": "m_5ca382ff",
+    "file": "audio/mentor/m_5ca382ff.mp3",
+    "norm": "antes de abrir o node http request. é o node que faz o n8n acessar um endereço da internet, como se fosse um navegador, e trazer a resposta para dentro do workflow. muitos serviços entregam dados por um endereço (uma api). com o http request você busca esses dados: cep, cotação, clima, lista de produtos. o método get significa \"buscar\"; post significa \"enviar\". exemplos de uso: buscar o endereço de um cep no viacep. consultar a cotação do dólar. enviar um pedido para o sistema de um fornecedor (método post).",
+    "tts": "Antes de abrir o node HTTP Request. É o node que faz o êne oito êne acessar um endereço da internet, como se fosse um navegador, e trazer a resposta para dentro do workflow. Muitos serviços entregam dados por um endereço (uma API). Com o HTTP Request você busca esses dados: CEP, cotação, clima, lista de produtos. O método GET significa buscar; POST significa enviar. Exemplos de uso: Buscar o endereço de um CEP no ViaCEP. Consultar a cotação do dólar. Enviar um pedido para o sistema de um fornecedor (método POST)."
+  },
+  {
+    "key": "m_5351f182",
+    "file": "audio/mentor/m_5351f182.mp3",
+    "norm": "antes de abrir o node if. faz uma pergunta de sim ou não sobre os dados e divide o caminho em dois: true (sim) e false (não). nem todo pedido deve seguir o mesmo caminho. com o if, o pedido pago segue para a entrega e o não pago segue para a cobrança. exemplos de uso: o pedido foi pago? sim: separar. não: cobrar. o valor é maior que 1000? sim: avisar o gerente. o cliente tem e-mail? não: pedir o e-mail.",
+    "tts": "Antes de abrir o node If. Faz uma pergunta de sim ou não sobre os dados e divide o caminho em dois: true (sim) e false (não). Nem todo pedido deve seguir o mesmo caminho. Com o If, o pedido pago segue para a entrega e o não pago segue para a cobrança. Exemplos de uso: O pedido foi pago? Sim: separar. Não: cobrar. O valor é maior que 1000? Sim: avisar o gerente. O cliente tem e-mail? Não: pedir o e-mail."
+  },
+  {
+    "key": "m_4025fcf1",
+    "file": "audio/mentor/m_4025fcf1.mp3",
+    "norm": "antes de abrir o node switch. parecido com o if, mas com várias saídas. cada regra leva a uma saída diferente, e o fallback pega o que não bateu com nenhuma regra. quando existem mais de dois caminhos (pix, cartão, boleto…), o switch resolve numa só caixa, sem empilhar vários ifs. exemplos de uso: pagamento pix vai para um caminho e cartão para outro. prioridade alta, média ou baixa de um chamado. fallback: o pedido que não é pix nem cartão não se perde.",
+    "tts": "Antes de abrir o node Switch. Parecido com o If, mas com várias saídas. Cada regra leva a uma saída diferente, e o Fallback pega o que não bateu com nenhuma regra. Quando existem mais de dois caminhos (pix, cartão, boleto…), o Switch resolve numa só caixa, sem empilhar vários Ifs. Exemplos de uso: Pagamento pix vai para um caminho e cartão para outro. Prioridade alta, média ou baixa de um chamado. Fallback: o pedido que não é pix nem cartão não se perde."
+  },
+  {
+    "key": "m_49070857",
+    "file": "audio/mentor/m_49070857.mp3",
+    "norm": "antes de abrir o node merge. junta os dados de dois caminhos em um só ponto do workflow. o http request devolve só a resposta, e o pedido original some da frente. o merge junta de volta. append empilha os itens; combine mistura os campos de itens em uma ficha só. exemplos de uso: juntar o pedido (de um lado) com o endereço do cep (do outro) numa ficha só. unir listas vindas de dois serviços. combinar por position: o 1º item com o 1º item.",
+    "tts": "Antes de abrir o node Merge. Junta os dados de dois caminhos em um só ponto do workflow. O HTTP Request devolve só a resposta, e o pedido original some da frente. O Merge junta de volta. Append empilha os itens; Combine mistura os campos de itens em uma ficha só. Exemplos de uso: Juntar o pedido (de um lado) com o endereço do CEP (do outro) numa ficha só. Unir listas vindas de dois serviços. Combinar por Position: o 1º item com o 1º item."
+  },
+  {
+    "key": "m_384b4959",
+    "file": "audio/mentor/m_384b4959.mp3",
+    "norm": "antes de abrir o node webhook (on webhook call). é a porta de entrada do workflow: um endereço na internet (url) que, quando alguém chama, faz o workflow começar sozinho. sem o webhook você precisa clicar em execute toda vez. com ele, o pedido de um site, de um formulário ou de outro sistema chega e o workflow roda na hora. exemplos de uso: um cliente preenche o formulário do site e o pedido já chega no n8n. o sistema da loja avisa o n8n a cada venda nova. um botão de whatsapp manda os dados do contato para o n8n.",
+    "tts": "Antes de abrir o node Webhook (On webhook call). É a porta de entrada do workflow: um endereço na internet (URL) que, quando alguém chama, faz o workflow começar sozinho. Sem o webhook você precisa clicar em Execute toda vez. Com ele, o pedido de um site, de um formulário ou de outro sistema chega e o workflow roda na hora. Exemplos de uso: Um cliente preenche o formulário do site e o pedido já chega no êne oito êne. O sistema da loja avisa o êne oito êne a cada venda nova. Um botão de WhatsApp manda os dados do contato para o êne oito êne."
+  },
+  {
+    "key": "m_82334707",
+    "file": "audio/mentor/m_82334707.mp3",
+    "norm": "antes de abrir o node tipos de dado: texto, número e verdadeiro/falso. todo campo tem um tipo. string é texto, number é número e boolean é verdadeiro ou falso (true ou false). com o tipo certo você pode somar valores, comparar números e decidir coisas. se o preço for texto, \"15990\" não soma com nada. exemplos de uso: number: 15990 pode ser somado e comparado (maior que 10000). boolean: true ou false, ótimo para perguntas de sim ou não, como \"pago?\". string: \"maria silva\", texto comum entre aspas na aba json.",
+    "tts": "Antes de abrir o node Tipos de dado: texto, número e verdadeiro/falso. Todo campo tem um tipo. String é texto, Number é número e Boolean é verdadeiro ou falso (true ou false). Com o tipo certo você pode somar valores, comparar números e decidir coisas. Se o preço for texto, 15990 não soma com nada. Exemplos de uso: Number: 15990 pode ser somado e comparado (maior que 10000). Boolean: true ou false, ótimo para perguntas de sim ou não, como pago?. String: Maria Silva, texto comum entre aspas na aba JSON."
+  },
+  {
+    "key": "m_8a2e163e",
+    "file": "audio/mentor/m_8a2e163e.mp3",
+    "norm": "antes de abrir o node edit fields (set). cria ou muda campos nos seus dados. é como preencher ou corrigir uma ficha de cadastro: você escolhe o campo e o valor que ele deve ter. exemplos de uso: chega \"maria silva\" num campo só e você cria o campo primeiro_nome com \"maria\". chega o telefone sem o código do país e você monta o campo certo para mandar no whatsapp. chega um cliente da loja de motos e você cria o campo moto_de_interesse.",
+    "tts": "Antes de abrir o node Edit Fields (Set). Cria ou muda campos nos seus dados. É como preencher ou corrigir uma ficha de cadastro: você escolhe o campo e o valor que ele deve ter. Exemplos de uso: Chega Maria Silva num campo só e você cria o campo primeiro_nome com Maria. Chega o telefone sem o código do país e você monta o campo certo para mandar no WhatsApp. Chega um cliente da loja de motos e você cria o campo moto_de_interesse."
+  },
+  {
+    "key": "m_4028a387",
+    "file": "audio/mentor/m_4028a387.mp3",
+    "norm": "antes de abrir o node expressões: ler dados do node anterior. uma expressão é um pedacinho entre {{ }} que busca um valor nos dados que chegaram. em vez de digitar o telefone na mão, você escreve {{ $json.telefone }} e o n8n pega o telefone de cada cliente sozinho. exemplos de uso: {{ $json.nome }} pega o nome do cliente que chegou. {{ $json.moto.modelo }} entra na caixa \"moto\" e pega o modelo.",
+    "tts": "Antes de abrir o node Expressões: ler dados do node anterior. Uma expressão é um pedacinho entre que busca um valor nos dados que chegaram. Em vez de digitar o telefone na mão, você escreve chaves duplas, json ponto telefone, fecha chaves, e o êne oito êne pega o telefone de cada cliente sozinho. Exemplos de uso: chaves duplas, json ponto nome, fecha chaves, pega o nome do cliente que chegou. chaves duplas, json ponto moto ponto modelo, fecha chaves, entra na caixa moto e pega o modelo."
+  },
+  {
+    "key": "m_bbc89b86",
+    "file": "audio/mentor/m_bbc89b86.mp3",
+    "norm": "antes de abrir o node telegram (send a text message). manda uma mensagem de texto para uma pessoa ou um grupo do telegram. é o alerta: quando algo dá errado, o n8n avisa você ou a equipe na hora, sem ninguém precisar abrir o n8n para descobrir. funciona igual com e-mail, slack ou whatsapp. exemplos de uso: avisar o grupo da loja que um pedido veio com cep errado. mandar um recado quando um pedido grande for pago. lembrar a equipe de uma entrega do dia.",
+    "tts": "Antes de abrir o node Telegram (Send a text message). Manda uma mensagem de texto para uma pessoa ou um grupo do Telegram. É o alerta: quando algo dá errado, o êne oito êne avisa você ou a equipe na hora, sem ninguém precisar abrir o êne oito êne para descobrir. Funciona igual com e-mail, Slack ou WhatsApp. Exemplos de uso: Avisar o grupo da loja que um pedido veio com CEP errado. Mandar um recado quando um pedido grande for pago. Lembrar a equipe de uma entrega do dia."
+  },
+  {
+    "key": "m_9dce40cf",
+    "file": "audio/mentor/m_9dce40cf.mp3",
+    "norm": "antes de abrir o node split out. pega uma lista que veio dentro de um item e transforma cada elemento da lista em um item separado. quando o site manda 3 pedidos numa lista só, o n8n enxerga 1 item. com o split out viram 3 itens, um por pedido, e os próximos nodes conseguem tratar um de cada vez. exemplos de uso: uma lista de pedidos viram um item por pedido. uma lista de produtos viram um item por produto. uma lista de contatos viram um item por contato.",
+    "tts": "Antes de abrir o node Split Out. Pega uma lista que veio dentro de um item e transforma cada elemento da lista em um item separado. Quando o site manda 3 pedidos numa lista só, o êne oito êne enxerga 1 item. Com o Split Out viram 3 itens, um por pedido, e os próximos nodes conseguem tratar um de cada vez. Exemplos de uso: Uma lista de pedidos viram um item por pedido. Uma lista de produtos viram um item por produto. Uma lista de contatos viram um item por contato."
+  },
+  {
+    "key": "m_b0b58c88",
+    "file": "audio/mentor/m_b0b58c88.mp3",
+    "norm": "antes de abrir o node loop over items (split in batches). entrega os itens em lotes e repete os passos ligados a ele, uma rodada para cada lote, até acabar. muitas apis bloqueiam quando recebem pedidos demais de uma vez. com lotes pequenos, o ritmo fica seguro. a saída loop é o que se repete e a saída done só sai quando todos já passaram. exemplos de uso: buscar o cep de 100 clientes, um por vez. mandar 50 mensagens com uma pausa entre elas. atualizar uma lista de produtos em partes.",
+    "tts": "Antes de abrir o node Loop Over Items (Split in Batches). Entrega os itens em lotes e repete os passos ligados a ele, uma rodada para cada lote, até acabar. Muitas APIs bloqueiam quando recebem pedidos demais de uma vez. Com lotes pequenos, o ritmo fica seguro. A saída Loop é o que se repete e a saída Done só sai quando todos já passaram. Exemplos de uso: Buscar o CEP de 100 clientes, um por vez. Mandar 50 mensagens com uma pausa entre elas. Atualizar uma lista de produtos em partes."
+  },
+  {
+    "key": "m_7e86168e",
+    "file": "audio/mentor/m_7e86168e.mp3",
+    "norm": "antes de abrir o node wait. faz o workflow esperar um tempo antes de continuar. junto com o loop, uma pausa curta entre as rodadas evita estourar o limite de pedidos de uma api. também serve para esperar um dia antes de mandar um lembrete. exemplos de uso: esperar 1 segundo entre uma consulta e outra. esperar 1 dia antes de cobrar um pedido. esperar uma resposta do cliente.",
+    "tts": "Antes de abrir o node Wait. Faz o workflow esperar um tempo antes de continuar. Junto com o Loop, uma pausa curta entre as rodadas evita estourar o limite de pedidos de uma API. Também serve para esperar um dia antes de mandar um lembrete. Exemplos de uso: Esperar 1 segundo entre uma consulta e outra. Esperar 1 dia antes de cobrar um pedido. Esperar uma resposta do cliente."
+  },
+  {
+    "key": "m_1f7db495",
+    "file": "audio/mentor/m_1f7db495.mp3",
+    "norm": "antes de abrir o node execute workflow. chama outro workflow como se fosse uma peça, entrega os dados para ele e traz o resultado de volta. em vez de copiar a mesma sequência de nodes em vários workflows, você cria uma vez (um sub-workflow) e chama quando precisar. se algo mudar, corrige em um lugar só. exemplos de uso: um workflow \"buscar cep\" usado por vários fluxos. um workflow \"avisar a equipe\" chamado quando algo falha. um workflow \"calcular frete\" reaproveitado em toda venda.",
+    "tts": "Antes de abrir o node Execute Workflow. Chama outro workflow como se fosse uma peça, entrega os dados para ele e traz o resultado de volta. Em vez de copiar a mesma sequência de nodes em vários workflows, você cria uma vez (um sub-workflow) e chama quando precisar. Se algo mudar, corrige em um lugar só. Exemplos de uso: Um workflow Buscar CEP usado por vários fluxos. Um workflow Avisar a equipe chamado quando algo falha. Um workflow Calcular frete reaproveitado em toda venda."
+  },
+  {
+    "key": "m_83bbf64f",
+    "file": "audio/mentor/m_83bbf64f.mp3",
+    "norm": "antes de abrir o node when executed by another workflow. é o gatilho dos sub-workflows: ele espera até que outro workflow chame este, pelo node execute workflow. todo sub-workflow começa com ele. os dados que o workflow principal mandar chegam aqui como se fossem o pedido de um webhook. exemplos de uso: o workflow buscar cep começa com este gatilho. um workflow de aviso começa com ele para ser chamado de qualquer lugar.",
+    "tts": "Antes de abrir o node When Executed by Another Workflow. É o gatilho dos sub-workflows: ele espera até que outro workflow chame este, pelo node Execute Workflow. Todo sub-workflow começa com ele. Os dados que o workflow principal mandar chegam aqui como se fossem o pedido de um Webhook. Exemplos de uso: O workflow Buscar CEP começa com este gatilho. Um workflow de aviso começa com ele para ser chamado de qualquer lugar."
+  },
+  {
+    "key": "m_b1345f17",
+    "file": "audio/mentor/m_b1345f17.mp3",
+    "norm": "antes de abrir o node when chat message received (on chat message). é o gatilho que abre uma conversa de chat: cada mensagem que a pessoa manda faz o workflow rodar. os agentes de ia conversam. este gatilho entrega a mensagem do chat para o agente e devolve a resposta dele na tela. você testa tudo no próprio n8n, antes de ligar a um site ou ao whatsapp. exemplos de uso: um chat de atendimento no site da loja. um assistente interno para a equipe. testar um agente antes de ligar no whatsapp.",
+    "tts": "Antes de abrir o node When chat message received (On chat message). É o gatilho que abre uma conversa de chat: cada mensagem que a pessoa manda faz o workflow rodar. Os agentes de IA conversam. Este gatilho entrega a mensagem do chat para o agente e devolve a resposta dele na tela. Você testa tudo no próprio êne oito êne, antes de ligar a um site ou ao WhatsApp. Exemplos de uso: Um chat de atendimento no site da loja. Um assistente interno para a equipe. Testar um agente antes de ligar no WhatsApp."
+  },
+  {
+    "key": "m_f6c82eb2",
+    "file": "audio/mentor/m_f6c82eb2.mp3",
+    "norm": "antes de abrir o node ai agent. é o node que usa inteligência artificial para decidir o que fazer: recebe uma mensagem, pensa, usa as ferramentas que você der a ele e responde. até agora o seu workflow seguia passos fixos, sempre iguais. o agente decide sozinho: se pedirem um endereço, ele escolhe usar a ferramenta de cep. ele precisa de um cérebro (chat model) e pode ganhar memória, ferramentas e um formato de resposta. exemplos de uso: responder clientes no chat da loja. escrever a mensagem de confirmação de cada pedido. consultar um cep quando alguém perguntar.",
+    "tts": "Antes de abrir o node AI Agent. É o node que usa inteligência artificial para decidir o que fazer: recebe uma mensagem, pensa, usa as ferramentas que você der a ele e responde. Até agora o seu workflow seguia passos fixos, sempre iguais. O agente decide sozinho: se pedirem um endereço, ele escolhe usar a ferramenta de CEP. Ele precisa de um cérebro (Chat Model) e pode ganhar memória, ferramentas e um formato de resposta. Exemplos de uso: Responder clientes no chat da loja. Escrever a mensagem de confirmação de cada pedido. Consultar um CEP quando alguém perguntar."
+  },
+  {
+    "key": "m_ded3ec9d",
+    "file": "audio/mentor/m_ded3ec9d.mp3",
+    "norm": "antes de abrir o node chat model. é o cérebro do agente: o modelo de ia (openai, gemini, claude...) que entende a mensagem e escreve a resposta. sem ele o agente não pensa nada. a conexão com o modelo usa uma credencial (a chave de acesso), igual à do telegram na missão 3.1: ela fica guardada em credentials, separada do workflow. exemplos de uso: openai chat model google gemini chat model anthropic chat model",
+    "tts": "Antes de abrir o node Chat Model. É o cérebro do agente: o modelo de IA (OpenAI, Gemini, Claude...) que entende a mensagem e escreve a resposta. Sem ele o agente não pensa nada. A conexão com o modelo usa uma credencial (a chave de acesso), igual à do Telegram na Missão 3.1: ela fica guardada em Credentials, separada do workflow. Exemplos de uso: OpenAI Chat Model Google Gemini Chat Model Anthropic Chat Model"
+  },
+  {
+    "key": "m_da76a301",
+    "file": "audio/mentor/m_da76a301.mp3",
+    "norm": "antes de abrir o node simple memory. guarda as últimas mensagens da conversa e entrega de volta ao agente a cada nova mensagem. sem memória, o agente trata cada mensagem como se fosse a primeira conversa do mundo. com ela, ele lembra do nome, do que já foi dito e do assunto. o context window length diz quantas mensagens ele guarda. exemplos de uso: lembrar o nome do cliente durante a conversa. continuar um assunto sem repetir tudo. entender \"e o outro?\" depois de uma pergunta.",
+    "tts": "Antes de abrir o node Simple Memory. Guarda as últimas mensagens da conversa e entrega de volta ao agente a cada nova mensagem. Sem memória, o agente trata cada mensagem como se fosse a primeira conversa do mundo. Com ela, ele lembra do nome, do que já foi dito e do assunto. O Context Window Length diz quantas mensagens ele guarda. Exemplos de uso: Lembrar o nome do cliente durante a conversa. Continuar um assunto sem repetir tudo. Entender e o outro? depois de uma pergunta."
+  },
+  {
+    "key": "m_72a7cf29",
+    "file": "audio/mentor/m_72a7cf29.mp3",
+    "norm": "antes de abrir o node call n8n workflow tool. dá ao agente uma ferramenta: ele pode chamar outro workflow seu quando precisar. é aqui que a missão 3.3 volta: o workflow buscar cep, que você já criou, vira uma ferramenta. o agente lê o nome e a descrição para decidir quando usá-la, então a descrição precisa explicar bem para que ela serve. exemplos de uso: buscar cep, usado quando perguntam um endereço. calcular frete, usado quando perguntam o preço da entrega. avisar a equipe, usado quando o cliente pede um humano.",
+    "tts": "Antes de abrir o node Call êne oito êne Workflow Tool. Dá ao agente uma ferramenta: ele pode chamar outro workflow seu quando precisar. É aqui que a Missão 3.3 volta: o workflow Buscar CEP, que você já criou, vira uma ferramenta. O agente lê o nome e a descrição para decidir quando usá-la, então a descrição precisa explicar bem para que ela serve. Exemplos de uso: Buscar CEP, usado quando perguntam um endereço. Calcular frete, usado quando perguntam o preço da entrega. Avisar a equipe, usado quando o cliente pede um humano."
+  },
+  {
+    "key": "m_3b15f214",
+    "file": "audio/mentor/m_3b15f214.mp3",
+    "norm": "antes de abrir o node structured output parser. obriga o agente a responder em um formato fixo, com os campos que você escolher, em vez de texto livre. texto livre é bom para conversar, mas ruim para o próximo node. com campos fixos (cliente, mensagem), o telegram, o if e os outros nodes conseguem pegar cada pedaço com uma expressão, como em qualquer outro item do n8n. exemplos de uso: resposta com cliente e mensagem. classificação com categoria e urgência. dados de um pedido extraídos de um texto.",
+    "tts": "Antes de abrir o node Structured Output Parser. Obriga o agente a responder em um formato fixo, com os campos que você escolher, em vez de texto livre. Texto livre é bom para conversar, mas ruim para o próximo node. Com campos fixos (cliente, mensagem), o Telegram, o If e os outros nodes conseguem pegar cada pedaço com uma expressão, como em qualquer outro item do êne oito êne. Exemplos de uso: Resposta com cliente e mensagem. Classificação com categoria e urgência. Dados de um pedido extraídos de um texto."
+  },
+  {
+    "key": "m_77747451",
+    "file": "audio/mentor/m_77747451.mp3",
+    "norm": "os campos estão prontos. clique em execute step e confira o resultado no output.",
+    "tts": "Os campos estão prontos. Clique em Execute step e confira o resultado no Output."
+  },
+  {
+    "key": "m_26c91457",
+    "file": "audio/mentor/m_26c91457.mp3",
+    "norm": "desafio 1: pegar o telefone do cliente. no quadro do nome, escreva telefone. no quadro do valor, escreva {{ $json.telefone }} (ou arraste o campo telefone, da esquerda, até lá). depois clique em execute step.",
+    "tts": "Desafio 1: pegar o telefone do cliente. No quadro do NOME, escreva telefone. No quadro do VALOR, escreva chaves duplas, json ponto telefone, fecha chaves, (ou arraste o campo telefone, da esquerda, até lá). Depois clique em Execute step."
+  },
+  {
+    "key": "m_5b3d4ce4",
+    "file": "audio/mentor/m_5b3d4ce4.mp3",
+    "norm": "desafio 2: pegar o modelo da moto. o modelo está dentro de \"moto\". no campo novo, escreva modelo no quadro do nome e {{ $json.moto.modelo }} no quadro do valor.",
+    "tts": "Desafio 2: pegar o modelo da moto. O modelo está dentro de moto. No campo novo, escreva modelo no quadro do NOME e chaves duplas, json ponto moto ponto modelo, fecha chaves, no quadro do VALOR."
+  },
+  {
+    "key": "m_3bf5eb68",
+    "file": "audio/mentor/m_3bf5eb68.mp3",
+    "norm": "desafio 3: pegar o primeiro acessório da lista \"extras\". em listas a contagem começa do 0. no campo novo, escreva acessorio no quadro do nome e {{ $json.extras[0] }} no quadro do valor.",
+    "tts": "Desafio 3: pegar o primeiro acessório da lista extras. Em listas a contagem começa do 0. No campo novo, escreva acessorio no quadro do NOME e chaves duplas, json ponto extras posição 0, fecha chaves, no quadro do VALOR."
+  },
+  {
+    "key": "m_de64ca13",
+    "file": "audio/mentor/m_de64ca13.mp3",
+    "norm": "desafio 2: pegar o modelo da moto. o modelo está dentro de \"moto\". clique em add field e, no novo campo, escreva modelo no quadro do nome e {{ $json.moto.modelo }} no quadro do valor.",
+    "tts": "Desafio 2: pegar o modelo da moto. O modelo está dentro de moto. Clique em Add Field e, no novo campo, escreva modelo no quadro do NOME e chaves duplas, json ponto moto ponto modelo, fecha chaves, no quadro do VALOR."
+  },
+  {
+    "key": "m_8f4ab7b1",
+    "file": "audio/mentor/m_8f4ab7b1.mp3",
+    "norm": "desafio 3: pegar o primeiro acessório da lista \"extras\". em listas a contagem começa do 0. clique em add field e, no novo campo, escreva acessorio no quadro do nome e {{ $json.extras[0] }} no quadro do valor.",
+    "tts": "Desafio 3: pegar o primeiro acessório da lista extras. Em listas a contagem começa do 0. Clique em Add Field e, no novo campo, escreva acessorio no quadro do NOME e chaves duplas, json ponto extras posição 0, fecha chaves, no quadro do VALOR."
+  },
+  {
+    "key": "m_5d7112d0",
+    "file": "audio/mentor/m_5d7112d0.mp3",
+    "norm": "isso! os campos estão prontos. clique em execute step e confira o resultado no output.",
+    "tts": "Isso! Os campos estão prontos. Clique em Execute step e confira o resultado no Output."
+  },
+  {
+    "key": "m_5b6dacdc",
+    "file": "audio/mentor/m_5b6dacdc.mp3",
+    "norm": "isso! desafio 1: pegar o telefone do cliente. no quadro do nome, escreva telefone. no quadro do valor, escreva {{ $json.telefone }} (ou arraste o campo telefone, da esquerda, até lá). depois clique em execute step.",
+    "tts": "Isso! Desafio 1: pegar o telefone do cliente. No quadro do NOME, escreva telefone. No quadro do VALOR, escreva chaves duplas, json ponto telefone, fecha chaves, (ou arraste o campo telefone, da esquerda, até lá). Depois clique em Execute step."
+  },
+  {
+    "key": "m_022f0629",
+    "file": "audio/mentor/m_022f0629.mp3",
+    "norm": "isso! desafio 2: pegar o modelo da moto. o modelo está dentro de \"moto\". no campo novo, escreva modelo no quadro do nome e {{ $json.moto.modelo }} no quadro do valor.",
+    "tts": "Isso! Desafio 2: pegar o modelo da moto. O modelo está dentro de moto. No campo novo, escreva modelo no quadro do NOME e chaves duplas, json ponto moto ponto modelo, fecha chaves, no quadro do VALOR."
+  },
+  {
+    "key": "m_97a6885d",
+    "file": "audio/mentor/m_97a6885d.mp3",
+    "norm": "isso! desafio 3: pegar o primeiro acessório da lista \"extras\". em listas a contagem começa do 0. no campo novo, escreva acessorio no quadro do nome e {{ $json.extras[0] }} no quadro do valor.",
+    "tts": "Isso! Desafio 3: pegar o primeiro acessório da lista extras. Em listas a contagem começa do 0. No campo novo, escreva acessorio no quadro do NOME e chaves duplas, json ponto extras posição 0, fecha chaves, no quadro do VALOR."
+  },
+  {
+    "key": "m_37e870d4",
+    "file": "audio/mentor/m_37e870d4.mp3",
+    "norm": "isso! desafio 2: pegar o modelo da moto. o modelo está dentro de \"moto\". clique em add field e, no novo campo, escreva modelo no quadro do nome e {{ $json.moto.modelo }} no quadro do valor.",
+    "tts": "Isso! Desafio 2: pegar o modelo da moto. O modelo está dentro de moto. Clique em Add Field e, no novo campo, escreva modelo no quadro do NOME e chaves duplas, json ponto moto ponto modelo, fecha chaves, no quadro do VALOR."
+  },
+  {
+    "key": "m_9f07d236",
+    "file": "audio/mentor/m_9f07d236.mp3",
+    "norm": "isso! desafio 3: pegar o primeiro acessório da lista \"extras\". em listas a contagem começa do 0. clique em add field e, no novo campo, escreva acessorio no quadro do nome e {{ $json.extras[0] }} no quadro do valor.",
+    "tts": "Isso! Desafio 3: pegar o primeiro acessório da lista extras. Em listas a contagem começa do 0. Clique em Add Field e, no novo campo, escreva acessorio no quadro do NOME e chaves duplas, json ponto extras posição 0, fecha chaves, no quadro do VALOR."
+  },
+  {
+    "key": "m_81252a3b",
+    "file": "audio/mentor/m_81252a3b.mp3",
+    "norm": "desafio 3: o output perdeu o cliente. ligue a chave \"include other input fields\" para manter os outros dados, e execute de novo.",
+    "tts": "Desafio 3: o Output perdeu o cliente. Ligue a chave Include Other Input Fields para manter os outros dados, e execute de novo."
+  },
+  {
+    "key": "m_451c40e0",
+    "file": "audio/mentor/m_451c40e0.mp3",
+    "norm": "desafio 1: no campo novo, no quadro do nome, escreva valor. no quadro do valor, escreva {{ $json.valor }}. depois troque o tipo (à direita do nome) de string para number e clique em execute step.",
+    "tts": "Desafio 1: no campo novo, no quadro do NOME, escreva valor. No quadro do VALOR, escreva chaves duplas, json ponto valor, fecha chaves. Depois troque o tipo (à direita do nome) de String para Number e clique em Execute step."
+  },
+  {
+    "key": "m_9d1b4d88",
+    "file": "audio/mentor/m_9d1b4d88.mp3",
+    "norm": "desafio 1: clique em add field e, no quadro do nome, escreva valor. no quadro do valor, escreva {{ $json.valor }}. depois troque o tipo (à direita do nome) de string para number e clique em execute step.",
+    "tts": "Desafio 1: clique em Add Field e, no quadro do NOME, escreva valor. No quadro do VALOR, escreva chaves duplas, json ponto valor, fecha chaves. Depois troque o tipo (à direita do nome) de String para Number e clique em Execute step."
+  },
+  {
+    "key": "m_2f02bf6b",
+    "file": "audio/mentor/m_2f02bf6b.mp3",
+    "norm": "o campo valor já está criado. falta o quadro do valor dele: escreva {{ $json.valor }}.",
+    "tts": "O campo valor já está criado. Falta o quadro do VALOR dele: escreva chaves duplas, json ponto valor, fecha chaves."
+  },
+  {
+    "key": "m_9548c076",
+    "file": "audio/mentor/m_9548c076.mp3",
+    "norm": "o campo valor já está pronto, não precisa criar de novo. agora troque o tipo dele (à direita do nome) de string para number. depois clique em execute step.",
+    "tts": "O campo valor já está pronto, não precisa criar de novo. Agora troque o tipo dele (à direita do nome) de String para Number. Depois clique em Execute step."
+  },
+  {
+    "key": "m_d6b5cb2d",
+    "file": "audio/mentor/m_d6b5cb2d.mp3",
+    "norm": "o campo valor está certo e já é number. clique em execute step para conferir o resultado.",
+    "tts": "O campo valor está certo e já é Number. Clique em Execute step para conferir o resultado."
+  },
+  {
+    "key": "m_19ed6be4",
+    "file": "audio/mentor/m_19ed6be4.mp3",
+    "norm": "desafio 2: no campo novo, no quadro do nome, escreva pago. no quadro do valor, escreva {{ $json.pago }}. depois troque o tipo (à direita do nome) para boolean e clique em execute step.",
+    "tts": "Desafio 2: no campo novo, no quadro do NOME, escreva pago. No quadro do VALOR, escreva chaves duplas, json ponto pago, fecha chaves. Depois troque o tipo (à direita do nome) para Boolean e clique em Execute step."
+  },
+  {
+    "key": "m_ecbab660",
+    "file": "audio/mentor/m_ecbab660.mp3",
+    "norm": "desafio 2: clique em add field e, no quadro do nome, escreva pago. no quadro do valor, escreva {{ $json.pago }}. depois troque o tipo (à direita do nome) para boolean e clique em execute step.",
+    "tts": "Desafio 2: clique em Add Field e, no quadro do NOME, escreva pago. No quadro do VALOR, escreva chaves duplas, json ponto pago, fecha chaves. Depois troque o tipo (à direita do nome) para Boolean e clique em Execute step."
+  },
+  {
+    "key": "m_2a378fd9",
+    "file": "audio/mentor/m_2a378fd9.mp3",
+    "norm": "o campo pago já está criado. falta o quadro do valor dele: escreva {{ $json.pago }}.",
+    "tts": "O campo pago já está criado. Falta o quadro do VALOR dele: escreva chaves duplas, json ponto pago, fecha chaves."
+  },
+  {
+    "key": "m_bb3cb0d0",
+    "file": "audio/mentor/m_bb3cb0d0.mp3",
+    "norm": "o campo pago já está pronto, não precisa criar de novo. agora troque o tipo dele (à direita do nome) para boolean. depois clique em execute step.",
+    "tts": "O campo pago já está pronto, não precisa criar de novo. Agora troque o tipo dele (à direita do nome) para Boolean. Depois clique em Execute step."
+  },
+  {
+    "key": "m_707c6ef5",
+    "file": "audio/mentor/m_707c6ef5.mp3",
+    "norm": "o campo pago está certo e já é boolean. clique em execute step para conferir o resultado.",
+    "tts": "O campo pago está certo e já é Boolean. Clique em Execute step para conferir o resultado."
+  },
+  {
+    "key": "m_aa1679c8",
+    "file": "audio/mentor/m_aa1679c8.mp3",
+    "norm": "isso! desafio 3: o output perdeu o cliente. ligue a chave \"include other input fields\" para manter os outros dados, e execute de novo.",
+    "tts": "Isso! Desafio 3: o Output perdeu o cliente. Ligue a chave Include Other Input Fields para manter os outros dados, e execute de novo."
+  },
+  {
+    "key": "m_61d0caef",
+    "file": "audio/mentor/m_61d0caef.mp3",
+    "norm": "isso! desafio 1: no campo novo, no quadro do nome, escreva valor. no quadro do valor, escreva {{ $json.valor }}. depois troque o tipo (à direita do nome) de string para number e clique em execute step.",
+    "tts": "Isso! Desafio 1: no campo novo, no quadro do NOME, escreva valor. No quadro do VALOR, escreva chaves duplas, json ponto valor, fecha chaves. Depois troque o tipo (à direita do nome) de String para Number e clique em Execute step."
+  },
+  {
+    "key": "m_e15cd6c3",
+    "file": "audio/mentor/m_e15cd6c3.mp3",
+    "norm": "isso! desafio 1: clique em add field e, no quadro do nome, escreva valor. no quadro do valor, escreva {{ $json.valor }}. depois troque o tipo (à direita do nome) de string para number e clique em execute step.",
+    "tts": "Isso! Desafio 1: clique em Add Field e, no quadro do NOME, escreva valor. No quadro do VALOR, escreva chaves duplas, json ponto valor, fecha chaves. Depois troque o tipo (à direita do nome) de String para Number e clique em Execute step."
+  },
+  {
+    "key": "m_822c2824",
+    "file": "audio/mentor/m_822c2824.mp3",
+    "norm": "isso! o campo valor já está criado. falta o quadro do valor dele: escreva {{ $json.valor }}.",
+    "tts": "Isso! O campo valor já está criado. Falta o quadro do VALOR dele: escreva chaves duplas, json ponto valor, fecha chaves."
+  },
+  {
+    "key": "m_a618238f",
+    "file": "audio/mentor/m_a618238f.mp3",
+    "norm": "isso! o campo valor já está pronto, não precisa criar de novo. agora troque o tipo dele (à direita do nome) de string para number. depois clique em execute step.",
+    "tts": "Isso! O campo valor já está pronto, não precisa criar de novo. Agora troque o tipo dele (à direita do nome) de String para Number. Depois clique em Execute step."
+  },
+  {
+    "key": "m_cb22ecfa",
+    "file": "audio/mentor/m_cb22ecfa.mp3",
+    "norm": "isso! o campo valor está certo e já é number. clique em execute step para conferir o resultado.",
+    "tts": "Isso! O campo valor está certo e já é Number. Clique em Execute step para conferir o resultado."
+  },
+  {
+    "key": "m_8abe47a1",
+    "file": "audio/mentor/m_8abe47a1.mp3",
+    "norm": "isso! desafio 2: no campo novo, no quadro do nome, escreva pago. no quadro do valor, escreva {{ $json.pago }}. depois troque o tipo (à direita do nome) para boolean e clique em execute step.",
+    "tts": "Isso! Desafio 2: no campo novo, no quadro do NOME, escreva pago. No quadro do VALOR, escreva chaves duplas, json ponto pago, fecha chaves. Depois troque o tipo (à direita do nome) para Boolean e clique em Execute step."
+  },
+  {
+    "key": "m_e26b7ef9",
+    "file": "audio/mentor/m_e26b7ef9.mp3",
+    "norm": "isso! desafio 2: clique em add field e, no quadro do nome, escreva pago. no quadro do valor, escreva {{ $json.pago }}. depois troque o tipo (à direita do nome) para boolean e clique em execute step.",
+    "tts": "Isso! Desafio 2: clique em Add Field e, no quadro do NOME, escreva pago. No quadro do VALOR, escreva chaves duplas, json ponto pago, fecha chaves. Depois troque o tipo (à direita do nome) para Boolean e clique em Execute step."
+  },
+  {
+    "key": "m_98f81de2",
+    "file": "audio/mentor/m_98f81de2.mp3",
+    "norm": "isso! o campo pago já está criado. falta o quadro do valor dele: escreva {{ $json.pago }}.",
+    "tts": "Isso! O campo pago já está criado. Falta o quadro do VALOR dele: escreva chaves duplas, json ponto pago, fecha chaves."
+  },
+  {
+    "key": "m_6910e149",
+    "file": "audio/mentor/m_6910e149.mp3",
+    "norm": "isso! o campo pago já está pronto, não precisa criar de novo. agora troque o tipo dele (à direita do nome) para boolean. depois clique em execute step.",
+    "tts": "Isso! O campo pago já está pronto, não precisa criar de novo. Agora troque o tipo dele (à direita do nome) para Boolean. Depois clique em Execute step."
+  },
+  {
+    "key": "m_e2914a12",
+    "file": "audio/mentor/m_e2914a12.mp3",
+    "norm": "isso! o campo pago está certo e já é boolean. clique em execute step para conferir o resultado.",
+    "tts": "Isso! O campo pago está certo e já é Boolean. Clique em Execute step para conferir o resultado."
+  },
+  {
+    "key": "m_889d2b26",
+    "file": "audio/mentor/m_889d2b26.mp3",
+    "norm": "olhe a aba json do output, destacada. repare: texto vem entre aspas, número e true/false vêm sem aspas. seu resultado ficou pronto. como o valor virou número, agora dá para somar e comparar. e o include other input fields manteve o cliente. entendeu? então é só concluir.",
+    "tts": "Olhe a aba JSON do Output, destacada. Repare: texto vem entre aspas, número e true/false vêm sem aspas. Seu resultado ficou pronto. Como o valor virou número, agora dá para somar e comparar. E o Include Other Input Fields manteve o cliente. Entendeu? Então é só concluir."
+  },
+  {
+    "key": "m_bdc9a3a0",
+    "file": "audio/mentor/m_bdc9a3a0.mp3",
+    "norm": "olhe o output, o quadro destacado à direita: é o resultado do seu node. você pediu 3 dados e o n8n devolveu 3 campos. cada {{ }} foi trocado pelo valor que chegou no input. quando entender, clique em \"entendi, concluir missão\".",
+    "tts": "Olhe o Output, o quadro destacado à direita: é o resultado do seu node. Você pediu 3 dados e o êne oito êne devolveu 3 campos. Cada foi trocado pelo valor que chegou no Input. Quando entender, clique em Entendi, concluir missão."
+  },
+  {
+    "key": "m_5b4f5aca",
+    "file": "audio/mentor/m_5b4f5aca.mp3",
+    "norm": "dois campos estão com a mesma etiqueta, e o último apaga o primeiro. dê um nome diferente para cada um: valor e pago.",
+    "tts": "Dois campos estão com a mesma etiqueta, e o último apaga o primeiro. Dê um nome diferente para cada um: valor e pago."
+  },
+  {
+    "key": "m_e8ed0398",
+    "file": "audio/mentor/m_e8ed0398.mp3",
+    "norm": "faltaram as chaves duplas {{ }}. sem elas o n8n escreve esse valor como texto.",
+    "tts": "Faltaram as chaves duplas. Sem elas o êne oito êne escreve esse valor como texto."
+  },
+  {
+    "key": "m_6791ccbd",
+    "file": "audio/mentor/m_6791ccbd.mp3",
+    "norm": "faltaram as chaves duplas {{ }}. sem elas, o n8n entende como texto simples e escreve esse valor literalmente no resultado.",
+    "tts": "Faltaram as chaves duplas. Sem elas, o êne oito êne entende como texto simples e escreve esse valor literalmente no resultado."
+  },
+  {
+    "key": "m_c43fe51d",
+    "file": "audio/mentor/m_c43fe51d.mp3",
+    "norm": "esse campo guarda true como texto. troque o tipo para boolean (verdadeiro/falso) e execute de novo.",
+    "tts": "Esse campo guarda true como TEXTO. Troque o tipo para Boolean (verdadeiro/falso) e execute de novo."
+  },
+  {
+    "key": "m_fc5c2249",
+    "file": "audio/mentor/m_fc5c2249.mp3",
+    "norm": "o n8n respondeu 404: este webhook aceita outro método, mas o site envia com post. é como bater na porta errada. troque o http method para post, clique em listen for test event e mande o pedido de novo.",
+    "tts": "O êne oito êne respondeu 404: este webhook aceita outro método, mas o site envia com POST. É como bater na porta errada. Troque o HTTP Method para POST, clique em Listen for test event e mande o pedido de novo."
+  },
+  {
+    "key": "m_7d5c24be",
+    "file": "audio/mentor/m_7d5c24be.mp3",
+    "norm": "o n8n respondeu 404: o site envia para o final \"pedido\", mas o seu path está diferente. o endereço precisa ser igual nos dois lados. escreva pedido no path, clique em listen for test event e mande o pedido de novo.",
+    "tts": "O êne oito êne respondeu 404: o site envia para o final pedido, mas o seu Path está diferente. O endereço precisa ser igual nos dois lados. Escreva pedido no Path, clique em Listen for test event e mande o pedido de novo."
+  },
+  {
+    "key": "m_6dfc6606",
+    "file": "audio/mentor/m_6dfc6606.mp3",
+    "norm": "a regra 2 ainda está incompleta: no value 2 dela escreva cartao, sem acento e tudo minúsculo. corrija esse campo.",
+    "tts": "A Regra 2 ainda está incompleta: no Value 2 dela escreva cartao, sem acento e tudo minúsculo. Corrija esse campo."
+  },
+  {
+    "key": "m_7891e997",
+    "file": "audio/mentor/m_7891e997.mp3",
+    "norm": "aviso enviado! a equipe recebeu o aviso. assim, o erro não passa batido: o pedido de bruno é tratado e todo mundo sabe. clique em \"continuar\".",
+    "tts": "Aviso enviado! A equipe recebeu o aviso. Assim, o erro não passa batido: o pedido de Bruno é tratado e todo mundo sabe. Clique em Continuar."
+  },
+  {
+    "key": "m_50a539e8",
+    "file": "audio/mentor/m_50a539e8.mp3",
+    "norm": "memória ligada: o agente vai lembrar das últimas mensagens. feche este node e teste de novo no chat. clique em \"continuar\".",
+    "tts": "Memória ligada: o agente vai lembrar das últimas mensagens. Feche este node e teste de novo no chat. Clique em Continuar."
+  },
+  {
+    "key": "m_13586837",
+    "file": "audio/mentor/m_13586837.mp3",
+    "norm": "o agente escreveu: \"olá, bruno lima! recebemos o seu pedido de r$ 800 e o pagamento foi confirmado. obrigado pela compra!\". repare que a resposta saiu em campos fixos, cliente e mensagem, por causa do output parser que já estava ligado. clique em \"continuar: enviar no telegram\".",
+    "tts": "O agente escreveu: Olá, Bruno Lima! Recebemos o seu pedido de R$ 800 e o pagamento foi confirmado. Obrigado pela compra!. Repare que a resposta saiu em campos fixos, cliente e mensagem, por causa do Output Parser que já estava ligado. Clique em Continuar: enviar no Telegram."
+  },
+  {
+    "key": "m_c41d05f4",
+    "file": "audio/mentor/m_c41d05f4.mp3",
+    "norm": "nome da automação um nome curto, só para você reconhecer depois. por exemplo: pedido novo da loja.",
+    "tts": "Nome da automação Um nome curto, só para você reconhecer depois. Por exemplo: Pedido novo da loja."
+  },
+  {
+    "key": "m_9bd2a6d8",
+    "file": "audio/mentor/m_9bd2a6d8.mp3",
+    "norm": "o que faz a automação começar? é o gatilho: o acontecimento que dispara tudo. no fluxo que você montou, foi o webhook: um pedido chegando pelo site. por exemplo: um cliente pede um orçamento pelo formulário do site.",
+    "tts": "O que faz a automação começar? É o gatilho: o acontecimento que dispara tudo. No fluxo que você montou, foi o Webhook: um pedido chegando pelo site. Por exemplo: Um cliente pede um orçamento pelo formulário do site."
+  },
+  {
+    "key": "m_0192c023",
+    "file": "audio/mentor/m_0192c023.mp3",
+    "norm": "que informação ela precisa buscar? é o dado que falta para decidir ou agir. no seu fluxo, foi o endereço do cliente, buscado pelo cep com o http request. por exemplo: o endereço do cliente, pelo cep, para calcular o frete.",
+    "tts": "Que informação ela precisa buscar? É o dado que falta para decidir ou agir. No seu fluxo, foi o endereço do cliente, buscado pelo CEP com o HTTP Request. Por exemplo: O endereço do cliente, pelo CEP, para calcular o frete."
+  },
+  {
+    "key": "m_2ca1c6cc",
+    "file": "audio/mentor/m_2ca1c6cc.mp3",
+    "norm": "que decisão ela toma? uma pergunta de sim ou não, como o if que você usou. no seu fluxo: o pedido está pago? por exemplo: o valor do orçamento passa de r$ 1.000?.",
+    "tts": "Que decisão ela toma? Uma pergunta de sim ou não, como o If que você usou. No seu fluxo: o pedido está pago? Por exemplo: O valor do orçamento passa de R$ 1.000?."
+  },
+  {
+    "key": "m_f2ecad62",
+    "file": "audio/mentor/m_f2ecad62.mp3",
+    "norm": "o que acontece em cada caminho? diga o que fazer se a resposta for sim e o que fazer se for não. são as saídas true e false do if. por exemplo: sim: aviso o vendedor no whatsapp. não: o cliente recebe uma mensagem automática com os próximos passos..",
+    "tts": "O que acontece em cada caminho? Diga o que fazer se a resposta for sim e o que fazer se for não. São as saídas True e False do If. Por exemplo: Sim: aviso o vendedor no WhatsApp. Não: o cliente recebe uma mensagem automática com os próximos passos.."
+  },
+  {
+    "key": "m_646f129e",
+    "file": "audio/mentor/m_646f129e.mp3",
+    "norm": "workflow é uma receita de automação: um gatilho que começa tudo e vários passos (nodes) que fazem as tarefas, um depois do outro.",
+    "tts": "Workflow é uma receita de automação: um gatilho que começa tudo e vários passos (nodes) que fazem as tarefas, um depois do outro."
+  },
+  {
+    "key": "m_3d500678",
+    "file": "audio/mentor/m_3d500678.mp3",
+    "norm": "node é cada quadradinho do workflow. cada um faz uma tarefa: um dispara o fluxo, outro muda dados, outro manda uma mensagem. eles são ligados por uma linha.",
+    "tts": "Node é cada quadradinho do workflow. Cada um faz uma tarefa: um dispara o fluxo, outro muda dados, outro manda uma mensagem. Eles são ligados por uma linha."
+  },
+  {
+    "key": "m_aa566a10",
+    "file": "audio/mentor/m_aa566a10.mp3",
+    "norm": "não! aqui é um ambiente de treino. pode clicar, errar e tentar de novo à vontade.",
+    "tts": "Não! Aqui é um ambiente de treino. Pode clicar, errar e tentar de novo à vontade."
+  },
+  {
+    "key": "m_b53344e7",
+    "file": "audio/mentor/m_b53344e7.mp3",
+    "norm": "clique em \"início do curso\", no alto do menu da esquerda. lá você vê o sumário e pode continuar de onde parou.",
+    "tts": "Clique em Início do curso, no alto do menu da esquerda. Lá você vê o sumário e pode continuar de onde parou."
+  },
+  {
+    "key": "m_d12ccccb",
+    "file": "audio/mentor/m_d12ccccb.mp3",
+    "norm": "clique no ícone de alto-falante no balão do mentor para ligar a voz. se o seu navegador não tiver voz em português, o texto continua sempre na tela.",
+    "tts": "Clique no ícone de alto-falante no balão do mentor para ligar a voz. Se o seu navegador não tiver voz em português, o texto continua sempre na tela."
+  },
+  {
+    "key": "m_a11bc553",
+    "file": "audio/mentor/m_a11bc553.mp3",
+    "norm": "na lista de workflows, clique em \"create workflow\" (ou no workflow do mundo 1). dentro do editor, clique em \"add first step…\" e escolha \"trigger manually\".",
+    "tts": "Na lista de workflows, clique em Create workflow (ou no workflow do Mundo 1). Dentro do editor, clique em Add first step… e escolha Trigger manually."
+  },
+  {
+    "key": "m_1c17248c",
+    "file": "audio/mentor/m_1c17248c.mp3",
+    "norm": "o gatilho faz o workflow começar (aqui, quando você clica em execute). o edit fields cria ou muda campos nos dados que chegam até ele.",
+    "tts": "O gatilho faz o workflow começar (aqui, quando você clica em Execute). O Edit Fields cria ou muda campos nos dados que chegam até ele."
+  },
+  {
+    "key": "m_29773a58",
+    "file": "audio/mentor/m_29773a58.mp3",
+    "norm": "dê dois cliques rápidos no quadradinho do node. ele abre com três colunas: input (o que chega), parameters (o que você configura) e output (o resultado).",
+    "tts": "Dê dois cliques rápidos no quadradinho do node. Ele abre com três colunas: Input (o que chega), Parameters (o que você configura) e Output (o resultado)."
+  },
+  {
+    "key": "m_ccb7aeea",
+    "file": "audio/mentor/m_ccb7aeea.mp3",
+    "norm": "primeiro preencha os campos que o mentor pediu: clique em add field e digite o nome e o valor, exatamente como no balão. só depois clique em execute step.",
+    "tts": "Primeiro preencha os campos que o mentor pediu: clique em Add Field e digite o nome e o valor, exatamente como no balão. Só depois clique em Execute step."
+  },
+  {
+    "key": "m_87fec3a3",
+    "file": "audio/mentor/m_87fec3a3.mp3",
+    "norm": "é o botão que roda só aquele node, para você ver o resultado na coluna output. serve para testar o passo antes de seguir.",
+    "tts": "É o botão que roda só aquele node, para você ver o resultado na coluna Output. Serve para testar o passo antes de seguir."
+  },
+  {
+    "key": "m_eeccea51",
+    "file": "audio/mentor/m_eeccea51.mp3",
+    "norm": "é um pedacinho entre {{ }} que busca um valor nos dados que chegaram. exemplo: {{ $json.telefone }} pega o telefone do cliente, sem você digitar na mão.",
+    "tts": "É um pedacinho entre que busca um valor nos dados que chegaram. Exemplo: chaves duplas, json ponto telefone, fecha chaves, pega o telefone do cliente, sem você digitar na mão."
+  },
+  {
+    "key": "m_ec9fe313",
+    "file": "audio/mentor/m_ec9fe313.mp3",
+    "norm": "json é o formato em que os dados chegam, com chaves { } e pares \"nome: valor\". parece bagunça no começo, mas é só isso. e $json significa \"os dados do node anterior\".",
+    "tts": "JSON é o formato em que os dados chegam, com chaves { } e pares nome: valor. Parece bagunça no começo, mas é só isso. E $json significa os dados do node anterior."
+  },
+  {
+    "key": "m_5193a60c",
+    "file": "audio/mentor/m_5193a60c.mp3",
+    "norm": "você pode arrastar o campo da coluna input (à esquerda) para o campo de valor, ou digitar a expressão. o n8n escreve o {{ }} sozinho quando você arrasta.",
+    "tts": "Você pode arrastar o campo da coluna Input (à esquerda) para o campo de valor, ou digitar a expressão. O êne oito êne escreve o sozinho quando você arrasta."
+  },
+  {
+    "key": "m_4a5ccbd6",
+    "file": "audio/mentor/m_4a5ccbd6.mp3",
+    "norm": "leia a mensagem do mentor: ela diz qual campo está diferente do pedido. confira o nome do campo e a expressão, sem espaço sobrando e com as chaves {{ }} certinhas.",
+    "tts": "Leia a mensagem do mentor: ela diz qual campo está diferente do pedido. Confira o nome do campo e a expressão, sem espaço sobrando e com as chaves certinhas."
+  },
+  {
+    "key": "m_a4329342",
+    "file": "audio/mentor/m_a4329342.mp3",
+    "norm": "cada edit fields faz uma etapa. os dados passam do primeiro para o segundo, como numa linha de montagem.",
+    "tts": "Cada Edit Fields faz uma etapa. Os dados passam do primeiro para o segundo, como numa linha de montagem."
+  },
+  {
+    "key": "m_0ffea621",
+    "file": "audio/mentor/m_0ffea621.mp3",
+    "norm": "texto (string) é qualquer coisa escrita. número (number) pode ser somado e comparado. um \"15990\" entre aspas é texto: não soma com nada.",
+    "tts": "Texto (String) é qualquer coisa escrita. Número (Number) pode ser somado e comparado. Um 15990 entre aspas é texto: não soma com nada."
+  },
+  {
+    "key": "m_c52d5c4f",
+    "file": "audio/mentor/m_c52d5c4f.mp3",
+    "norm": "boolean guarda só verdadeiro ou falso (true ou false). serve para perguntas de sim ou não, como \"o pedido foi pago?\".",
+    "tts": "Boolean guarda só verdadeiro ou falso (true ou false). Serve para perguntas de sim ou não, como o pedido foi pago?."
+  },
+  {
+    "key": "m_83f8e19f",
+    "file": "audio/mentor/m_83f8e19f.mp3",
+    "norm": "porque só número vira conta. se o valor ficar como texto, o n8n não consegue somar nem comparar com outro valor.",
+    "tts": "Porque só número vira conta. Se o valor ficar como texto, o êne oito êne não consegue somar nem comparar com outro valor."
+  },
+  {
+    "key": "m_0eb4007b",
+    "file": "audio/mentor/m_0eb4007b.mp3",
+    "norm": "ao adicionar o campo, escolha o tipo na caixinha ao lado do nome (string, number, boolean…). siga os nomes que o mentor pediu.",
+    "tts": "Ao adicionar o campo, escolha o tipo na caixinha ao lado do nome (String, Number, Boolean…). Siga os nomes que o mentor pediu."
+  },
+  {
+    "key": "m_f3980664",
+    "file": "audio/mentor/m_f3980664.mp3",
+    "norm": "é o node que acessa um endereço da internet e traz a resposta. aqui ele busca o endereço de um cep no viacep.",
+    "tts": "É o node que acessa um endereço da internet e traz a resposta. Aqui ele busca o endereço de um CEP no ViaCEP."
+  },
+  {
+    "key": "m_c7bdece3",
+    "file": "audio/mentor/m_c7bdece3.mp3",
+    "norm": "get significa buscar dados. post significa enviar dados. para consultar o cep, use get.",
+    "tts": "GET significa buscar dados. POST significa enviar dados. Para consultar o CEP, use GET."
+  },
+  {
+    "key": "m_972f9389",
+    "file": "audio/mentor/m_972f9389.mp3",
+    "norm": "as chaves duplas formam uma expressão: o n8n troca pelo valor do pedido. {{ $json.body.cep }} pega o cep que está dentro de body. assim, cada pedido busca o seu próprio endereço.",
+    "tts": "As chaves duplas formam uma expressão: o êne oito êne troca pelo valor do pedido. chaves duplas, json ponto body ponto cep, fecha chaves, pega o CEP que está dentro de body. Assim, cada pedido busca o seu próprio endereço."
+  },
+  {
+    "key": "m_cc0e8c51",
+    "file": "audio/mentor/m_cc0e8c51.mp3",
+    "norm": "200 é deu certo. 400 é pedido mal feito (cep vazio ou formato errado). 404 é não encontrei. 405 é método não aceito (use get).",
+    "tts": "200 é deu certo. 400 é pedido mal feito (CEP vazio ou formato errado). 404 é não encontrei. 405 é método não aceito (use GET)."
+  },
+  {
+    "key": "m_3a45c744",
+    "file": "audio/mentor/m_3a45c744.mp3",
+    "norm": "if tem duas saídas: sim ou não (true ou false). switch tem várias, uma por regra, mais o fallback.",
+    "tts": "If tem duas saídas: sim ou não (true ou false). Switch tem várias, uma por regra, mais o Fallback."
+  },
+  {
+    "key": "m_bfeb063d",
+    "file": "audio/mentor/m_bfeb063d.mp3",
+    "norm": "é a saída para o que não bateu com nenhuma regra. ele evita que um pedido se perca.",
+    "tts": "É a saída para o que não bateu com nenhuma regra. Ele evita que um pedido se perca."
+  },
+  {
+    "key": "m_bbc31590",
+    "file": "audio/mentor/m_bbc31590.mp3",
+    "norm": "append empilha os itens (continuam separados). combine junta os campos numa ficha só. combine por position junta o 1º com o 1º.",
+    "tts": "Append empilha os itens (continuam separados). Combine junta os campos numa ficha só. Combine por Position junta o 1º com o 1º."
+  },
+  {
+    "key": "m_bc13ac24",
+    "file": "audio/mentor/m_bc13ac24.mp3",
+    "norm": "os dados do webhook chegam dentro de body. se escrever só $json.pago, o n8n não acha o campo e a condição vira false.",
+    "tts": "Os dados do webhook chegam dentro de body. Se escrever só $json.pago, o êne oito êne não acha o campo e a condição vira false."
+  },
+  {
+    "key": "m_457ba795",
+    "file": "audio/mentor/m_457ba795.mp3",
+    "norm": "é um node que usa inteligência artificial para decidir o que fazer: recebe uma mensagem, pensa, usa as ferramentas que você der a ele e responde. diferente dos nodes comuns, o caminho não é fixo.",
+    "tts": "É um node que usa inteligência artificial para decidir o que fazer: recebe uma mensagem, pensa, usa as ferramentas que você der a ele e responde. Diferente dos nodes comuns, o caminho não é fixo."
+  },
+  {
+    "key": "m_079cf604",
+    "file": "audio/mentor/m_079cf604.mp3",
+    "norm": "é o cérebro do agente: o modelo de ia que entende e escreve. sem ele o agente não funciona (o n8n avisa \"a chat model sub-node must be connected\"). a chave de acesso fica em credentials.",
+    "tts": "É o cérebro do agente: o modelo de IA que entende e escreve. Sem ele o agente não funciona (o êne oito êne avisa A Chat Model sub-node must be connected). A chave de acesso fica em Credentials."
+  },
+  {
+    "key": "m_f13c95ce",
+    "file": "audio/mentor/m_f13c95ce.mp3",
+    "norm": "dá ao agente uma capacidade extra. no curso, o sub-workflow buscar cep virou ferramenta pelo call n8n workflow tool. o agente lê o nome e a descrição para decidir quando usar.",
+    "tts": "Dá ao agente uma capacidade extra. No curso, o sub-workflow Buscar CEP virou ferramenta pelo Call êne oito êne Workflow Tool. O agente lê o nome e a descrição para decidir quando usar."
+  },
+  {
+    "key": "m_6f78d630",
+    "file": "audio/mentor/m_6f78d630.mp3",
+    "norm": "o agente não vê o seu workflow, só o nome e a descrição. se a descrição for vaga, ele não sabe quando usar a ferramenta.",
+    "tts": "O agente não vê o seu workflow, só o nome e a descrição. Se a descrição for vaga, ele não sabe quando usar a ferramenta."
+  },
+  {
+    "key": "m_7cc3cba2",
+    "file": "audio/mentor/m_7cc3cba2.mp3",
+    "norm": "sem memória, cada mensagem é uma conversa nova. ligue um sub-node de memory (simple memory) ao agente.",
+    "tts": "Sem memória, cada mensagem é uma conversa nova. Ligue um sub-node de Memory (Simple Memory) ao agente."
+  },
+  {
+    "key": "m_6727ac16",
+    "file": "audio/mentor/m_6727ac16.mp3",
+    "norm": "é quantas mensagens recentes a memória guarda e devolve ao agente. 5 é um bom começo.",
+    "tts": "É quantas mensagens recentes a memória guarda e devolve ao agente. 5 é um bom começo."
+  },
+  {
+    "key": "m_3fff57b5",
+    "file": "audio/mentor/m_3fff57b5.mp3",
+    "norm": "faz o agente responder em campos fixos (como cliente e mensagem) em vez de texto livre, para os próximos nodes pegarem cada pedaço com {{ $json.output.mensagem }}.",
+    "tts": "Faz o agente responder em campos fixos (como cliente e mensagem) em vez de texto livre, para os próximos nodes pegarem cada pedaço com chaves duplas, json ponto output ponto mensagem, fecha chaves."
+  },
+  {
+    "key": "m_8a9e42fc",
+    "file": "audio/mentor/m_8a9e42fc.mp3",
+    "norm": "para só gastar ia e mandar aviso quando o pedido está pago. pedido não pago sai pela saída false e nada acontece.",
+    "tts": "Para só gastar IA e mandar aviso quando o pedido está pago. Pedido não pago sai pela saída false e nada acontece."
+  },
+  {
+    "key": "m_48f34f46",
+    "file": "audio/mentor/m_48f34f46.mp3",
+    "norm": "com {{ $json.output.mensagem }}: o agente, com output parser, devolve o campo output com cliente e mensagem.",
+    "tts": "Com chaves duplas, json ponto output ponto mensagem, fecha chaves,: o agente, com Output Parser, devolve o campo output com cliente e mensagem."
+  },
+  {
+    "key": "m_dfe76385",
+    "file": "audio/mentor/m_dfe76385.mp3",
+    "norm": "webhook (pedido chega) → if (pago?) → ai agent (escreve a confirmação) → telegram (avisa). cada peça veio de um mundo do curso.",
+    "tts": "Webhook (pedido chega) → If (pago?) → AI Agent (escreve a confirmação) → Telegram (avisa). Cada peça veio de um mundo do curso."
+  },
+  {
+    "key": "m_0c5e9059",
+    "file": "audio/mentor/m_0c5e9059.mp3",
+    "norm": "é um ajuste do node, na aba settings, que diz o que fazer quando ele dá erro. stop workflow para tudo. continue ignora o erro. continue (using error output) manda o item com problema por uma saída só dos erros, onde você liga um aviso.",
+    "tts": "É um ajuste do node, na aba Settings, que diz o que fazer quando ele dá erro. Stop Workflow para tudo. Continue ignora o erro. Continue (using error output) manda o item com problema por uma saída só dos erros, onde você liga um aviso."
+  },
+  {
+    "key": "m_3ddea084",
+    "file": "audio/mentor/m_3ddea084.mp3",
+    "norm": "ela separa o item que falhou do resto. ali você liga um alerta (telegram, e-mail, slack) e o erro deixa de passar batido.",
+    "tts": "Ela separa o item que falhou do resto. Ali você liga um alerta (Telegram, e-mail, Slack) e o erro deixa de passar batido."
+  },
+  {
+    "key": "m_712db838",
+    "file": "audio/mentor/m_712db838.mp3",
+    "norm": "no item que sai pela saída error vem o campo error, com a mensagem do problema. use {{ $json.error }} no texto do aviso.",
+    "tts": "No item que sai pela saída Error vem o campo error, com a mensagem do problema. Use chaves duplas, json ponto error, fecha chaves, no texto do aviso."
+  },
+  {
+    "key": "m_53610247",
+    "file": "audio/mentor/m_53610247.mp3",
+    "norm": "é um gatilho para um workflow separado que dispara quando outro workflow falha por inteiro. é a rede de segurança geral. a saída error cuida de um node; o error trigger cuida do workflow todo.",
+    "tts": "É um gatilho para um workflow separado que dispara quando OUTRO workflow falha por inteiro. É a rede de segurança geral. A saída Error cuida de um node; o Error Trigger cuida do workflow todo."
+  },
+  {
+    "key": "m_dd8d440c",
+    "file": "audio/mentor/m_dd8d440c.mp3",
+    "norm": "pega uma lista que veio dentro de um item e transforma cada elemento em um item separado. no mundo 3, 1 item com 3 pedidos viram 3 itens.",
+    "tts": "Pega uma lista que veio dentro de um item e transforma cada elemento em um item separado. No Mundo 3, 1 item com 3 pedidos viram 3 itens."
+  },
+  {
+    "key": "m_9d2a8c75",
+    "file": "audio/mentor/m_9d2a8c75.mp3",
+    "norm": "loop entrega um lote por rodada e tudo ligado nele se repete. done só entrega os itens no fim, quando todas as rodadas acabaram.",
+    "tts": "Loop entrega um lote por rodada e tudo ligado nele se repete. Done só entrega os itens no fim, quando todas as rodadas acabaram."
+  },
+  {
+    "key": "m_c1d4172e",
+    "file": "audio/mentor/m_c1d4172e.mp3",
+    "norm": "uma pausa curta entre as rodadas evita estourar o limite de pedidos por segundo de uma api, como o viacep.",
+    "tts": "Uma pausa curta entre as rodadas evita estourar o limite de pedidos por segundo de uma API, como o ViaCEP."
+  },
+  {
+    "key": "m_fe87a8ae",
+    "file": "audio/mentor/m_fe87a8ae.mp3",
+    "norm": "sim: a seta que volta do último node para o loop é o que pede o próximo lote. sem ela o fluxo roda uma vez e para.",
+    "tts": "Sim: a seta que volta do último node para o Loop é o que pede o próximo lote. Sem ela o fluxo roda uma vez e para."
+  },
+  {
+    "key": "m_4edd52b2",
+    "file": "audio/mentor/m_4edd52b2.mp3",
+    "norm": "é um workflow que outro workflow chama, como uma peça reaproveitável. você cria uma vez e chama quando precisar.",
+    "tts": "É um workflow que outro workflow chama, como uma peça reaproveitável. Você cria uma vez e chama quando precisar."
+  },
+  {
+    "key": "m_22b2b5e2",
+    "file": "audio/mentor/m_22b2b5e2.mp3",
+    "norm": "when executed by another workflow: ele espera ser chamado pelo node execute workflow de outro fluxo.",
+    "tts": "When Executed by Another Workflow: ele espera ser chamado pelo node Execute Workflow de outro fluxo."
+  },
+  {
+    "key": "m_b8435399",
+    "file": "audio/mentor/m_b8435399.mp3",
+    "norm": "no workflow principal, ligue o node execute workflow e, em workflow, escolha o sub-workflow. os dados do pedido vão junto e o resultado volta.",
+    "tts": "No workflow principal, ligue o node Execute Workflow e, em Workflow, escolha o sub-workflow. Os dados do pedido vão junto e o resultado volta."
+  },
+  {
+    "key": "m_9e4327ec",
+    "file": "audio/mentor/m_9e4327ec.mp3",
+    "norm": "webhook é um endereço na internet que, quando alguém chama, faz o seu workflow começar sozinho. é a porta de entrada para pedidos de sites, formulários e outros sistemas.",
+    "tts": "Webhook é um endereço na internet que, quando alguém chama, faz o seu workflow começar sozinho. É a porta de entrada para pedidos de sites, formulários e outros sistemas."
+  },
+  {
+    "key": "m_d853191e",
+    "file": "audio/mentor/m_d853191e.mp3",
+    "norm": "a test url só funciona enquanto você clica em listen for test event: serve para ver os dados chegando e montar o fluxo. a production url fica valendo quando o workflow está ativo.",
+    "tts": "A Test URL só funciona enquanto você clica em Listen for test event: serve para ver os dados chegando e montar o fluxo. A Production URL fica valendo quando o workflow está ativo."
+  },
+  {
+    "key": "m_2cb8da35",
+    "file": "audio/mentor/m_2cb8da35.mp3",
+    "norm": "o método diz como o pedido é enviado. sites costumam enviar dados com post. o webhook só aceita o método que você escolheu: se o site manda post e o webhook espera get, o n8n responde 404.",
+    "tts": "O método diz como o pedido é enviado. Sites costumam enviar dados com POST. O webhook só aceita o método que você escolheu: se o site manda POST e o webhook espera GET, o êne oito êne responde 404."
+  },
+  {
+    "key": "m_7cf6c1f3",
+    "file": "audio/mentor/m_7cf6c1f3.mp3",
+    "norm": "404 quer dizer \"não encontrei\". aqui costuma ser um destes: o n8n não estava escutando (clique em listen for test event), o método está diferente ou o path está diferente do endereço que o site usa.",
+    "tts": "404 quer dizer não encontrei. Aqui costuma ser um destes: o êne oito êne não estava escutando (clique em Listen for test event), o método está diferente ou o Path está diferente do endereço que o site usa."
+  },
+  {
+    "key": "m_04421c5c",
+    "file": "audio/mentor/m_04421c5c.mp3",
+    "norm": "o webhook entrega o pedido dentro de uma caixa chamada body, junto com headers, params e query. por isso o caminho é de fora para dentro: {{ $json.body.cliente }}.",
+    "tts": "O webhook entrega o pedido dentro de uma caixa chamada body, junto com headers, params e query. Por isso o caminho é de fora para dentro: chaves duplas, json ponto body ponto cliente, fecha chaves."
+  },
+  {
+    "key": "m_e7a00cc2",
+    "file": "audio/mentor/m_e7a00cc2.mp3",
+    "norm": "são 5 perguntas e você precisa de 4 acertos para concluir o mundo 1.",
+    "tts": "São 5 perguntas e você precisa de 4 acertos para concluir o Mundo 1."
+  },
+  {
+    "key": "m_e8c1927f",
+    "file": "audio/mentor/m_e8c1927f.mp3",
+    "norm": "pode, quantas vezes quiser. o melhor resultado fica salvo.",
+    "tts": "Pode, quantas vezes quiser. O melhor resultado fica salvo."
+  },
+  {
+    "key": "m_a0644691",
+    "file": "audio/mentor/m_a0644691.mp3",
+    "norm": "abra um node e clique em \"o que é este node?\". as fichas explicam cada conceito em poucas linhas.",
+    "tts": "Abra um node e clique em O que é este node?. As fichas explicam cada conceito em poucas linhas."
+  },
+  {
+    "key": "m_fad82963",
+    "file": "audio/mentor/m_fad82963.mp3",
+    "norm": "esse node é bom, mas fica para outra missão. para o que estamos montando agora, escolha \"http request\".",
+    "tts": "Esse node é bom, mas fica para outra missão. Para o que estamos montando agora, escolha HTTP Request."
+  },
+  {
+    "key": "m_f5be3bff",
+    "file": "audio/mentor/m_f5be3bff.mp3",
+    "norm": "esse node é bom, mas fica para outra missão. para o que estamos montando agora, escolha \"edit fields\".",
+    "tts": "Esse node é bom, mas fica para outra missão. Para o que estamos montando agora, escolha Edit Fields."
+  },
+  {
+    "key": "m_c8c55b35",
+    "file": "audio/mentor/m_c8c55b35.mp3",
+    "norm": "esse node é bom, mas fica para outra missão. para o que estamos montando agora, escolha \"if\".",
+    "tts": "Esse node é bom, mas fica para outra missão. Para o que estamos montando agora, escolha If."
+  },
+  {
+    "key": "m_339f6afe",
+    "file": "audio/mentor/m_339f6afe.mp3",
+    "norm": "esse node é bom, mas fica para outra missão. para o que estamos montando agora, escolha \"switch\".",
+    "tts": "Esse node é bom, mas fica para outra missão. Para o que estamos montando agora, escolha Switch."
+  },
+  {
+    "key": "m_5e30e836",
+    "file": "audio/mentor/m_5e30e836.mp3",
+    "norm": "esse node é bom, mas fica para outra missão. para o que estamos montando agora, escolha \"merge\".",
+    "tts": "Esse node é bom, mas fica para outra missão. Para o que estamos montando agora, escolha Merge."
+  },
+  {
+    "key": "m_c3fd7f13",
+    "file": "audio/mentor/m_c3fd7f13.mp3",
+    "norm": "esse node é bom, mas hoje não é o que a missão pede. para o que estamos montando agora, escolha \"telegram\".",
+    "tts": "Esse node é bom, mas hoje não é o que a missão pede. Para o que estamos montando agora, escolha Telegram."
+  },
+  {
+    "key": "m_71a43e40",
+    "file": "audio/mentor/m_71a43e40.mp3",
+    "norm": "esse node é bom, mas hoje não é o que a missão pede. para o que estamos montando agora, escolha \"split out\".",
+    "tts": "Esse node é bom, mas hoje não é o que a missão pede. Para o que estamos montando agora, escolha Split Out."
+  },
+  {
+    "key": "m_23351458",
+    "file": "audio/mentor/m_23351458.mp3",
+    "norm": "esse node é bom, mas hoje não é o que a missão pede. para o que estamos montando agora, escolha \"loop over items\".",
+    "tts": "Esse node é bom, mas hoje não é o que a missão pede. Para o que estamos montando agora, escolha Loop Over Items."
+  },
+  {
+    "key": "m_64758461",
+    "file": "audio/mentor/m_64758461.mp3",
+    "norm": "esse node é bom, mas hoje não é o que a missão pede. para o que estamos montando agora, escolha \"wait\".",
+    "tts": "Esse node é bom, mas hoje não é o que a missão pede. Para o que estamos montando agora, escolha Wait."
+  },
+  {
+    "key": "m_cd606e0c",
+    "file": "audio/mentor/m_cd606e0c.mp3",
+    "norm": "esse node é bom, mas hoje não é o que a missão pede. para o que estamos montando agora, escolha \"execute workflow\".",
+    "tts": "Esse node é bom, mas hoje não é o que a missão pede. Para o que estamos montando agora, escolha Execute Workflow."
+  },
+  {
+    "key": "m_2603b2b1",
+    "file": "audio/mentor/m_2603b2b1.mp3",
+    "norm": "esse node é bom, mas hoje não é o que a missão pede. para o que estamos montando agora, escolha \"http request\".",
+    "tts": "Esse node é bom, mas hoje não é o que a missão pede. Para o que estamos montando agora, escolha HTTP Request."
+  },
+  {
+    "key": "m_b88ad933",
+    "file": "audio/mentor/m_b88ad933.mp3",
+    "norm": "esse node é bom, mas hoje não é o que a missão pede. escolha \"ai agent\".",
+    "tts": "Esse node é bom, mas hoje não é o que a missão pede. Escolha AI Agent."
+  },
+  {
+    "key": "m_c691c94b",
+    "file": "audio/mentor/m_c691c94b.mp3",
+    "norm": "esse node é bom, mas hoje não é o que a missão pede. escolha \"if\".",
+    "tts": "Esse node é bom, mas hoje não é o que a missão pede. Escolha If."
+  },
+  {
+    "key": "m_c73ae45f",
+    "file": "audio/mentor/m_c73ae45f.mp3",
+    "norm": "esse node é bom, mas hoje não é o que a missão pede. escolha \"telegram\".",
+    "tts": "Esse node é bom, mas hoje não é o que a missão pede. Escolha Telegram."
+  },
+  {
+    "key": "m_d9d4f47f",
+    "file": "audio/mentor/m_d9d4f47f.mp3",
+    "norm": "esse sub-node existe, mas hoje queremos outro: escolha \"openai chat model\".",
+    "tts": "Esse sub-node existe, mas hoje queremos outro: escolha OpenAI Chat Model."
+  },
+  {
+    "key": "m_c23d5903",
+    "file": "audio/mentor/m_c23d5903.mp3",
+    "norm": "esse sub-node existe, mas hoje queremos outro: escolha \"simple memory\".",
+    "tts": "Esse sub-node existe, mas hoje queremos outro: escolha Simple Memory."
+  },
+  {
+    "key": "m_372da009",
+    "file": "audio/mentor/m_372da009.mp3",
+    "norm": "esse sub-node existe, mas hoje queremos outro: escolha \"structured output parser\".",
+    "tts": "Esse sub-node existe, mas hoje queremos outro: escolha Structured Output Parser."
+  },
+  {
+    "key": "m_bd86d31d",
+    "file": "audio/mentor/m_bd86d31d.mp3",
+    "norm": "esse sub-node existe, mas hoje queremos outro: escolha \"call n8n workflow tool\". queremos reaproveitar o buscar cep que você criou na missão 3.3.",
+    "tts": "Esse sub-node existe, mas hoje queremos outro: escolha Call êne oito êne Workflow Tool. Queremos reaproveitar o Buscar CEP que você criou na Missão 3.3."
   },
   {
     "key": "m_deec05e3",
