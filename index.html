@@ -186,6 +186,25 @@
     <main id="main-content">
     <!-- Hero Editorial-Tech (Product-Proof Canvas) -->
     <section class="relative pt-24 sm:pt-28 lg:pt-32 pb-14 lg:pb-20 bg-[#faf9f6] border-b border-zinc-200/80">
+        <!-- Barra de Retorno Personalizado (visível apenas quando o visitante já escolheu um perfil) -->
+        <div id="conciergeReturnBanner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+            <div class="rounded-xl bg-zinc-950 text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-zinc-800 beautiful-sm">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+                    <p id="conciergeReturnText" class="text-xs sm:text-sm font-medium text-zinc-100 truncate">
+                        Portal adaptado para o seu perfil.
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <button type="button" id="conciergeReturnOpen" class="btn-tactile px-3 py-1.5 rounded-lg bg-brandOrange hover:bg-brandOrangeDark text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap">
+                        Ver meu plano
+                    </button>
+                    <button type="button" id="conciergeReturnReset" class="text-xs font-medium text-zinc-400 hover:text-white underline underline-offset-4 cursor-pointer whitespace-nowrap">
+                        Trocar perfil
+                    </button>
+                </div>
+            </div>
+        </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <!-- Coluna Editorial Esquerda -->
             <div class="lg:col-span-6 text-left">
@@ -207,8 +226,9 @@
                         <span>Agendar diagnóstico</span>
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </a>
-                    <a href="#cursos" class="btn-tactile px-6 py-3.5 bg-white hover:bg-zinc-100 text-zinc-900 font-semibold text-sm sm:text-base rounded-xl border border-zinc-300 transition-colors whitespace-nowrap text-center">
-                        Explorar cursos e cases
+                    <a href="#smartConciergeSection" class="btn-tactile px-6 py-3.5 bg-white hover:bg-zinc-100 text-zinc-900 font-semibold text-sm sm:text-base rounded-xl border border-zinc-300 transition-colors whitespace-nowrap text-center inline-flex items-center justify-center gap-2">
+                        <span>Descobrir minha solução</span>
+                        <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-zinc-600">15s</span>
                     </a>
                 </div>
 
@@ -674,6 +694,83 @@
             </script>
         </div>
         
+    </section>
+
+    <!-- 00 / Concierge Inteligente de Perfil & Roteamento Instantâneo -->
+    <section id="smartConciergeSection" aria-labelledby="conciergeHeading" class="bg-white py-14 lg:py-16 border-b border-zinc-200/90 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-8">
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 mb-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brandOrange" aria-hidden="true"></span>
+                        <span class="mono-label text-[11px] text-zinc-500">00 / Concierge de Perfil · Sem perder tempo rolando a página</span>
+                    </div>
+                    <h2 id="conciergeHeading" class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-[-0.025em] text-zinc-950 leading-[1.12]">
+                        Diga o que você precisa e entregamos o caminho exato agora.
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-600 mt-2.5 max-w-2xl leading-relaxed">
+                        Em 2 cliques ou 1 frase livre, o portal identifica seu cenário, adapta a vitrine, libera o atalho certo e monta um plano contínuo pronto para enviar no WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Busca por intenção em linguagem natural -->
+                <div class="lg:col-span-5">
+                    <form id="conciergeIntentForm" class="p-3.5 rounded-2xl bg-[#faf9f6] border border-zinc-200 beautiful-sm space-y-2.5">
+                        <label for="conciergeIntentInput" class="mono-label text-[10px] text-zinc-500 block">
+                            Ou escreva livremente o seu cenário
+                        </label>
+                        <div class="flex items-stretch gap-2">
+                            <input
+                                type="text"
+                                id="conciergeIntentInput"
+                                name="intent"
+                                autocomplete="off"
+                                placeholder="Ex: tenho clínica e quero organizar o WhatsApp"
+                                class="flex-1 min-w-0 px-3.5 py-2.5 bg-white border border-zinc-300 rounded-xl text-base sm:text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950"
+                            >
+                            <button type="submit" class="btn-tactile px-4 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs sm:text-sm rounded-xl transition-colors whitespace-nowrap cursor-pointer">
+                                Montar plano
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            <span class="text-[11px] text-zinc-400 font-medium mr-0.5">Testar:</span>
+                            <button type="button" data-quick-prompt="Quero atrair mais clientes B2B no WhatsApp" class="px-2.5 py-1 rounded-lg bg-white hover:bg-zinc-100 border border-zinc-200 text-[11px] font-medium text-zinc-700 transition-colors cursor-pointer">
+                                Clientes B2B
+                            </button>
+                            <button type="button" data-quick-prompt="Tenho uma clínica e quero agendamento com IA" class="px-2.5 py-1 rounded-lg bg-white hover:bg-zinc-100 border border-zinc-200 text-[11px] font-medium text-zinc-700 transition-colors cursor-pointer">
+                                Clínica + IA
+                            </button>
+                            <button type="button" data-quick-prompt="Quero aprender n8n na prática com simulador" class="px-2.5 py-1 rounded-lg bg-white hover:bg-zinc-100 border border-zinc-200 text-[11px] font-medium text-zinc-700 transition-colors cursor-pointer">
+                                Aprender n8n
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Passo 1: Escolha de Perfil (3 cartões limpos) -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="mono-label text-[10px] text-zinc-400">Passo 01 · Qual melhor descreve você hoje?</span>
+                </div>
+                <div id="conciergeProfiles" class="grid grid-cols-1 md:grid-cols-3 gap-3.5" role="group" aria-label="Escolha seu perfil">
+                    <!-- Renderizado via assets/js/smart-concierge.js -->
+                </div>
+
+                <!-- Passo 2: Objetivo específico -->
+                <div id="conciergeGoalsWrap" class="hidden pt-2">
+                    <span class="mono-label text-[10px] text-zinc-400 block mb-2.5">Passo 02 · Qual é a sua prioridade imediata?</span>
+                    <div id="conciergeGoals" class="flex flex-wrap gap-2.5" role="group" aria-label="Escolha sua prioridade">
+                        <!-- Renderizado via assets/js/smart-concierge.js -->
+                    </div>
+                </div>
+
+                <!-- Passo 3: Entrega Personalizada -->
+                <div id="conciergeResult" class="hidden pt-3" aria-live="polite">
+                    <!-- Renderizado via assets/js/smart-concierge.js -->
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- Chamada Editorial Discreta: Demonstração Real em Vídeo -->
@@ -2747,8 +2844,18 @@
                 return INITIAL_EBOOKS;
             }
             const parsed = JSON.parse(raw);
+            let changed = false;
             if (!parsed.some(b => b.id === 'ebook-chatwoot-ia')) {
                 parsed.unshift(INITIAL_EBOOKS[0]);
+                changed = true;
+            }
+            parsed.forEach(b => {
+                if (b && typeof b.coverUrl === 'string' && b.coverUrl.includes('photo-1556742049')) {
+                    b.coverUrl = 'assets/blog/thumb-garimpo-leads.jpg';
+                    changed = true;
+                }
+            });
+            if (changed) {
                 localStorage.setItem('portal_ebooks', JSON.stringify(parsed));
             }
             return parsed;
@@ -3176,5 +3283,6 @@
         }
     </script>
 
+    <script src="assets/js/smart-concierge.js" defer></script>
 </body>
 </html>
