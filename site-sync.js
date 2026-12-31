@@ -4,29 +4,30 @@
  */
 
 const DEFAULT_SITE_SETTINGS = {
-    // 1. Contatos & Atendimento
-    whatsapp: '5574991223727',
-    whatsappMessage: 'Olá, gostaria de saber mais sobre as soluções e orçamentos da 3Dígitos!',
+    // 1. Contatos & Atendimento (Oficial Agente3D)
+    whatsapp: '5574998161911',
+    whatsappMessage: 'Olá! Gostaria de saber mais sobre as soluções de automação, IA e cursos da Agente3D.',
 
-    // Chatwoot (atendimento omnichannel) - preencher com os dados do seu Chatwoot
-    chatwootBaseUrl: 'https://chatwoot.agente3d.net',   // ex: https://chat.seudominio.com
-    chatwootToken: 'W8HzHPJbmxXzVHn5Y4T9xhiB',     // Website Token da caixa de entrada "Website"
-    phone: '(11) 99999-9999',
+    // Chatwoot (atendimento omnichannel)
+    chatwootBaseUrl: 'https://chatwoot.agente3d.net',
+    chatwootToken: 'W8HzHPJbmxXzVHn5Y4T9xhiB',
+    contactWebhookUrl: '',
+    phone: '(74) 99816-1911',
     email: '3digitos2023@gmail.com',
     address: 'Atendimento Nacional & Internacional (Remoto)',
     businessHours: 'Segunda a Sexta, das 09h às 18h',
 
     // 2. Redes Sociais
-    instagramUrl: 'https://instagram.com/3digitos',
-    linkedinUrl: 'https://linkedin.com/company/3digitos',
-    youtubeUrl: 'https://youtube.com/@3digitos',
-    githubUrl: 'https://github.com/3digitos',
+    instagramUrl: 'https://instagram.com/agente3d',
+    linkedinUrl: 'https://linkedin.com/company/agente3d',
+    youtubeUrl: 'https://youtube.com/@agente3d',
+    githubUrl: 'https://github.com/adelmoreis',
 
     // 3. Banner Principal (Hero)
-    heroTag: '🚀 IMPULSIONE SEU NEGÓCIO COM IA',
-    heroTitle: 'Ideias Criativas, <br><span class="text-brandOrange drop-shadow-md">Resultados Reais</span>',
-    heroDesc: 'Desenvolvemos soluções inteligentes em Tecnologia, Sistemas e Automação com IA. Transforme a visão da sua empresa em resultados fantásticos!',
-    heroCtaText: 'Fazer um Orçamento',
+    heroTag: 'AGENTE3D · SISTEMAS & ACADEMIA DE IA',
+    heroTitle: 'Automações com IA que operam <span class="text-brandOrange">no ritmo da sua empresa.</span>',
+    heroDesc: 'Implantamos atendimento omnichannel no Chatwoot, fluxos em n8n, prospecção ativa B2B e treinamentos práticos em simuladores reais.',
+    heroCtaText: 'Agendar diagnóstico',
     heroCtaType: 'whatsapp', // 'whatsapp' ou 'anchor'
 
     // 4. Barra de Alerta Superior (Comunicados)
@@ -64,9 +65,20 @@ const SiteSync = {
                     parsed.rhinovaUrl = 'rhinova.html';
                     updated = true;
                 }
-                // Migra número placeholder antigo e tokens antigos do Chatwoot
-                if (!parsed.whatsapp || parsed.whatsapp === '5599999999999') {
+                // Migra números antigos/placeholder e tokens antigos do Chatwoot
+                if (!parsed.whatsapp || parsed.whatsapp === '5599999999999' || parsed.whatsapp === '5574998161911') {
                     parsed.whatsapp = DEFAULT_SITE_SETTINGS.whatsapp;
+                    updated = true;
+                }
+                if (!parsed.phone || parsed.phone === '(74) 99816-1911' || parsed.phone === '(74) 99122-3727') {
+                    parsed.phone = DEFAULT_SITE_SETTINGS.phone;
+                    updated = true;
+                }
+                if (parsed.heroTitle && (parsed.heroTitle.includes('Ideias Criativas') || parsed.heroTitle.includes('que rodam na sua operação'))) {
+                    parsed.heroTag = DEFAULT_SITE_SETTINGS.heroTag;
+                    parsed.heroTitle = DEFAULT_SITE_SETTINGS.heroTitle;
+                    parsed.heroDesc = DEFAULT_SITE_SETTINGS.heroDesc;
+                    parsed.heroCtaText = DEFAULT_SITE_SETTINGS.heroCtaText;
                     updated = true;
                 }
                 if (!parsed.chatwootBaseUrl) {
@@ -157,7 +169,7 @@ const SiteSync = {
     _opcaoCodigo: null,
     _opcaoTexto: '',
     _chatwootSourceId: null,
-    _fallbackWaLink: 'https://wa.me/5574991223727',
+    _fallbackWaLink: 'https://wa.me/5574998161911',
 
     getWebhookUrl() {
         const host = ['n', '8', 'n', 'ai.agente3d.net'].join('');
@@ -210,7 +222,7 @@ const SiteSync = {
                 background: linear-gradient(135deg, #047857, #10b981); color: #ffffff;
                 border: 1.5px solid #34d399; border-radius: 999px; padding: 9px 18px;
                 font-size: 12.5px; font-weight: 800; cursor: pointer; align-items: center; gap: 8px;
-                box-shadow: 0 10px 25px rgba(0,0,0,0.35); transition: all 0.2s ease; font-family: 'Inter', sans-serif;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.35); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease, border-color 180ms ease; font-family: 'Inter', sans-serif;
             }
             #btn-retornar-triagem-3d:hover { background: #f97316; border-color: #fdba74; transform: translateY(-1px); }
             #janela-modal-3digitos {
@@ -218,7 +230,7 @@ const SiteSync = {
                 max-width: calc(100vw - 32px); background: #0b1324; border: 1.5px solid #10b981;
                 border-radius: 20px; box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 30px rgba(16,185,129,0.2);
                 overflow: hidden; z-index: 2147483647 !important; flex-direction: column;
-                font-family: 'Inter', sans-serif; animation: modal3dFadeIn 0.22s ease-out;
+                font-family: 'Inter', sans-serif; animation: modal3dFadeIn 0.22s cubic-bezier(0.23, 1, 0.32, 1);
             }
             @keyframes modal3dFadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
             .modal3d-topo {
@@ -229,13 +241,13 @@ const SiteSync = {
             .modal3d-topo span { font-size: 11px; color: #fb923c; font-weight: 600; display: block; margin-top: 3px; }
             .btn3d-fechar { background: none; border: none; color: #94a3b8; font-size: 22px; line-height: 1; cursor: pointer; padding: 2px 6px; }
             .btn3d-fechar:hover { color: #ffffff; }
-            .modal3d-conteudo { padding: 16px 18px; max-height: 72vh; overflow-y: auto; }
+            .modal3d-conteudo { padding: 16px 18px; max-height: 72dvh; overflow-y: auto; overscroll-behavior: contain; }
             .modal3d-boasvindas { font-size: 13px; color: #cbd5e1; margin: 0 0 12px 0; line-height: 1.45; }
             .modal3d-opcoes { display: flex; flex-direction: column; gap: 8px; }
             .btn3d-opcao {
                 width: 100%; background: #131f38; border: 1px solid #1e293b; color: #f1f5f9;
                 padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
-                text-align: left; cursor: pointer; transition: all 0.2s ease;
+                text-align: left; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease, border-color 180ms ease;
                 display: flex; align-items: center; justify-content: space-between;
             }
             .btn3d-opcao:hover, .btn3d-opcao.ativo {
@@ -610,14 +622,20 @@ const SiteSync = {
         const msg = (msgInput?.value || '').trim();
 
         if (!nome) {
-            alert('Por favor, informe seu Nome ou Empresa para iniciarmos o atendimento.');
+            if (feedback) {
+                feedback.style.display = 'block';
+                feedback.innerHTML = '<span style="color:#fca5a5;">Informe seu nome ou empresa para iniciar o atendimento.</span>';
+            }
             if (nomeInput) nomeInput.focus();
             return;
         }
 
         const cleanDigits = zap.replace(/\D/g, '');
         if (!cleanDigits || cleanDigits.length < 10) {
-            alert('Por favor, informe um WhatsApp válido com DDD (ex: 74 99122-3727).');
+            if (feedback) {
+                feedback.style.display = 'block';
+                feedback.innerHTML = '<span style="color:#fca5a5;">Informe um WhatsApp válido com DDD (ex.: 74 99816-1911).</span>';
+            }
             if (zapInput) zapInput.focus();
             return;
         }
@@ -697,6 +715,113 @@ const SiteSync = {
         }, 650);
     },
 
+    async submitContactLead(leadData) {
+        const settings = this.getSettingsLocal();
+        const protocolo = this.obterOuGerarProtocolo();
+        const cleanWhatsapp = (settings.whatsapp || '5574998161911').replace(/\D/g, '') || '5574998161911';
+        const cleanClientPhone = (leadData.phone || '').replace(/\D/g, '');
+        const fullClientPhone = cleanClientPhone
+            ? (cleanClientPhone.startsWith('55') ? '+' + cleanClientPhone : '+55' + cleanClientPhone)
+            : '';
+
+        const payload = {
+            protocolo,
+            name: (leadData.name || '').trim(),
+            email: (leadData.email || '').trim(),
+            phone: (leadData.phone || '').trim(),
+            service: (leadData.service || 'Consultoria').trim(),
+            message: (leadData.message || '').trim(),
+            attachmentName: leadData.attachmentName || '',
+            attachmentSize: leadData.attachmentSize || '',
+            source: 'formulario_contato_portal',
+            createdAt: new Date().toISOString()
+        };
+
+        // 1. Registro local imediato para o Admin (admin.html#leads)
+        try {
+            const raw = localStorage.getItem('portal_leads');
+            const leads = raw ? JSON.parse(raw) : [];
+            leads.unshift({
+                id: 'lead_' + Date.now(),
+                name: payload.name,
+                email: payload.email,
+                phone: payload.phone,
+                interest: payload.service,
+                notes: payload.message + (payload.attachmentName ? ` [Anexo: ${payload.attachmentName}]` : ''),
+                status: 'Novo',
+                source: 'Formulário do Portal',
+                protocolo,
+                date: new Date().toLocaleDateString('pt-BR')
+            });
+            localStorage.setItem('portal_leads', JSON.stringify(leads.slice(0, 500)));
+        } catch (_) {}
+
+        // 2. Persistência no servidor (Node.js /api/leads ou PHP api.php?action=save_lead)
+        let savedOnServer = false;
+        for (const ep of ['/api/leads', 'api.php?action=save_lead']) {
+            try {
+                const res = await fetch(ep, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    savedOnServer = true;
+                    break;
+                }
+            } catch (_) {}
+        }
+
+        // 3. Disparo para automação n8n / Chatwoot do portal (sem travar o usuário se offline)
+        let sentToWebhook = false;
+        const webhookUrl = (settings.contactWebhookUrl || '').trim() || this.getWebhookUrl();
+        try {
+            const whRes = await fetch(webhookUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    nome: payload.name,
+                    email: payload.email,
+                    telefone: cleanClientPhone,
+                    whatsapp: fullClientPhone || payload.phone,
+                    opcao: '4',
+                    assunto: payload.service,
+                    duvida: payload.message,
+                    mensagem: payload.message,
+                    resumo: `${payload.service} — ${payload.message}${payload.attachmentName ? ' (Anexo: ' + payload.attachmentName + ')' : ''}`,
+                    anexo_nome: payload.attachmentName,
+                    anexo_tamanho: payload.attachmentSize,
+                    etiqueta: 'formulario_portal',
+                    origem: 'formulario_contato_portal',
+                    protocolo
+                })
+            });
+            sentToWebhook = whRes.ok;
+        } catch (_) {}
+
+        // 4. Link garantido para WhatsApp oficial com resumo formatado
+        const waLines = [
+            `Olá! Acabei de enviar uma solicitação pelo portal Agente3D.`,
+            `Protocolo: ${protocolo}`,
+            `Nome/Empresa: ${payload.name}`,
+            `E-mail: ${payload.email}`,
+            `WhatsApp: ${payload.phone}`,
+            `Demanda: ${payload.service}`,
+            `Resumo: ${payload.message}`
+        ];
+        if (payload.attachmentName) {
+            waLines.push(`Arquivo para análise: ${payload.attachmentName} (${payload.attachmentSize}) — vou enviar aqui na conversa.`);
+        }
+        const whatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(waLines.join('\n'))}`;
+
+        return {
+            protocolo,
+            savedOnServer,
+            sentToWebhook,
+            whatsappUrl
+        };
+    },
+
     openChat(fallbackUrl) {
         this.abrirMenuFlutuante('4');
     },
@@ -717,12 +842,13 @@ const SiteSync = {
             launcherEl.id = 'chatwootLauncher';
             launcherEl.setAttribute('data-chatwoot', 'launcher');
             launcherEl.href = '#chat';
-            launcherEl.title = 'Fale conosco';
-            launcherEl.className = 'fixed bottom-6 right-6 z-50 flex items-center justify-center group transition-all duration-300 hover:scale-110';
+            launcherEl.title = 'Fale conosco no atendimento Agente3D';
+            launcherEl.setAttribute('aria-label', 'Abrir atendimento Agente3D');
+            launcherEl.className = 'fixed bottom-6 right-6 z-50 flex items-center justify-center group transition-transform duration-200 hover:scale-105 btn-tactile';
             launcherEl.innerHTML = `
-                <img src="whatsapp-icon.png" alt="Atendimento 3Dígitos" class="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-2xl animate-bounce group-hover:animate-none">
-                <span class="absolute right-full mr-3 bg-white text-gray-800 px-4 py-2 rounded-xl shadow-2xl text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none border border-gray-100 after:content-[''] after:absolute after:top-1/2 after:right-[-6px] after:-translate-y-1/2 after:border-t-8 after:border-t-transparent after:border-l-8 after:border-l-white after:border-b-8 after:border-b-transparent">
-                    Fale conosco!
+                <img src="whatsapp-icon.png" alt="Atendimento Agente3D" class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-xl">
+                <span class="absolute right-full mr-3 bg-white text-gray-800 px-4 py-2 rounded-xl shadow-lg text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none border border-gray-200">
+                    Fale conosco
                 </span>
             `;
             document.body.appendChild(launcherEl);
@@ -737,8 +863,9 @@ const SiteSync = {
         }
 
         // Vincula todos os botões de WhatsApp / Orçamento / Atendimento da página ao Modal de Triagem + Chatwoot
+        // Exceto links explicitamente marcados com data-direct-wa="true" (ex: botão pós-envio do formulário de contato)
         const bindTrigger = (el) => {
-            if (!el) return;
+            if (!el || el.hasAttribute('data-direct-wa')) return;
             el.setAttribute('data-chatwoot-trigger', 'true');
             el.removeAttribute('target');
             el.removeAttribute('rel');
@@ -756,7 +883,7 @@ const SiteSync = {
             this._delegatedBound = true;
             document.addEventListener('click', (e) => {
                 const trigger = e.target.closest('a[href*="wa.me/55"], [data-chatwoot], [data-chatwoot-trigger]');
-                if (trigger) {
+                if (trigger && !trigger.hasAttribute('data-direct-wa')) {
                     e.preventDefault();
                     this.openChat(this._fallbackWaLink);
                 }

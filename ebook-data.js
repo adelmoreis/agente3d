@@ -98,7 +98,7 @@ const INITIAL_LIVING_EBOOK = [
                 </div>
             </div>
         `,
-        imageUrl: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1000&q=80",
+        imageUrl: "assets/blog/thumb-garimpo-leads.jpg",
         videoUrl: "https://www.youtube.com/watch?v=Y7-TU9vooLI",
         videoTitle: "Vídeo Explicativo: Por que o Chatwoot é superior a ferramentas proprietárias",
         tip: {

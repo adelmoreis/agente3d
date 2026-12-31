@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Agente3D / 3Dígitos — Portal Base Design System & Accessibility Layer
+   Shared tokens, WCAG 2.2 focus/reduced-motion, typography & mobile-native
+   ========================================================================== */
+
+:root {
+  --brand-green: #059669;
+  --brand-green-dark: #047857;
+  --brand-orange: #ea580c;
+  --brand-orange-dark: #c2410c;
+  --surface-canvas: #faf9f6;
+  --surface-card: #ffffff;
+  --surface-ink: #0b0d11;
+  --border-hairline: #e4e4e7;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --focus-ring-color: #047857;
+  --focus-ring-dark: #34d399;
+}
+
+/* Beautiful Shadows — layered neutral elevation (no colored glow) */
+.beautiful-sm {
+  box-shadow:
+    0px 2px 3px -1px rgba(0, 0, 0, 0.08),
+    0px 1px 0px 0px rgba(25, 28, 33, 0.02),
+    0px 0px 0px 1px rgba(25, 28, 33, 0.07);
+}
+
+.beautiful-md {
+  box-shadow:
+    0px 0px 0px 1px rgba(0, 0, 0, 0.06),
+    0px 1px 1px -0.5px rgba(0, 0, 0, 0.05),
+    0px 3px 3px -1.5px rgba(0, 0, 0, 0.05),
+    0px 6px 6px -3px rgba(0, 0, 0, 0.05),
+    0px 12px 12px -6px rgba(0, 0, 0, 0.05),
+    0px 24px 24px -12px rgba(0, 0, 0, 0.05);
+}
+
+.beautiful-lg {
+  box-shadow:
+    0 2.8px 2.2px rgba(0, 0, 0, 0.028),
+    0 6.7px 5.3px rgba(0, 0, 0, 0.04),
+    0 12.5px 10px rgba(0, 0, 0, 0.05),
+    0 22.3px 17.9px rgba(0, 0, 0, 0.06),
+    0 41.8px 33.4px rgba(0, 0, 0, 0.07),
+    0 80px 64px rgba(0, 0, 0, 0.09);
+}
+
+/* Editorial-tech utility labels & performance containment */
+.mono-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.perf-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+/* Typography hygiene (better-typography) */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skip to content link (WCAG 2.4.1 / better-accessibility) */
+.skip-to-content {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  border: 2px solid #34d399;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transform: translateY(-200%);
+  transition: transform 180ms var(--ease-out);
+  text-decoration: none;
+}
+
+.skip-to-content:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+/* Visible focus rings everywhere (WCAG 2.4.7 / 1.4.11) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring-color) !important;
+  outline-offset: 2px !important;
+}
+
+.bg-slate-950 :is(a, button):focus-visible,
+.bg-gray-900 :is(a, button):focus-visible,
+.bg-gray-950 :is(a, button):focus-visible,
+.bg-brandGreenDark :is(a, button):focus-visible {
+  outline-color: var(--focus-ring-dark) !important;
+}
+
+/* Mobile-native baseline (mobile-native) */
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Prevent iOS Safari input auto-zoom without disabling user zoom */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Contain scroll inside overlays & modals (better-ui) */
+[id$="Modal"] .overflow-y-auto,
+.modal-scroll-contain {
+  overscroll-behavior: contain;
+}
+
+/* Tactile press feedback (emil-design-eng / better-motion) */
+button:not(:disabled):active,
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Prevent sticky hover on touch-only screens (mobile-native / better-ui) */
+@media (hover: none) {
+  .group:hover .group-hover\:scale-105,
+  .group:hover .group-hover\:scale-110,
+  .hover\:scale-105:hover,
+  .hover\:scale-110:hover,
+  .hover\:-translate-y-0\.5:hover {
+    transform: none !important;
+  }
+}
+
+/* Explicit motion utilities replacing transition-all */
+.portal-transition-ui {
+  transition: transform 180ms var(--ease-out), background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 200ms var(--ease-out), opacity 180ms ease;
+}
+
+/* Mandatory prefers-reduced-motion support (WCAG 2.2.2 / better-accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-ping,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
+}

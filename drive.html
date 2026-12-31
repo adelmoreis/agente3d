@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>3Dígitos Drive - Armazenamento & Compartilhamento de Arquivos</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -26,8 +26,10 @@
         code { font-family: 'JetBrains Mono', monospace; }
         .drag-over { border-color: #2781F6 !important; background-color: rgba(39, 129, 246, 0.05) !important; }
     </style>
+    <link rel="stylesheet" href="assets/portal-base.css">
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brandOrange selection:text-white">
+    <a href="#main-content" class="skip-to-content">Pular para o conteúdo principal</a>
 
     <!-- Topbar do 3Dígitos Drive -->
     <header class="bg-slate-950/90 border-b border-slate-800 sticky top-0 z-40 backdrop-blur-md px-4 sm:px-8 py-3.5">
@@ -107,7 +109,7 @@
     </div>
 
     <!-- MODO 2: EXPLORADOR COMPLETO DO DRIVE (PASTAS + ARQUIVOS) -->
-    <main id="driveExplorerView" class="max-w-7xl mx-auto px-4 sm:px-8 py-8 w-full flex-1 flex flex-col space-y-8">
+    <main id="main-content" id="driveExplorerView" class="max-w-7xl mx-auto px-4 sm:px-8 py-8 w-full flex-1 flex flex-col space-y-8">
         
         <!-- Header da Página & Estatísticas -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-800">
@@ -166,7 +168,7 @@
             <!-- Campo de Busca em Tempo Real -->
             <div class="bg-slate-950 px-4 py-2 rounded-2xl border border-slate-800 flex items-center space-x-2">
                 <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                <input type="text" id="driveSearchInput" oninput="handleSearch(this.value)" placeholder="Buscar arquivos..." class="w-full bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none">
+                <input type="text" id="driveSearchInput" oninput="handleSearch(this.value)" placeholder="Buscar arquivos..." class="w-full bg-transparent text-xs text-white placeholder-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandGreen">
             </div>
         </div>
 
@@ -276,7 +278,7 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Link Público Direto:</label>
                     <div class="flex items-center space-x-2">
-                        <input type="text" id="shareModalLinkInput" readonly class="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-blue-400 font-mono focus:outline-none">
+                        <input type="text" id="shareModalLinkInput" readonly class="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-blue-400 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandGreen">
                         <button onclick="copyShareInputLink()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shrink-0 transition">
                             Copiar
                         </button>
@@ -394,7 +396,7 @@
             let html = '';
             folders.forEach(f => {
                 html += `
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 hover:border-blue-500/50 transition-all flex items-center justify-between group cursor-pointer" onclick="enterFolder('${f.id}', '${f.name}')">
+                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 hover:border-blue-500/50 portal-transition-ui flex items-center justify-between group cursor-pointer" onclick="enterFolder('${f.id}', '${f.name}')">
                         <div class="flex items-center space-x-3 overflow-hidden">
                             <span class="text-2xl shrink-0">📁</span>
                             <span class="font-bold text-xs text-white truncate group-hover:text-blue-400 transition">${f.name}</span>
@@ -553,7 +555,7 @@
             // Preview de Imagem
             if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'].includes(ext) || file.type.startsWith('image/')) {
                 const url = URL.createObjectURL(file.blob);
-                body.innerHTML = `<img src="${url}" class="max-h-[70vh] object-contain rounded-xl shadow-lg">`;
+                body.innerHTML = `<img alt="" src="${url}" class="max-h-[70vh] object-contain rounded-xl shadow-lg">`;
             }
             // Preview de Vídeo
             else if (['mp4', 'webm'].includes(ext) || file.type.startsWith('video/')) {
@@ -655,7 +657,7 @@
             const previewContainer = document.getElementById('sharePreviewContainer');
             if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext) && file.blob) {
                 const url = URL.createObjectURL(file.blob);
-                previewContainer.innerHTML = `<img src="${url}" class="max-h-72 mx-auto object-contain rounded-xl">`;
+                previewContainer.innerHTML = `<img alt="" src="${url}" class="max-h-72 mx-auto object-contain rounded-xl">`;
                 previewContainer.classList.remove('hidden');
             }
 

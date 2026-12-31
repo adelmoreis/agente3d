@@ -123,6 +123,64 @@ switch ($action) {
         echo json_encode(['success' => true, 'message' => 'Projetos atualizados com sucesso!']);
         break;
 
+    // 4. Leads do Formulário de Contato
+    case 'get_leads':
+        $leadsFile = $dataDir . '/leads.json';
+        $leads = getJsonFile($leadsFile, []);
+        echo json_encode(['success' => true, 'data' => $leads]);
+        break;
+
+    case 'save_lead':
+        $input = json_decode(file_get_contents('php://input'), true);
+        if (!is_array($input) || empty($input['name']) || empty($input['phone'])) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Informe nome e WhatsApp.']);
+            exit;
+        }
+        $leadsFile = $dataDir . '/leads.json';
+        $leads = getJsonFile($leadsFile, []);
+        $record = [
+            'id' => 'lead_' . round(microtime(true) * 1000),
+            'protocolo' => $input['protocolo'] ?? ('3D-' . date('Ymd') . '-' . rand(1000, 9999)),
+            'name' => mb_substr(trim((string)$input['name']), 0, 160),
+            'email' => mb_substr(trim((string)($input['email'] ?? '')), 0, 160),
+            'phone' => mb_substr(trim((string)$input['phone']), 0, 40),
+            'service' => mb_substr(trim((string)($input['service'] ?? 'Consultoria')), 0, 120),
+            'message' => mb_substr(trim((string)($input['message'] ?? '')), 0, 3000),
+            'attachmentName' => mb_substr(trim((string)($input['attachmentName'] ?? '')), 0, 200),
+            'attachmentSize' => mb_substr(trim((string)($input['attachmentSize'] ?? '')), 0, 40),
+            'source' => mb_substr(trim((string)($input['source'] ?? 'portal_contato')), 0, 80),
+            'createdAt' => date('c')
+        ];
+        array_unshift($leads, $record);
+        saveJsonFile($leadsFile, array_slice($leads, 0, 1000));
+        echo json_encode(['success' => true, 'data' => $record, 'message' => 'Solicitação registrada com sucesso.']);
+        break;
+
+    // 5. Autenticação do Painel Administrativo
+    case 'auth_login':
+        $input = json_decode(file_get_contents('php://input'), true);
+        $email = mb_strtolower(trim((string)($input['email'] ?? '')));
+        $password = (string)($input['password'] ?? '');
+        $expectedHash = getenv('ADMIN_PASSWORD_HASH') ?: 'c557a57f7d58659fd4da06e4bc7168ec1714661c516b505e9202f9a2ff39ffc0';
+        $computed = hash('sha256', 'agente3d-auth-v1:' . $email . ':' . $password);
+        if ($email !== '' && $password !== '' && hash_equals($expectedHash, $computed)) {
+            echo json_encode([
+                'success' => true,
+                'user' => [
+                    'name' => 'Adelmo Reis',
+                    'email' => $email,
+                    'role' => 'Super Administrador',
+                    'department' => 'Diretoria Executiva',
+                    'access' => 'admin'
+                ]
+            ]);
+        } else {
+            http_response_code(401);
+            echo json_encode(['success' => false, 'message' => 'E-mail ou senha incorretos.']);
+        }
+        break;
+
     default:
         echo json_encode([
             'status' => 'online',

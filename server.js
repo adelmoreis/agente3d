@@ -11,6 +11,42 @@ const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+
+const ADMIN_AUTH_SALT = 'agente3d-auth-v1';
+const ADMIN_AUTH_HASH = process.env.ADMIN_PASSWORD_HASH || 'c557a57f7d58659fd4da06e4bc7168ec1714661c516b505e9202f9a2ff39ffc0';
+
+function verifyAdminCredentials(email, password) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const rawPass = String(password || '');
+    if (!cleanEmail || !rawPass) return false;
+    const digest = crypto.createHash('sha256').update(`${ADMIN_AUTH_SALT}:${cleanEmail}:${rawPass}`).digest('hex');
+    try {
+        return crypto.timingSafeEqual(Buffer.from(digest, 'hex'), Buffer.from(ADMIN_AUTH_HASH, 'hex'));
+    } catch {
+        return false;
+    }
+}
+
+function saveLeadRecord(lead) {
+    const leads = readJson('leads.json', []);
+    const record = {
+        id: 'lead_' + Date.now(),
+        protocolo: lead.protocolo || `3D-${Date.now().toString().slice(-6)}`,
+        name: String(lead.name || '').trim().slice(0, 160),
+        email: String(lead.email || '').trim().slice(0, 160),
+        phone: String(lead.phone || '').trim().slice(0, 40),
+        service: String(lead.service || 'Consultoria').trim().slice(0, 120),
+        message: String(lead.message || '').trim().slice(0, 3000),
+        attachmentName: String(lead.attachmentName || '').trim().slice(0, 200),
+        attachmentSize: String(lead.attachmentSize || '').trim().slice(0, 40),
+        source: String(lead.source || 'portal_contato').trim().slice(0, 80),
+        createdAt: new Date().toISOString()
+    };
+    leads.unshift(record);
+    writeJson('leads.json', leads.slice(0, 1000));
+    return record;
+}
 
 const app = express();
 const PORT = process.env.PORT || 13080;
@@ -69,6 +105,38 @@ app.post('/api/projects', (req, res) => {
     res.json({ success: true, message: 'Projetos atualizados com sucesso!' });
 });
 
+// 4. Leads do Formulário de Contato
+app.get('/api/leads', (req, res) => {
+    res.json({ success: true, data: readJson('leads.json', []) });
+});
+
+app.post('/api/leads', (req, res) => {
+    const body = req.body || {};
+    if (!body.name || !body.phone) {
+        return res.status(400).json({ success: false, message: 'Informe nome e WhatsApp para enviar sua solicitação.' });
+    }
+    const saved = saveLeadRecord(body);
+    res.json({ success: true, data: saved, message: 'Solicitação registrada com sucesso.' });
+});
+
+// 5. Autenticação do Painel Administrativo (sem senha em texto puro no cliente)
+app.post('/api/auth/login', (req, res) => {
+    const { email, password } = req.body || {};
+    if (verifyAdminCredentials(email, password)) {
+        return res.json({
+            success: true,
+            user: {
+                name: 'Adelmo Reis',
+                email: String(email).trim().toLowerCase(),
+                role: 'Super Administrador',
+                department: 'Diretoria Executiva',
+                access: 'admin'
+            }
+        });
+    }
+    return res.status(401).json({ success: false, message: 'E-mail ou senha incorretos.' });
+});
+
 // Rota de compatibilidade com api.php
 app.all('/api.php', (req, res) => {
     const action = req.query.action;
@@ -91,6 +159,30 @@ app.all('/api.php', (req, res) => {
     if (action === 'save_projects') {
         writeJson('projects.json', req.body);
         return res.json({ success: true, message: 'Projetos atualizados com sucesso!' });
+    }
+    if (action === 'get_leads') return res.json({ success: true, data: readJson('leads.json', []) });
+    if (action === 'save_lead') {
+        const body = req.body || {};
+        if (!body.name || !body.phone) {
+            return res.status(400).json({ success: false, message: 'Informe nome e WhatsApp.' });
+        }
+        return res.json({ success: true, data: saveLeadRecord(body) });
+    }
+    if (action === 'auth_login') {
+        const { email, password } = req.body || {};
+        if (verifyAdminCredentials(email, password)) {
+            return res.json({
+                success: true,
+                user: {
+                    name: 'Adelmo Reis',
+                    email: String(email).trim().toLowerCase(),
+                    role: 'Super Administrador',
+                    department: 'Diretoria Executiva',
+                    access: 'admin'
+                }
+            });
+        }
+        return res.status(401).json({ success: false, message: 'E-mail ou senha incorretos.' });
     }
     res.json({ status: 'online', api: '3Dígitos Node.js API' });
 });
@@ -305,6 +397,14 @@ app.all('/api/sync-github', (req, res) => {
 
 app.use(express.static(__dirname));
 
+app.use((req, res) => {
+    const notFoundPath = path.join(__dirname, '404.html');
+    if (fs.existsSync(notFoundPath)) {
+        return res.status(404).sendFile(notFoundPath);
+    }
+    res.status(404).send('Página não encontrada');
+});
+
 app.listen(PORT, () => {
-    console.log(`[3Dígitos] Servidor ativo em http://localhost:${PORT}`);
+    console.log(`[Agente3D / 3Dígitos] Servidor ativo em http://localhost:${PORT}`);
 });

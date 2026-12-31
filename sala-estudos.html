@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="h-full">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Sala de Estudos & Mentoria Colaborativa - 3Dígitos</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -32,8 +32,10 @@
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
+    <link rel="stylesheet" href="assets/portal-base.css">
 </head>
 <body class="bg-gray-100 text-slate-800 antialiased h-full flex flex-col overflow-hidden selection:bg-brandBlue selection:text-white">
+    <a href="#main-content" class="skip-to-content">Pular para o conteúdo principal</a>
 
     <!-- BARRA SUPERIOR DE CONTEXTO EDUCACIONAL & CONTROLE DE PAPEL -->
     <header class="bg-white border-b border-gray-200 px-4 py-2.5 flex items-center justify-between z-30 shrink-0 shadow-sm">
@@ -44,7 +46,7 @@
             </a>
             <span class="text-gray-300">|</span>
             <div class="flex items-center space-x-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
                 <h1 class="text-sm font-extrabold text-gray-900 tracking-tight flex items-center space-x-1.5">
                     <span>🎓</span>
                     <span>Sala de Estudos em Grupo & Mentoria ao Vivo</span>
@@ -94,7 +96,7 @@
             <!-- Barra de Busca Rápida -->
             <div class="p-3 border-b border-gray-100 hidden md:block">
                 <div class="relative">
-                    <input type="text" id="searchRoomsInput" oninput="filterRoomsList(this.value)" placeholder="Pesquisar sala..." class="w-full pl-8 pr-3 py-1.5 bg-gray-50 border border-gray-200 rounded-xl text-xs text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-brandBlue focus:bg-white transition">
+                    <input type="text" id="searchRoomsInput" oninput="filterRoomsList(this.value)" placeholder="Pesquisar sala..." class="w-full pl-8 pr-3 py-1.5 bg-gray-50 border border-gray-200 rounded-xl text-xs text-gray-700 placeholder-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandGreen focus:ring-1 focus:ring-brandBlue focus:bg-white transition">
                     <svg class="w-4 h-4 text-gray-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                 </div>
             </div>
@@ -134,23 +136,23 @@
                         <span>Tópicos & Tags</span>
                         <span class="text-xs">🏷️</span>
                     </div>
-                    <nav class="space-y-1 text-xs">
-                        <a href="javascript:void(0)" onclick="filterRoomsByTag('tecnico')" class="flex items-center space-x-2 px-2.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition">
-                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                    <nav class="space-y-1 text-xs" aria-label="Filtrar por tópico">
+                        <button type="button" onclick="filterRoomsByTag('tecnico')" class="w-full text-left flex items-center space-x-2 px-2.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0" aria-hidden="true"></span>
                             <span>Técnico & VPS</span>
-                        </a>
-                        <a href="javascript:void(0)" onclick="filterRoomsByTag('automacoes')" class="flex items-center space-x-2 px-2.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        </button>
+                        <button type="button" onclick="filterRoomsByTag('automacoes')" class="w-full text-left flex items-center space-x-2 px-2.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
                             <span>Automações com IA</span>
-                        </a>
-                        <a href="javascript:void(0)" onclick="filterRoomsByTag('chatwoot')" class="flex items-center space-x-2 px-2.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition">
-                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        </button>
+                        <button type="button" onclick="filterRoomsByTag('chatwoot')" class="w-full text-left flex items-center space-x-2 px-2.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0" aria-hidden="true"></span>
                             <span>Chatwoot & Inboxes</span>
-                        </a>
-                        <a href="javascript:void(0)" onclick="filterRoomsByTag('trabalho')" class="flex items-center space-x-2 px-2.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition">
-                            <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+                        </button>
+                        <button type="button" onclick="filterRoomsByTag('trabalho')" class="w-full text-left flex items-center space-x-2 px-2.5 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors">
+                            <span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0" aria-hidden="true"></span>
                             <span>Entrega de Projeto</span>
-                        </a>
+                        </button>
                     </nav>
                 </div>
 
@@ -175,21 +177,21 @@
 
             <!-- Rodapé do Usuário Logado (Professor Adelmo) com Botão de Super Administrador -->
             <div class="p-3 border-t border-gray-200 flex items-center justify-between bg-gray-50/70">
-                <div class="flex items-center space-x-2.5 truncate">
-                    <div class="relative shrink-0 cursor-pointer" onclick="openSuperAdminModal()" title="Abrir Console de Super Administrador">
+                <button type="button" onclick="openSuperAdminModal()" class="flex items-center space-x-2.5 truncate text-left rounded-xl p-1 hover:bg-gray-100 transition-colors" title="Abrir Console de Super Administrador">
+                    <div class="relative shrink-0">
                         <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-brandOrange to-orange-500 text-white font-extrabold flex items-center justify-center text-xs shadow-sm ring-2 ring-white" id="currentUserAvatar">
                             AR
                         </div>
-                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full" aria-hidden="true"></span>
                     </div>
-                    <div class="truncate hidden md:block cursor-pointer" onclick="openSuperAdminModal()">
+                    <div class="truncate hidden md:block">
                         <div class="flex items-center space-x-1.5">
                             <p class="text-xs font-bold text-gray-900 truncate" id="currentUserName">Adelmo Reis</p>
                             <span class="px-1.5 py-0.2 text-[9px] bg-indigo-100 text-indigo-700 font-extrabold rounded-md uppercase tracking-wider">Admin</span>
                         </div>
                         <p class="text-[10px] text-brandBlue font-semibold truncate" id="currentUserRoleDesc">Tutor Master • 3Dígitos</p>
                     </div>
-                </div>
+                </button>
 
                 <!-- Botão Menu Super Administrador -->
                 <button onclick="openSuperAdminModal()" class="p-2 rounded-xl bg-gradient-to-r from-brandBlue to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-sm hover:shadow transition flex items-center space-x-1.5 shrink-0 group" title="Console de Super Administrador: Alunos, Turmas, Classes e Integrações">
@@ -231,7 +233,7 @@
         <!-- ======================================================== -->
         <!-- COLUNA 3: ÁREA PRINCIPAL DA SALA (Vídeo/Material + Chat ao Vivo + Entregas) -->
         <!-- ======================================================== -->
-        <main class="flex-1 flex flex-col bg-chatwootBg relative overflow-hidden">
+        <main id="main-content" class="flex-1 flex flex-col bg-chatwootBg relative overflow-hidden">
             
             <!-- Topbar da Conversa com Aluno/Turma Selecionada -->
             <div class="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shrink-0 shadow-sm z-10">
@@ -406,8 +408,8 @@
 
                 <!-- Formulário de Envio -->
                 <form id="chatMessageForm" class="space-y-2">
-                    <div class="relative rounded-2xl border transition-all duration-200 p-2" id="composerInputWrapper">
-                        <textarea id="chatInputMessage" rows="2" placeholder="Shift + Enter para nova linha. Digite sua dúvida, contribuição ou feedback..." class="w-full bg-transparent text-sm text-gray-800 placeholder-gray-400 focus:outline-none resize-none"></textarea>
+                    <div class="relative rounded-2xl border portal-transition-ui duration-200 p-2" id="composerInputWrapper">
+                        <textarea id="chatInputMessage" rows="2" placeholder="Shift + Enter para nova linha. Digite sua dúvida, contribuição ou feedback..." class="w-full bg-transparent text-sm text-gray-800 placeholder-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandGreen resize-none"></textarea>
 
                         <!-- Barra de Ferramentas Inferior do Compositor -->
                         <div class="flex items-center justify-between pt-2 border-t border-gray-100 mt-1">
@@ -481,7 +483,7 @@
 
                 <!-- Ações Rápidas de Contato com o Aluno -->
                 <div class="flex items-center justify-center space-x-2 mt-4 pt-4 border-t border-gray-100">
-                    <a id="sideBtnWhatsapp" href="https://wa.me/5511955500100" target="_blank" class="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition" title="Conversar no WhatsApp">
+                    <a id="sideBtnWhatsapp" href="https://wa.me/5574998161911" target="_blank" class="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition" title="Conversar no WhatsApp">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.082 19.165c-1.63 0-3.122-.411-4.437-1.109l-4.908 1.287 1.309-4.781c-.767-1.34-1.208-2.893-1.208-4.55 0-5.068 4.108-9.176 9.176-9.176s9.176 4.108 9.176 9.176c0 5.068-4.108 9.176-9.176 9.176z"/></svg>
                     </a>
                     <button onclick="quickAddPrivateNoteForStudent()" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 transition" title="Adicionar Nota de Desempenho">
@@ -520,7 +522,7 @@
                 <!-- Turma Atribuída -->
                 <div>
                     <label class="block font-bold text-gray-700 uppercase mb-1 text-[11px]">Turma Vinculada</label>
-                    <select class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-medium text-gray-800 focus:outline-none">
+                    <select class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-medium text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandGreen">
                         <option>🚀 Turma Alpha 2026</option>
                         <option>⚡ Mentoria Individual VIP</option>
                         <option>🛠️ Plantão de Implantação VPS</option>
@@ -530,7 +532,7 @@
                 <!-- Prioridade Pedagógica -->
                 <div>
                     <label class="block font-bold text-gray-700 uppercase mb-1 text-[11px]">Nível de Urgência da Dúvida</label>
-                    <select class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-medium text-gray-800 focus:outline-none">
+                    <select class="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl font-medium text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brandGreen">
                         <option value="high">🔴 Alta (Dúvida Bloqueante)</option>
                         <option value="medium" selected>🟡 Média (Revisão de Código)</option>
                         <option value="low">🟢 Normal (Conceito Geral)</option>
@@ -1430,7 +1432,7 @@
                 const tagColor = r.tags.includes('transbordo-ia') ? 'bg-blue-100 text-blue-800' : 'bg-orange-100 text-brandOrange';
 
                 html += `
-                    <div onclick="loadActiveRoom('${r.id}')" class="p-4 transition-all duration-200 cursor-pointer flex items-start space-x-3 group ${
+                    <div onclick="loadActiveRoom('${r.id}')" class="p-4 portal-transition-ui duration-200 cursor-pointer flex items-start space-x-3 group ${
                         isActive 
                         ? 'bg-blue-50/80 border-l-4 border-brandBlue' 
                         : 'hover:bg-gray-50/80 bg-white'
@@ -1564,7 +1566,7 @@
                     html += `
                         <div class="flex items-start space-x-3 my-3 animate-fadeIn">
                             <div class="w-8 h-8 rounded-full bg-gray-300 shrink-0 overflow-hidden mt-1 shadow-sm">
-                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" class="w-full h-full object-cover">
+                                <img alt="" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" class="w-full h-full object-cover">
                             </div>
                             <div class="max-w-xl">
                                 <div class="flex items-center space-x-2 mb-1">
@@ -1774,12 +1776,12 @@
             if (mode === 'private') {
                 btnPrivate.className = 'px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-extrabold transition';
                 btnReply.className = 'px-3 py-1 rounded-lg text-gray-600 hover:bg-gray-100 font-bold transition';
-                wrapper.className = 'relative rounded-2xl border-2 border-amber-300 bg-amber-50/60 transition-all duration-200 p-2';
+                wrapper.className = 'relative rounded-2xl border-2 border-amber-300 bg-amber-50/60 portal-transition-ui duration-200 p-2';
                 input.placeholder = 'Digite uma NOTA PEDAGÓGICA PRIVADA (visível apenas para o professor e equipe)...';
             } else {
                 btnReply.className = 'px-3 py-1 rounded-lg bg-gray-100 text-gray-800 font-extrabold transition';
                 btnPrivate.className = 'px-3 py-1 rounded-lg text-amber-700 hover:bg-amber-50 font-bold transition';
-                wrapper.className = 'relative rounded-2xl border border-gray-200 bg-white transition-all duration-200 p-2';
+                wrapper.className = 'relative rounded-2xl border border-gray-200 bg-white portal-transition-ui duration-200 p-2';
                 input.placeholder = 'Shift + Enter para nova linha. Digite sua dúvida, contribuição ou feedback...';
             }
         }
@@ -2551,7 +2553,7 @@
                     <tr class="hover:bg-slate-50/80 transition">
                         <td class="py-2.5 px-3">
                             <div class="flex items-center space-x-2">
-                                <img src="${s.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'}" class="w-7 h-7 rounded-full object-cover">
+                                <img alt="" src="${s.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'}" class="w-7 h-7 rounded-full object-cover">
                                 <div>
                                     <p class="font-bold text-gray-900 leading-tight">${s.name}</p>
                                     <p class="text-[10px] text-gray-400">${s.role || 'Estudante'}</p>
