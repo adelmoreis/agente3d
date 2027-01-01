@@ -1,0 +1,1678 @@
+/**
+ * Agente3D — Combo Revolucionário de Interação Viva
+ * 1) Personalização IA em Tempo Real ("Site Vivo para o Seu Cenário")
+ * 2) Playground Jogável em 3 Modos Reais (Mini-Garimpo B2B · Monte o Fluxo n8n · Caos vs. Agente3D)
+ * 3) Missão Surpresa 3D (3 conquistas leves que desbloqueiam presentes reais do ecossistema)
+ *
+ * Alinhado a DESIGN.md e REGRAS.md (Vanilla JS, zero dependências, WCAG 2.2, prefers-reduced-motion).
+ */
+(function () {
+    const PERSONA_KEY = 'agente3d_live_persona_v1';
+    const MISSION_KEY = 'agente3d_mission_v1';
+    const TEASER_DISMISSED_KEY = 'agente3d_lab_teaser_dismissed_v1';
+    const OFFICIAL_WA = '5574998161911';
+
+    const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function waDirectUrl(text) {
+        return `https://wa.me/${OFFICIAL_WA}?text=${encodeURIComponent(text)}`;
+    }
+
+    // =========================================================================
+    // 1. MOTOR SEMÂNTICO + PERSONALIZAÇÃO IA EM TEMPO REAL
+    // =========================================================================
+    const SEGMENT_PRESETS = [
+        {
+            id: 'clinica',
+            keywords: ['clinica', 'clínica', 'odonto', 'dentista', 'medico', 'médico', 'saude', 'saúde', 'consultorio', 'consultório', 'estetica', 'estética', 'laboratorio', 'laboratório', 'psico', 'fisio'],
+            label: 'Clínicas & Saúde',
+            ramoDefault: 'Clínica Odontológica',
+            heroTag: 'EXPERIÊNCIA IA · CLÍNICAS & SAÚDE',
+            heroTitleHtml: 'Agenda cheia no WhatsApp para sua <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
+            heroDesc: 'Triagem humanizada 24h no Chatwoot, confirmação automática de consultas, retorno para pacientes que sumiram e menos faltas na recepção.',
+            sampleLeads: [
+                { name: 'Clínica Sorriso Modelo', rating: '4.9', reviews: 142, tag: 'WhatsApp ativo', addr: 'Av. Central, 210', x: 24, y: 28 },
+                { name: 'Instituto Saúde Plena', rating: '4.8', reviews: 98, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 84', x: 64, y: 22 },
+                { name: 'Odonto Prime Exemplo', rating: '4.7', reviews: 76, tag: 'WhatsApp ativo', addr: 'Praça da Matriz, 45', x: 44, y: 54 },
+                { name: 'Centro Médico Vida', rating: '4.9', reviews: 215, tag: 'WhatsApp ativo', addr: 'Av. Getúlio Vargas, 512', x: 78, y: 62 },
+                { name: 'Consultório Dra. Clara', rating: '4.6', reviews: 53, tag: 'WhatsApp ativo', addr: 'Rua Rio Branco, 128', x: 22, y: 74 },
+                { name: 'Clínica Integrar Demo', rating: '4.8', reviews: 119, tag: 'WhatsApp ativo', addr: 'Av. ACM, 309', x: 56, y: 80 }
+            ],
+            waPreview: (ramo, cidade) =>
+                `Olá, equipe da ${ramo} em ${cidade}! Tudo bem? Vi o trabalho de vocês no mapa e queria confirmar uma informação rápida: hoje a recepção responde cada paciente manualmente no WhatsApp ou já usa confirmação automática de agenda?`,
+            recommendedLink: 'clinica.html',
+            recommendedLabel: 'Ver Solução para Clínicas',
+            recommendedMode: 'chatwoot',
+            hoursSaved: '14h / semana'
+        },
+        {
+            id: 'advocacia',
+            keywords: ['advocacia', 'advogado', 'juridico', 'jurídico', 'escritorio', 'escritório', 'contabil', 'contábil', 'contabilidade', 'tributario', 'processo', 'oab'],
+            label: 'Escritórios & Serviços B2B',
+            ramoDefault: 'Escritório de Advocacia',
+            heroTag: 'EXPERIÊNCIA IA · ESCRITÓRIOS & SERVIÇOS',
+            heroTitleHtml: 'Triagem qualificada e acompanhamento no <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
+            heroDesc: 'Organize atendimentos no Chatwoot, automatize consultas processuais (DataJud/CNJ), capture novos clientes B2B e elimine retrabalho documental.',
+            sampleLeads: [
+                { name: 'Silva & Associados (Exemplo)', rating: '4.9', reviews: 87, tag: 'WhatsApp ativo', addr: 'Av. Rui Barbosa, 190', x: 28, y: 26 },
+                { name: 'Contábil Norte Modelo', rating: '4.8', reviews: 64, tag: 'WhatsApp ativo', addr: 'Rua Senador Pedro, 42', x: 68, y: 30 },
+                { name: 'Almeida Advocacia Demo', rating: '4.7', reviews: 51, tag: 'WhatsApp ativo', addr: 'Centro Empresarial, Sala 402', x: 42, y: 58 },
+                { name: 'Núcleo Tributário Exemplo', rating: '5.0', reviews: 39, tag: 'WhatsApp ativo', addr: 'Av. Lomanto Jr, 811', x: 76, y: 66 },
+                { name: 'Consultoria Ágil B2B', rating: '4.8', reviews: 73, tag: 'WhatsApp ativo', addr: 'Rua Castro Alves, 115', x: 20, y: 76 },
+                { name: 'Escritório Horizonte', rating: '4.6', reviews: 44, tag: 'WhatsApp ativo', addr: 'Praça Rio Branco, 18', x: 54, y: 82 }
+            ],
+            waPreview: (ramo, cidade) =>
+                `Bom dia! Tudo bem com a equipe da ${ramo} em ${cidade}? Aqui é da Agente3D. Queria saber se vocês já automatizam a triagem de novos clientes e o envio de atualizações no WhatsApp ou ainda fazem tudo manualmente.`,
+            recommendedLink: 'advogados.html',
+            recommendedLabel: 'Ver Portal Advocacia + IA',
+            recommendedMode: 'garimpo',
+            hoursSaved: '11h / semana'
+        },
+        {
+            id: 'industria',
+            keywords: ['marmoraria', 'industria', 'indústria', 'fabrica', 'fábrica', 'ponto', 'relogio', 'relógio', 'rh', 'distribuidora', 'fornecedor', 'loja', 'comercio', 'comércio', 'restaurante', 'oficina', 'cliente', 'prospect', 'garimpo', 'venda', 'b2b'],
+            label: 'Prospecção Ativa B2B',
+            ramoDefault: 'Marmoraria',
+            heroTag: 'EXPERIÊNCIA IA · PROSPECÇÃO ATIVA B2B',
+            heroTitleHtml: 'Garimpe e negocie com empresas de <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
+            heroDesc: 'Busque até 160 empresas por pesquisa no mapa (até 8 cidades), aborde com cadência segura no WhatsApp, atenda com IA revisável e feche no Funil Kanban.',
+            sampleLeads: [
+                { name: 'Pedra Nobre (Exemplo)', rating: '4.8', reviews: 112, tag: 'WhatsApp ativo', addr: 'Rod. BR-324, Km 12', x: 26, y: 24 },
+                { name: 'Granitos Modelo', rating: '4.7', reviews: 84, tag: 'WhatsApp ativo', addr: 'Distrito Industrial, 50', x: 66, y: 26 },
+                { name: 'Mármores Amostra', rating: '4.9', reviews: 67, tag: 'WhatsApp ativo', addr: 'Av. Orlando Oliveira, 310', x: 46, y: 52 },
+                { name: 'Acabamentos Central Demo', rating: '4.6', reviews: 49, tag: 'WhatsApp ativo', addr: 'Rua da Indústria, 92', x: 78, y: 64 },
+                { name: 'Atelier da Pedra Exemplo', rating: '4.8', reviews: 95, tag: 'WhatsApp ativo', addr: 'Av. João Fraga, 418', x: 22, y: 72 },
+                { name: 'Rocha Forte Comércio', rating: '4.7', reviews: 58, tag: 'WhatsApp ativo', addr: 'Rua Projetada, 14', x: 56, y: 82 }
+            ],
+            waPreview: (ramo, cidade) =>
+                `Olá, pessoal da ${ramo} em ${cidade}! Tudo bem? Encontrei vocês pelo mapa da região. Queria tirar uma dúvida rápida: hoje quem cuida dos orçamentos e retorno no WhatsApp aí com vocês?`,
+            recommendedLink: 'prospeccao-ativa.html',
+            recommendedLabel: 'Ver Prospecção Ativa B2B',
+            recommendedMode: 'garimpo',
+            hoursSaved: '16h / semana'
+        },
+        {
+            id: 'aprender',
+            keywords: ['aprender', 'curso', 'estudar', 'n8n', 'claude', 'vps', 'google', 'iniciante', 'zero', 'simulador', 'renda', 'trabalhar', 'carreira', 'academia'],
+            label: 'Academia Agente3D (Cursos)',
+            ramoDefault: 'Automação & IA',
+            heroTag: 'EXPERIÊNCIA IA · ACADEMIA AGENTE3D',
+            heroTitleHtml: 'Aprenda <span class="text-brandOrange">{{ramo}} praticando na tela</span>, sem medo de errar.',
+            heroDesc: 'Treine em simuladores reais de n8n, Claude, servidor VPS e Apps do Google (30 dias grátis) com mentores guiando cada clique até o certificado.',
+            sampleLeads: [
+                { name: 'Simulador n8n · Mundo 1', rating: '5.0', reviews: 320, tag: 'Aula grátis 3 min', addr: 'curson8n.agente3d.net', x: 24, y: 30 },
+                { name: 'Agentes com Claude · 21 Aulas', rating: '4.9', reviews: 185, tag: 'Simulador real', addr: 'cursoclaude.agente3d.net', x: 64, y: 26 },
+                { name: 'Academia Apps Google + IA', rating: '5.0', reviews: 410, tag: '30 dias grátis', addr: 'cursogoogle.agente3d.net', x: 44, y: 54 },
+                { name: 'Curso VPS · 7 Mundos', rating: '4.9', reviews: 240, tag: 'Hostinger + Coolify', addr: 'cursovps.agente3d.net', x: 76, y: 66 },
+                { name: 'Livro Vivo Chatwoot & IA', rating: '4.9', reviews: 190, tag: 'Acesso imediato', addr: 'ebook-chatwoot-automacoes.html', x: 24, y: 76 },
+                { name: 'Mentor com Voz em Português', rating: '5.0', reviews: 275, tag: 'Guia passo a passo', addr: 'Ambiente protegido', x: 58, y: 80 }
+            ],
+            waPreview: (ramo) =>
+                `Olá Adelmo! Testei o laboratório interativo do portal Agente3D com foco em ${ramo} e quero saber qual trilha da Academia (n8n, Claude, VPS ou Google 30 dias grátis) é ideal para eu começar hoje.`,
+            recommendedLink: 'curso-n8n.html',
+            recommendedLabel: 'Explorar Academia Agente3D',
+            recommendedMode: 'fluxo',
+            hoursSaved: '3x mais rápido'
+        }
+    ];
+
+    function parseVisitorPrompt(rawText) {
+        const text = String(rawText || '').trim();
+        const lower = text.toLowerCase();
+
+        // Detecta segmento
+        let matched = SEGMENT_PRESETS[2]; // default B2B
+        for (const seg of SEGMENT_PRESETS) {
+            if (seg.keywords.some(k => lower.includes(k))) {
+                matched = seg;
+                break;
+            }
+        }
+
+        // Tenta extrair cidade ("em Salvador", "de Jacobina", "para Feira de Santana", "· Salvador")
+        let cidade = 'sua cidade';
+        const cityPatterns = [
+            /(?:\bem\b|\bde\b|\bna cidade de\b|\bregião de\b|·|-)\s+([A-ZÀ-Ú][a-zà-ú]+(?:\s+(?:de|da|do|dos|das)?\s*[A-ZÀ-Ú][a-zà-ú]+){0,3})/,
+            /\bem\s+([a-zà-ú]{3,}(?:\s+(?:de|da|do)\s+[a-zà-ú]{3,})?)/i
+        ];
+        for (const rx of cityPatterns) {
+            const m = text.match(rx);
+            if (m && m[1]) {
+                const candidate = m[1].trim().replace(/[.,!?]+$/, '');
+                if (!/^(whatsapp|ia|n8n|zero|pratica|prática|casa|automatico|automático|tempo|real)$/i.test(candidate)) {
+                    cidade = candidate.replace(/\b\w/g, c => c.toUpperCase());
+                    break;
+                }
+            }
+        }
+
+        // Tenta extrair ramo curto para personalizar texto
+        let ramo = matched.ramoDefault;
+        const ramoMatch = text.match(/(?:tenho\s+(?:uma?|meu|minha)\s+|sou\s+(?:de\s+)?(?:uma?\s+)?|prospectar\s+|ramo\s+de\s+)([^.,!?·\-\n]{3,34})/i);
+        if (ramoMatch && ramoMatch[1]) {
+            const cleaned = ramoMatch[1]
+                .replace(/\s+\bem\b.*$/i, '')
+                .replace(/\s+\be\s+quero.*$/i, '')
+                .replace(/\s+\bpara\b.*$/i, '')
+                .trim();
+            if (cleaned.length >= 3) {
+                ramo = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+            }
+        } else if (text.length > 0 && text.length <= 28 && !lower.includes('quero') && !lower.includes('tenho')) {
+            ramo = text.split(/[·,-]|\s+em\s+/i)[0].trim();
+        }
+
+        return {
+            raw: text,
+            segment: matched,
+            ramo,
+            cidade,
+            timestamp: Date.now()
+        };
+    }
+
+    // Guarda estado original da Hero para permitir "Restaurar original"
+    const originalHero = {
+        captured: false,
+        tag: '',
+        titleHtml: '',
+        desc: ''
+    };
+
+    function captureOriginalHero() {
+        if (originalHero.captured) return;
+        const tag = document.getElementById('heroTag');
+        const title = document.getElementById('heroTitle');
+        const desc = document.getElementById('heroDesc');
+        if (tag && title && desc) {
+            originalHero.tag = tag.textContent;
+            originalHero.titleHtml = title.innerHTML;
+            originalHero.desc = desc.textContent;
+            originalHero.captured = true;
+        }
+    }
+
+    function applyHeroPersonalization(persona) {
+        captureOriginalHero();
+        const seg = persona.segment;
+        const tagEl = document.getElementById('heroTag');
+        const titleEl = document.getElementById('heroTitle');
+        const descEl = document.getElementById('heroDesc');
+
+        const titleHtml = seg.heroTitleHtml
+            .replace('{{ramo}}', escapeHtml(persona.ramo))
+            .replace('{{cidade}}', escapeHtml(persona.cidade));
+
+        if (tagEl) tagEl.textContent = seg.heroTag;
+        if (titleEl) titleEl.innerHTML = titleHtml;
+        if (descEl) descEl.textContent = seg.heroDesc;
+
+        // Mostra selo discreto de restauração na barra superior e dentro do popup
+        const bannerHtml = `Site adaptado ao vivo para <strong>${escapeHtml(persona.ramo)}</strong> (${escapeHtml(persona.cidade)}) · Economia estimada: <strong>${escapeHtml(seg.hoursSaved)}</strong>`;
+        const activeBanner = document.getElementById('livePersonaBanner');
+        const activeBannerText = document.getElementById('livePersonaBannerText');
+        if (activeBanner && activeBannerText) {
+            activeBannerText.innerHTML = bannerHtml;
+            activeBanner.classList.remove('hidden');
+        }
+        const modalBanner = document.getElementById('labModalPersonaBanner');
+        const modalBannerText = document.getElementById('labModalPersonaBannerText');
+        if (modalBanner && modalBannerText) {
+            modalBannerText.innerHTML = bannerHtml;
+            modalBanner.classList.remove('hidden');
+        }
+    }
+
+    function restoreOriginalHero() {
+        if (originalHero.captured) {
+            const tagEl = document.getElementById('heroTag');
+            const titleEl = document.getElementById('heroTitle');
+            const descEl = document.getElementById('heroDesc');
+            if (tagEl) tagEl.textContent = originalHero.tag;
+            if (titleEl) titleEl.innerHTML = originalHero.titleHtml;
+            if (descEl) descEl.textContent = originalHero.desc;
+        }
+
+        const activeBanner = document.getElementById('livePersonaBanner');
+        if (activeBanner) activeBanner.classList.add('hidden');
+        const modalBanner = document.getElementById('labModalPersonaBanner');
+        if (modalBanner) modalBanner.classList.add('hidden');
+        try { localStorage.removeItem(PERSONA_KEY); } catch (_) {}
+    }
+
+    // =========================================================================
+    // 2. MISSÃO SURPRESA 3D (3 CONQUISTAS + MICRO-CONFETE + RECOMPENSAS REAIS)
+    // =========================================================================
+    const MISSIONS = [
+        {
+            id: 'personalize',
+            title: 'Personalizou o site com IA',
+            desc: 'Adaptou a experiência para o seu ramo ou escolheu seu gosto.'
+        },
+        {
+            id: 'playground',
+            title: 'Testou o Laboratório Interativo',
+            desc: 'Rodou o Mini-Garimpo, montou o Fluxo n8n ou ativou o Chatwoot IA.'
+        },
+        {
+            id: 'explore',
+            title: 'Explorou um conteúdo real',
+            desc: 'Deu play em um vídeo, abriu uma matéria ou visitou um projeto.'
+        }
+    ];
+
+    function loadMissionState() {
+        try {
+            const raw = localStorage.getItem(MISSION_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                return {
+                    completed: Array.isArray(parsed.completed) ? parsed.completed : [],
+                    celebrated: Boolean(parsed.celebrated)
+                };
+            }
+        } catch (_) {}
+        return { completed: [], celebrated: false };
+    }
+
+    function saveMissionState(state) {
+        try { localStorage.setItem(MISSION_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function launchSubtleConfetti() {
+        if (prefersReducedMotion()) return;
+        const canvas = document.createElement('canvas');
+        canvas.setAttribute('aria-hidden', 'true');
+        canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:140;';
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { canvas.remove(); return; }
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.scale(dpr, dpr);
+
+        const colors = ['#ea580c', '#059669', '#f59e0b', '#10b981', '#18181b'];
+        const pieces = Array.from({ length: 48 }, () => ({
+            x: window.innerWidth * (0.25 + Math.random() * 0.5),
+            y: window.innerHeight * 0.28 + (Math.random() - 0.5) * 40,
+            vx: (Math.random() - 0.5) * 7.5,
+            vy: -Math.random() * 6.5 - 2.5,
+            size: 4 + Math.random() * 4.5,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.22,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        const start = performance.now();
+        function tick(now) {
+            const elapsed = now - start;
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            const alpha = Math.max(0, 1 - elapsed / 1750);
+            ctx.globalAlpha = alpha;
+            for (const p of pieces) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.22;
+                p.rot += p.vr;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.62);
+                ctx.restore();
+            }
+            if (elapsed < 1750) {
+                requestAnimationFrame(tick);
+            } else {
+                canvas.remove();
+            }
+        }
+        requestAnimationFrame(tick);
+    }
+
+    function showMissionToast(message, isUnlock) {
+        let toast = document.getElementById('agente3dMissionToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'agente3dMissionToast';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            toast.className = 'fixed bottom-20 left-4 sm:left-6 z-[112] max-w-sm rounded-2xl bg-zinc-950 text-white border border-zinc-800 px-4 py-3 beautiful-lg flex items-center gap-3 transition-opacity duration-300';
+            document.body.appendChild(toast);
+        }
+        toast.innerHTML = `
+            <span class="w-8 h-8 rounded-xl ${isUnlock ? 'bg-brandOrange text-white' : 'bg-emerald-600/20 text-emerald-400 border border-emerald-500/30'} flex items-center justify-center text-sm font-bold shrink-0" aria-hidden="true">${isUnlock ? '🎁' : '✓'}</span>
+            <div class="min-w-0 flex-1">
+                <p class="text-xs font-bold text-white leading-snug">${escapeHtml(message)}</p>
+                ${isUnlock ? '<button type="button" id="toastOpenSurpriseBtn" class="mt-1 text-[11px] font-bold text-orange-400 hover:text-orange-300 underline underline-offset-2 cursor-pointer">Abrir minhas surpresas →</button>' : ''}
+            </div>
+            <button type="button" aria-label="Fechar aviso" class="text-zinc-400 hover:text-white text-base px-1 cursor-pointer">&times;</button>
+        `;
+        toast.style.opacity = '1';
+        toast.classList.remove('hidden');
+
+        const closeBtn = toast.querySelector('button[aria-label="Fechar aviso"]');
+        if (closeBtn) closeBtn.onclick = () => toast.classList.add('hidden');
+        const openBtn = toast.querySelector('#toastOpenSurpriseBtn');
+        if (openBtn) openBtn.onclick = () => { toast.classList.add('hidden'); openMissionModal(); };
+
+        clearTimeout(toast._hideTimer);
+        toast._hideTimer = setTimeout(() => {
+            toast.classList.add('hidden');
+        }, isUnlock ? 7500 : 4200);
+    }
+
+    function completeMission(missionId) {
+        const state = loadMissionState();
+        if (state.completed.includes(missionId)) return;
+        state.completed.push(missionId);
+        const allDone = state.completed.length >= MISSIONS.length;
+        const justUnlocked = allDone && !state.celebrated;
+        if (justUnlocked) state.celebrated = true;
+        saveMissionState(state);
+        renderMissionUI();
+
+        const item = MISSIONS.find(m => m.id === missionId);
+        if (justUnlocked) {
+            launchSubtleConfetti();
+            showMissionToast('Missão 3/3 concluída! Você desbloqueou o Baú de Surpresas Agente3D.', true);
+        } else if (item) {
+            showMissionToast(`Missão ${state.completed.length}/3: ${item.title}`, false);
+        }
+    }
+
+    function renderMissionUI() {
+        const state = loadMissionState();
+        const done = state.completed.length;
+        const total = MISSIONS.length;
+        const unlocked = done >= total;
+
+        // Botão na barra superior (#adaptiveTasteBar)
+        const countEl = document.getElementById('missionPillCount');
+        const pillBtn = document.getElementById('missionPillBtn');
+        if (countEl) countEl.textContent = `${done}/${total}`;
+        if (pillBtn) {
+            pillBtn.className = unlocked
+                ? 'btn-tactile px-3 py-1.5 rounded-lg bg-brandOrange hover:bg-brandOrangeDark text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors'
+                : 'btn-tactile px-3 py-1.5 rounded-lg bg-[#faf9f6] hover:bg-zinc-100 border border-zinc-200 text-xs font-semibold text-zinc-800 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors';
+        }
+
+        // Indicador interno do Laboratório
+        const labStatus = document.getElementById('labMissionInlineStatus');
+        if (labStatus) {
+            labStatus.textContent = unlocked
+                ? '🎁 Surpresa 3/3 desbloqueada!'
+                : `🎁 Missão Surpresa: ${done}/${total}`;
+        }
+
+        // Atualiza corpo do modal se estiver construído
+        const listEl = document.getElementById('missionModalList');
+        const rewardsEl = document.getElementById('missionModalRewards');
+        const progressEl = document.getElementById('missionModalProgressBar');
+        const headlineEl = document.getElementById('missionModalHeadline');
+
+        if (progressEl) progressEl.style.width = `${Math.round((done / total) * 100)}%`;
+        if (headlineEl) {
+            headlineEl.textContent = unlocked
+                ? 'Parabéns! Você desbloqueou as 4 surpresas exclusivas da Agente3D.'
+                : `Faltam ${total - done} passo(s) rápido(s) para destravar seus presentes reais.`;
+        }
+
+        if (listEl) {
+            listEl.innerHTML = MISSIONS.map((m, idx) => {
+                const ok = state.completed.includes(m.id);
+                return `
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl border ${ok ? 'bg-emerald-50 border-emerald-200' : 'bg-[#faf9f6] border-zinc-200'}">
+                        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${ok ? 'bg-emerald-600 text-white' : 'bg-zinc-200 text-zinc-600'}">
+                            ${ok ? '✓' : idx + 1}
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold ${ok ? 'text-emerald-950' : 'text-zinc-900'}">${escapeHtml(m.title)}</p>
+                            <p class="text-xs ${ok ? 'text-emerald-800' : 'text-zinc-600'} mt-0.5">${escapeHtml(m.desc)}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        if (rewardsEl) {
+            let personaCtx = '';
+            try {
+                const saved = JSON.parse(localStorage.getItem(PERSONA_KEY) || 'null');
+                if (saved && saved.ramo) personaCtx = ` (cenário testado: ${saved.ramo} em ${saved.cidade})`;
+            } catch (_) {}
+
+            const demoWa = waDirectUrl(`Olá Adelmo! Completei a Missão Surpresa 3/3 no portal Agente3D${personaCtx} e quero agendar minha demonstração prioritária ao vivo!`);
+
+            rewardsEl.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 ${unlocked ? '' : 'opacity-65'}">
+                    <a href="curso-google.html" class="p-3.5 rounded-xl border border-zinc-200 bg-white hover:border-emerald-400 transition-colors block">
+                        <span class="mono-label text-[10px] text-brandGreenDark block">Presente 01</span>
+                        <strong class="text-sm font-bold text-zinc-950 block mt-1">30 Dias Grátis · Apps do Google + IA</strong>
+                        <span class="text-xs text-zinc-600 block mt-0.5">7 simuladores reais na tela para dominar do zero →</span>
+                    </a>
+                    <a href="https://curson8n.agente3d.net/pagina-de-vendas.html#demo" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-zinc-200 bg-white hover:border-brandOrange transition-colors block">
+                        <span class="mono-label text-[10px] text-brandOrange block">Presente 02</span>
+                        <strong class="text-sm font-bold text-zinc-950 block mt-1">Aula Grátis (3 min) · Simulador n8n</strong>
+                        <span class="text-xs text-zinc-600 block mt-0.5">Teste o simulador n8n sem precisar instalar nada ↗</span>
+                    </a>
+                    <a href="ebook-chatwoot-automacoes.html?unlocked=true" class="p-3.5 rounded-xl border border-zinc-200 bg-white hover:border-emerald-400 transition-colors block">
+                        <span class="mono-label text-[10px] text-brandGreenDark block">Presente 03</span>
+                        <strong class="text-sm font-bold text-zinc-950 block mt-1">Livro Vivo Desbloqueado · Chatwoot & IA</strong>
+                        <span class="text-xs text-zinc-600 block mt-0.5">20 páginas interativas com vídeos e guia prático →</span>
+                    </a>
+                    <a href="${demoWa}" data-direct-wa="true" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-zinc-900 bg-zinc-950 text-white hover:bg-zinc-800 transition-colors block">
+                        <span class="mono-label text-[10px] text-orange-400 block">Presente 04 · VIP</span>
+                        <strong class="text-sm font-bold text-white block mt-1">Demonstração Prioritária no Seu Ramo</strong>
+                        <span class="text-xs text-zinc-300 block mt-0.5">Enviar cenário testado direto no WhatsApp ↗</span>
+                    </a>
+                </div>
+                ${unlocked ? '' : '<p class="text-[11px] text-zinc-500 mt-2.5 text-center">Complete as 3 mini-missões acima no Laboratório ou navegando pelo site para celebrar e liberar o selo VIP.</p>'}
+            `;
+        }
+    }
+
+    function ensureMissionModal() {
+        if (document.getElementById('agente3dMissionModal')) return;
+        const modal = document.createElement('div');
+        modal.id = 'agente3dMissionModal';
+        modal.className = 'hidden fixed inset-0 z-[125] bg-zinc-950/75 backdrop-blur-sm p-4 flex items-center justify-center';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'missionModalTitle');
+        modal.innerHTML = `
+            <div class="bg-white rounded-2xl border border-zinc-200 max-w-2xl w-full max-h-[88dvh] overflow-y-auto modal-scroll-contain beautiful-lg">
+                <div class="px-6 py-4 border-b border-zinc-200 flex items-center justify-between bg-[#faf9f6]">
+                    <div>
+                        <span class="mono-label text-[10px] text-brandOrange">Passaporte Interativo · Agente3D</span>
+                        <h3 id="missionModalTitle" class="text-lg sm:text-xl font-extrabold text-zinc-950 mt-0.5">Missão Surpresa 3D</h3>
+                    </div>
+                    <button type="button" id="missionModalClose" aria-label="Fechar Missão Surpresa" class="w-9 h-9 rounded-xl bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-700 font-bold flex items-center justify-center cursor-pointer">&times;</button>
+                </div>
+                <div class="p-6 space-y-5">
+                    <div>
+                        <p id="missionModalHeadline" class="text-sm font-semibold text-zinc-700 mb-2"></p>
+                        <div class="h-2 w-full rounded-full bg-zinc-100 overflow-hidden">
+                            <div id="missionModalProgressBar" class="h-full bg-brandGreen transition-[width] duration-300" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div id="missionModalList" class="space-y-2.5"></div>
+                    <div class="pt-2 border-t border-zinc-200">
+                        <span class="mono-label text-[10px] text-zinc-500 block mb-3">Baú de Surpresas Reais</span>
+                        <div id="missionModalRewards"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        document.getElementById('missionModalClose').addEventListener('click', closeMissionModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeMissionModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeMissionModal();
+        });
+    }
+
+    function openMissionModal() {
+        ensureMissionModal();
+        renderMissionUI();
+        const modal = document.getElementById('agente3dMissionModal');
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeMissionModal() {
+        const modal = document.getElementById('agente3dMissionModal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 3. PLAYGROUND JOGÁVEL EM 3 MODOS (GARIMPO · FLUXO N8N · CAOS VS. AGENTE3D)
+    // =========================================================================
+    let activeTab = 'garimpo';
+    let currentPersona = parseVisitorPrompt('Marmoraria em Jacobina');
+    let selectedLeadIdx = 0;
+
+    // Estado do Modo 2 (Fluxo n8n)
+    const flowState = {
+        brain: null,  // 'ia' | 'manual'
+        action: null, // 'kanban' | 'none'
+        running: false,
+        solved: false
+    };
+
+    // Estado do Modo 3 (Chatwoot Caos vs. Agente3D)
+    let chaosResolved = false;
+    let chaosSeconds = 42;
+    let chaosTimer = null;
+
+    function buildGarimpoPanel() {
+        const seg = currentPersona.segment;
+        const leads = seg.sampleLeads;
+        const activeLead = leads[selectedLeadIdx] || leads[0];
+        const msgPreview = seg.waPreview(activeLead.name, currentPersona.cidade);
+
+        return `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Controles + Lista Garimpada -->
+                <div class="lg:col-span-7 space-y-4">
+                    <form id="pgGarimpoForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <div class="sm:col-span-5">
+                            <label for="pgGarimpoRamo" class="mono-label text-[10px] text-zinc-400 block mb-1">Ramo / Segmento</label>
+                            <input id="pgGarimpoRamo" type="text" value="${escapeHtml(currentPersona.ramo)}" placeholder="Ex: Clínica, Marmoraria..." class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-brandOrange">
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label for="pgGarimpoCidade" class="mono-label text-[10px] text-zinc-400 block mb-1">Cidade / Região</label>
+                            <input id="pgGarimpoCidade" type="text" value="${escapeHtml(currentPersona.cidade)}" placeholder="Ex: Jacobina, Salvador..." class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-brandOrange">
+                        </div>
+                        <div class="sm:col-span-3 flex items-end">
+                            <button type="submit" class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap">
+                                Garimpar agora
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Mini-mapa SVG + Pinos -->
+                    <div class="rounded-2xl bg-[#12151b] border border-zinc-800 p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="mono-label text-[10px] text-emerald-400">Mapa de demonstração · ${escapeHtml(currentPersona.ramo)} (${escapeHtml(currentPersona.cidade)})</span>
+                            <span class="font-mono text-[11px] text-zinc-400 tabular-nums">${leads.length} empresas modelo · até 160/busca no sistema real</span>
+                        </div>
+                        <div class="relative h-44 rounded-xl bg-[#0b0d11] border border-zinc-800 overflow-hidden mb-3" id="pgGarimpoMap">
+                            <svg class="w-full h-full opacity-25" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M0 45 H400 M0 90 H400 M0 135 H400 M65 0 V180 M140 0 V180 M220 0 V180 M310 0 V180" stroke="#52525b" stroke-width="1"/>
+                                <path d="M15 160 Q130 95 240 110 T390 35" stroke="#059669" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+                            </svg>
+                            ${leads.map((l, idx) => `
+                                <button type="button" data-lead-idx="${idx}" aria-label="Selecionar ${escapeHtml(l.name)}"
+                                    style="left:${l.x}%;top:${l.y}%;"
+                                    class="pg-map-pin -translate-x-1/2 -translate-y-1/2 absolute px-2 py-1 rounded-lg text-[10px] font-bold border transition-transform cursor-pointer ${
+                                        idx === selectedLeadIdx
+                                            ? 'bg-brandOrange text-white border-orange-300 scale-110 z-20'
+                                            : 'bg-zinc-900/95 text-zinc-200 border-emerald-500/50 hover:border-brandOrange z-10'
+                                    }">
+                                    <span class="inline-block w-1.5 h-1.5 rounded-full ${idx === selectedLeadIdx ? 'bg-white' : 'bg-emerald-400'} mr-1" aria-hidden="true"></span>${idx + 1}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <!-- Lista clicável -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${leads.map((l, idx) => `
+                                <button type="button" data-lead-idx="${idx}" class="text-left p-2.5 rounded-xl border transition-colors cursor-pointer ${
+                                    idx === selectedLeadIdx
+                                        ? 'bg-zinc-900 border-brandOrange text-white'
+                                        : 'bg-[#0b0d11] border-zinc-800/90 text-zinc-300 hover:border-zinc-600'
+                                }">
+                                    <div class="flex items-center justify-between gap-1.5">
+                                        <span class="text-xs font-bold truncate">${idx + 1}. ${escapeHtml(l.name)}</span>
+                                        <span class="font-mono text-[10px] text-amber-300 shrink-0">★ ${l.rating}</span>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-1 mt-1 text-[10px] text-zinc-400">
+                                        <span class="truncate">${escapeHtml(l.addr)}</span>
+                                        <span class="text-emerald-400 font-semibold shrink-0">${escapeHtml(l.tag)}</span>
+                                    </div>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <p class="text-[10px] text-zinc-500 mt-2.5">Simulação interativa com empresas fictícias. Na implantação real, os dados são buscados sob demanda no mapa com controle LGPD.</p>
+                    </div>
+                </div>
+
+                <!-- Prévia da Mensagem Personalizada + Economia -->
+                <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-[#12151b] border border-zinc-800 p-5 space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="mono-label text-[10px] text-brandOrange">Abordagem IA · Etapa 1</span>
+                            <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[10px]">Sem cara de spam</span>
+                        </div>
+                        <div class="rounded-2xl bg-[#0b0d11] border border-zinc-800 p-4 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] text-zinc-400 border-b border-zinc-800 pb-2">
+                                <span class="font-bold text-white truncate">${escapeHtml(activeLead.name)}</span>
+                                <span class="font-mono text-emerald-400">WhatsApp</span>
+                            </div>
+                            <p id="pgWaMsgText" class="text-sm text-zinc-200 leading-relaxed">${escapeHtml(msgPreview)}</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="p-3 rounded-xl bg-[#0b0d11] border border-zinc-800">
+                                <span class="mono-label text-[9.5px] text-zinc-400 block">Tempo economizado</span>
+                                <strong class="text-base font-extrabold text-emerald-400 tabular-nums">${escapeHtml(seg.hoursSaved)}</strong>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#0b0d11] border border-zinc-800">
+                                <span class="mono-label text-[9.5px] text-zinc-400 block">Radar automático</span>
+                                <strong class="text-base font-extrabold text-white">Todo dia às 8h</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-zinc-800">
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="pgCopyWaBtn" class="btn-tactile flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold transition-colors cursor-pointer">
+                                Copiar mensagem
+                            </button>
+                            <a href="prospeccao-ativa.html#video-garimpo" class="btn-tactile flex-1 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-zinc-700 text-white text-xs font-bold text-center transition-colors">
+                                Ver vídeo real (39s)
+                            </a>
+                        </div>
+                        <a href="${waDirectUrl(`Olá Adelmo! Testei o Mini-Garimpo no portal para ${currentPersona.ramo} em ${currentPersona.cidade} e quero ver a demonstração ao vivo com empresas reais da minha região.`)}"
+                           data-direct-wa="true" target="_blank" rel="noopener noreferrer"
+                           class="btn-tactile w-full px-4 py-3 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm text-center block transition-colors">
+                            Ver esse garimpo ao vivo no meu ramo →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function buildFlowPanel() {
+        const ready = flowState.brain && flowState.action;
+        const perfect = flowState.brain === 'ia' && flowState.action === 'kanban';
+
+        return `
+            <div class="space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="mono-label text-[10px] text-emerald-400">Desafio Rápido · Arquitetura n8n + IA</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Conecte os 3 blocos para atender um cliente automaticamente</h3>
+                    </div>
+                    <button type="button" id="pgFlowRunBtn" ${ready ? '' : 'disabled'}
+                        class="btn-tactile px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-colors ${
+                            ready
+                                ? 'bg-brandOrange hover:bg-brandOrangeDark text-white cursor-pointer'
+                                : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
+                        }">
+                        ▶ Executar fluxo
+                    </button>
+                </div>
+
+                <!-- Pipeline de 3 Nós estilo n8n -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                    <!-- Nó 1 (Fixo) -->
+                    <div class="rounded-2xl bg-[#12151b] border-2 border-emerald-500/60 p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="mono-label text-[10px] text-emerald-400">Nó 01 · Gatilho</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[10px]">Conectado</span>
+                            </div>
+                            <strong class="text-base font-extrabold text-white block">Webhook WhatsApp</strong>
+                            <p class="text-xs text-zinc-400 mt-1">Cliente manda mensagem às 21h40 perguntando sobre orçamento de ${escapeHtml(currentPersona.ramo)}.</p>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-zinc-800 font-mono text-[10px] text-zinc-500">evento: message_created</div>
+                    </div>
+
+                    <!-- Nó 2 (Escolha do Visitante) -->
+                    <div class="rounded-2xl bg-[#12151b] border-2 ${flowState.brain === 'ia' ? 'border-emerald-500/70' : flowState.brain === 'manual' ? 'border-rose-500/60' : 'border-dashed border-zinc-700'} p-4 flex flex-col justify-between">
+                        <div>
+                            <span class="mono-label text-[10px] text-brandOrange block mb-2">Nó 02 · Escolha o Cérebro</span>
+                            <div class="space-y-2">
+                                <button type="button" data-flow-brain="ia" class="w-full text-left p-2.5 rounded-xl border text-xs transition-colors cursor-pointer ${
+                                    flowState.brain === 'ia'
+                                        ? 'bg-emerald-500/15 border-emerald-400 text-white font-bold'
+                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-600'
+                                }">
+                                    ✓ Agente IA (Gemini / Claude)
+                                    <span class="block text-[10px] font-normal text-zinc-400 mt-0.5">Entende contexto, responde e qualifica 24h</span>
+                                </button>
+                                <button type="button" data-flow-brain="manual" class="w-full text-left p-2.5 rounded-xl border text-xs transition-colors cursor-pointer ${
+                                    flowState.brain === 'manual'
+                                        ? 'bg-rose-500/15 border-rose-400 text-white font-bold'
+                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-600'
+                                }">
+                                    Responder só no dia seguinte
+                                    <span class="block text-[10px] font-normal text-zinc-400 mt-0.5">Cliente espera 12h até alguém abrir o celular</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nó 3 (Escolha do Visitante) -->
+                    <div class="rounded-2xl bg-[#12151b] border-2 ${flowState.action === 'kanban' ? 'border-emerald-500/70' : flowState.action === 'none' ? 'border-rose-500/60' : 'border-dashed border-zinc-700'} p-4 flex flex-col justify-between">
+                        <div>
+                            <span class="mono-label text-[10px] text-sky-400 block mb-2">Nó 03 · Escolha o Destino</span>
+                            <div class="space-y-2">
+                                <button type="button" data-flow-action="kanban" class="w-full text-left p-2.5 rounded-xl border text-xs transition-colors cursor-pointer ${
+                                    flowState.action === 'kanban'
+                                        ? 'bg-emerald-500/15 border-emerald-400 text-white font-bold'
+                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-600'
+                                }">
+                                    ✓ Funil Kanban + Google Agenda
+                                    <span class="block text-[10px] font-normal text-zinc-400 mt-0.5">Cria cartão, etiqueta e confirma horário</span>
+                                </button>
+                                <button type="button" data-flow-action="none" class="w-full text-left p-2.5 rounded-xl border text-xs transition-colors cursor-pointer ${
+                                    flowState.action === 'none'
+                                        ? 'bg-rose-500/15 border-rose-400 text-white font-bold'
+                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-600'
+                                }">
+                                    Deixar solto na conversa
+                                    <span class="block text-[10px] font-normal text-zinc-400 mt-0.5">Sem registro nem lembrete de retorno</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Console de Execução -->
+                <div id="pgFlowConsole" class="rounded-2xl bg-[#0b0d11] border border-zinc-800 p-4 font-mono text-xs text-zinc-300 space-y-1.5">
+                    ${flowState.solved ? (
+                        perfect
+                            ? `<p class="text-emerald-400 font-bold">[OK · 1,4s] Fluxo 100% Automatizado — padrão Agente3D!</p>
+                               <p class="text-zinc-300">→ 00.2s Webhook recebeu mensagem sobre ${escapeHtml(currentPersona.ramo)}.</p>
+                               <p class="text-zinc-300">→ 00.9s Agente IA qualificou o interesse e respondeu em português natural.</p>
+                               <p class="text-zinc-300">→ 01.4s Cartão movido para "Apresentação" no Kanban + horário gravado no Google Agenda.</p>
+                               <div class="pt-3 flex flex-wrap gap-2 font-sans">
+                                   <a href="https://curson8n.agente3d.net/pagina-de-vendas.html#demo" target="_blank" rel="noopener noreferrer" class="btn-tactile px-4 py-2 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs">Testar simulador n8n completo (3 min grátis) ↗</a>
+                                   <a href="${waDirectUrl(`Olá Adelmo! Montei o fluxo n8n + IA no Laboratório do portal para ${currentPersona.ramo} e quero saber como implantar na minha operação.`)}" data-direct-wa="true" target="_blank" rel="noopener noreferrer" class="btn-tactile px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs">Implantar esse fluxo na minha empresa →</a>
+                               </div>`
+                            : `<p class="text-amber-300 font-bold">[ALERTA · Gargalo detectado] Esse fluxo ainda deixa vendas esfriarem!</p>
+                               <p class="text-zinc-400">Dica: conecte o <strong>Agente IA</strong> no Nó 02 e o <strong>Funil Kanban + Google Agenda</strong> no Nó 03 e execute novamente.</p>`
+                    ) : `<p class="text-zinc-500">Aguardando você escolher o Nó 02 e o Nó 03 e clicar em "Executar fluxo"...</p>`}
+                </div>
+            </div>
+        `;
+    }
+
+    function buildChaosPanel() {
+        const msgs = [
+            { from: 'Marcos (Lead Novo)', time: '21:41', text: `Boa noite! Vocês atendem ${currentPersona.ramo} em ${currentPersona.cidade}?`, tag: 'lead_qualificado', reply: 'Atendemos sim, Marcos! Já abri seu protocolo e posso te mostrar uma simulação amanhã às 10h.' },
+            { from: 'Fernanda (Orçamento)', time: '21:42', text: 'Já tenho o equipamento aqui, preciso só organizar o sistema e o WhatsApp.', tag: 'caso_cadastrado', reply: 'Perfeito, Fernanda! Conseguimos integrar direto no que você já possui — passando agora para nosso especialista.' },
+            { from: 'Dr. Roberto', time: '21:43', text: 'Tem horário livre amanhã à tarde para demonstração?', tag: 'agenda_confirmada', reply: 'Tenho às 15h00 disponível! Já deixei pré-reservado na agenda e enviei o link da sala de vídeo.' },
+            { from: 'Carla (Retorno)', time: '21:44', text: 'Fiquei de fechar semana passada, pode mandar a proposta?', tag: 'fechamento_vip', reply: 'Oi Carla! Reenviei sua proposta atualizada e marquei como prioridade no Kanban.' }
+        ];
+
+        return `
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="mono-label text-[10px] ${chaosResolved ? 'text-emerald-400' : 'text-amber-400'}">
+                            ${chaosResolved ? 'Modo Agente3D Ativo · 4/4 atendidos em 8s' : 'Simulação Real · Sexta-feira, 21h45'}
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">
+                            ${chaosResolved ? 'Todas as conversas triadas, etiquetadas e prontas para fechar' : '4 clientes mandaram mensagem ao mesmo tempo fora do horário'}
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        ${chaosResolved
+                            ? `<button type="button" id="pgChaosResetBtn" class="btn-tactile px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs cursor-pointer">Simular novamente</button>`
+                            : `<span id="pgChaosClock" class="font-mono text-xs px-3 py-2 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30 tabular-nums">Sem resposta há ${chaosSeconds}s</span>
+                               <button type="button" id="pgChaosSolveBtn" class="btn-tactile px-5 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm cursor-pointer whitespace-nowrap">⚡ Ativar Agente3D</button>`
+                        }
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    ${msgs.map(m => `
+                        <div class="rounded-2xl p-4 border ${chaosResolved ? 'bg-[#12151b] border-emerald-500/40' : 'bg-[#12151b] border-zinc-800'} space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <strong class="text-xs font-bold text-white">${escapeHtml(m.from)}</strong>
+                                ${chaosResolved
+                                    ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[10px]">#${m.tag}</span>`
+                                    : `<span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 font-mono text-[10px]">${m.time} · Aguardando</span>`
+                                }
+                            </div>
+                            <p class="text-xs text-zinc-300 bg-[#0b0d11] rounded-xl p-2.5 border border-zinc-800/80">“${escapeHtml(m.text)}”</p>
+                            ${chaosResolved
+                                ? `<p class="text-xs text-emerald-200 bg-emerald-950/50 rounded-xl p-2.5 border border-emerald-500/25"><strong>Agente3D IA:</strong> ${escapeHtml(m.reply)}</p>`
+                                : ''
+                            }
+                        </div>
+                    `).join('')}
+                </div>
+
+                ${chaosResolved ? `
+                    <div class="rounded-2xl bg-emerald-950/40 border border-emerald-500/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p class="text-xs sm:text-sm text-emerald-100">
+                            <strong>Resultado:</strong> zero vendas esfriadas às 21h45, etiquetas organizadas no Chatwoot e transbordo automático para humano nos casos prioritários.
+                        </p>
+                        <a href="${waDirectUrl(`Olá Adelmo! Testei a simulação do Chatwoot + IA no Laboratório do portal para ${currentPersona.ramo} e quero organizar o WhatsApp da minha empresa.`)}"
+                           data-direct-wa="true" target="_blank" rel="noopener noreferrer"
+                           class="btn-tactile px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs whitespace-nowrap text-center">
+                            Quero isso no meu WhatsApp →
+                        </a>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    }
+
+    function stopChaosTimer() {
+        if (chaosTimer) {
+            clearInterval(chaosTimer);
+            chaosTimer = null;
+        }
+    }
+
+    function startChaosTimerIfNeeded() {
+        stopChaosTimer();
+        if (activeTab === 'chatwoot' && !chaosResolved) {
+            chaosTimer = setInterval(() => {
+                chaosSeconds += 1;
+                const el = document.getElementById('pgChaosClock');
+                if (el) el.textContent = `Sem resposta há ${chaosSeconds}s`;
+            }, 1000);
+        }
+    }
+
+    function renderPlaygroundStage() {
+        const stage = document.getElementById('livePlaygroundStage');
+        if (!stage) return;
+
+        // Atualiza botões das abas
+        document.querySelectorAll('[data-pg-tab]').forEach(btn => {
+            const isAct = btn.getAttribute('data-pg-tab') === activeTab;
+            btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+            btn.className = isAct
+                ? 'btn-tactile px-3.5 py-2 rounded-xl bg-white text-zinc-950 font-bold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap'
+                : 'btn-tactile px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-semibold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap';
+        });
+
+        if (activeTab === 'garimpo') {
+            stopChaosTimer();
+            stage.innerHTML = buildGarimpoPanel();
+            bindGarimpoEvents();
+        } else if (activeTab === 'fluxo') {
+            stopChaosTimer();
+            stage.innerHTML = buildFlowPanel();
+            bindFlowEvents();
+        } else {
+            stage.innerHTML = buildChaosPanel();
+            bindChaosEvents();
+            startChaosTimerIfNeeded();
+        }
+    }
+
+    function bindGarimpoEvents() {
+        const form = document.getElementById('pgGarimpoForm');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const ramo = (document.getElementById('pgGarimpoRamo')?.value || '').trim() || 'Marmoraria';
+                const cidade = (document.getElementById('pgGarimpoCidade')?.value || '').trim() || 'Jacobina';
+                // Detecta o segmento prioritariamente pelo campo Ramo para a Cidade não sobrescrever o segmento
+                const ramoLower = ramo.toLowerCase();
+                let segMatch = SEGMENT_PRESETS.find(seg => seg.keywords.some(k => ramoLower.includes(k)));
+                if (!segMatch) {
+                    segMatch = parseVisitorPrompt(`${ramo} em ${cidade}`).segment;
+                }
+                currentPersona = {
+                    raw: `${ramo} em ${cidade}`,
+                    segment: segMatch,
+                    ramo,
+                    cidade,
+                    timestamp: Date.now()
+                };
+                selectedLeadIdx = 0;
+                renderPlaygroundStage();
+                completeMission('playground');
+            });
+        }
+
+        document.querySelectorAll('[data-lead-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedLeadIdx = parseInt(btn.getAttribute('data-lead-idx'), 10) || 0;
+                renderPlaygroundStage();
+                completeMission('playground');
+            });
+        });
+
+        const copyBtn = document.getElementById('pgCopyWaBtn');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', async () => {
+                const txt = document.getElementById('pgWaMsgText')?.textContent || '';
+                try {
+                    await navigator.clipboard.writeText(txt);
+                    copyBtn.textContent = '✓ Mensagem copiada!';
+                    setTimeout(() => { copyBtn.textContent = 'Copiar mensagem'; }, 2000);
+                } catch (_) {
+                    copyBtn.textContent = 'Selecione e copie o texto';
+                }
+                completeMission('playground');
+            });
+        }
+    }
+
+    function bindFlowEvents() {
+        document.querySelectorAll('[data-flow-brain]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                flowState.brain = btn.getAttribute('data-flow-brain');
+                flowState.solved = false;
+                renderPlaygroundStage();
+            });
+        });
+
+        document.querySelectorAll('[data-flow-action]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                flowState.action = btn.getAttribute('data-flow-action');
+                flowState.solved = false;
+                renderPlaygroundStage();
+            });
+        });
+
+        const runBtn = document.getElementById('pgFlowRunBtn');
+        if (runBtn) {
+            runBtn.addEventListener('click', () => {
+                flowState.solved = true;
+                renderPlaygroundStage();
+                if (flowState.brain === 'ia' && flowState.action === 'kanban') {
+                    completeMission('playground');
+                }
+            });
+        }
+    }
+
+    function bindChaosEvents() {
+        const solveBtn = document.getElementById('pgChaosSolveBtn');
+        if (solveBtn) {
+            solveBtn.addEventListener('click', () => {
+                chaosResolved = true;
+                stopChaosTimer();
+                renderPlaygroundStage();
+                completeMission('playground');
+            });
+        }
+
+        const resetBtn = document.getElementById('pgChaosResetBtn');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                chaosResolved = false;
+                chaosSeconds = 42;
+                renderPlaygroundStage();
+            });
+        }
+    }
+
+    // =========================================================================
+    // 4. POPUP FLUTUANTE COM CANVAS INTERATIVO + BOTÃO SOLTO (ESTILO ANO NOVO)
+    // =========================================================================
+    let labOverlayOpen = false;
+    let labPrevOverflow = '';
+    let labRafId = null;
+    let labResizeHandler = null;
+    let labLastFocusedEl = null;
+
+    function injectLabPopupStyles() {
+        if (document.getElementById('agente3d-lab-style')) return;
+        const style = document.createElement('style');
+        style.id = 'agente3d-lab-style';
+        style.textContent = `
+            #agente3dLabOverlay {
+                position: fixed;
+                inset: 0;
+                z-index: 118;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0.75rem;
+                background: radial-gradient(circle at 50% 18%, rgba(24, 28, 38, 0.84), rgba(9, 11, 15, 0.94));
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 340ms cubic-bezier(0.23, 1, 0.32, 1);
+            }
+            @media (min-width: 640px) {
+                #agente3dLabOverlay { padding: 1.25rem; }
+            }
+            #agente3dLabOverlay.lab-visible {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            #agente3dLabOverlay.lab-hidden {
+                display: none;
+            }
+            #agente3dLabCanvas {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                display: block;
+                pointer-events: none;
+            }
+            .lab-modal-card {
+                position: relative;
+                z-index: 2;
+                width: 100%;
+                max-width: 1080px;
+                max-height: 91dvh;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                border-radius: 24px;
+                background: rgba(11, 13, 17, 0.92);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                color: #fafafa;
+                transform: translateY(16px) scale(0.98);
+                transition: transform 380ms cubic-bezier(0.23, 1, 0.32, 1);
+            }
+            #agente3dLabOverlay.lab-visible .lab-modal-card {
+                transform: translateY(0) scale(1);
+            }
+            #agente3dLabLauncherWrap {
+                position: fixed;
+                bottom: 1.5rem;
+                left: 1rem;
+                z-index: 50;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            @media (min-width: 640px) {
+                #agente3dLabLauncherWrap { left: 1.5rem; }
+            }
+            #agente3dLabLauncher {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.625rem;
+                padding: 0.625rem 0.95rem 0.625rem 0.65rem;
+                border-radius: 9999px;
+                background: rgba(11, 13, 17, 0.92);
+                color: #ffffff;
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                box-shadow: 0 14px 36px rgba(9, 11, 15, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                cursor: pointer;
+                transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), border-color 220ms ease, background-color 220ms ease;
+            }
+            #agente3dLabLauncher:hover {
+                transform: translateY(-2px);
+                border-color: rgba(234, 88, 12, 0.65);
+                background: rgba(18, 21, 27, 0.96);
+            }
+            #agente3dLabTeaser {
+                max-width: 260px;
+                border-radius: 16px;
+                background: rgba(15, 18, 25, 0.94);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                padding: 0.65rem 0.8rem;
+                color: #f4f4f5;
+                font-size: 0.75rem;
+                line-height: 1.4;
+                opacity: 0;
+                transform: translateY(8px);
+                transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1), transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
+            }
+            #agente3dLabTeaser.teaser-show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                #agente3dLabOverlay,
+                .lab-modal-card,
+                #agente3dLabLauncher,
+                #agente3dLabTeaser {
+                    transition: none !important;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    // Motor leve de partículas ambientais no backdrop do popup (inspirado na abertura de Ano Novo)
+    const labSparks = [];
+
+    function spawnLabSparkBurst(x, y, count) {
+        if (prefersReducedMotion()) return;
+        const colors = ['#ea580c', '#10b981', '#fbbf24', '#38bdf8', '#ffffff'];
+        const total = count || 26;
+        const baseColor = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < total; i++) {
+            const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.25;
+            const speed = 1.8 + Math.random() * 4.2;
+            labSparks.push({
+                x,
+                y,
+                px: x,
+                py: y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                alpha: 0.95,
+                decay: 0.018 + Math.random() * 0.015,
+                color: i % 3 === 0 ? '#ffffff' : baseColor,
+                width: 1.2 + Math.random() * 1.1
+            });
+        }
+    }
+
+    function stopLabCanvas() {
+        if (labRafId) {
+            cancelAnimationFrame(labRafId);
+            labRafId = null;
+        }
+        if (labResizeHandler) {
+            window.removeEventListener('resize', labResizeHandler);
+            labResizeHandler = null;
+        }
+        labSparks.length = 0;
+    }
+
+    function startLabCanvas() {
+        stopLabCanvas();
+        if (prefersReducedMotion()) return;
+        const canvas = document.getElementById('agente3dLabCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+
+        const nodeColors = ['#ea580c', '#10b981', '#fbbf24', '#38bdf8'];
+        const nodeCount = width < 640 ? 24 : 42;
+        const nodes = Array.from({ length: nodeCount }, (_, idx) => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            r: 1.3 + Math.random() * 1.6,
+            color: nodeColors[idx % nodeColors.length]
+        }));
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resize();
+        labResizeHandler = resize;
+        window.addEventListener('resize', labResizeHandler);
+
+        // Salva discreta de boas-vindas nas bordas ao abrir o popup
+        spawnLabSparkBurst(width * 0.14, height * 0.22, 22);
+        setTimeout(() => labOverlayOpen && spawnLabSparkBurst(width * 0.86, height * 0.24, 22), 180);
+
+        function tick() {
+            if (!labOverlayOpen) return;
+            ctx.clearRect(0, 0, width, height);
+
+            // Nós flutuantes e conexões sutis estilo rede neural / automação
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                n.x += n.vx;
+                n.y += n.vy;
+                if (n.x < 0 || n.x > width) n.vx *= -1;
+                if (n.y < 0 || n.y > height) n.vy *= -1;
+
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const m = nodes[j];
+                    const dx = n.x - m.x;
+                    const dy = n.y - m.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 135) {
+                        ctx.beginPath();
+                        ctx.moveTo(n.x, n.y);
+                        ctx.lineTo(m.x, m.y);
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                        ctx.lineWidth = 0.8;
+                        ctx.globalAlpha = (1 - dist / 135) * 0.85;
+                        ctx.stroke();
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                ctx.fillStyle = n.color;
+                ctx.globalAlpha = 0.55;
+                ctx.fill();
+            }
+
+            // Faíscas temporárias de entrada / interação
+            ctx.lineCap = 'round';
+            for (let i = labSparks.length - 1; i >= 0; i--) {
+                const s = labSparks[i];
+                s.px = s.x;
+                s.py = s.y;
+                s.vx *= 0.96;
+                s.vy *= 0.96;
+                s.vy += 0.035;
+                s.x += s.vx;
+                s.y += s.vy;
+                s.alpha -= s.decay;
+                if (s.alpha <= 0) {
+                    labSparks.splice(i, 1);
+                    continue;
+                }
+                ctx.beginPath();
+                ctx.moveTo(s.px, s.py);
+                ctx.lineTo(s.x, s.y);
+                ctx.strokeStyle = s.color;
+                ctx.lineWidth = s.width;
+                ctx.globalAlpha = s.alpha;
+                ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+
+            labRafId = requestAnimationFrame(tick);
+        }
+
+        labRafId = requestAnimationFrame(tick);
+    }
+
+    function ensureLabPopup() {
+        if (document.getElementById('agente3dLabOverlay')) return;
+        injectLabPopupStyles();
+
+        const overlay = document.createElement('div');
+        overlay.id = 'agente3dLabOverlay';
+        overlay.className = 'lab-hidden';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-labelledby', 'livePlaygroundHeading');
+
+        overlay.innerHTML = `
+            <canvas id="agente3dLabCanvas" aria-hidden="true"></canvas>
+            <div class="lab-modal-card modal-scroll-contain">
+                <!-- Barra Superior do Popup Flutuante -->
+                <div class="sticky top-0 z-30 px-5 sm:px-7 py-4 border-b border-white/10 bg-[#0b0d11]/95 backdrop-blur-md flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="inline-flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brandOrange shrink-0" aria-hidden="true"></span>
+                            <span class="mono-label text-[10px] text-zinc-400 truncate">Laboratório Vivo · Experimente sem cadastro</span>
+                        </div>
+                        <h2 id="livePlaygroundHeading" class="text-lg sm:text-2xl font-extrabold tracking-[-0.025em] text-white leading-tight mt-0.5">
+                            Brinque com nossa tecnologia no <span class="text-brandOrange">seu cenário real.</span>
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <button type="button" id="labMissionOpenBtn" class="btn-tactile hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-orange-300 hover:text-orange-200 cursor-pointer transition-colors">
+                            <span id="labMissionInlineStatus">🎁 Missão Surpresa: 0/3</span>
+                        </button>
+                        <button type="button" id="labModalCloseBtn" aria-label="Fechar Laboratório Interativo" class="btn-tactile w-10 h-10 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 text-zinc-200 flex items-center justify-center cursor-pointer transition-colors">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Corpo Interativo do Popup -->
+                <div class="p-5 sm:p-7 space-y-5">
+                    <!-- Personalização IA em 1 frase -->
+                    <form id="liveAiPersonalizeForm" class="rounded-2xl bg-[#12151b]/95 border border-zinc-800 p-4 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="liveAiPersonalizeInput" class="mono-label text-[10px] text-emerald-400">
+                                Personalize o site e os simuladores com IA em 1 frase
+                            </label>
+                            <span class="mono-label text-[10px] text-zinc-500">100% interativo · roda direto no navegador</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-stretch gap-2">
+                            <input
+                                type="text"
+                                id="liveAiPersonalizeInput"
+                                autocomplete="off"
+                                placeholder="Ex: Tenho uma clínica odontológica em Salvador e quero organizar o WhatsApp"
+                                class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#0b0d11] border border-zinc-700 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-brandOrange"
+                            >
+                            <button type="submit" class="btn-tactile px-5 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm transition-colors whitespace-nowrap cursor-pointer">
+                                Transformar site
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            <span class="text-[11px] text-zinc-500 font-medium mr-0.5">Exemplos:</span>
+                            <button type="button" data-live-preset="Tenho clínica odontológica em Salvador" class="px-2.5 py-1 rounded-lg bg-[#0b0d11] hover:bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Clínica · Salvador</button>
+                            <button type="button" data-live-preset="Marmoraria em Jacobina buscando clientes B2B" class="px-2.5 py-1 rounded-lg bg-[#0b0d11] hover:bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Marmoraria · B2B</button>
+                            <button type="button" data-live-preset="Escritório de advocacia em Feira de Santana" class="px-2.5 py-1 rounded-lg bg-[#0b0d11] hover:bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Advocacia</button>
+                            <button type="button" data-live-preset="Quero aprender n8n e agentes de IA do zero" class="px-2.5 py-1 rounded-lg bg-[#0b0d11] hover:bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Aprender IA do zero</button>
+                        </div>
+                    </form>
+
+                    <!-- Aviso de site personalizado dentro do popup -->
+                    <div id="labModalPersonaBanner" class="hidden rounded-xl bg-emerald-950/50 border border-emerald-500/35 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-emerald-100">
+                        <p id="labModalPersonaBannerText"></p>
+                        <button type="button" id="labModalPersonaResetBtn" class="text-xs font-semibold text-emerald-300 hover:text-white underline underline-offset-4 self-start sm:self-auto cursor-pointer whitespace-nowrap">
+                            Restaurar texto original
+                        </button>
+                    </div>
+
+                    <!-- Abas dos 3 Mini-Simuladores Jogáveis -->
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-3.5">
+                            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Modos do Laboratório Interativo">
+                                <button type="button" role="tab" aria-selected="true" data-pg-tab="garimpo" class="btn-tactile px-3.5 py-2 rounded-xl bg-white text-zinc-950 font-bold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap">
+                                    01 · Mini-Garimpo B2B
+                                </button>
+                                <button type="button" role="tab" aria-selected="false" data-pg-tab="fluxo" class="btn-tactile px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-semibold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap">
+                                    02 · Monte o Fluxo (n8n)
+                                </button>
+                                <button type="button" role="tab" aria-selected="false" data-pg-tab="chatwoot" class="btn-tactile px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-semibold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap">
+                                    03 · Caos vs. Agente3D
+                                </button>
+                            </div>
+                            <button type="button" id="labMissionOpenMobileBtn" class="sm:hidden font-mono text-[11px] text-orange-300 underline underline-offset-4 cursor-pointer">
+                                🎁 Ver Missão Surpresa
+                            </button>
+                        </div>
+
+                        <!-- Palco Dinâmico do Playground -->
+                        <div id="livePlaygroundStage" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(overlay);
+
+        // Eventos do popup
+        const closeBtn = document.getElementById('labModalCloseBtn');
+        if (closeBtn) closeBtn.addEventListener('click', closePlaygroundModal);
+
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                closePlaygroundModal();
+            }
+        });
+
+        const aiForm = document.getElementById('liveAiPersonalizeForm');
+        const aiInput = document.getElementById('liveAiPersonalizeInput');
+        if (aiForm && aiInput) {
+            aiForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                handleLiveAiPrompt(aiInput.value);
+            });
+        }
+
+        overlay.querySelectorAll('[data-live-preset]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const text = btn.getAttribute('data-live-preset');
+                if (aiInput) aiInput.value = text;
+                handleLiveAiPrompt(text);
+            });
+        });
+
+        const modalResetBtn = document.getElementById('labModalPersonaResetBtn');
+        if (modalResetBtn) {
+            modalResetBtn.addEventListener('click', () => {
+                restoreOriginalHero();
+                if (aiInput) aiInput.value = '';
+            });
+        }
+
+        overlay.querySelectorAll('[data-pg-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeTab = btn.getAttribute('data-pg-tab');
+                renderPlaygroundStage();
+            });
+        });
+
+        const labMissionBtn = document.getElementById('labMissionOpenBtn');
+        if (labMissionBtn) labMissionBtn.addEventListener('click', openMissionModal);
+        const labMissionMobileBtn = document.getElementById('labMissionOpenMobileBtn');
+        if (labMissionMobileBtn) labMissionMobileBtn.addEventListener('click', openMissionModal);
+    }
+
+    function openPlaygroundModal(tabName) {
+        ensureLabPopup();
+        dismissLabTeaser(true);
+
+        // Fecha o painel flutuante de triagem caso esteja aberto para não sobrepor o Laboratório
+        const triagePanel = document.getElementById('janela-modal-3digitos');
+        if (triagePanel) triagePanel.style.display = 'none';
+
+        if (tabName && ['garimpo', 'fluxo', 'chatwoot'].includes(tabName)) {
+            activeTab = tabName;
+        }
+
+        const overlay = document.getElementById('agente3dLabOverlay');
+        if (!overlay) return;
+
+        // Se já havia persona salva, garante que o banner interno também reflita
+        try {
+            const saved = JSON.parse(localStorage.getItem(PERSONA_KEY) || 'null');
+            if (saved && saved.raw) {
+                const aiInput = document.getElementById('liveAiPersonalizeInput');
+                if (aiInput && !aiInput.value) aiInput.value = saved.raw;
+                applyHeroPersonalization(currentPersona);
+            }
+        } catch (_) {}
+
+        renderPlaygroundStage();
+        renderMissionUI();
+
+        if (!labOverlayOpen) {
+            labLastFocusedEl = document.activeElement;
+            labPrevOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+            labOverlayOpen = true;
+
+            overlay.classList.remove('lab-hidden');
+            requestAnimationFrame(() => {
+                overlay.classList.add('lab-visible');
+            });
+            startLabCanvas();
+
+            const closeBtn = document.getElementById('labModalCloseBtn');
+            if (closeBtn) closeBtn.focus();
+        }
+    }
+
+    function closePlaygroundModal() {
+        if (!labOverlayOpen) return;
+        labOverlayOpen = false;
+        stopChaosTimer();
+        stopLabCanvas();
+        document.body.style.overflow = labPrevOverflow;
+
+        const overlay = document.getElementById('agente3dLabOverlay');
+        if (overlay) {
+            overlay.classList.remove('lab-visible');
+            setTimeout(() => {
+                if (!labOverlayOpen) overlay.classList.add('lab-hidden');
+            }, 340);
+        }
+
+        if (labLastFocusedEl && typeof labLastFocusedEl.focus === 'function') {
+            try { labLastFocusedEl.focus(); } catch (_) {}
+        }
+    }
+
+    function dismissLabTeaser(persist) {
+        const teaser = document.getElementById('agente3dLabTeaser');
+        if (teaser) {
+            teaser.classList.remove('teaser-show');
+            setTimeout(() => teaser.remove(), 280);
+        }
+        if (persist) {
+            try { sessionStorage.setItem(TEASER_DISMISSED_KEY, '1'); } catch (_) {}
+        }
+    }
+
+    function createFloatingLauncher() {
+        if (document.getElementById('agente3dLabLauncherWrap')) return;
+        injectLabPopupStyles();
+
+        const wrap = document.createElement('div');
+        wrap.id = 'agente3dLabLauncherWrap';
+        wrap.innerHTML = `
+            <button type="button" id="agente3dLabLauncher" aria-label="Abrir Laboratório Interativo de IA da Agente3D" title="Testar nossa IA ao vivo sem cadastro">
+                <span style="width:32px;height:32px;border-radius:9999px;background:linear-gradient(135deg,#ea580c,#f59e0b);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left;">
+                    <span class="mono-label" style="font-size:9px;color:#34d399;letter-spacing:0.12em;">TESTE AO VIVO</span>
+                    <span style="font-size:12.5px;font-weight:800;color:#ffffff;">Laboratório IA</span>
+                </span>
+            </button>
+        `;
+        document.body.appendChild(wrap);
+
+        const launcherBtn = document.getElementById('agente3dLabLauncher');
+        if (launcherBtn) {
+            launcherBtn.addEventListener('click', () => openPlaygroundModal());
+        }
+
+        // Convite flutuante sutil acima do botão (apenas 1x por sessão e somente após a abertura de Ano Novo fechar)
+        let alreadyDismissed = false;
+        try { alreadyDismissed = sessionStorage.getItem(TEASER_DISMISSED_KEY) === '1'; } catch (_) {}
+        if (!alreadyDismissed) {
+            const showTeaserWhenReady = () => {
+                if (labOverlayOpen || document.getElementById('agente3dLabTeaser')) return;
+                if (document.getElementById('agente3dNewYearOverlay')) {
+                    setTimeout(showTeaserWhenReady, 1500);
+                    return;
+                }
+                const teaser = document.createElement('div');
+                teaser.id = 'agente3dLabTeaser';
+                teaser.innerHTML = `
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                        <button type="button" id="agente3dLabTeaserOpen" style="text-align:left;background:none;border:none;color:inherit;padding:0;cursor:pointer;">
+                            <span class="mono-label" style="font-size:9px;color:#fbbf24;display:block;margin-bottom:2px;">NOVIDADE INTERATIVA</span>
+                            <strong style="color:#ffffff;font-weight:700;">Teste nossa IA no seu ramo</strong> em 15 segundos &rarr;
+                        </button>
+                        <button type="button" id="agente3dLabTeaserClose" aria-label="Dispensar convite do Laboratório" style="background:none;border:none;color:#a1a1aa;font-size:15px;line-height:1;padding:0 2px;cursor:pointer;">&times;</button>
+                    </div>
+                `;
+                wrap.insertBefore(teaser, launcherBtn);
+                requestAnimationFrame(() => teaser.classList.add('teaser-show'));
+
+                const openT = document.getElementById('agente3dLabTeaserOpen');
+                if (openT) openT.addEventListener('click', () => openPlaygroundModal());
+                const closeT = document.getElementById('agente3dLabTeaserClose');
+                if (closeT) closeT.addEventListener('click', () => dismissLabTeaser(true));
+            };
+            setTimeout(showTeaserWhenReady, 2600);
+        }
+    }
+
+    // =========================================================================
+    // 5. INICIALIZAÇÃO & LISTENERS GLOBAIS
+    // =========================================================================
+    function handleLiveAiPrompt(promptText) {
+        const clean = String(promptText || '').trim();
+        if (!clean) return;
+
+        currentPersona = parseVisitorPrompt(clean);
+        selectedLeadIdx = 0;
+        activeTab = currentPersona.segment.recommendedMode || 'garimpo';
+
+        try {
+            localStorage.setItem(PERSONA_KEY, JSON.stringify({
+                raw: currentPersona.raw,
+                ramo: currentPersona.ramo,
+                cidade: currentPersona.cidade,
+                segmentId: currentPersona.segment.id
+            }));
+        } catch (_) {}
+
+        applyHeroPersonalization(currentPersona);
+        renderPlaygroundStage();
+        completeMission('personalize');
+    }
+
+    function init() {
+        // Evita rodar em páginas administrativas/restritas
+        if (!document.getElementById('heroTitle')) return;
+
+        createFloatingLauncher();
+
+        // Restaura persona salva (se o visitante voltou)
+        try {
+            const saved = JSON.parse(localStorage.getItem(PERSONA_KEY) || 'null');
+            if (saved && saved.raw) {
+                currentPersona = parseVisitorPrompt(saved.raw);
+                if (saved.ramo) currentPersona.ramo = saved.ramo;
+                if (saved.cidade) currentPersona.cidade = saved.cidade;
+                applyHeroPersonalization(currentPersona);
+            }
+        } catch (_) {}
+
+        // Botão de restaurar texto original da Hero (banner da barra superior)
+        const resetBtn = document.getElementById('livePersonaResetBtn');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                restoreOriginalHero();
+                const aiInput = document.getElementById('liveAiPersonalizeInput');
+                if (aiInput) aiInput.value = '';
+            });
+        }
+
+        // Botão da Missão Surpresa na barra superior
+        const missionPill = document.getElementById('missionPillBtn');
+        if (missionPill) missionPill.addEventListener('click', openMissionModal);
+
+        // Tecla Escape fecha o popup do Laboratório (se o modal de Missão não estiver por cima)
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape' || !labOverlayOpen) return;
+            const missionModal = document.getElementById('agente3dMissionModal');
+            if (missionModal && !missionModal.classList.contains('hidden')) return;
+            closePlaygroundModal();
+        });
+
+        // Qualquer elemento com [data-open-playground] abre o popup flutuante
+        document.addEventListener('click', (e) => {
+            const opener = e.target.closest('[data-open-playground]');
+            if (opener) {
+                e.preventDefault();
+                const targetTab = opener.getAttribute('data-open-playground');
+                openPlaygroundModal(targetTab);
+                return;
+            }
+            // Escolheu um chip em "Seu Gosto" ou no Concierge
+            if (e.target.closest('#adaptiveTasteChips button, #conciergeProfiles button')) {
+                completeMission('personalize');
+            }
+            // Abriu matéria do blog, vídeo ou case de projeto
+            if (e.target.closest('#blogFeaturedContainer, #blogGridContainer article, a[data-project]')) {
+                completeMission('explore');
+            }
+        });
+
+        // Detecção automática das missões ao dar play em vídeos do portal
+        document.addEventListener('play', (e) => {
+            if (e.target && e.target.tagName === 'VIDEO') {
+                completeMission('explore');
+            }
+        }, true);
+
+        renderMissionUI();
+
+        // Suporte a abertura direta via URL (?lab=1, ?lab=garimpo, ?lab=fluxo, ?lab=chatwoot)
+        const params = new URLSearchParams(window.location.search);
+        const labParam = params.get('lab');
+        if (labParam) {
+            const openWhenClear = () => {
+                if (document.getElementById('agente3dNewYearOverlay')) {
+                    setTimeout(openWhenClear, 600);
+                    return;
+                }
+                openPlaygroundModal(labParam === '1' ? 'garimpo' : labParam);
+            };
+            setTimeout(openWhenClear, 300);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+    window.Agente3DPlayground = {
+        open: openPlaygroundModal,
+        close: closePlaygroundModal,
+        personalize: handleLiveAiPrompt,
+        openMission: openMissionModal,
+        completeMission
+    };
+})();

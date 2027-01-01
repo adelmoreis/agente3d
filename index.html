@@ -220,6 +220,11 @@
                 </div>
                 <div class="flex items-center justify-end gap-2 shrink-0 border-t lg:border-t-0 pt-2 lg:pt-0 border-zinc-100">
                     <button type="button" id="adaptiveFocusToggle" class="hidden"></button>
+                    <button type="button" id="missionPillBtn" class="btn-tactile px-3 py-1.5 rounded-lg bg-[#faf9f6] hover:bg-zinc-100 border border-zinc-200 text-xs font-semibold text-zinc-800 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors" title="Complete 3 passos rápidos e desbloqueie presentes reais da Agente3D">
+                        <span aria-hidden="true">🎁</span>
+                        <span>Missão</span>
+                        <span id="missionPillCount" class="px-1.5 py-0.5 rounded-md bg-zinc-200 text-zinc-700 font-mono text-[10px] tabular-nums">0/3</span>
+                    </button>
                     <button type="button" id="adaptiveFavOpenBtn" class="btn-tactile px-3 py-1.5 rounded-lg bg-[#faf9f6] hover:bg-zinc-100 border border-zinc-200 text-xs font-semibold text-zinc-800 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
                         <span aria-hidden="true">★</span>
                         <span>Meus Favoritos</span>
@@ -234,6 +239,19 @@
                 <div class="flex items-center gap-2 shrink-0">
                     <button type="button" id="adaptiveSuggestionApply" class="btn-tactile px-3 py-1 rounded-lg bg-zinc-950 text-white font-semibold cursor-pointer">Sim, adaptar</button>
                     <button type="button" id="adaptiveSuggestionDismiss" class="px-2 py-1 text-emerald-800 hover:text-emerald-950 underline underline-offset-4 cursor-pointer">Agora não</button>
+                </div>
+            </div>
+
+            <!-- Banner discreto exibido apenas quando a Hero é personalizada ao vivo pelo Laboratório -->
+            <div id="livePersonaBanner" class="hidden mt-2.5 rounded-xl bg-zinc-950 text-emerald-100 border border-emerald-500/35 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <p id="livePersonaBannerText"></p>
+                <div class="flex items-center gap-3 shrink-0">
+                    <button type="button" data-open-playground="garimpo" class="text-xs font-semibold text-orange-300 hover:text-orange-200 underline underline-offset-4 cursor-pointer whitespace-nowrap">
+                        Abrir Laboratório
+                    </button>
+                    <button type="button" id="livePersonaResetBtn" class="text-xs font-semibold text-emerald-300 hover:text-white underline underline-offset-4 cursor-pointer whitespace-nowrap">
+                        Restaurar texto original
+                    </button>
                 </div>
             </div>
         </div>
@@ -259,10 +277,10 @@
                         <span>Agendar diagnóstico</span>
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </a>
-                    <a href="#smartConciergeSection" class="btn-tactile px-6 py-3.5 bg-white hover:bg-zinc-100 text-zinc-900 font-semibold text-sm sm:text-base rounded-xl border border-zinc-300 transition-colors whitespace-nowrap text-center inline-flex items-center justify-center gap-2">
-                        <span>Descobrir minha solução</span>
-                        <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-zinc-600">15s</span>
-                    </a>
+                    <button type="button" data-open-playground="garimpo" class="btn-tactile px-6 py-3.5 bg-white hover:bg-zinc-100 text-zinc-900 font-semibold text-sm sm:text-base rounded-xl border border-zinc-300 transition-colors whitespace-nowrap text-center inline-flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Testar ao vivo no Laboratório</span>
+                        <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-brandOrange font-bold">15s</span>
+                    </button>
                 </div>
 
                 <!-- Atalhos Diretos do Ecossistema -->
@@ -3480,6 +3498,7 @@
 
     <script src="assets/js/adaptive-portal.js" defer></script>
     <script src="assets/js/smart-concierge.js" defer></script>
+    <script src="assets/js/live-playground.js" defer></script>
     <script src="assets/js/new-year-opening.js" defer></script>
 </body>
 </html>
