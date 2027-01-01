@@ -587,6 +587,9 @@
                     activeSolutionKey = null;
                     lastCustomNote = '';
                     clearProfile();
+                    if (window.Agente3DPortal && typeof window.Agente3DPortal.applyTaste === 'function') {
+                        window.Agente3DPortal.applyTaste('all', { focusMode: false, scrollToCurated: false });
+                    }
                     if (returnBanner) returnBanner.classList.add('hidden');
                     renderProfiles();
                     renderGoals();
@@ -612,6 +615,10 @@
             renderProfiles();
             renderGoals();
             renderResult(solutionKey, lastCustomNote);
+            if (window.Agente3DPortal && typeof window.Agente3DPortal.applyTaste === 'function') {
+                const mappedTaste = window.Agente3DPortal.mapSolutionToTaste(solutionKey);
+                window.Agente3DPortal.applyTaste(mappedTaste, { focusMode: true, scrollToCurated: false });
+            }
             syncHeroShowcase(s.heroKey);
 
             if (!skipScroll) {
@@ -666,6 +673,9 @@
             if (returnResetBtn) {
                 returnResetBtn.addEventListener('click', () => {
                     clearProfile();
+                    if (window.Agente3DPortal && typeof window.Agente3DPortal.applyTaste === 'function') {
+                        window.Agente3DPortal.applyTaste('all', { focusMode: false, scrollToCurated: false });
+                    }
                     activeProfileId = null;
                     activeSolutionKey = null;
                     lastCustomNote = '';
