@@ -546,13 +546,66 @@
     let currentPersona = parseVisitorPrompt('Marmoraria em Jacobina');
     let selectedLeadIdx = 0;
 
-    // Estado do Modo 2 (Fluxo n8n)
+    // Estado do Modo 2 (Playground "Monte sua Automação")
     const flowState = {
-        brain: null,  // 'ia' | 'manual'
-        action: null, // 'kanban' | 'none'
-        running: false,
-        solved: false
+        brain: 'ia',    // null | 'ia' | 'manual'
+        action: null,   // null | 'kanban' | 'none'
+        step: 0,        // 0 = idle, 1 = received, 2 = replying, 3 = finished
+        playing: false
     };
+    let flowPlayTimers = [];
+
+    function clearFlowTimers() {
+        flowPlayTimers.forEach(t => clearTimeout(t));
+        flowPlayTimers = [];
+        flowState.playing = false;
+    }
+
+    function getFlowScenario(ramo) {
+        const lower = String(ramo || '').toLowerCase();
+        if (/clinica|clínica|odonto|dentista|medic|médic|saude|saúde|estetic|estétic|consult|fisio|psico/.test(lower)) {
+            return {
+                customer: 'Ana Paula',
+                time: '21:42',
+                question: 'Boa noite! Tem horário amanhã para avaliação? Quanto fica?',
+                aiReply: 'Oi, Ana! 😊 Temos horário amanhã às 10h00 ou 15h30. A avaliação custa R$ 120 (abatida no tratamento). Qual fica melhor pra você?',
+                customerReply: 'Perfeito! Pode reservar 10h00 por favor 🙏',
+                cardLabel: 'Pré-agendado na agenda',
+                cardDetail: 'Ana Paula · Amanhã às 10h00 · Avaliação'
+            };
+        }
+        if (/advog|jurid|juríd|contab|escrit|tribut|oab/.test(lower)) {
+            return {
+                customer: 'Carlos Henrique',
+                time: '21:38',
+                question: 'Boa noite, preciso de ajuda com um contrato urgente. Conseguem ver amanhã?',
+                aiReply: 'Olá, Carlos! Conseguimos sim. Me diz só se é contrato empresarial ou trabalhista que já separo um horário com o especialista amanhã às 9h30.',
+                customerReply: 'É empresarial! Pode agendar às 9h30.',
+                cardLabel: 'Reunião pré-marcada',
+                cardDetail: 'Carlos Henrique · Amanhã às 09h30 · Contrato'
+            };
+        }
+        if (/aprend|curso|n8n|claude|vps|google|ia|zero/.test(lower)) {
+            return {
+                customer: 'Mariana',
+                time: '21:40',
+                question: 'Oi! Nunca mexi com automação, consigo aprender do zero mesmo?',
+                aiReply: 'Oi, Mariana! Consegue sim 😊 Nossos simuladores guiam cada clique com voz em português. Quer testar a aula grátis de 3 minutos agora?',
+                customerReply: 'Quero muito! Me manda o link?',
+                cardLabel: 'Aluna guiada no primeiro clique',
+                cardDetail: 'Mariana · Aula grátis enviada · Trilha Zero'
+            };
+        }
+        return {
+            customer: 'Roberto Silva',
+            time: '21:40',
+            question: `Boa noite! Quero um orçamento de ${ramo || 'serviço'}. Ainda atendem?`,
+            aiReply: `Oi, Roberto! 😊 Atendemos sim. Me passa as medidas ou o que você precisa que já deixo seu orçamento priorizado e reservo um retorno amanhã às 09h!`,
+            customerReply: 'Show! Já vou mandar a foto aqui. Pode marcar 09h.',
+            cardLabel: 'Orçamento salvo no quadro',
+            cardDetail: `Roberto Silva · Amanhã às 09h00 · ${ramo || 'Orçamento'}`
+        };
+    }
 
     // Estado do Modo 1 (Simulador Visual Estilo Google Maps)
     let mapViewMode = 'roadmap'; // 'roadmap' | 'satellite'
@@ -943,108 +996,290 @@
     }
 
     function buildFlowPanel() {
-        const ready = flowState.brain && flowState.action;
-        const perfect = flowState.brain === 'ia' && flowState.action === 'kanban';
+        const scenario = getFlowScenario(currentPersona.ramo);
+        const bothPicked = Boolean(flowState.brain && flowState.action);
+        const isPerfect = flowState.brain === 'ia' && flowState.action === 'kanban';
+        const isHalf = flowState.brain === 'ia' && flowState.action === 'none';
+        const isSlow = flowState.brain === 'manual';
+        const showOutcome = bothPicked && flowState.step >= 3;
+        const showTyping = bothPicked && flowState.playing && flowState.step === 1;
+        const showReply = bothPicked && flowState.step >= 2;
+
+        // Cores dos conectores SVG entre os 3 cartões
+        const wire1Color = flowState.brain === 'ia' ? '#10b981' : flowState.brain === 'manual' ? '#f59e0b' : '#3f3f46';
+        const wire2Color = flowState.action === 'kanban' ? '#10b981' : flowState.action === 'none' ? '#f59e0b' : '#3f3f46';
 
         return `
-            <div class="space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-4">
+                <!-- Linha de convite leve -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div>
-                        <span class="mono-label text-[10px] text-emerald-400">Desafio Rápido · Arquitetura n8n + IA</span>
-                        <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Conecte os 3 blocos para atender um cliente automaticamente</h3>
+                        <p class="text-sm sm:text-base font-extrabold text-white leading-snug">
+                            Imagine um cliente mandando mensagem às <span class="text-brandOrange">${scenario.time}</span>. Você decide o que acontece:
+                        </p>
+                        <p class="text-xs text-zinc-400 mt-0.5">Toque nas opções abaixo e veja a história acontecer na hora — sem código e sem complicação.</p>
                     </div>
-                    <button type="button" id="pgFlowRunBtn" ${ready ? '' : 'disabled'}
-                        class="btn-tactile px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-colors ${
-                            ready
-                                ? 'bg-brandOrange hover:bg-brandOrangeDark text-white cursor-pointer'
-                                : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
-                        }">
-                        ▶ Executar fluxo
-                    </button>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" id="pgFlowIdealBtn" class="btn-tactile px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-bold text-xs cursor-pointer transition-colors whitespace-nowrap">
+                            ✨ Ver jeito ideal
+                        </button>
+                        ${bothPicked ? `
+                            <button type="button" id="pgFlowReplayBtn" class="btn-tactile px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs cursor-pointer transition-colors whitespace-nowrap">
+                                ↻ Ver de novo
+                            </button>
+                        ` : ''}
+                    </div>
                 </div>
 
-                <!-- Pipeline de 3 Nós estilo n8n -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-                    <!-- Nó 1 (Fixo) -->
-                    <div class="rounded-2xl bg-[#12151b] border-2 border-emerald-500/60 p-4 flex flex-col justify-between">
+                <!-- Tabuleiro Interativo: 3 Cartões Visuais ligados por trilhos curvos -->
+                <div class="pg-flow-board relative grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-2.5 md:gap-0 items-stretch">
+                    <!-- PASSO 1: Mensagem real chegando -->
+                    <div class="rounded-2xl bg-gradient-to-b from-[#171b23] to-[#12151b] border border-emerald-500/40 p-3.5 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="mono-label text-[10px] text-emerald-400">Nó 01 · Gatilho</span>
-                                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[10px]">Conectado</span>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300">
+                                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px] font-extrabold">1</span>
+                                    Chegou no WhatsApp
+                                </span>
+                                <span class="text-[10px] font-semibold text-zinc-400 tabular-nums">${scenario.time}</span>
                             </div>
-                            <strong class="text-base font-extrabold text-white block">Webhook WhatsApp</strong>
-                            <p class="text-xs text-zinc-400 mt-1">Cliente manda mensagem às 21h40 perguntando sobre orçamento de ${escapeHtml(currentPersona.ramo)}.</p>
+                            <div class="rounded-2xl rounded-tl-sm bg-white text-zinc-900 p-3 shadow-sm">
+                                <p class="text-[10.5px] font-bold text-emerald-700 mb-0.5">${escapeHtml(scenario.customer)}</p>
+                                <p class="text-xs leading-relaxed">“${escapeHtml(scenario.question)}”</p>
+                            </div>
                         </div>
-                        <div class="mt-3 pt-2.5 border-t border-zinc-800 font-mono text-[10px] text-zinc-500">evento: message_created</div>
+                        <p class="text-[10.5px] text-zinc-500 mt-2.5">Fora do horário comercial</p>
                     </div>
 
-                    <!-- Nó 2 (Escolha do Visitante) -->
-                    <div class="rounded-2xl bg-[#12151b] border-2 ${flowState.brain === 'ia' ? 'border-emerald-500/70' : flowState.brain === 'manual' ? 'border-rose-500/60' : 'border-dashed border-zinc-700'} p-4 flex flex-col justify-between">
-                        <div>
-                            <span class="mono-label text-[10px] text-brandOrange block mb-2">Nó 02 · Escolha o Cérebro</span>
-                            <div class="space-y-2">
-                                <button type="button" data-flow-brain="ia" class="w-full text-left p-2.5 rounded-xl border text-xs transition-colors cursor-pointer ${
+                    <!-- Trilho curvo 1 → 2 -->
+                    <div class="hidden md:flex items-center justify-center w-9 shrink-0" aria-hidden="true">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <path d="M0 18 C14 18, 22 18, 34 18" stroke="${wire1Color}" stroke-width="2.5" stroke-dasharray="${flowState.brain ? '0' : '4 4'}" stroke-linecap="round"/>
+                            <path d="M28 12 L34 18 L28 24" stroke="${wire1Color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            ${flowState.playing && flowState.brain ? `<circle cx="16" cy="18" r="3.5" fill="#fbbf24" class="pg-flow-bead"/>` : ''}
+                        </svg>
+                    </div>
+
+                    <!-- PASSO 2: Quem responde? -->
+                    <div class="rounded-2xl bg-[#12151b] border ${flowState.brain === 'ia' ? 'border-emerald-400/60' : flowState.brain === 'manual' ? 'border-amber-400/60' : 'border-dashed border-zinc-600'} p-3.5 flex flex-col">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-zinc-200 mb-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brandOrange/20 text-orange-300 flex items-center justify-center text-[10px] font-extrabold">2</span>
+                            Quem responde?
+                        </span>
+                        <div class="space-y-2 flex-1 flex flex-col justify-center">
+                            <button type="button" data-flow-brain="ia" aria-pressed="${flowState.brain === 'ia' ? 'true' : 'false'}"
+                                class="btn-tactile w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer flex items-start gap-2.5 ${
                                     flowState.brain === 'ia'
-                                        ? 'bg-emerald-500/15 border-emerald-400 text-white font-bold'
-                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-600'
+                                        ? 'bg-emerald-500/15 border-emerald-400 text-white'
+                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-500'
                                 }">
-                                    ✓ Agente IA (Gemini / Claude)
-                                    <span class="block text-[10px] font-normal text-zinc-400 mt-0.5">Entende contexto, responde e qualifica 24h</span>
-                                </button>
-                                <button type="button" data-flow-brain="manual" class="w-full text-left p-2.5 rounded-xl border text-xs transition-colors cursor-pointer ${
+                                <span class="text-base leading-none mt-0.5" aria-hidden="true">✨</span>
+                                <span class="min-w-0">
+                                    <strong class="block text-xs font-extrabold">Assistente IA 24h</strong>
+                                    <span class="block text-[10.5px] text-zinc-400 mt-0.5">Responde em segundos, natural</span>
+                                </span>
+                            </button>
+                            <button type="button" data-flow-brain="manual" aria-pressed="${flowState.brain === 'manual' ? 'true' : 'false'}"
+                                class="btn-tactile w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer flex items-start gap-2.5 ${
                                     flowState.brain === 'manual'
-                                        ? 'bg-rose-500/15 border-rose-400 text-white font-bold'
-                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-600'
+                                        ? 'bg-amber-500/15 border-amber-400 text-white'
+                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-500'
                                 }">
-                                    Responder só no dia seguinte
-                                    <span class="block text-[10px] font-normal text-zinc-400 mt-0.5">Cliente espera 12h até alguém abrir o celular</span>
-                                </button>
-                            </div>
+                                <span class="text-base leading-none mt-0.5" aria-hidden="true">😴</span>
+                                <span class="min-w-0">
+                                    <strong class="block text-xs font-extrabold">Só amanhã cedo</strong>
+                                    <span class="block text-[10.5px] text-zinc-400 mt-0.5">Alguém responde às 8h</span>
+                                </span>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Nó 3 (Escolha do Visitante) -->
-                    <div class="rounded-2xl bg-[#12151b] border-2 ${flowState.action === 'kanban' ? 'border-emerald-500/70' : flowState.action === 'none' ? 'border-rose-500/60' : 'border-dashed border-zinc-700'} p-4 flex flex-col justify-between">
-                        <div>
-                            <span class="mono-label text-[10px] text-sky-400 block mb-2">Nó 03 · Escolha o Destino</span>
-                            <div class="space-y-2">
-                                <button type="button" data-flow-action="kanban" class="w-full text-left p-2.5 rounded-xl border text-xs transition-colors cursor-pointer ${
+                    <!-- Trilho curvo 2 → 3 -->
+                    <div class="hidden md:flex items-center justify-center w-9 shrink-0" aria-hidden="true">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <path d="M0 18 C14 18, 22 18, 34 18" stroke="${wire2Color}" stroke-width="2.5" stroke-dasharray="${flowState.action ? '0' : '4 4'}" stroke-linecap="round"/>
+                            <path d="M28 12 L34 18 L28 24" stroke="${wire2Color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            ${flowState.playing && flowState.action ? `<circle cx="16" cy="18" r="3.5" fill="#34d399" class="pg-flow-bead"/>` : ''}
+                        </svg>
+                    </div>
+
+                    <!-- PASSO 3: O que acontece depois? -->
+                    <div class="rounded-2xl bg-[#12151b] border ${flowState.action === 'kanban' ? 'border-emerald-400/60' : flowState.action === 'none' ? 'border-amber-400/60' : 'border-dashed border-zinc-600'} p-3.5 flex flex-col">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-zinc-200 mb-2.5">
+                            <span class="w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center text-[10px] font-extrabold">3</span>
+                            Depois da conversa...
+                        </span>
+                        <div class="space-y-2 flex-1 flex flex-col justify-center">
+                            <button type="button" data-flow-action="kanban" aria-pressed="${flowState.action === 'kanban' ? 'true' : 'false'}"
+                                class="btn-tactile w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer flex items-start gap-2.5 ${
                                     flowState.action === 'kanban'
-                                        ? 'bg-emerald-500/15 border-emerald-400 text-white font-bold'
-                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-600'
+                                        ? 'bg-emerald-500/15 border-emerald-400 text-white'
+                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-500'
                                 }">
-                                    ✓ Funil Kanban + Google Agenda
-                                    <span class="block text-[10px] font-normal text-zinc-400 mt-0.5">Cria cartão, etiqueta e confirma horário</span>
-                                </button>
-                                <button type="button" data-flow-action="none" class="w-full text-left p-2.5 rounded-xl border text-xs transition-colors cursor-pointer ${
+                                <span class="text-base leading-none mt-0.5" aria-hidden="true">📅</span>
+                                <span class="min-w-0">
+                                    <strong class="block text-xs font-extrabold">Marcar na agenda</strong>
+                                    <span class="block text-[10.5px] text-zinc-400 mt-0.5">Reserva horário e te avisa</span>
+                                </span>
+                            </button>
+                            <button type="button" data-flow-action="none" aria-pressed="${flowState.action === 'none' ? 'true' : 'false'}"
+                                class="btn-tactile w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer flex items-start gap-2.5 ${
                                     flowState.action === 'none'
-                                        ? 'bg-rose-500/15 border-rose-400 text-white font-bold'
-                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-600'
+                                        ? 'bg-amber-500/15 border-amber-400 text-white'
+                                        : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-500'
                                 }">
-                                    Deixar solto na conversa
-                                    <span class="block text-[10px] font-normal text-zinc-400 mt-0.5">Sem registro nem lembrete de retorno</span>
-                                </button>
-                            </div>
+                                <span class="text-base leading-none mt-0.5" aria-hidden="true">💬</span>
+                                <span class="min-w-0">
+                                    <strong class="block text-xs font-extrabold">Deixar só no chat</strong>
+                                    <span class="block text-[10.5px] text-zinc-400 mt-0.5">Sem registro nem lembrete</span>
+                                </span>
+                            </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Console de Execução -->
-                <div id="pgFlowConsole" class="rounded-2xl bg-[#0b0d11] border border-zinc-800 p-4 font-mono text-xs text-zinc-300 space-y-1.5">
-                    ${flowState.solved ? (
-                        perfect
-                            ? `<p class="text-emerald-400 font-bold">[OK · 1,4s] Fluxo 100% Automatizado — padrão Agente3D!</p>
-                               <p class="text-zinc-300">→ 00.2s Webhook recebeu mensagem sobre ${escapeHtml(currentPersona.ramo)}.</p>
-                               <p class="text-zinc-300">→ 00.9s Agente IA qualificou o interesse e respondeu em português natural.</p>
-                               <p class="text-zinc-300">→ 01.4s Cartão movido para "Apresentação" no Kanban + horário gravado no Google Agenda.</p>
-                               <div class="pt-3 flex flex-wrap gap-2 font-sans">
-                                   <a href="https://curson8n.agente3d.net/pagina-de-vendas.html#demo" target="_blank" rel="noopener noreferrer" class="btn-tactile px-4 py-2 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs">Testar simulador n8n completo (3 min grátis) ↗</a>
-                                   <a href="${waDirectUrl(`Olá Adelmo! Montei o fluxo n8n + IA no Laboratório do portal para ${currentPersona.ramo} e quero saber como implantar na minha operação.`)}" data-chatwoot-trigger="true" class="btn-tactile px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs">Implantar esse fluxo na minha empresa →</a>
-                               </div>`
-                            : `<p class="text-amber-300 font-bold">[ALERTA · Gargalo detectado] Esse fluxo ainda deixa vendas esfriarem!</p>
-                               <p class="text-zinc-400">Dica: conecte o <strong>Agente IA</strong> no Nó 02 e o <strong>Funil Kanban + Google Agenda</strong> no Nó 03 e execute novamente.</p>`
-                    ) : `<p class="text-zinc-500">Aguardando você escolher o Nó 02 e o Nó 03 e clicar em "Executar fluxo"...</p>`}
-                </div>
+                <!-- Palco Vivo da História (Substitui o console técnico!) -->
+                ${!bothPicked ? `
+                    <div class="rounded-2xl bg-[#12151b]/75 border border-dashed border-zinc-700 px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-2xl bg-brandOrange/15 border border-brandOrange/30 flex items-center justify-center text-lg shrink-0" aria-hidden="true">👆</span>
+                            <div>
+                                <p class="text-sm font-bold text-white">
+                                    ${!flowState.brain ? 'Escolha quem responde no Passo 2' : 'Agora escolha o Passo 3 para ver a mágica acontecer!'}
+                                </p>
+                                <p class="text-xs text-zinc-400 mt-0.5">Pode testar quantas combinações quiser — é só brincar.</p>
+                            </div>
+                        </div>
+                        <button type="button" id="pgFlowIdealBtn2" class="btn-tactile px-4 py-2 rounded-xl bg-white text-zinc-950 font-bold text-xs cursor-pointer whitespace-nowrap">
+                            Completar automaticamente →
+                        </button>
+                    </div>
+                ` : `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch pg-story-enter">
+                        <!-- Mini-Conversa Estilo WhatsApp -->
+                        <div class="lg:col-span-7 rounded-2xl overflow-hidden border ${isPerfect ? 'border-emerald-500/40' : 'border-zinc-700/80'} bg-[#efeae2] text-zinc-900 shadow-lg flex flex-col">
+                            <!-- Topo estilo WhatsApp -->
+                            <div class="px-3.5 py-2 bg-[#075e54] text-white flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-xs font-extrabold shrink-0">${escapeHtml(scenario.customer.charAt(0))}</span>
+                                    <div class="min-w-0 leading-tight">
+                                        <p class="text-xs font-bold truncate">${escapeHtml(scenario.customer)}</p>
+                                        <p class="text-[10px] text-emerald-200">${showTyping ? 'digitando resposta...' : isSlow ? 'visto por último às 21:44' : 'online agora'}</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 font-semibold shrink-0">${isSlow ? 'No dia seguinte' : 'Em segundos'}</span>
+                            </div>
+
+                            <!-- Bolhas da conversa -->
+                            <div class="p-3.5 space-y-2 text-xs flex-1">
+                                <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-3 py-2 shadow-sm">
+                                    <p>${escapeHtml(scenario.question)}</p>
+                                    <span class="block text-right text-[9.5px] text-zinc-400 mt-0.5">${scenario.time}</span>
+                                </div>
+
+                                ${showTyping ? `
+                                    <div class="ml-auto w-fit rounded-2xl rounded-tr-sm bg-[#d9fdd3] px-3.5 py-2 shadow-sm flex items-center gap-1" aria-label="Respondendo">
+                                        <span class="pg-dot"></span><span class="pg-dot pg-dot-2"></span><span class="pg-dot pg-dot-3"></span>
+                                    </div>
+                                ` : ''}
+
+                                ${showReply ? (
+                                    isSlow ? `
+                                        <div class="mx-auto w-fit my-1 px-2.5 py-0.5 rounded-full bg-black/10 text-[10px] font-semibold text-zinc-600">
+                                            ⏱️ 10 horas e 35 minutos depois... (08:15)
+                                        </div>
+                                        <div class="ml-auto max-w-[86%] rounded-2xl rounded-tr-sm bg-[#d9fdd3] px-3 py-2 shadow-sm">
+                                            <p>Bom dia! Só vi agora sua mensagem. Ainda precisa do orçamento?</p>
+                                            <span class="block text-right text-[9.5px] text-zinc-500 mt-0.5">08:15 ✓✓</span>
+                                        </div>
+                                        ${showOutcome ? `
+                                            <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-3 py-2 shadow-sm">
+                                                <p>Obrigado, mas já fechei com outro lugar que me respondeu ontem à noite 😅</p>
+                                                <span class="block text-right text-[9.5px] text-zinc-400 mt-0.5">08:18</span>
+                                            </div>
+                                        ` : ''}
+                                    ` : `
+                                        <div class="ml-auto max-w-[88%] rounded-2xl rounded-tr-sm bg-[#d9fdd3] px-3 py-2 shadow-sm">
+                                            <p>${escapeHtml(scenario.aiReply)}</p>
+                                            <span class="block text-right text-[9.5px] text-emerald-700 mt-0.5 font-semibold">✨ ${scenario.time} ✓✓</span>
+                                        </div>
+                                        ${showOutcome ? `
+                                            <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-3 py-2 shadow-sm">
+                                                <p>${escapeHtml(scenario.customerReply)}</p>
+                                                <span class="block text-right text-[9.5px] text-zinc-400 mt-0.5">${scenario.time}</span>
+                                            </div>
+                                        ` : ''}
+                                    `
+                                ) : ''}
+                            </div>
+                        </div>
+
+                        <!-- Cartão de Resultado Humano -->
+                        <div class="lg:col-span-5 rounded-2xl p-4 flex flex-col justify-between gap-3 border ${
+                            isPerfect
+                                ? 'bg-gradient-to-br from-emerald-950/75 to-[#12151b] border-emerald-500/45'
+                                : isHalf
+                                    ? 'bg-gradient-to-br from-amber-950/55 to-[#12151b] border-amber-500/40'
+                                    : 'bg-gradient-to-br from-rose-950/50 to-[#12151b] border-rose-500/35'
+                        }">
+                            <div class="space-y-2.5">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold ${
+                                    isPerfect
+                                        ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/30'
+                                        : isHalf
+                                            ? 'bg-amber-500/20 text-amber-200 border border-amber-400/30'
+                                            : 'bg-rose-500/20 text-rose-200 border border-rose-400/30'
+                                }">
+                                    ${isPerfect ? '🎉 Atendimento nota 10' : isHalf ? '😬 Quase lá!' : '💸 Oportunidade perdida'}
+                                </span>
+
+                                <h4 class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                                    ${isPerfect
+                                        ? 'Cliente atendido em 8 segundos — enquanto você descansa.'
+                                        : isHalf
+                                            ? 'A IA respondeu na hora, mas faltou salvar o horário.'
+                                            : 'Quando demora demais, o cliente procura o concorrente.'
+                                    }
+                                </h4>
+
+                                ${isPerfect ? `
+                                    <div class="rounded-xl bg-[#0b0d11]/85 border border-emerald-500/30 p-3 flex items-center gap-2.5">
+                                        <span class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-base shrink-0" aria-hidden="true">📅</span>
+                                        <div class="min-w-0">
+                                            <p class="text-[11px] font-bold text-emerald-300">${escapeHtml(scenario.cardLabel)}</p>
+                                            <p class="text-xs text-white truncate">${escapeHtml(scenario.cardDetail)}</p>
+                                        </div>
+                                    </div>
+                                ` : `
+                                    <p class="text-xs text-zinc-300 leading-relaxed">
+                                        ${isHalf
+                                            ? 'A conversa ficou solta no meio de várias mensagens. Experimente trocar o Passo 3 para <strong>Marcar na agenda</strong>!'
+                                            : 'É isso que acontece fora do horário comercial. Clique em <strong>Assistente IA 24h</strong> no Passo 2 para comparar.'
+                                        }
+                                    </p>
+                                `}
+                            </div>
+
+                            <div class="space-y-2 pt-2 border-t border-white/10">
+                                ${isPerfect ? `
+                                    <a href="${waDirectUrl(`Olá Adelmo! Testei o playground de automação para ${currentPersona.ramo} e quero colocar esse atendimento 24h no meu WhatsApp.`)}"
+                                       data-chatwoot-trigger="true"
+                                       class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm text-center block transition-colors">
+                                        Quero isso no meu WhatsApp →
+                                    </a>
+                                    <a href="https://curson8n.agente3d.net/pagina-de-vendas.html#demo" target="_blank" rel="noopener noreferrer"
+                                       class="btn-tactile w-full px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 font-semibold text-xs text-center block transition-colors">
+                                        Aprender a montar no simulador grátis ↗
+                                    </a>
+                                ` : `
+                                    <button type="button" id="pgFlowFixBtn" class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-xs sm:text-sm cursor-pointer transition-colors">
+                                        ✨ Testar com Assistente IA + Agenda
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `}
             </div>
         `;
     }
@@ -1145,6 +1380,7 @@
 
         if (activeTab === 'garimpo') {
             stopChaosTimer();
+            clearFlowTimers();
             stage.innerHTML = buildGarimpoPanel();
             bindGarimpoEvents();
         } else if (activeTab === 'fluxo') {
@@ -1152,6 +1388,7 @@
             stage.innerHTML = buildFlowPanel();
             bindFlowEvents();
         } else {
+            clearFlowTimers();
             stage.innerHTML = buildChaosPanel();
             bindChaosEvents();
             startChaosTimerIfNeeded();
@@ -1267,31 +1504,87 @@
         }
     }
 
+    function playFlowStory() {
+        clearFlowTimers();
+        if (!flowState.brain || !flowState.action) {
+            renderPlaygroundStage();
+            return;
+        }
+        if (prefersReducedMotion()) {
+            flowState.step = 3;
+            flowState.playing = false;
+            renderPlaygroundStage();
+            if (flowState.brain === 'ia' && flowState.action === 'kanban') completeMission('playground');
+            return;
+        }
+        flowState.playing = true;
+        flowState.step = 1;
+        renderPlaygroundStage();
+
+        const t1 = setTimeout(() => {
+            if (activeTab !== 'fluxo' || !labOverlayOpen) return;
+            flowState.step = 2;
+            renderPlaygroundStage();
+        }, 650);
+
+        const t2 = setTimeout(() => {
+            if (activeTab !== 'fluxo' || !labOverlayOpen) return;
+            flowState.step = 3;
+            flowState.playing = false;
+            renderPlaygroundStage();
+            if (flowState.brain === 'ia' && flowState.action === 'kanban') {
+                spawnLabSparkBurst(window.innerWidth * 0.5, window.innerHeight * 0.28, 28);
+                completeMission('playground');
+            }
+        }, 1250);
+
+        flowPlayTimers.push(t1, t2);
+    }
+
     function bindFlowEvents() {
         document.querySelectorAll('[data-flow-brain]').forEach(btn => {
             btn.addEventListener('click', () => {
                 flowState.brain = btn.getAttribute('data-flow-brain');
-                flowState.solved = false;
-                renderPlaygroundStage();
+                if (flowState.action) {
+                    playFlowStory();
+                } else {
+                    clearFlowTimers();
+                    flowState.step = 0;
+                    renderPlaygroundStage();
+                }
             });
         });
 
         document.querySelectorAll('[data-flow-action]').forEach(btn => {
             btn.addEventListener('click', () => {
                 flowState.action = btn.getAttribute('data-flow-action');
-                flowState.solved = false;
-                renderPlaygroundStage();
+                if (flowState.brain) {
+                    playFlowStory();
+                } else {
+                    clearFlowTimers();
+                    flowState.step = 0;
+                    renderPlaygroundStage();
+                }
             });
         });
 
-        const runBtn = document.getElementById('pgFlowRunBtn');
-        if (runBtn) {
-            runBtn.addEventListener('click', () => {
-                flowState.solved = true;
-                renderPlaygroundStage();
-                if (flowState.brain === 'ia' && flowState.action === 'kanban') {
-                    completeMission('playground');
-                }
+        const triggerIdeal = () => {
+            flowState.brain = 'ia';
+            flowState.action = 'kanban';
+            playFlowStory();
+        };
+
+        const idealBtn = document.getElementById('pgFlowIdealBtn');
+        if (idealBtn) idealBtn.addEventListener('click', triggerIdeal);
+        const idealBtn2 = document.getElementById('pgFlowIdealBtn2');
+        if (idealBtn2) idealBtn2.addEventListener('click', triggerIdeal);
+        const fixBtn = document.getElementById('pgFlowFixBtn');
+        if (fixBtn) fixBtn.addEventListener('click', triggerIdeal);
+
+        const replayBtn = document.getElementById('pgFlowReplayBtn');
+        if (replayBtn) {
+            replayBtn.addEventListener('click', () => {
+                playFlowStory();
             });
         }
     }
@@ -1438,12 +1731,46 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+            @keyframes pgFadeUp {
+                from { opacity: 0; transform: translateY(6px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes pgDotBounce {
+                0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+                40% { transform: translateY(-3px); opacity: 1; }
+            }
+            .pg-story-enter {
+                animation: pgFadeUp 260ms cubic-bezier(0.23, 1, 0.32, 1);
+            }
+            .pg-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 9999px;
+                background: #15803d;
+                display: inline-block;
+                animation: pgDotBounce 900ms infinite ease-in-out;
+            }
+            .pg-dot-2 { animation-delay: 140ms; }
+            .pg-dot-3 { animation-delay: 280ms; }
+            @keyframes pgBeadMove {
+                0% { transform: translateX(-14px); opacity: 0; }
+                20% { opacity: 1; }
+                80% { opacity: 1; }
+                100% { transform: translateX(14px); opacity: 0; }
+            }
+            .pg-flow-bead {
+                animation: pgBeadMove 700ms ease-in-out infinite;
+            }
             @media (prefers-reduced-motion: reduce) {
                 #agente3dLabOverlay,
                 .lab-modal-card,
                 #agente3dLabLauncher,
-                #agente3dLabTeaser {
+                #agente3dLabTeaser,
+                .pg-story-enter,
+                .pg-dot,
+                .pg-flow-bead {
                     transition: none !important;
+                    animation: none !important;
                 }
             }
         `;
@@ -1608,82 +1935,76 @@
         overlay.innerHTML = `
             <canvas id="agente3dLabCanvas" aria-hidden="true"></canvas>
             <div class="lab-modal-card modal-scroll-contain">
-                <!-- Barra Superior do Popup Flutuante -->
-                <div class="sticky top-0 z-40 px-5 sm:px-7 py-4 border-b border-white/10 bg-[#0b0d11]/95 backdrop-blur-md flex items-center justify-between gap-3">
+                <!-- Barra Superior do Popup Flutuante (leve e acolhedora) -->
+                <div class="sticky top-0 z-40 px-4 sm:px-6 py-3 border-b border-white/10 bg-[#0b0d11]/95 backdrop-blur-md flex items-center justify-between gap-3">
                     <div class="min-w-0">
                         <div class="inline-flex items-center gap-2">
                             <span class="w-1.5 h-1.5 rounded-full bg-brandOrange shrink-0" aria-hidden="true"></span>
-                            <span class="mono-label text-[10px] text-zinc-400 truncate">Laboratório Vivo · Experimente sem cadastro</span>
+                            <span class="mono-label text-[10px] text-emerald-400 truncate">Playground Agente3D · Sem cadastro</span>
                         </div>
-                        <h2 id="livePlaygroundHeading" class="text-lg sm:text-2xl font-extrabold tracking-[-0.025em] text-white leading-tight mt-0.5">
-                            Brinque com nossa tecnologia no <span class="text-brandOrange">seu cenário real.</span>
+                        <h2 id="livePlaygroundHeading" class="text-base sm:text-xl font-extrabold tracking-[-0.02em] text-white leading-tight">
+                            Experimente no <span class="text-brandOrange">seu negócio</span> em 15 segundos.
                         </h2>
                     </div>
-                    <div class="flex items-center gap-3 shrink-0">
-                        <button type="button" id="labMissionOpenBtn" class="btn-tactile hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-orange-300 hover:text-orange-200 cursor-pointer transition-colors">
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <button type="button" id="labMissionOpenBtn" class="btn-tactile hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[10.5px] text-orange-300 hover:text-orange-200 cursor-pointer transition-colors">
                             <span id="labMissionInlineStatus">🎁 Missão Surpresa: 0/3</span>
                         </button>
-                        <button type="button" id="labModalCloseBtn" aria-label="Fechar Laboratório Interativo" class="btn-tactile w-10 h-10 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 text-zinc-200 flex items-center justify-center cursor-pointer transition-colors">
+                        <button type="button" id="labModalCloseBtn" aria-label="Fechar Playground" class="btn-tactile w-9 h-9 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 text-zinc-200 flex items-center justify-center cursor-pointer transition-colors">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                         </button>
                     </div>
                 </div>
 
-                <!-- Corpo Interativo do Popup -->
-                <div class="p-5 sm:p-7 space-y-5">
-                    <!-- Personalização IA em 1 frase -->
-                    <form id="liveAiPersonalizeForm" class="rounded-2xl bg-[#12151b]/95 border border-zinc-800 p-4 space-y-2.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <label for="liveAiPersonalizeInput" class="mono-label text-[10px] text-emerald-400">
-                                Personalize o site e os simuladores com IA em 1 frase
-                            </label>
-                            <span class="mono-label text-[10px] text-zinc-500">100% interativo · roda direto no navegador</span>
-                        </div>
-                        <div class="flex flex-col sm:flex-row items-stretch gap-2">
+                <!-- Corpo Enxuto e Visual do Playground -->
+                <div class="p-4 sm:p-5 space-y-3.5">
+                    <!-- Barra compacta de personalização em 1 linha -->
+                    <form id="liveAiPersonalizeForm" class="rounded-2xl bg-[#12151b]/90 border border-zinc-800/90 p-2.5 sm:px-3.5 sm:py-2.5 flex flex-col lg:flex-row lg:items-center gap-2.5">
+                        <div class="flex flex-1 min-w-0 items-center gap-2">
+                            <label for="liveAiPersonalizeInput" class="sr-only">Conte qual é o seu negócio e cidade</label>
                             <input
                                 type="text"
                                 id="liveAiPersonalizeInput"
                                 autocomplete="off"
-                                placeholder="Ex: Tenho uma clínica odontológica em Salvador e quero organizar o WhatsApp"
-                                class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#0b0d11] border border-zinc-700 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-brandOrange"
+                                placeholder="Qual seu negócio? Ex: clínica odontológica em Salvador..."
+                                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0b0d11] border border-zinc-700/90 text-base sm:text-xs text-white placeholder:text-zinc-500 focus:border-brandOrange"
                             >
-                            <button type="submit" class="btn-tactile px-5 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm transition-colors whitespace-nowrap cursor-pointer">
-                                Transformar site
+                            <button type="submit" class="btn-tactile px-4 py-2 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs transition-colors whitespace-nowrap cursor-pointer">
+                                Adaptar
                             </button>
                         </div>
-                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                            <span class="text-[11px] text-zinc-500 font-medium mr-0.5">Exemplos:</span>
-                            <button type="button" data-live-preset="Tenho clínica odontológica em Salvador" class="px-2.5 py-1 rounded-lg bg-[#0b0d11] hover:bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Clínica · Salvador</button>
-                            <button type="button" data-live-preset="Marmoraria em Jacobina buscando clientes B2B" class="px-2.5 py-1 rounded-lg bg-[#0b0d11] hover:bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Marmoraria · B2B</button>
-                            <button type="button" data-live-preset="Escritório de advocacia em Feira de Santana" class="px-2.5 py-1 rounded-lg bg-[#0b0d11] hover:bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Advocacia</button>
-                            <button type="button" data-live-preset="Quero aprender n8n e agentes de IA do zero" class="px-2.5 py-1 rounded-lg bg-[#0b0d11] hover:bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Aprender IA do zero</button>
+                        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                            <button type="button" data-live-preset="Tenho clínica odontológica em Salvador" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-zinc-800 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Clínica</button>
+                            <button type="button" data-live-preset="Marmoraria em Jacobina buscando clientes B2B" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-zinc-800 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Marmoraria</button>
+                            <button type="button" data-live-preset="Escritório de advocacia em Feira de Santana" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-zinc-800 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Advocacia</button>
+                            <button type="button" data-live-preset="Quero aprender n8n e agentes de IA do zero" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-zinc-800 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Aprender IA</button>
                         </div>
                     </form>
 
-                    <!-- Aviso de site personalizado dentro do popup -->
-                    <div id="labModalPersonaBanner" class="hidden rounded-xl bg-emerald-950/50 border border-emerald-500/35 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-emerald-100">
-                        <p id="labModalPersonaBannerText"></p>
-                        <button type="button" id="labModalPersonaResetBtn" class="text-xs font-semibold text-emerald-300 hover:text-white underline underline-offset-4 self-start sm:self-auto cursor-pointer whitespace-nowrap">
-                            Restaurar texto original
+                    <!-- Selo compacto quando adaptado ao vivo -->
+                    <div id="labModalPersonaBanner" class="hidden px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-200 w-fit max-w-full">
+                        <p id="labModalPersonaBannerText" class="truncate"></p>
+                        <button type="button" id="labModalPersonaResetBtn" class="text-[11px] font-bold text-emerald-300 hover:text-white underline underline-offset-2 cursor-pointer whitespace-nowrap">
+                            restaurar
                         </button>
                     </div>
 
-                    <!-- Abas dos 3 Mini-Simuladores Jogáveis -->
-                    <div class="space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-3.5">
-                            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Modos do Laboratório Interativo">
+                    <!-- Abas Amigáveis do Playground -->
+                    <div class="space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-zinc-800/80">
+                            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Modos do Playground Agente3D">
                                 <button type="button" role="tab" aria-selected="true" data-pg-tab="garimpo" class="btn-tactile px-3.5 py-2 rounded-xl bg-white text-zinc-950 font-bold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap">
-                                    01 · Mini-Garimpo B2B
+                                    🗺️ Mapa de Clientes
                                 </button>
                                 <button type="button" role="tab" aria-selected="false" data-pg-tab="fluxo" class="btn-tactile px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-semibold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap">
-                                    02 · Monte o Fluxo (n8n)
+                                    🎮 Monte sua Automação
                                 </button>
                                 <button type="button" role="tab" aria-selected="false" data-pg-tab="chatwoot" class="btn-tactile px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-semibold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap">
-                                    03 · Caos vs. Agente3D
+                                    🌙 Noite no WhatsApp
                                 </button>
                             </div>
                             <button type="button" id="labMissionOpenMobileBtn" class="sm:hidden font-mono text-[11px] text-orange-300 underline underline-offset-4 cursor-pointer">
-                                🎁 Ver Missão Surpresa
+                                🎁 Ver Missão
                             </button>
                         </div>
 
@@ -1793,6 +2114,7 @@
         if (!labOverlayOpen) return;
         labOverlayOpen = false;
         stopChaosTimer();
+        clearFlowTimers();
         stopLabCanvas();
         document.body.style.overflow = labPrevOverflow;
 
@@ -1886,7 +2208,11 @@
 
         currentPersona = parseVisitorPrompt(clean);
         selectedLeadIdx = 0;
-        activeTab = currentPersona.segment.recommendedMode || 'garimpo';
+        // Só muda de aba automaticamente quando o popup ainda está fechado;
+        // se o visitante já estiver brincando em uma aba, apenas adapta o cenário nela.
+        if (!labOverlayOpen) {
+            activeTab = currentPersona.segment.recommendedMode || 'garimpo';
+        }
 
         try {
             localStorage.setItem(PERSONA_KEY, JSON.stringify({
