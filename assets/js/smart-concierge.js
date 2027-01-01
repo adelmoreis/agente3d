@@ -549,7 +549,7 @@
 
                             <!-- Ações Diretas -->
                             <div class="pt-3 flex flex-wrap items-center gap-2.5">
-                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" data-direct-wa="true" class="btn-tactile px-5 py-3 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs sm:text-sm rounded-xl transition-colors inline-flex items-center gap-2">
+                                <a href="${waUrl}" data-chatwoot-trigger="true" class="btn-tactile px-5 py-3 bg-zinc-950 hover:bg-zinc-800 text-white font-semibold text-xs sm:text-sm rounded-xl transition-colors inline-flex items-center gap-2">
                                     <span>Receber este plano no WhatsApp</span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>

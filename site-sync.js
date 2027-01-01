@@ -543,11 +543,26 @@ const SiteSync = {
         this.voltarParaPasso1();
     },
 
-    abrirMenuFlutuante(codigoOpcao) {
+    abrirMenuFlutuante(codigoOpcao, prefillContext) {
         this.buildTriageModal();
         if (this._chatwootAberto) {
             this.fecharChatwootWidget();
         }
+        // Fecha popups/drawers secundários para que o Atendimento Digital 3Dígitos fique livre na tela
+        if (window.Agente3DPlayground && typeof window.Agente3DPlayground.close === 'function') {
+            try { window.Agente3DPlayground.close(); } catch (_) {}
+        }
+        const missionModal = document.getElementById('agente3dMissionModal');
+        if (missionModal) missionModal.classList.add('hidden');
+        const favDrawer = document.getElementById('adaptiveFavDrawer');
+        if (favDrawer) favDrawer.classList.add('hidden');
+
+        this._prefillContext = String(prefillContext || '').trim();
+        const campoMsg = document.getElementById('campo3d-msg');
+        if (campoMsg && this._prefillContext) {
+            campoMsg.value = this._prefillContext;
+        }
+
         const modal = document.getElementById('janela-modal-3digitos');
         if (modal) {
             modal.style.display = 'flex';
@@ -641,7 +656,7 @@ const SiteSync = {
         }
 
         const fullPhone = cleanDigits.startsWith('55') ? ('+' + cleanDigits) : ('+55' + cleanDigits);
-        const mensagemFinal = msg || ('Solicitou atendimento inicial: ' + (this._opcaoTexto || 'Orçamento 3Dígitos'));
+        const mensagemFinal = msg || this._prefillContext || ('Solicitou atendimento inicial: ' + (this._opcaoTexto || 'Orçamento 3Dígitos'));
         const tag = (this._opcaoCodigo === '1') ? 'automacao_ia' :
                     (this._opcaoCodigo === '2') ? 'desenvolvimento_sistemas' :
                     (this._opcaoCodigo === '3') ? 'consultoria_ebooks' :
@@ -822,8 +837,18 @@ const SiteSync = {
         };
     },
 
-    openChat(fallbackUrl) {
-        this.abrirMenuFlutuante('4');
+    extractWaText(urlStr) {
+        try {
+            const u = new URL(String(urlStr || ''), window.location.origin);
+            return (u.searchParams.get('text') || '').trim();
+        } catch (_) {
+            return '';
+        }
+    },
+
+    openChat(fallbackUrl, prefillContext) {
+        const ctx = prefillContext || this.extractWaText(fallbackUrl);
+        this.abrirMenuFlutuante('4', ctx);
     },
 
     setupChatwoot(settings, waLink) {
@@ -863,29 +888,36 @@ const SiteSync = {
         }
 
         // Vincula todos os botões de WhatsApp / Orçamento / Atendimento da página ao Modal de Triagem + Chatwoot
-        // Exceto links explicitamente marcados com data-direct-wa="true" (ex: botão pós-envio do formulário de contato)
         const bindTrigger = (el) => {
             if (!el || el.hasAttribute('data-direct-wa')) return;
+            const origHref = el.getAttribute('data-wa-original') || el.getAttribute('href') || '';
+            if (origHref && origHref.includes('wa.me')) {
+                el.setAttribute('data-wa-original', origHref);
+            }
             el.setAttribute('data-chatwoot-trigger', 'true');
             el.removeAttribute('target');
             el.removeAttribute('rel');
             el.href = '#atendimento';
             el.onclick = (e) => {
                 e.preventDefault();
-                this.openChat(waLink);
+                const currentHref = el.getAttribute('href') || '';
+                const sourceUrl = currentHref.includes('wa.me') ? currentHref : (el.getAttribute('data-wa-original') || origHref);
+                const ctx = el.getAttribute('data-wa-context') || this.extractWaText(sourceUrl);
+                this.openChat(waLink, ctx);
             };
         };
 
         document.querySelectorAll('a[href*="wa.me"], [data-chatwoot], [data-chatwoot-trigger]').forEach(bindTrigger);
 
-        // Delegação global de cliques para capturar também botões criados dinamicamente (ex: modais de e-books)
+        // Delegação global de cliques para capturar também botões criados dinamicamente (ex: Laboratório, Favoritos, Concierge e E-books)
         if (!this._delegatedBound) {
             this._delegatedBound = true;
             document.addEventListener('click', (e) => {
-                const trigger = e.target.closest('a[href*="wa.me/55"], [data-chatwoot], [data-chatwoot-trigger]');
+                const trigger = e.target.closest('a[href*="wa.me"], [data-chatwoot], [data-chatwoot-trigger]');
                 if (trigger && !trigger.hasAttribute('data-direct-wa')) {
                     e.preventDefault();
-                    this.openChat(this._fallbackWaLink);
+                    const ctx = trigger.getAttribute('data-wa-context') || this.extractWaText(trigger.getAttribute('data-wa-original') || trigger.getAttribute('href') || '');
+                    this.openChat(this._fallbackWaLink, ctx);
                 }
             });
         }

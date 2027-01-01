@@ -395,8 +395,12 @@
             if (heroDescEl && taste.heroDesc) heroDescEl.textContent = taste.heroDesc;
             if (heroCtaSpan && taste.heroCtaLabel) heroCtaSpan.textContent = taste.heroCtaLabel;
             if (heroCtaEl && taste.heroCtaWa) {
-                heroCtaEl.setAttribute('href', `https://wa.me/${OFFICIAL_WA}?text=${encodeURIComponent(taste.heroCtaWa)}`);
-                heroCtaEl.setAttribute('data-direct-wa', 'true');
+                const waHref = `https://wa.me/${OFFICIAL_WA}?text=${encodeURIComponent(taste.heroCtaWa)}`;
+                heroCtaEl.setAttribute('href', '#atendimento');
+                heroCtaEl.setAttribute('data-wa-original', waHref);
+                heroCtaEl.setAttribute('data-wa-context', taste.heroCtaWa);
+                heroCtaEl.setAttribute('data-chatwoot-trigger', 'true');
+                heroCtaEl.removeAttribute('data-direct-wa');
             }
             if (taste.heroKey) syncHeroShowcase(taste.heroKey);
         }
@@ -621,7 +625,7 @@
             const waUrl = `https://wa.me/${OFFICIAL_WA}?text=${encodeURIComponent(waLines.join('\n'))}`;
 
             footerEl.innerHTML = `
-                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" data-direct-wa="true" class="btn-tactile w-full py-3 px-4 bg-zinc-950 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold rounded-xl flex items-center justify-center gap-2">
+                <a href="${waUrl}" data-chatwoot-trigger="true" class="btn-tactile w-full py-3 px-4 bg-zinc-950 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold rounded-xl flex items-center justify-center gap-2">
                     <span>Enviar meus favoritos no WhatsApp</span>
                     <span aria-hidden="true">&rarr;</span>
                 </a>

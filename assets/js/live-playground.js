@@ -45,8 +45,8 @@
                 { name: 'Instituto Saúde Plena', category: 'Clínica médica', rating: '4.8', reviews: 98, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 84 · Jardim', phone: '(74) 99900-0102', hours: 'Aberto · Fecha às 19:00', x: 64, y: 24 },
                 { name: 'Odonto Prime Exemplo', category: 'Dentista · Implantes', rating: '4.7', reviews: 76, tag: 'WhatsApp ativo', addr: 'Praça da Matriz, 45 · Centro', phone: '(74) 99900-0103', hours: 'Aberto · Fecha às 18:30', x: 46, y: 50 },
                 { name: 'Centro Médico Vida', category: 'Clínica multidisciplinar', rating: '4.9', reviews: 215, tag: 'WhatsApp ativo', addr: 'Av. Getúlio Vargas, 512', phone: '(74) 99900-0104', hours: 'Aberto · Fecha às 20:00', x: 78, y: 58 },
-                { name: 'Consultório Dra. Clara', category: 'Estética & saúde', rating: '4.6', reviews: 53, tag: 'WhatsApp ativo', addr: 'Rua Rio Branco, 128', phone: '(74) 99900-0105', hours: 'Aberto · Fecha às 18:00', x: 22, y: 72 },
-                { name: 'Clínica Integrar Demo', category: 'Fisioterapia e saúde', rating: '4.8', reviews: 119, tag: 'WhatsApp ativo', addr: 'Av. ACM, 309 · Centro', phone: '(74) 99900-0106', hours: 'Aberto · Fecha às 18:30', x: 58, y: 78 }
+                { name: 'Consultório Dra. Clara', category: 'Estética & saúde', rating: '4.6', reviews: 53, tag: 'WhatsApp ativo', addr: 'Rua Rio Branco, 128', phone: '(74) 99900-0105', hours: 'Aberto · Fecha às 18:00', x: 20, y: 54 },
+                { name: 'Clínica Integrar Demo', category: 'Fisioterapia e saúde', rating: '4.8', reviews: 119, tag: 'WhatsApp ativo', addr: 'Av. ACM, 309 · Centro', phone: '(74) 99900-0106', hours: 'Aberto · Fecha às 18:30', x: 64, y: 74 }
             ],
             waPreview: (ramo, cidade) =>
                 `Olá, equipe da ${ramo} em ${cidade}! Tudo bem? Vi o trabalho de vocês no mapa e queria confirmar uma informação rápida: hoje a recepção responde cada paciente manualmente no WhatsApp ou já usa confirmação automática de agenda?`,
@@ -68,8 +68,8 @@
                 { name: 'Contábil Norte Modelo', category: 'Escritório de contabilidade', rating: '4.8', reviews: 64, tag: 'WhatsApp ativo', addr: 'Rua Senador Pedro, 42', phone: '(74) 99900-0202', hours: 'Aberto · Fecha às 17:30', x: 68, y: 28 },
                 { name: 'Almeida Advocacia Demo', category: 'Advocacia empresarial', rating: '4.7', reviews: 51, tag: 'WhatsApp ativo', addr: 'Centro Empresarial, Sala 402', phone: '(74) 99900-0203', hours: 'Aberto · Fecha às 18:00', x: 44, y: 52 },
                 { name: 'Núcleo Tributário Exemplo', category: 'Consultoria tributária', rating: '5.0', reviews: 39, tag: 'WhatsApp ativo', addr: 'Av. Lomanto Jr, 811', phone: '(74) 99900-0204', hours: 'Aberto · Fecha às 18:30', x: 76, y: 62 },
-                { name: 'Consultoria Ágil B2B', category: 'Assessoria jurídica', rating: '4.8', reviews: 73, tag: 'WhatsApp ativo', addr: 'Rua Castro Alves, 115', phone: '(74) 99900-0205', hours: 'Aberto · Fecha às 18:00', x: 22, y: 74 },
-                { name: 'Escritório Horizonte', category: 'Advocacia cível e trabalhista', rating: '4.6', reviews: 44, tag: 'WhatsApp ativo', addr: 'Praça Rio Branco, 18', phone: '(74) 99900-0206', hours: 'Aberto · Fecha às 17:30', x: 56, y: 78 }
+                { name: 'Consultoria Ágil B2B', category: 'Assessoria jurídica', rating: '4.8', reviews: 73, tag: 'WhatsApp ativo', addr: 'Rua Castro Alves, 115', phone: '(74) 99900-0205', hours: 'Aberto · Fecha às 18:00', x: 20, y: 56 },
+                { name: 'Escritório Horizonte', category: 'Advocacia cível e trabalhista', rating: '4.6', reviews: 44, tag: 'WhatsApp ativo', addr: 'Praça Rio Branco, 18', phone: '(74) 99900-0206', hours: 'Aberto · Fecha às 17:30', x: 64, y: 74 }
             ],
             waPreview: (ramo, cidade) =>
                 `Bom dia! Tudo bem com a equipe da ${ramo} em ${cidade}? Aqui é da Agente3D. Queria saber se vocês já automatizam a triagem de novos clientes e o envio de atualizações no WhatsApp ou ainda fazem tudo manualmente.`,
@@ -91,8 +91,8 @@
                 { name: 'Granitos Modelo', category: 'Fornecedor de mármores', rating: '4.7', reviews: 84, tag: 'WhatsApp ativo', addr: 'Distrito Industrial, 50', phone: '(74) 99900-0302', hours: 'Aberto · Fecha às 17:30', x: 66, y: 26 },
                 { name: 'Mármores Amostra', category: 'Marmoraria sob medida', rating: '4.9', reviews: 67, tag: 'WhatsApp ativo', addr: 'Av. Orlando Oliveira, 310', phone: '(74) 99900-0303', hours: 'Aberto · Fecha às 18:00', x: 46, y: 50 },
                 { name: 'Acabamentos Central Demo', category: 'Comércio B2B de pedras', rating: '4.6', reviews: 49, tag: 'WhatsApp ativo', addr: 'Rua da Indústria, 92', phone: '(74) 99900-0304', hours: 'Aberto · Fecha às 18:00', x: 78, y: 60 },
-                { name: 'Atelier da Pedra Exemplo', category: 'Bancadas e revestimentos', rating: '4.8', reviews: 95, tag: 'WhatsApp ativo', addr: 'Av. João Fraga, 418', phone: '(74) 99900-0305', hours: 'Aberto · Fecha às 17:30', x: 22, y: 72 },
-                { name: 'Rocha Forte Comércio', category: 'Distribuidora regional', rating: '4.7', reviews: 58, tag: 'WhatsApp ativo', addr: 'Rua Projetada, 14 · Polo B2B', phone: '(74) 99900-0306', hours: 'Aberto · Fecha às 18:00', x: 58, y: 78 }
+                { name: 'Atelier da Pedra Exemplo', category: 'Bancadas e revestimentos', rating: '4.8', reviews: 95, tag: 'WhatsApp ativo', addr: 'Av. João Fraga, 418', phone: '(74) 99900-0305', hours: 'Aberto · Fecha às 17:30', x: 20, y: 56 },
+                { name: 'Rocha Forte Comércio', category: 'Distribuidora regional', rating: '4.7', reviews: 58, tag: 'WhatsApp ativo', addr: 'Rua Projetada, 14 · Polo B2B', phone: '(74) 99900-0306', hours: 'Aberto · Fecha às 18:00', x: 64, y: 74 }
             ],
             waPreview: (ramo, cidade) =>
                 `Olá, pessoal da ${ramo} em ${cidade}! Tudo bem? Encontrei vocês pelo mapa da região. Queria tirar uma dúvida rápida: hoje quem cuida dos orçamentos e retorno no WhatsApp aí com vocês?`,
@@ -114,8 +114,8 @@
                 { name: 'Agentes com Claude · 21 Aulas', category: 'Curso interativo IA', rating: '4.9', reviews: 185, tag: 'Simulador real', addr: 'cursoclaude.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 64, y: 26 },
                 { name: 'Academia Apps Google + IA', category: '7 simuladores guiados', rating: '5.0', reviews: 410, tag: '30 dias grátis', addr: 'cursogoogle.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 46, y: 52 },
                 { name: 'Curso VPS · 7 Mundos', category: 'Servidor próprio', rating: '4.9', reviews: 240, tag: 'Hostinger + Coolify', addr: 'cursovps.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 76, y: 60 },
-                { name: 'Livro Vivo Chatwoot & IA', category: 'Guia interativo gratuito', rating: '4.9', reviews: 190, tag: 'Acesso imediato', addr: 'ebook-chatwoot-automacoes.html', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 24, y: 74 },
-                { name: 'Mentor com Voz em Português', category: 'Treinamento prático', rating: '5.0', reviews: 275, tag: 'Guia passo a passo', addr: 'Ambiente protegido', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 58, y: 78 }
+                { name: 'Livro Vivo Chatwoot & IA', category: 'Guia interativo gratuito', rating: '4.9', reviews: 190, tag: 'Acesso imediato', addr: 'ebook-chatwoot-automacoes.html', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 20, y: 56 },
+                { name: 'Mentor com Voz em Português', category: 'Treinamento prático', rating: '5.0', reviews: 275, tag: 'Guia passo a passo', addr: 'Ambiente protegido', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 64, y: 74 }
             ],
             waPreview: (ramo) =>
                 `Olá Adelmo! Testei o laboratório interativo do portal Agente3D com foco em ${ramo} e quero saber qual trilha da Academia (n8n, Claude, VPS ou Google 30 dias grátis) é ideal para eu começar hoje.`,
@@ -473,7 +473,7 @@
                         <strong class="text-sm font-bold text-zinc-950 block mt-1">Livro Vivo Desbloqueado · Chatwoot & IA</strong>
                         <span class="text-xs text-zinc-600 block mt-0.5">20 páginas interativas com vídeos e guia prático →</span>
                     </a>
-                    <a href="${demoWa}" data-direct-wa="true" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-zinc-900 bg-zinc-950 text-white hover:bg-zinc-800 transition-colors block">
+                    <a href="${demoWa}" data-chatwoot-trigger="true" class="p-3.5 rounded-xl border border-zinc-900 bg-zinc-950 text-white hover:bg-zinc-800 transition-colors block">
                         <span class="mono-label text-[10px] text-orange-400 block">Presente 04 · VIP</span>
                         <strong class="text-sm font-bold text-white block mt-1">Demonstração Prioritária no Seu Ramo</strong>
                         <span class="text-xs text-zinc-300 block mt-0.5">Enviar cenário testado direto no WhatsApp ↗</span>
@@ -803,7 +803,7 @@
                         </div>
 
                         <!-- Coluna Direita: Tela de Mapa Realista Estilo Google Maps -->
-                        <div class="md:col-span-7 lg:col-span-8 relative h-[320px] md:h-[410px] overflow-hidden bg-[#ebe9e4]" id="pgGarimpoMap">
+                        <div class="md:col-span-7 lg:col-span-8 relative isolate h-[320px] md:h-[410px] overflow-hidden bg-[#ebe9e4]" id="pgGarimpoMap">
                             <!-- Camada de mapa com zoom suave -->
                             <div class="absolute inset-0 transition-transform duration-300" style="transform:scale(${zoomScale});transform-origin:center center;">
                                 ${buildRealisticMapSvg(isSat, currentPersona.cidade)}
@@ -850,7 +850,7 @@
                             </div>
 
                             <!-- Cartão flutuante do local selecionado (estilo Google Maps Info Card) -->
-                            <div class="absolute bottom-3 left-3 right-14 sm:right-auto sm:w-[300px] z-30 rounded-xl bg-white/98 shadow-xl border border-[#dadce0] p-3 text-[#202124]">
+                            <div class="absolute bottom-3 left-3 right-14 sm:right-auto sm:w-[300px] z-30 rounded-xl bg-white shadow-xl border border-[#dadce0] p-3 text-[#202124]">
                                 <div class="flex items-start justify-between gap-2">
                                     <div class="min-w-0">
                                         <p class="text-xs font-extrabold text-[#202124] truncate">${escapeHtml(activeLead.name)}</p>
@@ -931,7 +931,7 @@
                                 </a>
                             </div>
                             <a href="${waDirectUrl(`Olá Adelmo! Testei o simulador de mapa do Mini-Garimpo para ${currentPersona.ramo} em ${currentPersona.cidade} e quero ver a demonstração ao vivo com empresas reais da minha região.`)}"
-                               data-direct-wa="true" target="_blank" rel="noopener noreferrer"
+                               data-chatwoot-trigger="true"
                                class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm text-center block transition-colors">
                                 Ver esse garimpo ao vivo no meu ramo →
                             </a>
@@ -1039,7 +1039,7 @@
                                <p class="text-zinc-300">→ 01.4s Cartão movido para "Apresentação" no Kanban + horário gravado no Google Agenda.</p>
                                <div class="pt-3 flex flex-wrap gap-2 font-sans">
                                    <a href="https://curson8n.agente3d.net/pagina-de-vendas.html#demo" target="_blank" rel="noopener noreferrer" class="btn-tactile px-4 py-2 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs">Testar simulador n8n completo (3 min grátis) ↗</a>
-                                   <a href="${waDirectUrl(`Olá Adelmo! Montei o fluxo n8n + IA no Laboratório do portal para ${currentPersona.ramo} e quero saber como implantar na minha operação.`)}" data-direct-wa="true" target="_blank" rel="noopener noreferrer" class="btn-tactile px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs">Implantar esse fluxo na minha empresa →</a>
+                                   <a href="${waDirectUrl(`Olá Adelmo! Montei o fluxo n8n + IA no Laboratório do portal para ${currentPersona.ramo} e quero saber como implantar na minha operação.`)}" data-chatwoot-trigger="true" class="btn-tactile px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs">Implantar esse fluxo na minha empresa →</a>
                                </div>`
                             : `<p class="text-amber-300 font-bold">[ALERTA · Gargalo detectado] Esse fluxo ainda deixa vendas esfriarem!</p>
                                <p class="text-zinc-400">Dica: conecte o <strong>Agente IA</strong> no Nó 02 e o <strong>Funil Kanban + Google Agenda</strong> no Nó 03 e execute novamente.</p>`
@@ -1102,7 +1102,7 @@
                             <strong>Resultado:</strong> zero vendas esfriadas às 21h45, etiquetas organizadas no Chatwoot e transbordo automático para humano nos casos prioritários.
                         </p>
                         <a href="${waDirectUrl(`Olá Adelmo! Testei a simulação do Chatwoot + IA no Laboratório do portal para ${currentPersona.ramo} e quero organizar o WhatsApp da minha empresa.`)}"
-                           data-direct-wa="true" target="_blank" rel="noopener noreferrer"
+                           data-chatwoot-trigger="true"
                            class="btn-tactile px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs whitespace-nowrap text-center">
                             Quero isso no meu WhatsApp →
                         </a>
@@ -1609,7 +1609,7 @@
             <canvas id="agente3dLabCanvas" aria-hidden="true"></canvas>
             <div class="lab-modal-card modal-scroll-contain">
                 <!-- Barra Superior do Popup Flutuante -->
-                <div class="sticky top-0 z-30 px-5 sm:px-7 py-4 border-b border-white/10 bg-[#0b0d11]/95 backdrop-blur-md flex items-center justify-between gap-3">
+                <div class="sticky top-0 z-40 px-5 sm:px-7 py-4 border-b border-white/10 bg-[#0b0d11]/95 backdrop-blur-md flex items-center justify-between gap-3">
                     <div class="min-w-0">
                         <div class="inline-flex items-center gap-2">
                             <span class="w-1.5 h-1.5 rounded-full bg-brandOrange shrink-0" aria-hidden="true"></span>
