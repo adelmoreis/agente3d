@@ -41,12 +41,12 @@
             heroTitleHtml: 'Agenda cheia no WhatsApp para sua <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
             heroDesc: 'Triagem humanizada 24h no Chatwoot, confirmação automática de consultas, retorno para pacientes que sumiram e menos faltas na recepção.',
             sampleLeads: [
-                { name: 'Clínica Sorriso Modelo', rating: '4.9', reviews: 142, tag: 'WhatsApp ativo', addr: 'Av. Central, 210', x: 24, y: 28 },
-                { name: 'Instituto Saúde Plena', rating: '4.8', reviews: 98, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 84', x: 64, y: 22 },
-                { name: 'Odonto Prime Exemplo', rating: '4.7', reviews: 76, tag: 'WhatsApp ativo', addr: 'Praça da Matriz, 45', x: 44, y: 54 },
-                { name: 'Centro Médico Vida', rating: '4.9', reviews: 215, tag: 'WhatsApp ativo', addr: 'Av. Getúlio Vargas, 512', x: 78, y: 62 },
-                { name: 'Consultório Dra. Clara', rating: '4.6', reviews: 53, tag: 'WhatsApp ativo', addr: 'Rua Rio Branco, 128', x: 22, y: 74 },
-                { name: 'Clínica Integrar Demo', rating: '4.8', reviews: 119, tag: 'WhatsApp ativo', addr: 'Av. ACM, 309', x: 56, y: 80 }
+                { name: 'Clínica Sorriso Modelo', category: 'Clínica odontológica', rating: '4.9', reviews: 142, tag: 'WhatsApp ativo', addr: 'Av. Central, 210 · Centro', phone: '(74) 99900-0101', hours: 'Aberto · Fecha às 18:00', x: 24, y: 30 },
+                { name: 'Instituto Saúde Plena', category: 'Clínica médica', rating: '4.8', reviews: 98, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 84 · Jardim', phone: '(74) 99900-0102', hours: 'Aberto · Fecha às 19:00', x: 64, y: 24 },
+                { name: 'Odonto Prime Exemplo', category: 'Dentista · Implantes', rating: '4.7', reviews: 76, tag: 'WhatsApp ativo', addr: 'Praça da Matriz, 45 · Centro', phone: '(74) 99900-0103', hours: 'Aberto · Fecha às 18:30', x: 46, y: 50 },
+                { name: 'Centro Médico Vida', category: 'Clínica multidisciplinar', rating: '4.9', reviews: 215, tag: 'WhatsApp ativo', addr: 'Av. Getúlio Vargas, 512', phone: '(74) 99900-0104', hours: 'Aberto · Fecha às 20:00', x: 78, y: 58 },
+                { name: 'Consultório Dra. Clara', category: 'Estética & saúde', rating: '4.6', reviews: 53, tag: 'WhatsApp ativo', addr: 'Rua Rio Branco, 128', phone: '(74) 99900-0105', hours: 'Aberto · Fecha às 18:00', x: 22, y: 72 },
+                { name: 'Clínica Integrar Demo', category: 'Fisioterapia e saúde', rating: '4.8', reviews: 119, tag: 'WhatsApp ativo', addr: 'Av. ACM, 309 · Centro', phone: '(74) 99900-0106', hours: 'Aberto · Fecha às 18:30', x: 58, y: 78 }
             ],
             waPreview: (ramo, cidade) =>
                 `Olá, equipe da ${ramo} em ${cidade}! Tudo bem? Vi o trabalho de vocês no mapa e queria confirmar uma informação rápida: hoje a recepção responde cada paciente manualmente no WhatsApp ou já usa confirmação automática de agenda?`,
@@ -64,12 +64,12 @@
             heroTitleHtml: 'Triagem qualificada e acompanhamento no <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
             heroDesc: 'Organize atendimentos no Chatwoot, automatize consultas processuais (DataJud/CNJ), capture novos clientes B2B e elimine retrabalho documental.',
             sampleLeads: [
-                { name: 'Silva & Associados (Exemplo)', rating: '4.9', reviews: 87, tag: 'WhatsApp ativo', addr: 'Av. Rui Barbosa, 190', x: 28, y: 26 },
-                { name: 'Contábil Norte Modelo', rating: '4.8', reviews: 64, tag: 'WhatsApp ativo', addr: 'Rua Senador Pedro, 42', x: 68, y: 30 },
-                { name: 'Almeida Advocacia Demo', rating: '4.7', reviews: 51, tag: 'WhatsApp ativo', addr: 'Centro Empresarial, Sala 402', x: 42, y: 58 },
-                { name: 'Núcleo Tributário Exemplo', rating: '5.0', reviews: 39, tag: 'WhatsApp ativo', addr: 'Av. Lomanto Jr, 811', x: 76, y: 66 },
-                { name: 'Consultoria Ágil B2B', rating: '4.8', reviews: 73, tag: 'WhatsApp ativo', addr: 'Rua Castro Alves, 115', x: 20, y: 76 },
-                { name: 'Escritório Horizonte', rating: '4.6', reviews: 44, tag: 'WhatsApp ativo', addr: 'Praça Rio Branco, 18', x: 54, y: 82 }
+                { name: 'Silva & Associados (Exemplo)', category: 'Escritório de advocacia', rating: '4.9', reviews: 87, tag: 'WhatsApp ativo', addr: 'Av. Rui Barbosa, 190 · Centro', phone: '(74) 99900-0201', hours: 'Aberto · Fecha às 18:00', x: 28, y: 28 },
+                { name: 'Contábil Norte Modelo', category: 'Escritório de contabilidade', rating: '4.8', reviews: 64, tag: 'WhatsApp ativo', addr: 'Rua Senador Pedro, 42', phone: '(74) 99900-0202', hours: 'Aberto · Fecha às 17:30', x: 68, y: 28 },
+                { name: 'Almeida Advocacia Demo', category: 'Advocacia empresarial', rating: '4.7', reviews: 51, tag: 'WhatsApp ativo', addr: 'Centro Empresarial, Sala 402', phone: '(74) 99900-0203', hours: 'Aberto · Fecha às 18:00', x: 44, y: 52 },
+                { name: 'Núcleo Tributário Exemplo', category: 'Consultoria tributária', rating: '5.0', reviews: 39, tag: 'WhatsApp ativo', addr: 'Av. Lomanto Jr, 811', phone: '(74) 99900-0204', hours: 'Aberto · Fecha às 18:30', x: 76, y: 62 },
+                { name: 'Consultoria Ágil B2B', category: 'Assessoria jurídica', rating: '4.8', reviews: 73, tag: 'WhatsApp ativo', addr: 'Rua Castro Alves, 115', phone: '(74) 99900-0205', hours: 'Aberto · Fecha às 18:00', x: 22, y: 74 },
+                { name: 'Escritório Horizonte', category: 'Advocacia cível e trabalhista', rating: '4.6', reviews: 44, tag: 'WhatsApp ativo', addr: 'Praça Rio Branco, 18', phone: '(74) 99900-0206', hours: 'Aberto · Fecha às 17:30', x: 56, y: 78 }
             ],
             waPreview: (ramo, cidade) =>
                 `Bom dia! Tudo bem com a equipe da ${ramo} em ${cidade}? Aqui é da Agente3D. Queria saber se vocês já automatizam a triagem de novos clientes e o envio de atualizações no WhatsApp ou ainda fazem tudo manualmente.`,
@@ -87,12 +87,12 @@
             heroTitleHtml: 'Garimpe e negocie com empresas de <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
             heroDesc: 'Busque até 160 empresas por pesquisa no mapa (até 8 cidades), aborde com cadência segura no WhatsApp, atenda com IA revisável e feche no Funil Kanban.',
             sampleLeads: [
-                { name: 'Pedra Nobre (Exemplo)', rating: '4.8', reviews: 112, tag: 'WhatsApp ativo', addr: 'Rod. BR-324, Km 12', x: 26, y: 24 },
-                { name: 'Granitos Modelo', rating: '4.7', reviews: 84, tag: 'WhatsApp ativo', addr: 'Distrito Industrial, 50', x: 66, y: 26 },
-                { name: 'Mármores Amostra', rating: '4.9', reviews: 67, tag: 'WhatsApp ativo', addr: 'Av. Orlando Oliveira, 310', x: 46, y: 52 },
-                { name: 'Acabamentos Central Demo', rating: '4.6', reviews: 49, tag: 'WhatsApp ativo', addr: 'Rua da Indústria, 92', x: 78, y: 64 },
-                { name: 'Atelier da Pedra Exemplo', rating: '4.8', reviews: 95, tag: 'WhatsApp ativo', addr: 'Av. João Fraga, 418', x: 22, y: 72 },
-                { name: 'Rocha Forte Comércio', rating: '4.7', reviews: 58, tag: 'WhatsApp ativo', addr: 'Rua Projetada, 14', x: 56, y: 82 }
+                { name: 'Pedra Nobre (Exemplo)', category: 'Marmoraria e acabamentos', rating: '4.8', reviews: 112, tag: 'WhatsApp ativo', addr: 'Rod. BR-324, Km 12 · Industrial', phone: '(74) 99900-0301', hours: 'Aberto · Fecha às 18:00', x: 26, y: 26 },
+                { name: 'Granitos Modelo', category: 'Fornecedor de mármores', rating: '4.7', reviews: 84, tag: 'WhatsApp ativo', addr: 'Distrito Industrial, 50', phone: '(74) 99900-0302', hours: 'Aberto · Fecha às 17:30', x: 66, y: 26 },
+                { name: 'Mármores Amostra', category: 'Marmoraria sob medida', rating: '4.9', reviews: 67, tag: 'WhatsApp ativo', addr: 'Av. Orlando Oliveira, 310', phone: '(74) 99900-0303', hours: 'Aberto · Fecha às 18:00', x: 46, y: 50 },
+                { name: 'Acabamentos Central Demo', category: 'Comércio B2B de pedras', rating: '4.6', reviews: 49, tag: 'WhatsApp ativo', addr: 'Rua da Indústria, 92', phone: '(74) 99900-0304', hours: 'Aberto · Fecha às 18:00', x: 78, y: 60 },
+                { name: 'Atelier da Pedra Exemplo', category: 'Bancadas e revestimentos', rating: '4.8', reviews: 95, tag: 'WhatsApp ativo', addr: 'Av. João Fraga, 418', phone: '(74) 99900-0305', hours: 'Aberto · Fecha às 17:30', x: 22, y: 72 },
+                { name: 'Rocha Forte Comércio', category: 'Distribuidora regional', rating: '4.7', reviews: 58, tag: 'WhatsApp ativo', addr: 'Rua Projetada, 14 · Polo B2B', phone: '(74) 99900-0306', hours: 'Aberto · Fecha às 18:00', x: 58, y: 78 }
             ],
             waPreview: (ramo, cidade) =>
                 `Olá, pessoal da ${ramo} em ${cidade}! Tudo bem? Encontrei vocês pelo mapa da região. Queria tirar uma dúvida rápida: hoje quem cuida dos orçamentos e retorno no WhatsApp aí com vocês?`,
@@ -110,12 +110,12 @@
             heroTitleHtml: 'Aprenda <span class="text-brandOrange">{{ramo}} praticando na tela</span>, sem medo de errar.',
             heroDesc: 'Treine em simuladores reais de n8n, Claude, servidor VPS e Apps do Google (30 dias grátis) com mentores guiando cada clique até o certificado.',
             sampleLeads: [
-                { name: 'Simulador n8n · Mundo 1', rating: '5.0', reviews: 320, tag: 'Aula grátis 3 min', addr: 'curson8n.agente3d.net', x: 24, y: 30 },
-                { name: 'Agentes com Claude · 21 Aulas', rating: '4.9', reviews: 185, tag: 'Simulador real', addr: 'cursoclaude.agente3d.net', x: 64, y: 26 },
-                { name: 'Academia Apps Google + IA', rating: '5.0', reviews: 410, tag: '30 dias grátis', addr: 'cursogoogle.agente3d.net', x: 44, y: 54 },
-                { name: 'Curso VPS · 7 Mundos', rating: '4.9', reviews: 240, tag: 'Hostinger + Coolify', addr: 'cursovps.agente3d.net', x: 76, y: 66 },
-                { name: 'Livro Vivo Chatwoot & IA', rating: '4.9', reviews: 190, tag: 'Acesso imediato', addr: 'ebook-chatwoot-automacoes.html', x: 24, y: 76 },
-                { name: 'Mentor com Voz em Português', rating: '5.0', reviews: 275, tag: 'Guia passo a passo', addr: 'Ambiente protegido', x: 58, y: 80 }
+                { name: 'Simulador n8n · Mundo 1', category: 'Academia Agente3D', rating: '5.0', reviews: 320, tag: 'Aula grátis 3 min', addr: 'curson8n.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 24, y: 30 },
+                { name: 'Agentes com Claude · 21 Aulas', category: 'Curso interativo IA', rating: '4.9', reviews: 185, tag: 'Simulador real', addr: 'cursoclaude.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 64, y: 26 },
+                { name: 'Academia Apps Google + IA', category: '7 simuladores guiados', rating: '5.0', reviews: 410, tag: '30 dias grátis', addr: 'cursogoogle.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 46, y: 52 },
+                { name: 'Curso VPS · 7 Mundos', category: 'Servidor próprio', rating: '4.9', reviews: 240, tag: 'Hostinger + Coolify', addr: 'cursovps.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 76, y: 60 },
+                { name: 'Livro Vivo Chatwoot & IA', category: 'Guia interativo gratuito', rating: '4.9', reviews: 190, tag: 'Acesso imediato', addr: 'ebook-chatwoot-automacoes.html', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 24, y: 74 },
+                { name: 'Mentor com Voz em Português', category: 'Treinamento prático', rating: '5.0', reviews: 275, tag: 'Guia passo a passo', addr: 'Ambiente protegido', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 58, y: 78 }
             ],
             waPreview: (ramo) =>
                 `Olá Adelmo! Testei o laboratório interativo do portal Agente3D com foco em ${ramo} e quero saber qual trilha da Academia (n8n, Claude, VPS ou Google 30 dias grátis) é ideal para eu começar hoje.`,
@@ -554,125 +554,388 @@
         solved: false
     };
 
+    // Estado do Modo 1 (Simulador Visual Estilo Google Maps)
+    let mapViewMode = 'roadmap'; // 'roadmap' | 'satellite'
+    let mapZoom = 1; // 0.9 .. 1.3
+    let mapScanning = false;
+    let mapFilterMode = 'all'; // 'all' | 'top'
+
     // Estado do Modo 3 (Chatwoot Caos vs. Agente3D)
     let chaosResolved = false;
     let chaosSeconds = 42;
     let chaosTimer = null;
 
-    function buildGarimpoPanel() {
-        const seg = currentPersona.segment;
-        const leads = seg.sampleLeads;
-        const activeLead = leads[selectedLeadIdx] || leads[0];
-        const msgPreview = seg.waPreview(activeLead.name, currentPersona.cidade);
+    function buildGoogleStarsHtml(ratingStr) {
+        const val = parseFloat(ratingStr) || 4.8;
+        const full = Math.floor(val);
+        const half = val - full >= 0.4 ? 1 : 0;
+        const empty = Math.max(0, 5 - full - half);
+        return (
+            '<span style="color:#fbbc04;letter-spacing:-0.5px;" aria-hidden="true">' +
+            '★'.repeat(full) +
+            (half ? '★' : '') +
+            '</span>' +
+            (empty ? `<span style="color:#dadce0;" aria-hidden="true">${'★'.repeat(empty)}</span>` : '')
+        );
+    }
+
+    function buildRealisticMapSvg(isSat, cidadeLabel) {
+        const bg = isSat ? '#1c2b25' : '#ebe9e4';
+        const blockFill = isSat ? '#263830' : '#e1dfd8';
+        const blockStroke = isSat ? '#31473d' : '#d5d2ca';
+        const parkFill = isSat ? '#1f442c' : '#c6e7b8';
+        const waterFill = isSat ? '#153a54' : '#a9d3e8';
+        const localRoad = isSat ? 'rgba(255,255,255,0.22)' : '#ffffff';
+        const localCasing = isSat ? 'rgba(0,0,0,0.45)' : '#d6d4cd';
+        const mainRoad = isSat ? '#d9a441' : '#fef0b8';
+        const mainCasing = isSat ? '#7a591c' : '#eccd74';
+        const highway = isSat ? '#f59e0b' : '#fbbc04';
+        const highwayCasing = isSat ? '#92400e' : '#e09f00';
+        const streetTxt = isSat ? '#e5e7eb' : '#5f6368';
+        const areaTxt = isSat ? '#9ca3af' : '#70757a';
+        const poiFill = isSat ? '#34d399' : '#188038';
+        const cityShort = escapeHtml(String(cidadeLabel || 'Centro').slice(0, 18).toUpperCase());
 
         return `
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <!-- Controles + Lista Garimpada -->
-                <div class="lg:col-span-7 space-y-4">
-                    <form id="pgGarimpoForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                        <div class="sm:col-span-5">
-                            <label for="pgGarimpoRamo" class="mono-label text-[10px] text-zinc-400 block mb-1">Ramo / Segmento</label>
-                            <input id="pgGarimpoRamo" type="text" value="${escapeHtml(currentPersona.ramo)}" placeholder="Ex: Clínica, Marmoraria..." class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-brandOrange">
+            <svg viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" class="w-full h-full block select-none" aria-hidden="true">
+                <rect width="700" height="400" fill="${bg}" />
+
+                <!-- Áreas verdes / parques -->
+                <path d="M20 20 L145 18 L158 95 L92 118 L22 98 Z" fill="${parkFill}" />
+                <path d="M475 245 L625 230 L670 325 L540 355 L468 310 Z" fill="${parkFill}" />
+                <ellipse cx="322" cy="202" rx="34" ry="22" fill="${parkFill}" />
+
+                <!-- Rio / Lago urbano -->
+                <path d="M-15 335 C95 300, 185 355, 295 322 C405 289, 515 245, 720 198 L720 226 C525 270, 415 316, 305 348 C195 380, 102 328, -15 362 Z" fill="${waterFill}" />
+
+                <!-- Quarteirões urbanos -->
+                <g fill="${blockFill}" stroke="${blockStroke}" stroke-width="0.8">
+                    <rect x="172" y="34" width="66" height="44" rx="4" />
+                    <rect x="252" y="34" width="76" height="44" rx="4" />
+                    <rect x="346" y="30" width="84" height="52" rx="4" />
+                    <rect x="448" y="34" width="90" height="48" rx="4" />
+                    <rect x="556" y="30" width="110" height="56" rx="4" />
+                    <rect x="168" y="102" width="72" height="56" rx="4" />
+                    <rect x="255" y="102" width="70" height="56" rx="4" />
+                    <rect x="358" y="106" width="80" height="54" rx="4" />
+                    <rect x="454" y="104" width="86" height="58" rx="4" />
+                    <rect x="558" y="106" width="96" height="52" rx="4" />
+                    <rect x="58" y="140" width="88" height="54" rx="4" />
+                    <rect x="58" y="212" width="88" height="62" rx="4" />
+                    <rect x="168" y="182" width="74" height="58" rx="4" />
+                    <rect x="170" y="256" width="82" height="50" rx="4" />
+                    <rect x="372" y="182" width="74" height="56" rx="4" />
+                    <rect x="275" y="252" width="78" height="44" rx="4" />
+                    <rect x="372" y="252" width="74" height="42" rx="4" />
+                </g>
+
+                <!-- Ruas secundárias (casing + preenchimento branco estilo Google Maps) -->
+                <g fill="none" stroke="${localCasing}" stroke-width="7.5" stroke-linecap="round">
+                    <path d="M0 90 H700" />
+                    <path d="M0 172 H700" />
+                    <path d="M0 246 H490" />
+                    <path d="M156 0 V385" />
+                    <path d="M244 0 V340" />
+                    <path d="M342 0 V360" />
+                    <path d="M444 0 V390" />
+                    <path d="M548 0 V380" />
+                    <path d="M44 115 V325" />
+                </g>
+                <g fill="none" stroke="${localRoad}" stroke-width="5.5" stroke-linecap="round">
+                    <path d="M0 90 H700" />
+                    <path d="M0 172 H700" />
+                    <path d="M0 246 H490" />
+                    <path d="M156 0 V385" />
+                    <path d="M244 0 V340" />
+                    <path d="M342 0 V360" />
+                    <path d="M444 0 V390" />
+                    <path d="M548 0 V380" />
+                    <path d="M44 115 V325" />
+                </g>
+
+                <!-- Avenidas principais (amarelo suave Google Maps) -->
+                <g fill="none" stroke="${mainCasing}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M-10 132 C160 128, 320 136, 485 124 C575 118, 640 122, 710 116" />
+                    <path d="M300 -10 C306 110, 314 170, 322 202 C330 245, 344 315, 360 410" />
+                </g>
+                <g fill="none" stroke="${mainRoad}" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M-10 132 C160 128, 320 136, 485 124 C575 118, 640 122, 710 116" />
+                    <path d="M300 -10 C306 110, 314 170, 322 202 C330 245, 344 315, 360 410" />
+                </g>
+
+                <!-- Rodovia principal (dourado Google Maps) -->
+                <path d="M-15 62 C155 46, 330 68, 520 52 C600 45, 655 34, 715 24" fill="none" stroke="${highwayCasing}" stroke-width="12.5" stroke-linecap="round" />
+                <path d="M-15 62 C155 46, 330 68, 520 52 C600 45, 655 34, 715 24" fill="none" stroke="${highway}" stroke-width="9.5" stroke-linecap="round" />
+
+                <!-- Rotatória central -->
+                <circle cx="322" cy="202" r="14" fill="${parkFill}" stroke="${mainCasing}" stroke-width="8" />
+                <circle cx="322" cy="202" r="14" fill="none" stroke="${mainRoad}" stroke-width="5.5" />
+
+                <!-- Escudo de Rodovia estilo Google Maps -->
+                <g transform="translate(182, 46)">
+                    <rect x="0" y="0" width="46" height="16" rx="3" fill="#188038" stroke="#ffffff" stroke-width="1.2" />
+                    <text x="23" y="11.5" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700" font-family="system-ui, sans-serif">BR-324</text>
+                </g>
+
+                <!-- Rótulos de bairros e ruas -->
+                <text x="288" y="129" fill="${streetTxt}" font-size="9" font-weight="600" font-family="system-ui, sans-serif">Av. Central</text>
+                <text x="488" y="121" fill="${streetTxt}" font-size="9" font-weight="600" font-family="system-ui, sans-serif">Av. Getúlio Vargas</text>
+                <text x="64" y="169" fill="${streetTxt}" font-size="8.5" font-weight="500" font-family="system-ui, sans-serif">Rua das Flores</text>
+                <text x="356" y="243" fill="${streetTxt}" font-size="8.5" font-weight="500" font-family="system-ui, sans-serif">Av. Orlando Oliveira</text>
+                <text x="292" y="226" fill="${poiFill}" font-size="8" font-weight="700" font-family="system-ui, sans-serif">Praça da Matriz</text>
+
+                <text x="218" y="196" fill="${areaTxt}" font-size="10" font-weight="700" letter-spacing="1.6" opacity="0.82" font-family="system-ui, sans-serif">${cityShort}</text>
+                <text x="492" y="192" fill="${areaTxt}" font-size="9" font-weight="700" letter-spacing="1.4" opacity="0.72" font-family="system-ui, sans-serif">POLO COMERCIAL</text>
+                <text x="530" y="302" fill="${poiFill}" font-size="8.5" font-weight="600" opacity="0.85" font-family="system-ui, sans-serif">Parque Municipal</text>
+            </svg>
+        `;
+    }
+
+    function buildGarimpoPanel() {
+        const seg = currentPersona.segment;
+        const allLeads = seg.sampleLeads;
+        const leads = mapFilterMode === 'top'
+            ? allLeads.filter(l => parseFloat(l.rating) >= 4.8)
+            : allLeads;
+        if (selectedLeadIdx >= leads.length) selectedLeadIdx = 0;
+        const activeLead = leads[selectedLeadIdx] || leads[0];
+        const msgPreview = seg.waPreview(activeLead.name, currentPersona.cidade);
+        const isSat = mapViewMode === 'satellite';
+        const zoomScale = mapZoom.toFixed(2);
+        const scaleMeters = mapZoom > 1.1 ? '100 m' : mapZoom < 0.95 ? '500 m' : '200 m';
+
+        return `
+            <div class="space-y-4">
+                <!-- Barra de Busca de Garimpo -->
+                <form id="pgGarimpoForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <div class="sm:col-span-5">
+                        <label for="pgGarimpoRamo" class="mono-label text-[10px] text-zinc-400 block mb-1">Ramo / Segmento</label>
+                        <input id="pgGarimpoRamo" type="text" value="${escapeHtml(currentPersona.ramo)}" placeholder="Ex: Clínica, Marmoraria, Oficina..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-brandOrange">
+                    </div>
+                    <div class="sm:col-span-4">
+                        <label for="pgGarimpoCidade" class="mono-label text-[10px] text-zinc-400 block mb-1">Cidade / Região</label>
+                        <input id="pgGarimpoCidade" type="text" value="${escapeHtml(currentPersona.cidade)}" placeholder="Ex: Jacobina, Salvador..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-brandOrange">
+                    </div>
+                    <div class="sm:col-span-3 flex items-end">
+                        <button type="submit" class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <span>Garimpar no Mapa</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Simulador Realista Estilo Google Maps (Sidebar Branca + Mapa Interativo) -->
+                <div class="rounded-2xl overflow-hidden border border-zinc-700/90 shadow-2xl bg-[#f1f3f4] text-[#202124]">
+                    <!-- Barra superior estilo janela do mapa + selo transparente de demonstração -->
+                    <div class="px-3.5 py-2 bg-[#ffffff] border-b border-[#dadce0] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="inline-flex items-center gap-1 font-bold text-[#202124]">
+                                <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#ea4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                                    <circle cx="12" cy="9" r="2.6" fill="#ffffff"/>
+                                </svg>
+                                Simulador de Mapa B2B
+                            </span>
+                            <span class="text-[#dadce0]" aria-hidden="true">|</span>
+                            <span class="text-[#5f6368] truncate">Busca: <strong class="text-[#202124]">${escapeHtml(currentPersona.ramo)} em ${escapeHtml(currentPersona.cidade)}</strong></span>
                         </div>
-                        <div class="sm:col-span-4">
-                            <label for="pgGarimpoCidade" class="mono-label text-[10px] text-zinc-400 block mb-1">Cidade / Região</label>
-                            <input id="pgGarimpoCidade" type="text" value="${escapeHtml(currentPersona.cidade)}" placeholder="Ex: Jacobina, Salvador..." class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-brandOrange">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-semibold text-[10px]">Dados fictícios (demonstração)</span>
+                            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[10px] tabular-nums">até 160/busca no real</span>
                         </div>
-                        <div class="sm:col-span-3 flex items-end">
-                            <button type="submit" class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap">
-                                Garimpar agora
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12">
+                        <!-- Coluna Esquerda: Lista de Resultados estilo Google Maps -->
+                        <div class="md:col-span-5 lg:col-span-4 bg-white border-b md:border-b-0 md:border-r border-[#dadce0] flex flex-col max-h-[340px] md:max-h-[410px]">
+                            <!-- Barra de pesquisa + chips de filtro estilo Google Maps -->
+                            <div class="p-3 border-b border-[#e8eaed] space-y-2 shrink-0">
+                                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f1f3f4] border border-[#dadce0] text-xs text-[#3c4043]">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                                    <span class="truncate font-medium flex-1">${escapeHtml(currentPersona.ramo)} · ${escapeHtml(currentPersona.cidade)}</span>
+                                    <span class="text-[10px] font-bold text-[#188038] shrink-0">${leads.length} locais</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                                    <button type="button" data-map-filter="all" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                                        mapFilterMode === 'all'
+                                            ? 'bg-[#e8f0fe] border-[#1a73e8] text-[#1967d2]'
+                                            : 'bg-white border-[#dadce0] text-[#3c4043] hover:bg-[#f8f9fa]'
+                                    }">Todos (${allLeads.length})</button>
+                                    <button type="button" data-map-filter="top" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                                        mapFilterMode === 'top'
+                                            ? 'bg-[#e8f0fe] border-[#1a73e8] text-[#1967d2]'
+                                            : 'bg-white border-[#dadce0] text-[#3c4043] hover:bg-[#f8f9fa]'
+                                    }">★ 4.8+ melhor nota</button>
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 whitespace-nowrap">✓ WhatsApp</span>
+                                </div>
+                            </div>
+
+                            <!-- Feed rolável de estabelecimentos fictícios -->
+                            <div class="overflow-y-auto divide-y divide-[#e8eaed] flex-1 modal-scroll-contain">
+                                ${leads.map((l, idx) => {
+                                    const isSel = idx === selectedLeadIdx;
+                                    return `
+                                        <button type="button" data-lead-idx="${idx}" class="w-full text-left px-3.5 py-3 transition-colors cursor-pointer block ${
+                                            isSel
+                                                ? 'bg-[#e8f0fe]/70 border-l-[3px] border-l-[#1a73e8]'
+                                                : 'bg-white hover:bg-[#f8f9fa] border-l-[3px] border-l-transparent'
+                                        }">
+                                            <div class="flex items-start justify-between gap-2">
+                                                <div class="min-w-0">
+                                                    <p class="text-[13px] font-bold leading-snug truncate ${isSel ? 'text-[#1a73e8]' : 'text-[#202124]'}">${escapeHtml(l.name)}</p>
+                                                    <div class="flex items-center gap-1 mt-0.5 text-[11px] text-[#5f6368]">
+                                                        <span class="font-semibold text-[#202124] tabular-nums">${l.rating}</span>
+                                                        ${buildGoogleStarsHtml(l.rating)}
+                                                        <span class="tabular-nums">(${l.reviews})</span>
+                                                    </div>
+                                                    <p class="text-[11px] text-[#5f6368] truncate mt-0.5">${escapeHtml(l.category || currentPersona.ramo)} · ${escapeHtml(l.addr)}</p>
+                                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-[10.5px]">
+                                                        <span class="font-semibold text-[#188038]">${escapeHtml(l.hours || 'Aberto agora')}</span>
+                                                        <span class="text-[#70757a] font-mono">${escapeHtml(l.phone || '(74) 99900-0100')}</span>
+                                                    </div>
+                                                </div>
+                                                <span class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[#137333] font-bold text-[9.5px] whitespace-nowrap">WA ✓</span>
+                                            </div>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Coluna Direita: Tela de Mapa Realista Estilo Google Maps -->
+                        <div class="md:col-span-7 lg:col-span-8 relative h-[320px] md:h-[410px] overflow-hidden bg-[#ebe9e4]" id="pgGarimpoMap">
+                            <!-- Camada de mapa com zoom suave -->
+                            <div class="absolute inset-0 transition-transform duration-300" style="transform:scale(${zoomScale});transform-origin:center center;">
+                                ${buildRealisticMapSvg(isSat, currentPersona.cidade)}
+
+                                <!-- Pinos gota vermelhos/laranja estilo Google Maps -->
+                                ${leads.map((l, idx) => {
+                                    const isSel = idx === selectedLeadIdx;
+                                    return `
+                                        <button type="button" data-lead-idx="${idx}" aria-label="Ver ${escapeHtml(l.name)} no mapa"
+                                            style="left:${l.x}%;top:${l.y}%;"
+                                            class="absolute -translate-x-1/2 -translate-y-full group cursor-pointer focus:outline-none ${isSel ? 'z-30' : 'z-20'}">
+                                            <span class="flex flex-col items-center">
+                                                <!-- Etiqueta flutuante estilo Google Maps -->
+                                                <span class="mb-0.5 px-2 py-0.5 rounded-md shadow-md text-[10px] font-bold whitespace-nowrap border transition-colors ${
+                                                    isSel
+                                                        ? 'bg-[#202124] text-white border-white/20'
+                                                        : 'bg-white/95 text-[#202124] border-[#dadce0] group-hover:bg-[#202124] group-hover:text-white'
+                                                }">
+                                                    ${escapeHtml(l.name.split('(')[0].trim())} · <span style="color:#fbbc04;">★</span>${l.rating}
+                                                </span>
+                                                <!-- Pino gota clássico -->
+                                                <svg width="${isSel ? '34' : '26'}" height="${isSel ? '42' : '32'}" viewBox="0 0 28 36" class="drop-shadow-md transition-transform ${isSel ? 'scale-105' : 'group-hover:scale-110'}" aria-hidden="true">
+                                                    <path d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 9.4 12.5 20.5 12.5 20.5S26.5 23.4 26.5 14C26.5 7.1 20.9 1.5 14 1.5z"
+                                                        fill="${isSel ? '#ea580c' : '#ea4335'}"
+                                                        stroke="#ffffff" stroke-width="2" />
+                                                    <circle cx="14" cy="13.5" r="4.5" fill="#ffffff" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            <!-- Banner superior flutuante de status do radar Agente3D -->
+                            <div class="absolute top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+                                <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 shadow-md border border-[#dadce0] text-[11px] font-semibold text-[#202124]">
+                                    <span class="w-2 h-2 rounded-full ${mapScanning ? 'bg-[#ea580c]' : 'bg-[#188038]'}" aria-hidden="true"></span>
+                                    <span>${mapScanning ? `Varrendo ${escapeHtml(currentPersona.cidade)}...` : `Agente3D capturou ${leads.length} contatos modelo`}</span>
+                                </div>
+                                <button type="button" id="pgMapRecenterBtn" title="Centralizar mapa" class="pointer-events-auto hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/95 hover:bg-white shadow-md border border-[#dadce0] text-[11px] font-semibold text-[#1a73e8] cursor-pointer">
+                                    <span>⌖</span>
+                                    <span>Pesquisar nesta área</span>
+                                </button>
+                            </div>
+
+                            <!-- Cartão flutuante do local selecionado (estilo Google Maps Info Card) -->
+                            <div class="absolute bottom-3 left-3 right-14 sm:right-auto sm:w-[300px] z-30 rounded-xl bg-white/98 shadow-xl border border-[#dadce0] p-3 text-[#202124]">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-extrabold text-[#202124] truncate">${escapeHtml(activeLead.name)}</p>
+                                        <div class="flex items-center gap-1 text-[11px] text-[#5f6368] mt-0.5">
+                                            <span class="font-bold text-[#202124] tabular-nums">${activeLead.rating}</span>
+                                            ${buildGoogleStarsHtml(activeLead.rating)}
+                                            <span class="tabular-nums">(${activeLead.reviews})</span>
+                                            <span>·</span>
+                                            <span class="truncate">${escapeHtml(activeLead.category || currentPersona.ramo)}</span>
+                                        </div>
+                                    </div>
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[#137333] font-bold text-[9.5px] shrink-0">Capturado</span>
+                                </div>
+                                <p class="text-[11px] text-[#5f6368] truncate mt-1.5">📍 ${escapeHtml(activeLead.addr)} · ${escapeHtml(currentPersona.cidade)}</p>
+                                <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[#e8eaed] text-[10.5px]">
+                                    <span class="font-mono font-semibold text-[#202124]">${escapeHtml(activeLead.phone || '(74) 99900-0100')}</span>
+                                    <span class="text-[#188038] font-bold">Pronto p/ IA ↓</span>
+                                </div>
+                            </div>
+
+                            <!-- Botão Miniatura Camadas (Mapa / Satélite) estilo Google Maps -->
+                            <button type="button" id="pgMapLayerBtn" aria-label="Alternar entre Mapa e Satélite"
+                                class="hidden sm:flex absolute bottom-3 right-14 z-30 w-14 h-14 rounded-lg border-2 border-white shadow-lg overflow-hidden flex-col justify-end cursor-pointer"
+                                style="background:${isSat ? 'linear-gradient(135deg,#ebe9e4 0%,#c6e7b8 55%,#fef0b8 100%)' : 'linear-gradient(135deg,#1b3329 0%,#264536 55%,#142838 100%)'};">
+                                <span class="w-full py-0.5 text-[9.5px] font-bold text-center text-white bg-black/65">${isSat ? 'Mapa' : 'Satélite'}</span>
                             </button>
-                        </div>
-                    </form>
 
-                    <!-- Mini-mapa SVG + Pinos -->
-                    <div class="rounded-2xl bg-[#12151b] border border-zinc-800 p-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="mono-label text-[10px] text-emerald-400">Mapa de demonstração · ${escapeHtml(currentPersona.ramo)} (${escapeHtml(currentPersona.cidade)})</span>
-                            <span class="font-mono text-[11px] text-zinc-400 tabular-nums">${leads.length} empresas modelo · até 160/busca no sistema real</span>
-                        </div>
-                        <div class="relative h-44 rounded-xl bg-[#0b0d11] border border-zinc-800 overflow-hidden mb-3" id="pgGarimpoMap">
-                            <svg class="w-full h-full opacity-25" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
-                                <path d="M0 45 H400 M0 90 H400 M0 135 H400 M65 0 V180 M140 0 V180 M220 0 V180 M310 0 V180" stroke="#52525b" stroke-width="1"/>
-                                <path d="M15 160 Q130 95 240 110 T390 35" stroke="#059669" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
-                            </svg>
-                            ${leads.map((l, idx) => `
-                                <button type="button" data-lead-idx="${idx}" aria-label="Selecionar ${escapeHtml(l.name)}"
-                                    style="left:${l.x}%;top:${l.y}%;"
-                                    class="pg-map-pin -translate-x-1/2 -translate-y-1/2 absolute px-2 py-1 rounded-lg text-[10px] font-bold border transition-transform cursor-pointer ${
-                                        idx === selectedLeadIdx
-                                            ? 'bg-brandOrange text-white border-orange-300 scale-110 z-20'
-                                            : 'bg-zinc-900/95 text-zinc-200 border-emerald-500/50 hover:border-brandOrange z-10'
-                                    }">
-                                    <span class="inline-block w-1.5 h-1.5 rounded-full ${idx === selectedLeadIdx ? 'bg-white' : 'bg-emerald-400'} mr-1" aria-hidden="true"></span>${idx + 1}
-                                </button>
-                            `).join('')}
-                        </div>
+                            <!-- Controles de Zoom + / - estilo Google Maps -->
+                            <div class="absolute bottom-3 right-3 z-30 flex flex-col rounded-lg bg-white shadow-lg border border-[#dadce0] overflow-hidden">
+                                <button type="button" id="pgMapZoomIn" aria-label="Aumentar zoom do mapa" class="w-8 h-8 flex items-center justify-center text-base font-bold text-[#3c4043] hover:bg-[#f1f3f4] border-b border-[#e8eaed] cursor-pointer">+</button>
+                                <button type="button" id="pgMapZoomOut" aria-label="Diminuir zoom do mapa" class="w-8 h-8 flex items-center justify-center text-base font-bold text-[#3c4043] hover:bg-[#f1f3f4] cursor-pointer">−</button>
+                            </div>
 
-                        <!-- Lista clicável -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            ${leads.map((l, idx) => `
-                                <button type="button" data-lead-idx="${idx}" class="text-left p-2.5 rounded-xl border transition-colors cursor-pointer ${
-                                    idx === selectedLeadIdx
-                                        ? 'bg-zinc-900 border-brandOrange text-white'
-                                        : 'bg-[#0b0d11] border-zinc-800/90 text-zinc-300 hover:border-zinc-600'
-                                }">
-                                    <div class="flex items-center justify-between gap-1.5">
-                                        <span class="text-xs font-bold truncate">${idx + 1}. ${escapeHtml(l.name)}</span>
-                                        <span class="font-mono text-[10px] text-amber-300 shrink-0">★ ${l.rating}</span>
-                                    </div>
-                                    <div class="flex items-center justify-between gap-1 mt-1 text-[10px] text-zinc-400">
-                                        <span class="truncate">${escapeHtml(l.addr)}</span>
-                                        <span class="text-emerald-400 font-semibold shrink-0">${escapeHtml(l.tag)}</span>
-                                    </div>
-                                </button>
-                            `).join('')}
+                            <!-- Barra de escala discreta -->
+                            <div class="hidden lg:flex absolute bottom-1 right-32 z-20 items-center gap-1.5 px-1.5 py-0.5 rounded bg-white/80 text-[9.5px] font-mono text-[#5f6368] pointer-events-none">
+                                <span>${scaleMeters}</span>
+                                <span class="inline-block w-8 h-1.5 border-x border-b border-[#5f6368]"></span>
+                            </div>
                         </div>
-                        <p class="text-[10px] text-zinc-500 mt-2.5">Simulação interativa com empresas fictícias. Na implantação real, os dados são buscados sob demanda no mapa com controle LGPD.</p>
                     </div>
                 </div>
 
-                <!-- Prévia da Mensagem Personalizada + Economia -->
-                <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-[#12151b] border border-zinc-800 p-5 space-y-4">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="mono-label text-[10px] text-brandOrange">Abordagem IA · Etapa 1</span>
+                <!-- Painel Inferior: Mensagem IA Gerada para o Pino Selecionado + Ações -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 rounded-2xl bg-[#12151b] border border-zinc-800 p-4 sm:p-5">
+                    <div class="lg:col-span-7 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="mono-label text-[10px] text-brandOrange">Abordagem IA · Etapa 1 para o pino selecionado</span>
                             <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[10px]">Sem cara de spam</span>
                         </div>
-                        <div class="rounded-2xl bg-[#0b0d11] border border-zinc-800 p-4 space-y-2">
-                            <div class="flex items-center justify-between text-[11px] text-zinc-400 border-b border-zinc-800 pb-2">
-                                <span class="font-bold text-white truncate">${escapeHtml(activeLead.name)}</span>
-                                <span class="font-mono text-emerald-400">WhatsApp</span>
+                        <div class="rounded-xl bg-[#0b0d11] border border-zinc-800 p-3.5 space-y-1.5">
+                            <div class="flex items-center justify-between text-[11px] text-zinc-400 border-b border-zinc-800 pb-1.5">
+                                <span class="font-bold text-white truncate">${escapeHtml(activeLead.name)} · <span class="font-mono text-zinc-400 font-normal">${escapeHtml(activeLead.phone || '(74) 99900-0100')}</span></span>
+                                <span class="font-mono text-emerald-400 shrink-0">WhatsApp</span>
                             </div>
-                            <p id="pgWaMsgText" class="text-sm text-zinc-200 leading-relaxed">${escapeHtml(msgPreview)}</p>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div class="p-3 rounded-xl bg-[#0b0d11] border border-zinc-800">
-                                <span class="mono-label text-[9.5px] text-zinc-400 block">Tempo economizado</span>
-                                <strong class="text-base font-extrabold text-emerald-400 tabular-nums">${escapeHtml(seg.hoursSaved)}</strong>
-                            </div>
-                            <div class="p-3 rounded-xl bg-[#0b0d11] border border-zinc-800">
-                                <span class="mono-label text-[9.5px] text-zinc-400 block">Radar automático</span>
-                                <strong class="text-base font-extrabold text-white">Todo dia às 8h</strong>
-                            </div>
+                            <p id="pgWaMsgText" class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${escapeHtml(msgPreview)}</p>
                         </div>
                     </div>
 
-                    <div class="space-y-2 pt-2 border-t border-zinc-800">
-                        <div class="flex items-center gap-2">
-                            <button type="button" id="pgCopyWaBtn" class="btn-tactile flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold transition-colors cursor-pointer">
-                                Copiar mensagem
-                            </button>
-                            <a href="prospeccao-ativa.html#video-garimpo" class="btn-tactile flex-1 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-zinc-700 text-white text-xs font-bold text-center transition-colors">
-                                Ver vídeo real (39s)
+                    <div class="lg:col-span-5 flex flex-col justify-between gap-3">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="p-2.5 rounded-xl bg-[#0b0d11] border border-zinc-800">
+                                <span class="mono-label text-[9.5px] text-zinc-400 block">Tempo economizado</span>
+                                <strong class="text-sm sm:text-base font-extrabold text-emerald-400 tabular-nums">${escapeHtml(seg.hoursSaved)}</strong>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-[#0b0d11] border border-zinc-800">
+                                <span class="mono-label text-[9.5px] text-zinc-400 block">Radar automático</span>
+                                <strong class="text-sm sm:text-base font-extrabold text-white">Todo dia às 8h</strong>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="pgCopyWaBtn" class="btn-tactile flex-1 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold transition-colors cursor-pointer">
+                                    Copiar mensagem
+                                </button>
+                                <a href="prospeccao-ativa.html#video-garimpo" class="btn-tactile flex-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-zinc-700 text-white text-xs font-bold text-center transition-colors">
+                                    Ver vídeo real (39s)
+                                </a>
+                            </div>
+                            <a href="${waDirectUrl(`Olá Adelmo! Testei o simulador de mapa do Mini-Garimpo para ${currentPersona.ramo} em ${currentPersona.cidade} e quero ver a demonstração ao vivo com empresas reais da minha região.`)}"
+                               data-direct-wa="true" target="_blank" rel="noopener noreferrer"
+                               class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm text-center block transition-colors">
+                                Ver esse garimpo ao vivo no meu ramo →
                             </a>
                         </div>
-                        <a href="${waDirectUrl(`Olá Adelmo! Testei o Mini-Garimpo no portal para ${currentPersona.ramo} em ${currentPersona.cidade} e quero ver a demonstração ao vivo com empresas reais da minha região.`)}"
-                           data-direct-wa="true" target="_blank" rel="noopener noreferrer"
-                           class="btn-tactile w-full px-4 py-3 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm text-center block transition-colors">
-                            Ver esse garimpo ao vivo no meu ramo →
-                        </a>
                     </div>
                 </div>
             </div>
@@ -896,30 +1159,89 @@
     }
 
     function bindGarimpoEvents() {
+        const triggerMapSearch = (ramoVal, cidadeVal) => {
+            const ramo = (ramoVal || '').trim() || 'Marmoraria';
+            const cidade = (cidadeVal || '').trim() || 'Jacobina';
+            const ramoLower = ramo.toLowerCase();
+            let segMatch = SEGMENT_PRESETS.find(seg => seg.keywords.some(k => ramoLower.includes(k)));
+            if (!segMatch) {
+                segMatch = parseVisitorPrompt(`${ramo} em ${cidade}`).segment;
+            }
+            currentPersona = {
+                raw: `${ramo} em ${cidade}`,
+                segment: segMatch,
+                ramo,
+                cidade,
+                timestamp: Date.now()
+            };
+            selectedLeadIdx = 0;
+
+            if (prefersReducedMotion()) {
+                mapScanning = false;
+                renderPlaygroundStage();
+            } else {
+                mapScanning = true;
+                renderPlaygroundStage();
+                setTimeout(() => {
+                    mapScanning = false;
+                    if (activeTab === 'garimpo' && labOverlayOpen) {
+                        renderPlaygroundStage();
+                    }
+                }, 420);
+            }
+            completeMission('playground');
+        };
+
         const form = document.getElementById('pgGarimpoForm');
         if (form) {
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const ramo = (document.getElementById('pgGarimpoRamo')?.value || '').trim() || 'Marmoraria';
-                const cidade = (document.getElementById('pgGarimpoCidade')?.value || '').trim() || 'Jacobina';
-                // Detecta o segmento prioritariamente pelo campo Ramo para a Cidade não sobrescrever o segmento
-                const ramoLower = ramo.toLowerCase();
-                let segMatch = SEGMENT_PRESETS.find(seg => seg.keywords.some(k => ramoLower.includes(k)));
-                if (!segMatch) {
-                    segMatch = parseVisitorPrompt(`${ramo} em ${cidade}`).segment;
-                }
-                currentPersona = {
-                    raw: `${ramo} em ${cidade}`,
-                    segment: segMatch,
-                    ramo,
-                    cidade,
-                    timestamp: Date.now()
-                };
-                selectedLeadIdx = 0;
-                renderPlaygroundStage();
-                completeMission('playground');
+                triggerMapSearch(
+                    document.getElementById('pgGarimpoRamo')?.value,
+                    document.getElementById('pgGarimpoCidade')?.value
+                );
             });
         }
+
+        const recenterBtn = document.getElementById('pgMapRecenterBtn');
+        if (recenterBtn) {
+            recenterBtn.addEventListener('click', () => {
+                mapZoom = 1;
+                triggerMapSearch(currentPersona.ramo, currentPersona.cidade);
+            });
+        }
+
+        const layerBtn = document.getElementById('pgMapLayerBtn');
+        if (layerBtn) {
+            layerBtn.addEventListener('click', () => {
+                mapViewMode = mapViewMode === 'roadmap' ? 'satellite' : 'roadmap';
+                renderPlaygroundStage();
+            });
+        }
+
+        const zoomInBtn = document.getElementById('pgMapZoomIn');
+        if (zoomInBtn) {
+            zoomInBtn.addEventListener('click', () => {
+                mapZoom = Math.min(1.28, Number((mapZoom + 0.14).toFixed(2)));
+                renderPlaygroundStage();
+            });
+        }
+
+        const zoomOutBtn = document.getElementById('pgMapZoomOut');
+        if (zoomOutBtn) {
+            zoomOutBtn.addEventListener('click', () => {
+                mapZoom = Math.max(0.9, Number((mapZoom - 0.14).toFixed(2)));
+                renderPlaygroundStage();
+            });
+        }
+
+        document.querySelectorAll('[data-map-filter]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                mapFilterMode = btn.getAttribute('data-map-filter') || 'all';
+                selectedLeadIdx = 0;
+                renderPlaygroundStage();
+            });
+        });
 
         document.querySelectorAll('[data-lead-idx]').forEach(btn => {
             btn.addEventListener('click', () => {
