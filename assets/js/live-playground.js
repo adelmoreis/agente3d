@@ -31,7 +31,73 @@
     // =========================================================================
     // 1. MOTOR SEMÂNTICO + PERSONALIZAÇÃO IA EM TEMPO REAL
     // =========================================================================
+    // Ícones SVG inline limpos (currentColor, sem emojis repetidos na UI — conforme DESIGN.md e better-ui)
+    const UI_ICONS = {
+        search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+        map: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+        workflow: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="9" width="6" height="6" rx="1.5"/><rect x="3" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h3a2 2 0 0 1 2 2v4m-5 6h3a2 2 0 0 0 2-2v-4"/></svg>',
+        moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+        gift: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>',
+        check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+        copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        arrow: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+        spark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1M7.7 16.3l-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1"/></svg>',
+        bolt: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        calendar: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+        message: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+        clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+        layers: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>',
+        refresh: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>'
+    };
+
+    // Presets reais por nicho + gerador dinâmico para QUALQUER ramo digitado pelo visitante
     const SEGMENT_PRESETS = [
+        {
+            id: 'beleza',
+            keywords: ['perfume', 'perfumaria', 'cosmet', 'fragranc', 'beleza', 'maquiag', 'salao', 'salão', 'barbear', 'cabelo', 'moda', 'roupa', 'boutique', 'joia', 'semijoia', 'otic', 'ótic'],
+            label: 'Perfumaria, Beleza & Varejo',
+            ramoDefault: 'Perfumaria',
+            heroTag: 'EXPERIÊNCIA IA · VAREJO & ATENDIMENTO',
+            heroTitleHtml: 'Mais clientes e recompra no WhatsApp para <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
+            heroDesc: 'Capte lojistas e clientes da região, envie catálogos com abordagem natural, responda dúvidas 24h e traga quem já comprou de volta automaticamente.',
+            sampleLeads: [
+                { name: 'Essência Nobre (Exemplo)', category: 'Perfumaria e cosméticos', rating: '4.9', reviews: 164, tag: 'WhatsApp ativo', addr: 'Av. Central, 142 · Centro', phone: '(74) 99900-0401', hours: 'Aberto · Fecha às 19:00', x: 25, y: 37 },
+                { name: 'Casa das Fragrâncias', category: 'Loja de perfumes', rating: '4.8', reviews: 118, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 58 · Galeria', phone: '(74) 99900-0402', hours: 'Aberto · Fecha às 18:30', x: 64, y: 27 },
+                { name: 'Atelier Olfativo Demo', category: 'Perfumaria fina & presentes', rating: '4.9', reviews: 92, tag: 'WhatsApp ativo', addr: 'Praça da Matriz, 23', phone: '(74) 99900-0403', hours: 'Aberto · Fecha às 19:00', x: 46, y: 52 },
+                { name: 'Aroma & Cia Boutique', category: 'Cosméticos e revenda', rating: '4.7', reviews: 81, tag: 'WhatsApp ativo', addr: 'Av. Getúlio Vargas, 390', phone: '(74) 99900-0404', hours: 'Aberto · Fecha às 20:00', x: 78, y: 58 },
+                { name: 'Notas & Estilo Exemplo', category: 'Perfumes importados', rating: '4.8', reviews: 136, tag: 'WhatsApp ativo', addr: 'Rua Rio Branco, 94', phone: '(74) 99900-0405', hours: 'Aberto · Fecha às 18:30', x: 20, y: 59 },
+                { name: 'Espaço Charme Modelo', category: 'Beleza & presentes', rating: '4.7', reviews: 69, tag: 'WhatsApp ativo', addr: 'Av. Orlando Oliveira, 212', phone: '(74) 99900-0406', hours: 'Aberto · Fecha às 19:00', x: 62, y: 74 }
+            ],
+            waPreview: (lead, cidade) =>
+                `Olá, equipe da ${lead}! Tudo bem? Encontrei vocês em ${cidade} e queria confirmar uma coisa rápida: hoje vocês divulgam lançamentos e catálogos no WhatsApp manualmente ou já usam atendimento automático?`,
+            recommendedLink: 'prospeccao-ativa.html',
+            recommendedLabel: 'Ver Prospecção & WhatsApp IA',
+            recommendedMode: 'garimpo',
+            hoursSaved: '14h / semana'
+        },
+        {
+            id: 'alimentacao',
+            keywords: ['restaur', 'pizza', 'lanch', 'hamburg', 'acai', 'açaí', 'padari', 'cafet', 'doce', 'bolo', 'comida', 'marmit', 'sushi', 'bar', 'delivery'],
+            label: 'Alimentação & Delivery',
+            ramoDefault: 'Restaurante & Delivery',
+            heroTag: 'EXPERIÊNCIA IA · ALIMENTAÇÃO & PEDIDOS',
+            heroTitleHtml: 'Atendimento rápido no pico e mais pedidos para <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
+            heroDesc: 'Responda cardápio, prazo e promoções em segundos no horário de pico sem perder pedidos por demora no WhatsApp.',
+            sampleLeads: [
+                { name: 'Sabor da Praça (Exemplo)', category: 'Restaurante e delivery', rating: '4.9', reviews: 284, tag: 'WhatsApp ativo', addr: 'Praça da Matriz, 110', phone: '(74) 99900-0501', hours: 'Aberto · Fecha às 23:00', x: 27, y: 31 },
+                { name: 'Forno & Massa Modelo', category: 'Pizzaria artesanal', rating: '4.8', reviews: 210, tag: 'WhatsApp ativo', addr: 'Av. Central, 405', phone: '(74) 99900-0502', hours: 'Abre às 18:00', x: 65, y: 27 },
+                { name: 'Villa Gourmet Demo', category: 'Culinária regional', rating: '4.8', reviews: 147, tag: 'WhatsApp ativo', addr: 'Av. Getúlio Vargas, 218', phone: '(74) 99900-0503', hours: 'Aberto · Fecha às 22:30', x: 46, y: 52 },
+                { name: 'Ponto do Sabor', category: 'Delivery & marmitas', rating: '4.7', reviews: 129, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 77', phone: '(74) 99900-0504', hours: 'Aberto · Fecha às 21:00', x: 78, y: 59 },
+                { name: 'Bistrô Central Exemplo', category: 'Café e gastronomia', rating: '4.9', reviews: 193, tag: 'WhatsApp ativo', addr: 'Rua Rio Branco, 52', phone: '(74) 99900-0505', hours: 'Aberto · Fecha às 20:00', x: 20, y: 58 },
+                { name: 'Brasa Viva Demo', category: 'Hamburgueria & bar', rating: '4.7', reviews: 165, tag: 'WhatsApp ativo', addr: 'Av. Orlando Oliveira, 88', phone: '(74) 99900-0506', hours: 'Abre às 18:00', x: 63, y: 74 }
+            ],
+            waPreview: (lead, cidade) =>
+                `Olá, equipe da ${lead}! Tudo bem? Vi o perfil de vocês em ${cidade}. Queria saber: no horário de pico vocês conseguem responder todo mundo na hora no WhatsApp ou ainda acumula pedido?`,
+            recommendedLink: 'prospeccao-ativa.html',
+            recommendedLabel: 'Ver Atendimento & Automação',
+            recommendedMode: 'chatwoot',
+            hoursSaved: '15h / semana'
+        },
         {
             id: 'clinica',
             keywords: ['clinica', 'clínica', 'odonto', 'dentista', 'medico', 'médico', 'saude', 'saúde', 'consultorio', 'consultório', 'estetica', 'estética', 'laboratorio', 'laboratório', 'psico', 'fisio'],
@@ -117,7 +183,7 @@
                 { name: 'Livro Vivo Chatwoot & IA', category: 'Guia interativo gratuito', rating: '4.9', reviews: 190, tag: 'Acesso imediato', addr: 'ebook-chatwoot-automacoes.html', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 20, y: 56 },
                 { name: 'Mentor com Voz em Português', category: 'Treinamento prático', rating: '5.0', reviews: 275, tag: 'Guia passo a passo', addr: 'Ambiente protegido', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 64, y: 74 }
             ],
-            waPreview: (ramo) =>
+            waPreview: (ramo, cidade) =>
                 `Olá Adelmo! Testei o laboratório interativo do portal Agente3D com foco em ${ramo} e quero saber qual trilha da Academia (n8n, Claude, VPS ou Google 30 dias grátis) é ideal para eu começar hoje.`,
             recommendedLink: 'curso-n8n.html',
             recommendedLabel: 'Explorar Academia Agente3D',
@@ -126,12 +192,34 @@
         }
     ];
 
+    function cleanRamoLabel(raw) {
+        let s = String(raw || '').trim();
+        s = s.split(/[·,]|\s+em\s+|\s+na\s+cidade\s+/i)[0].trim();
+        s = s.replace(/^(quero\s+(vender|prospectar|automatizar|divulgar|abrir|crescer|captar)\s+|vender\s+|vende\s+|venda\s+de\s+|tenho\s+(uma?|meu|minha)\s+|sou\s+(de\s+)?(uma?\s+)?|ramo\s+de\s+|trabalho\s+com\s+|loja\s+de\s+|negocio\s+de\s+|negócio\s+de\s+)/i, '').trim();
+        if (!s) return '';
+        return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    function buildDynamicLeads(ramoLabel, cidadeLabel) {
+        const base = cleanRamoLabel(ramoLabel) || 'Seu Ramo';
+        const shortBase = base.split(/\s+/).slice(0, 2).join(' ');
+        const city = cidadeLabel && cidadeLabel !== 'sua cidade' ? cidadeLabel : 'sua região';
+        return [
+            { name: `${shortBase} Prime (Exemplo)`, category: `${base} · Destaque`, rating: '4.9', reviews: 148, tag: 'WhatsApp ativo', addr: `Av. Central, 210 · ${city}`, phone: '(74) 99900-0701', hours: 'Aberto · Fecha às 18:30', x: 26, y: 29 },
+            { name: `Casa do ${shortBase}`, category: `${base} · Região`, rating: '4.8', reviews: 112, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 84 · Centro', phone: '(74) 99900-0702', hours: 'Aberto · Fecha às 18:00', x: 65, y: 26 },
+            { name: `${shortBase} Express Demo`, category: `${base} · Atendimento`, rating: '4.9', reviews: 94, tag: 'WhatsApp ativo', addr: 'Praça da Matriz, 45', phone: '(74) 99900-0703', hours: 'Aberto · Fecha às 19:00', x: 47, y: 52 },
+            { name: `Espaço ${shortBase}`, category: `${base} · Especializado`, rating: '4.7', reviews: 76, tag: 'WhatsApp ativo', addr: 'Av. Getúlio Vargas, 512', phone: '(74) 99900-0704', hours: 'Aberto · Fecha às 18:30', x: 77, y: 60 },
+            { name: `Grupo ${shortBase} Modelo`, category: `${base} · Comércio local`, rating: '4.8', reviews: 121, tag: 'WhatsApp ativo', addr: 'Rua Rio Branco, 128', phone: '(74) 99900-0705', hours: 'Aberto · Fecha às 18:00', x: 20, y: 58 },
+            { name: `Portal ${shortBase} Exemplo`, category: `${base} · Serviços`, rating: '4.6', reviews: 63, tag: 'WhatsApp ativo', addr: 'Av. Orlando Oliveira, 309', phone: '(74) 99900-0706', hours: 'Aberto · Fecha às 18:00', x: 63, y: 74 }
+        ];
+    }
+
     function parseVisitorPrompt(rawText) {
         const text = String(rawText || '').trim();
         const lower = text.toLowerCase();
 
-        // Detecta segmento
-        let matched = SEGMENT_PRESETS[2]; // default B2B
+        // Detecta segmento real sem cair sempre em Marmoraria
+        let matched = null;
         for (const seg of SEGMENT_PRESETS) {
             if (seg.keywords.some(k => lower.includes(k))) {
                 matched = seg;
@@ -139,7 +227,7 @@
             }
         }
 
-        // Tenta extrair cidade ("em Salvador", "de Jacobina", "para Feira de Santana", "· Salvador")
+        // Extrai cidade
         let cidade = 'sua cidade';
         const cityPatterns = [
             /(?:\bem\b|\bde\b|\bna cidade de\b|\bregião de\b|·|-)\s+([A-ZÀ-Ú][a-zà-ú]+(?:\s+(?:de|da|do|dos|das)?\s*[A-ZÀ-Ú][a-zà-ú]+){0,3})/,
@@ -156,25 +244,36 @@
             }
         }
 
-        // Tenta extrair ramo curto para personalizar texto
-        let ramo = matched.ramoDefault;
-        const ramoMatch = text.match(/(?:tenho\s+(?:uma?|meu|minha)\s+|sou\s+(?:de\s+)?(?:uma?\s+)?|prospectar\s+|ramo\s+de\s+)([^.,!?·\-\n]{3,34})/i);
-        if (ramoMatch && ramoMatch[1]) {
-            const cleaned = ramoMatch[1]
-                .replace(/\s+\bem\b.*$/i, '')
-                .replace(/\s+\be\s+quero.*$/i, '')
-                .replace(/\s+\bpara\b.*$/i, '')
-                .trim();
-            if (cleaned.length >= 3) {
-                ramo = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+        const cleanedRamo = cleanRamoLabel(text);
+        const isGenericFallback = !matched;
+        const baseSeg = matched || SEGMENT_PRESETS.find(s => s.id === 'industria');
+        const ramo = cleanedRamo || baseSeg.ramoDefault;
+
+        // Se o visitante digitou um nicho livre (ex: "energia solar", "pet shop"), gera contatos coerentes!
+        const finalSegment = isGenericFallback
+            ? {
+                ...baseSeg,
+                id: 'custom',
+                label: `${ramo} · Sob medida`,
+                heroTag: `EXPERIÊNCIA IA · ${ramo.toUpperCase().slice(0, 26)}`,
+                heroTitleHtml: 'Encontre clientes e responda 24h no WhatsApp para <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
+                heroDesc: `Mapeamos oportunidades de ${ramo} na sua região, iniciamos o contato com mensagem natural e organizamos tudo no funil para você só fechar.`,
+                sampleLeads: buildDynamicLeads(ramo, cidade),
+                waPreview: (lead, cid) =>
+                    `Olá, equipe da ${lead}! Tudo bem? Encontrei vocês buscando por ${ramo} em ${cid}. Queria saber rapidinho: hoje vocês já usam alguma automação para responder clientes no WhatsApp?`
             }
-        } else if (text.length > 0 && text.length <= 28 && !lower.includes('quero') && !lower.includes('tenho')) {
-            ramo = text.split(/[·,-]|\s+em\s+/i)[0].trim();
-        }
+            : (matched.id === 'industria' && !/marmor|granit|pedra/i.test(lower)
+                ? {
+                    ...baseSeg,
+                    sampleLeads: buildDynamicLeads(ramo, cidade),
+                    waPreview: (lead, cid) =>
+                        `Olá, equipe da ${lead}! Tudo bem? Encontrei vocês buscando por ${ramo} em ${cid}. Hoje quem cuida dos orçamentos e retorno no WhatsApp aí com vocês?`
+                }
+                : matched);
 
         return {
             raw: text,
-            segment: matched,
+            segment: finalSegment,
             ramo,
             cidade,
             timestamp: Date.now()
@@ -228,7 +327,7 @@
         const modalBanner = document.getElementById('labModalPersonaBanner');
         const modalBannerText = document.getElementById('labModalPersonaBannerText');
         if (modalBanner && modalBannerText) {
-            modalBannerText.innerHTML = bannerHtml;
+            modalBannerText.innerHTML = `Adaptado para <strong class="text-white">${escapeHtml(persona.ramo)}</strong> · ${escapeHtml(persona.cidade)}`;
             modalBanner.classList.remove('hidden');
         }
     }
@@ -409,12 +508,12 @@
                 : 'btn-tactile px-3 py-1.5 rounded-lg bg-[#faf9f6] hover:bg-zinc-100 border border-zinc-200 text-xs font-semibold text-zinc-800 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors';
         }
 
-        // Indicador interno do Laboratório
+        // Indicador interno do Laboratório (sem emoji cru)
         const labStatus = document.getElementById('labMissionInlineStatus');
         if (labStatus) {
             labStatus.textContent = unlocked
-                ? '🎁 Surpresa 3/3 desbloqueada!'
-                : `🎁 Missão Surpresa: ${done}/${total}`;
+                ? `Surpresas ${done}/${total}`
+                : `Missão ${done}/${total}`;
         }
 
         // Atualiza corpo do modal se estiver construído
@@ -590,28 +689,62 @@
                 customer: 'Mariana',
                 time: '21:40',
                 question: 'Oi! Nunca mexi com automação, consigo aprender do zero mesmo?',
-                aiReply: 'Oi, Mariana! Consegue sim 😊 Nossos simuladores guiam cada clique com voz em português. Quer testar a aula grátis de 3 minutos agora?',
+                aiReply: 'Oi, Mariana! Consegue sim. Nossos simuladores guiam cada clique com voz em português. Quer testar a aula grátis de 3 minutos agora?',
                 customerReply: 'Quero muito! Me manda o link?',
                 cardLabel: 'Aluna guiada no primeiro clique',
                 cardDetail: 'Mariana · Aula grátis enviada · Trilha Zero'
+            };
+        }
+        if (/perfum|cosmet|fragranc|beleza|maquiag|salao|salão|barbear|moda|roupa|boutique/.test(lower)) {
+            return {
+                customer: 'Juliana Mendes',
+                time: '21:40',
+                question: `Boa noite! Quero ver as opções de ${ramo || 'perfumes'} e saber se entregam amanhã.`,
+                aiReply: `Oi, Juliana! Temos sim — já separei os mais pedidos de ${ramo || 'perfumes'} com valores e entrega rápida amanhã. Prefere opções amadeiradas, doces ou cítricas?`,
+                customerReply: 'Adorei! Pode mandar as opções cítricas e reservar entrega amanhã.',
+                cardLabel: 'Pedido iniciado no quadro',
+                cardDetail: `Juliana Mendes · Amanhã · ${ramo || 'Perfumes'}`
+            };
+        }
+        if (/marmor|granit|pedra/.test(lower)) {
+            return {
+                customer: 'Roberto Silva',
+                time: '21:40',
+                question: `Boa noite! Quero um orçamento de ${ramo || 'mármore'}. Ainda atendem?`,
+                aiReply: 'Oi, Roberto! Atendemos sim. Me passa as medidas aproximadas que já deixo seu orçamento priorizado e reservo um retorno amanhã às 09h.',
+                customerReply: 'Show! Já vou mandar a foto aqui. Pode marcar 09h.',
+                cardLabel: 'Orçamento salvo no quadro',
+                cardDetail: `Roberto Silva · Amanhã às 09h00 · ${ramo || 'Marmoraria'}`
             };
         }
         return {
             customer: 'Roberto Silva',
             time: '21:40',
             question: `Boa noite! Quero um orçamento de ${ramo || 'serviço'}. Ainda atendem?`,
-            aiReply: `Oi, Roberto! 😊 Atendemos sim. Me passa as medidas ou o que você precisa que já deixo seu orçamento priorizado e reservo um retorno amanhã às 09h!`,
-            customerReply: 'Show! Já vou mandar a foto aqui. Pode marcar 09h.',
-            cardLabel: 'Orçamento salvo no quadro',
+            aiReply: `Oi, Roberto! Atendemos sim. Me conta rapidinho o que você precisa que já deixo seu pedido priorizado e reservo um retorno amanhã às 09h.`,
+            customerReply: 'Perfeito! Pode confirmar às 09h.',
+            cardLabel: 'Atendimento salvo no quadro',
             cardDetail: `Roberto Silva · Amanhã às 09h00 · ${ramo || 'Orçamento'}`
         };
     }
 
-    // Estado do Modo 1 (Simulador Visual Estilo Google Maps)
-    let mapViewMode = 'roadmap'; // 'roadmap' | 'satellite'
-    let mapZoom = 1; // 0.9 .. 1.3
+    // Estado do Modo 1 (Mapa Editorial Dark / Satélite / Claro + Tom da Mensagem IA)
+    let mapViewMode = 'dark'; // 'dark' | 'satellite' | 'roadmap'
+    let mapZoom = 1; // 0.9 .. 1.28
     let mapScanning = false;
+    let mapScanNonce = 0;
     let mapFilterMode = 'all'; // 'all' | 'top'
+    let waTone = 'consultivo'; // 'consultivo' | 'direto' | 'amigavel'
+
+    function buildToneMessage(seg, leadName, cidade, ramo, tone) {
+        if (tone === 'direto') {
+            return `Olá, ${leadName}! Tudo bem? Vi vocês em ${cidade}. Posso te mostrar em 1 minuto como empresas de ${ramo} estão respondendo e agendando no WhatsApp em segundos?`;
+        }
+        if (tone === 'amigavel') {
+            return `Oi, pessoal da ${leadName}! Tudo certo aí em ${cidade}? Passei pelo mapa buscando por ${ramo} e adorei o perfil de vocês. Hoje vocês já automatizam o primeiro atendimento no WhatsApp?`;
+        }
+        return seg.waPreview(leadName, cidade);
+    }
 
     // Estado do Modo 3 (Chatwoot Caos vs. Agente3D)
     let chaosResolved = false;
@@ -623,30 +756,33 @@
         const full = Math.floor(val);
         const half = val - full >= 0.4 ? 1 : 0;
         const empty = Math.max(0, 5 - full - half);
+        const dimColor = mapViewMode === 'roadmap' ? '#d4d4d8' : 'rgba(255,255,255,0.18)';
         return (
-            '<span style="color:#fbbc04;letter-spacing:-0.5px;" aria-hidden="true">' +
+            '<span style="color:#f59e0b;letter-spacing:-0.5px;" aria-hidden="true">' +
             '★'.repeat(full) +
             (half ? '★' : '') +
             '</span>' +
-            (empty ? `<span style="color:#dadce0;" aria-hidden="true">${'★'.repeat(empty)}</span>` : '')
+            (empty ? `<span style="color:${dimColor};" aria-hidden="true">${'★'.repeat(empty)}</span>` : '')
         );
     }
 
-    function buildRealisticMapSvg(isSat, cidadeLabel) {
-        const bg = isSat ? '#1c2b25' : '#ebe9e4';
-        const blockFill = isSat ? '#263830' : '#e1dfd8';
-        const blockStroke = isSat ? '#31473d' : '#d5d2ca';
-        const parkFill = isSat ? '#1f442c' : '#c6e7b8';
-        const waterFill = isSat ? '#153a54' : '#a9d3e8';
-        const localRoad = isSat ? 'rgba(255,255,255,0.22)' : '#ffffff';
-        const localCasing = isSat ? 'rgba(0,0,0,0.45)' : '#d6d4cd';
-        const mainRoad = isSat ? '#d9a441' : '#fef0b8';
-        const mainCasing = isSat ? '#7a591c' : '#eccd74';
-        const highway = isSat ? '#f59e0b' : '#fbbc04';
-        const highwayCasing = isSat ? '#92400e' : '#e09f00';
-        const streetTxt = isSat ? '#e5e7eb' : '#5f6368';
-        const areaTxt = isSat ? '#9ca3af' : '#70757a';
-        const poiFill = isSat ? '#34d399' : '#188038';
+    function buildRealisticMapSvg(mode, cidadeLabel) {
+        const isSat = mode === 'satellite';
+        const isLight = mode === 'roadmap';
+        const bg = isLight ? '#ebe9e4' : isSat ? '#16241f' : '#0f131a';
+        const blockFill = isLight ? '#e1dfd8' : isSat ? '#1f322a' : '#161c26';
+        const blockStroke = isLight ? '#d5d2ca' : isSat ? '#2b4338' : 'rgba(255,255,255,0.045)';
+        const parkFill = isLight ? '#c6e7b8' : isSat ? '#173823' : '#122620';
+        const waterFill = isLight ? '#a9d3e8' : isSat ? '#113047' : '#0d2236';
+        const localRoad = isLight ? '#ffffff' : isSat ? 'rgba(255,255,255,0.16)' : '#1e2634';
+        const localCasing = isLight ? '#d6d4cd' : isSat ? 'rgba(0,0,0,0.45)' : '#0a0d13';
+        const mainRoad = isLight ? '#fef0b8' : isSat ? '#c99335' : '#2a3446';
+        const mainCasing = isLight ? '#eccd74' : isSat ? '#6e4e18' : '#090c12';
+        const highway = isLight ? '#fbbc04' : isSat ? '#d97706' : '#c2410c';
+        const highwayCasing = isLight ? '#e09f00' : isSat ? '#78350f' : '#431407';
+        const streetTxt = isLight ? '#5f6368' : isSat ? '#d1d5db' : '#71717a';
+        const areaTxt = isLight ? '#70757a' : isSat ? '#9ca3af' : '#52525b';
+        const poiFill = isLight ? '#188038' : '#34d399';
         const cityShort = escapeHtml(String(cidadeLabel || 'Centro').slice(0, 18).toUpperCase());
 
         return `
@@ -724,8 +860,8 @@
                 <circle cx="322" cy="202" r="14" fill="${parkFill}" stroke="${mainCasing}" stroke-width="8" />
                 <circle cx="322" cy="202" r="14" fill="none" stroke="${mainRoad}" stroke-width="5.5" />
 
-                <!-- Escudo de Rodovia estilo Google Maps -->
-                <g transform="translate(182, 46)">
+                <!-- Escudo de Rodovia -->
+                <g transform="translate(362, 42)">
                     <rect x="0" y="0" width="46" height="16" rx="3" fill="#188038" stroke="#ffffff" stroke-width="1.2" />
                     <text x="23" y="11.5" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700" font-family="system-ui, sans-serif">BR-324</text>
                 </g>
@@ -737,9 +873,9 @@
                 <text x="356" y="243" fill="${streetTxt}" font-size="8.5" font-weight="500" font-family="system-ui, sans-serif">Av. Orlando Oliveira</text>
                 <text x="292" y="226" fill="${poiFill}" font-size="8" font-weight="700" font-family="system-ui, sans-serif">Praça da Matriz</text>
 
-                <text x="218" y="196" fill="${areaTxt}" font-size="10" font-weight="700" letter-spacing="1.6" opacity="0.82" font-family="system-ui, sans-serif">${cityShort}</text>
-                <text x="492" y="192" fill="${areaTxt}" font-size="9" font-weight="700" letter-spacing="1.4" opacity="0.72" font-family="system-ui, sans-serif">POLO COMERCIAL</text>
-                <text x="530" y="302" fill="${poiFill}" font-size="8.5" font-weight="600" opacity="0.85" font-family="system-ui, sans-serif">Parque Municipal</text>
+                <text x="275" y="168" fill="${areaTxt}" font-size="10" font-weight="700" letter-spacing="1.6" opacity="0.45" font-family="system-ui, sans-serif">${cityShort}</text>
+                <text x="492" y="192" fill="${areaTxt}" font-size="9" font-weight="700" letter-spacing="1.4" opacity="0.4" font-family="system-ui, sans-serif">POLO COMERCIAL</text>
+                <text x="478" y="308" fill="${poiFill}" font-size="8.5" font-weight="600" opacity="0.7" font-family="system-ui, sans-serif">Parque Municipal</text>
             </svg>
         `;
     }
@@ -752,102 +888,64 @@
             : allLeads;
         if (selectedLeadIdx >= leads.length) selectedLeadIdx = 0;
         const activeLead = leads[selectedLeadIdx] || leads[0];
-        const msgPreview = seg.waPreview(activeLead.name, currentPersona.cidade);
-        const isSat = mapViewMode === 'satellite';
+        const msgPreview = buildToneMessage(seg, activeLead.name, currentPersona.cidade, currentPersona.ramo, waTone);
+        const isLight = mapViewMode === 'roadmap';
         const zoomScale = mapZoom.toFixed(2);
-        const scaleMeters = mapZoom > 1.1 ? '100 m' : mapZoom < 0.95 ? '500 m' : '200 m';
+        const layerLabel = mapViewMode === 'dark' ? 'Escuro' : mapViewMode === 'satellite' ? 'Satélite' : 'Claro';
 
         return `
-            <div class="space-y-4">
-                <!-- Barra de Busca de Garimpo -->
-                <form id="pgGarimpoForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                    <div class="sm:col-span-5">
-                        <label for="pgGarimpoRamo" class="mono-label text-[10px] text-zinc-400 block mb-1">Ramo / Segmento</label>
-                        <input id="pgGarimpoRamo" type="text" value="${escapeHtml(currentPersona.ramo)}" placeholder="Ex: Clínica, Marmoraria, Oficina..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-brandOrange">
-                    </div>
-                    <div class="sm:col-span-4">
-                        <label for="pgGarimpoCidade" class="mono-label text-[10px] text-zinc-400 block mb-1">Cidade / Região</label>
-                        <input id="pgGarimpoCidade" type="text" value="${escapeHtml(currentPersona.cidade)}" placeholder="Ex: Jacobina, Salvador..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-brandOrange">
-                    </div>
-                    <div class="sm:col-span-3 flex items-end">
-                        <button type="submit" class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                            <span>Garimpar no Mapa</span>
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Simulador Realista Estilo Google Maps (Sidebar Branca + Mapa Interativo) -->
-                <div class="rounded-2xl overflow-hidden border border-zinc-700/90 shadow-2xl bg-[#f1f3f4] text-[#202124]">
-                    <!-- Barra superior estilo janela do mapa + selo transparente de demonstração -->
-                    <div class="px-3.5 py-2 bg-[#ffffff] border-b border-[#dadce0] flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="inline-flex items-center gap-1 font-bold text-[#202124]">
-                                <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path fill="#ea4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-                                    <circle cx="12" cy="9" r="2.6" fill="#ffffff"/>
-                                </svg>
-                                Simulador de Mapa B2B
-                            </span>
-                            <span class="text-[#dadce0]" aria-hidden="true">|</span>
-                            <span class="text-[#5f6368] truncate">Busca: <strong class="text-[#202124]">${escapeHtml(currentPersona.ramo)} em ${escapeHtml(currentPersona.cidade)}</strong></span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-semibold text-[10px]">Dados fictícios (demonstração)</span>
-                            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[10px] tabular-nums">até 160/busca no real</span>
-                        </div>
-                    </div>
-
+            <div class="space-y-3">
+                <!-- Palco Principal: Lista Elegante + Mapa Radar Interativo (harmonizado com #0b0d11) -->
+                <div class="rounded-[18px] overflow-hidden border border-white/10 bg-[#0f131a] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                     <div class="grid grid-cols-1 md:grid-cols-12">
-                        <!-- Coluna Esquerda: Lista de Resultados estilo Google Maps -->
-                        <div class="md:col-span-5 lg:col-span-4 bg-white border-b md:border-b-0 md:border-r border-[#dadce0] flex flex-col max-h-[340px] md:max-h-[410px]">
-                            <!-- Barra de pesquisa + chips de filtro estilo Google Maps -->
-                            <div class="p-3 border-b border-[#e8eaed] space-y-2 shrink-0">
-                                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f1f3f4] border border-[#dadce0] text-xs text-[#3c4043]">
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                                    <span class="truncate font-medium flex-1">${escapeHtml(currentPersona.ramo)} · ${escapeHtml(currentPersona.cidade)}</span>
-                                    <span class="text-[10px] font-bold text-[#188038] shrink-0">${leads.length} locais</span>
+                        <!-- Coluna Esquerda: Contatos encontrados -->
+                        <div class="md:col-span-5 lg:col-span-4 bg-[#12161f] border-b md:border-b-0 md:border-r border-white/10 flex flex-col max-h-[260px] md:max-h-[322px]">
+                            <div class="px-3.5 py-3 border-b border-white/[0.08] flex items-center justify-between gap-2 shrink-0">
+                                <div class="min-w-0">
+                                    <p class="text-xs font-bold text-white truncate">
+                                        ${escapeHtml(currentPersona.ramo)}
+                                    </p>
+                                    <p class="text-[11px] text-zinc-400 truncate mt-0.5 tabular-nums">
+                                        <span class="text-emerald-400 font-semibold">${leads.length} empresas</span> · ${escapeHtml(currentPersona.cidade)}
+                                    </p>
                                 </div>
-                                <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                                    <button type="button" data-map-filter="all" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                                <div class="flex items-center gap-1 shrink-0 rounded-lg bg-[#0b0d11] p-0.5 border border-white/10">
+                                    <button type="button" data-map-filter="all" class="px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                                         mapFilterMode === 'all'
-                                            ? 'bg-[#e8f0fe] border-[#1a73e8] text-[#1967d2]'
-                                            : 'bg-white border-[#dadce0] text-[#3c4043] hover:bg-[#f8f9fa]'
-                                    }">Todos (${allLeads.length})</button>
-                                    <button type="button" data-map-filter="top" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                                            ? 'bg-white/12 text-white'
+                                            : 'text-zinc-400 hover:text-zinc-200'
+                                    }">Todos</button>
+                                    <button type="button" data-map-filter="top" class="px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                                         mapFilterMode === 'top'
-                                            ? 'bg-[#e8f0fe] border-[#1a73e8] text-[#1967d2]'
-                                            : 'bg-white border-[#dadce0] text-[#3c4043] hover:bg-[#f8f9fa]'
-                                    }">★ 4.8+ melhor nota</button>
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 whitespace-nowrap">✓ WhatsApp</span>
+                                            ? 'bg-white/12 text-white'
+                                            : 'text-zinc-400 hover:text-zinc-200'
+                                    }">4.8+</button>
                                 </div>
                             </div>
 
-                            <!-- Feed rolável de estabelecimentos fictícios -->
-                            <div class="overflow-y-auto divide-y divide-[#e8eaed] flex-1 modal-scroll-contain">
+                            <div class="overflow-y-auto divide-y divide-white/[0.06] flex-1 modal-scroll-contain">
                                 ${leads.map((l, idx) => {
                                     const isSel = idx === selectedLeadIdx;
                                     return `
-                                        <button type="button" data-lead-idx="${idx}" class="w-full text-left px-3.5 py-3 transition-colors cursor-pointer block ${
-                                            isSel
-                                                ? 'bg-[#e8f0fe]/70 border-l-[3px] border-l-[#1a73e8]'
-                                                : 'bg-white hover:bg-[#f8f9fa] border-l-[3px] border-l-transparent'
-                                        }">
+                                        <button type="button" data-lead-idx="${idx}" aria-pressed="${isSel ? 'true' : 'false'}"
+                                            class="w-full text-left px-3.5 py-3 transition-colors cursor-pointer block border-l-2 ${
+                                                isSel
+                                                    ? 'bg-brandOrange/[0.11] border-l-brandOrange'
+                                                    : 'bg-transparent hover:bg-white/[0.04] border-l-transparent'
+                                            }">
                                             <div class="flex items-start justify-between gap-2">
-                                                <div class="min-w-0">
-                                                    <p class="text-[13px] font-bold leading-snug truncate ${isSel ? 'text-[#1a73e8]' : 'text-[#202124]'}">${escapeHtml(l.name)}</p>
-                                                    <div class="flex items-center gap-1 mt-0.5 text-[11px] text-[#5f6368]">
-                                                        <span class="font-semibold text-[#202124] tabular-nums">${l.rating}</span>
+                                                <div class="min-w-0 flex-1">
+                                                    <p class="text-[13px] font-bold leading-snug truncate ${isSel ? 'text-white' : 'text-zinc-200'}">${escapeHtml(l.name)}</p>
+                                                    <div class="flex items-center gap-1.5 mt-0.5 text-[11px] text-zinc-400">
+                                                        <span class="font-semibold text-zinc-200 tabular-nums">${l.rating}</span>
                                                         ${buildGoogleStarsHtml(l.rating)}
                                                         <span class="tabular-nums">(${l.reviews})</span>
                                                     </div>
-                                                    <p class="text-[11px] text-[#5f6368] truncate mt-0.5">${escapeHtml(l.category || currentPersona.ramo)} · ${escapeHtml(l.addr)}</p>
-                                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-[10.5px]">
-                                                        <span class="font-semibold text-[#188038]">${escapeHtml(l.hours || 'Aberto agora')}</span>
-                                                        <span class="text-[#70757a] font-mono">${escapeHtml(l.phone || '(74) 99900-0100')}</span>
-                                                    </div>
+                                                    <p class="text-[11px] text-zinc-500 truncate mt-1">${escapeHtml(l.category)}</p>
                                                 </div>
-                                                <span class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[#137333] font-bold text-[9.5px] whitespace-nowrap">WA ✓</span>
+                                                <span class="shrink-0 mt-0.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/12 border border-emerald-500/25 text-emerald-300 font-semibold text-[10px] whitespace-nowrap">
+                                                    WA
+                                                </span>
                                             </div>
                                         </button>
                                     `;
@@ -855,33 +953,36 @@
                             </div>
                         </div>
 
-                        <!-- Coluna Direita: Tela de Mapa Realista Estilo Google Maps -->
-                        <div class="md:col-span-7 lg:col-span-8 relative isolate h-[320px] md:h-[410px] overflow-hidden bg-[#ebe9e4]" id="pgGarimpoMap">
-                            <!-- Camada de mapa com zoom suave -->
+                        <!-- Coluna Direita: Mapa Editorial Interativo -->
+                        <div class="md:col-span-7 lg:col-span-8 relative isolate h-[270px] md:h-[322px] overflow-hidden ${isLight ? 'bg-[#ebe9e4]' : 'bg-[#0f131a]'}" id="pgGarimpoMap">
                             <div class="absolute inset-0 transition-transform duration-300" style="transform:scale(${zoomScale});transform-origin:center center;">
-                                ${buildRealisticMapSvg(isSat, currentPersona.cidade)}
+                                ${buildRealisticMapSvg(mapViewMode, currentPersona.cidade)}
 
-                                <!-- Pinos gota vermelhos/laranja estilo Google Maps -->
+                                <!-- Varredura única de radar ao buscar/trocar ramo -->
+                                ${mapScanning ? `
+                                    <div class="pg-radar-sweep" aria-hidden="true"></div>
+                                ` : ''}
+
+                                <!-- Pinos interativos com entrada escalonada suave -->
                                 ${leads.map((l, idx) => {
                                     const isSel = idx === selectedLeadIdx;
+                                    const delayMs = mapScanning ? idx * 70 : 0;
                                     return `
-                                        <button type="button" data-lead-idx="${idx}" aria-label="Ver ${escapeHtml(l.name)} no mapa"
-                                            style="left:${l.x}%;top:${l.y}%;"
-                                            class="absolute -translate-x-1/2 -translate-y-full group cursor-pointer focus:outline-none ${isSel ? 'z-30' : 'z-20'}">
+                                        <button type="button" data-lead-idx="${idx}" aria-label="Selecionar ${escapeHtml(l.name)} no mapa"
+                                            style="left:${l.x}%;top:${l.y}%;animation-delay:${delayMs}ms;"
+                                            class="absolute -translate-x-1/2 -translate-y-full group cursor-pointer ${mapScanning ? 'pg-pin-pop' : ''} ${isSel ? 'z-30' : 'z-20'}">
                                             <span class="flex flex-col items-center">
-                                                <!-- Etiqueta flutuante estilo Google Maps -->
-                                                <span class="mb-0.5 px-2 py-0.5 rounded-md shadow-md text-[10px] font-bold whitespace-nowrap border transition-colors ${
+                                                <span class="mb-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold whitespace-nowrap border shadow-lg transition-colors ${
                                                     isSel
-                                                        ? 'bg-[#202124] text-white border-white/20'
-                                                        : 'bg-white/95 text-[#202124] border-[#dadce0] group-hover:bg-[#202124] group-hover:text-white'
+                                                        ? 'bg-brandOrange text-white border-orange-300/50'
+                                                        : 'bg-[#0b0d11]/92 text-zinc-100 border-white/15 group-hover:bg-zinc-900 group-hover:border-white/30'
                                                 }">
-                                                    ${escapeHtml(l.name.split('(')[0].trim())} · <span style="color:#fbbc04;">★</span>${l.rating}
+                                                    ${escapeHtml(l.name.split('(')[0].trim())}
                                                 </span>
-                                                <!-- Pino gota clássico -->
-                                                <svg width="${isSel ? '34' : '26'}" height="${isSel ? '42' : '32'}" viewBox="0 0 28 36" class="drop-shadow-md transition-transform ${isSel ? 'scale-105' : 'group-hover:scale-110'}" aria-hidden="true">
+                                                <svg width="${isSel ? '30' : '24'}" height="${isSel ? '38' : '30'}" viewBox="0 0 28 36" class="transition-transform ${isSel ? 'scale-105' : 'group-hover:scale-110'}" style="filter:drop-shadow(0 6px 12px rgba(0,0,0,0.55));" aria-hidden="true">
                                                     <path d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 9.4 12.5 20.5 12.5 20.5S26.5 23.4 26.5 14C26.5 7.1 20.9 1.5 14 1.5z"
-                                                        fill="${isSel ? '#ea580c' : '#ea4335'}"
-                                                        stroke="#ffffff" stroke-width="2" />
+                                                        fill="${isSel ? '#ea580c' : '#10b981'}"
+                                                        stroke="${isLight ? '#ffffff' : '#0b0d11'}" stroke-width="2" />
                                                     <circle cx="14" cy="13.5" r="4.5" fill="#ffffff" />
                                                 </svg>
                                             </span>
@@ -890,103 +991,94 @@
                                 }).join('')}
                             </div>
 
-                            <!-- Banner superior flutuante de status do radar Agente3D -->
+                            <!-- Status discreto único no topo do mapa -->
                             <div class="absolute top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
-                                <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 shadow-md border border-[#dadce0] text-[11px] font-semibold text-[#202124]">
-                                    <span class="w-2 h-2 rounded-full ${mapScanning ? 'bg-[#ea580c]' : 'bg-[#188038]'}" aria-hidden="true"></span>
-                                    <span>${mapScanning ? `Varrendo ${escapeHtml(currentPersona.cidade)}...` : `Agente3D capturou ${leads.length} contatos modelo`}</span>
+                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0b0d11]/88 backdrop-blur-md border border-white/12 text-[11px] font-medium text-zinc-100 shadow-lg">
+                                    <span class="w-1.5 h-1.5 rounded-full ${mapScanning ? 'bg-brandOrange' : 'bg-emerald-400'}" aria-hidden="true"></span>
+                                    <span>${mapScanning ? `Varrendo ${escapeHtml(currentPersona.cidade)}…` : `${leads.length} contatos encontrados · clique em um pino`}</span>
                                 </div>
-                                <button type="button" id="pgMapRecenterBtn" title="Centralizar mapa" class="pointer-events-auto hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/95 hover:bg-white shadow-md border border-[#dadce0] text-[11px] font-semibold text-[#1a73e8] cursor-pointer">
-                                    <span>⌖</span>
-                                    <span>Pesquisar nesta área</span>
-                                </button>
                             </div>
 
-                            <!-- Cartão flutuante do local selecionado (estilo Google Maps Info Card) -->
-                            <div class="absolute bottom-3 left-3 right-14 sm:right-auto sm:w-[300px] z-30 rounded-xl bg-white shadow-xl border border-[#dadce0] p-3 text-[#202124]">
+                            <!-- Cartão compacto do pino selecionado -->
+                            <div class="absolute bottom-3 left-3 right-14 sm:right-auto sm:w-[290px] z-30 rounded-xl bg-[#0b0d11]/92 backdrop-blur-md border border-white/12 p-3.5 text-zinc-100 shadow-[0_18px_40px_rgba(0,0,0,0.55)]">
                                 <div class="flex items-start justify-between gap-2">
                                     <div class="min-w-0">
-                                        <p class="text-xs font-extrabold text-[#202124] truncate">${escapeHtml(activeLead.name)}</p>
-                                        <div class="flex items-center gap-1 text-[11px] text-[#5f6368] mt-0.5">
-                                            <span class="font-bold text-[#202124] tabular-nums">${activeLead.rating}</span>
-                                            ${buildGoogleStarsHtml(activeLead.rating)}
-                                            <span class="tabular-nums">(${activeLead.reviews})</span>
-                                            <span>·</span>
-                                            <span class="truncate">${escapeHtml(activeLead.category || currentPersona.ramo)}</span>
-                                        </div>
+                                        <p class="text-[13px] font-bold text-white truncate">${escapeHtml(activeLead.name)}</p>
+                                        <p class="text-[11px] text-zinc-400 truncate mt-0.5">${escapeHtml(activeLead.addr)}</p>
                                     </div>
-                                    <span class="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[#137333] font-bold text-[9.5px] shrink-0">Capturado</span>
+                                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 text-[10px] font-semibold shrink-0 tabular-nums">
+                                        ★ ${activeLead.rating}
+                                    </span>
                                 </div>
-                                <p class="text-[11px] text-[#5f6368] truncate mt-1.5">📍 ${escapeHtml(activeLead.addr)} · ${escapeHtml(currentPersona.cidade)}</p>
-                                <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[#e8eaed] text-[10.5px]">
-                                    <span class="font-mono font-semibold text-[#202124]">${escapeHtml(activeLead.phone || '(74) 99900-0100')}</span>
-                                    <span class="text-[#188038] font-bold">Pronto p/ IA ↓</span>
+                                <div class="flex items-center justify-between gap-2 mt-2.5 pt-2 border-t border-white/10 text-[11px]">
+                                    <span class="font-mono text-zinc-300 tabular-nums">${escapeHtml(activeLead.phone)}</span>
+                                    <span class="text-emerald-400 font-semibold">${escapeHtml(activeLead.hours.split('·')[0].trim())}</span>
                                 </div>
                             </div>
 
-                            <!-- Botão Miniatura Camadas (Mapa / Satélite) estilo Google Maps -->
-                            <button type="button" id="pgMapLayerBtn" aria-label="Alternar entre Mapa e Satélite"
-                                class="hidden sm:flex absolute bottom-3 right-14 z-30 w-14 h-14 rounded-lg border-2 border-white shadow-lg overflow-hidden flex-col justify-end cursor-pointer"
-                                style="background:${isSat ? 'linear-gradient(135deg,#ebe9e4 0%,#c6e7b8 55%,#fef0b8 100%)' : 'linear-gradient(135deg,#1b3329 0%,#264536 55%,#142838 100%)'};">
-                                <span class="w-full py-0.5 text-[9.5px] font-bold text-center text-white bg-black/65">${isSat ? 'Mapa' : 'Satélite'}</span>
-                            </button>
-
-                            <!-- Controles de Zoom + / - estilo Google Maps -->
-                            <div class="absolute bottom-3 right-3 z-30 flex flex-col rounded-lg bg-white shadow-lg border border-[#dadce0] overflow-hidden">
-                                <button type="button" id="pgMapZoomIn" aria-label="Aumentar zoom do mapa" class="w-8 h-8 flex items-center justify-center text-base font-bold text-[#3c4043] hover:bg-[#f1f3f4] border-b border-[#e8eaed] cursor-pointer">+</button>
-                                <button type="button" id="pgMapZoomOut" aria-label="Diminuir zoom do mapa" class="w-8 h-8 flex items-center justify-center text-base font-bold text-[#3c4043] hover:bg-[#f1f3f4] cursor-pointer">−</button>
-                            </div>
-
-                            <!-- Barra de escala discreta -->
-                            <div class="hidden lg:flex absolute bottom-1 right-32 z-20 items-center gap-1.5 px-1.5 py-0.5 rounded bg-white/80 text-[9.5px] font-mono text-[#5f6368] pointer-events-none">
-                                <span>${scaleMeters}</span>
-                                <span class="inline-block w-8 h-1.5 border-x border-b border-[#5f6368]"></span>
+                            <!-- Controles compactos (Camada + Zoom) -->
+                            <div class="absolute bottom-3 right-3 z-30 flex flex-col gap-1.5 items-end">
+                                <button type="button" id="pgMapLayerBtn" aria-label="Trocar estilo do mapa (${layerLabel})"
+                                    class="inline-flex items-center gap-1 px-2.5 h-8 rounded-lg bg-[#0b0d11]/88 hover:bg-zinc-900 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-zinc-200 cursor-pointer shadow-lg transition-colors whitespace-nowrap">
+                                    ${UI_ICONS.layers}
+                                    <span class="hidden sm:inline">${layerLabel}</span>
+                                </button>
+                                <div class="flex flex-col rounded-lg bg-[#0b0d11]/88 backdrop-blur-md border border-white/15 overflow-hidden shadow-lg">
+                                    <button type="button" id="pgMapZoomIn" aria-label="Aumentar zoom" class="w-8 h-8 flex items-center justify-center text-sm font-bold text-zinc-200 hover:bg-white/10 border-b border-white/10 cursor-pointer">+</button>
+                                    <button type="button" id="pgMapZoomOut" aria-label="Diminuir zoom" class="w-8 h-8 flex items-center justify-center text-sm font-bold text-zinc-200 hover:bg-white/10 cursor-pointer">−</button>
+                                </div>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- Rodapé discreto único com nota de transparência -->
+                    <div class="px-4 py-2 bg-[#0b0d11] border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500">
+                        <span>Simulação com dados fictícios para demonstração · no sistema real, até <strong class="text-zinc-300 tabular-nums">160 empresas</strong> por busca.</span>
+                        <span class="font-mono text-emerald-400/90 tabular-nums">Economia estimada: ${escapeHtml(seg.hoursSaved)}</span>
                     </div>
                 </div>
 
-                <!-- Painel Inferior: Mensagem IA Gerada para o Pino Selecionado + Ações -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 rounded-2xl bg-[#12151b] border border-zinc-800 p-4 sm:p-5">
-                    <div class="lg:col-span-7 space-y-2.5">
+                <!-- Painel Inferior: Mensagem IA Personalizável por Tom + Próximo Passo -->
+                <div class="rounded-[18px] bg-[#12161f] border border-white/10 p-3.5 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
+                    <div class="lg:col-span-8 space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="mono-label text-[10px] text-brandOrange">Abordagem IA · Etapa 1 para o pino selecionado</span>
-                            <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[10px]">Sem cara de spam</span>
-                        </div>
-                        <div class="rounded-xl bg-[#0b0d11] border border-zinc-800 p-3.5 space-y-1.5">
-                            <div class="flex items-center justify-between text-[11px] text-zinc-400 border-b border-zinc-800 pb-1.5">
-                                <span class="font-bold text-white truncate">${escapeHtml(activeLead.name)} · <span class="font-mono text-zinc-400 font-normal">${escapeHtml(activeLead.phone || '(74) 99900-0100')}</span></span>
-                                <span class="font-mono text-emerald-400 shrink-0">WhatsApp</span>
+                            <span class="text-xs font-semibold text-zinc-300">
+                                Mensagem sugerida para <strong class="text-white">${escapeHtml(activeLead.name.split('(')[0].trim())}</strong>
+                            </span>
+                            <div class="flex items-center gap-1 rounded-lg bg-[#0b0d11] p-0.5 border border-white/10" role="group" aria-label="Tom da mensagem">
+                                ${[
+                                    { id: 'consultivo', label: 'Consultivo' },
+                                    { id: 'direto', label: 'Direto' },
+                                    { id: 'amigavel', label: 'Amigável' }
+                                ].map(t => `
+                                    <button type="button" data-wa-tone="${t.id}" aria-pressed="${waTone === t.id ? 'true' : 'false'}"
+                                        class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                                            waTone === t.id
+                                                ? 'bg-brandOrange text-white'
+                                                : 'text-zinc-400 hover:text-zinc-200'
+                                        }">${t.label}</button>
+                                `).join('')}
                             </div>
-                            <p id="pgWaMsgText" class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${escapeHtml(msgPreview)}</p>
+                        </div>
+                        <div class="rounded-xl bg-[#0b0d11] border border-white/[0.08] px-3.5 py-3">
+                            <p id="pgWaMsgText" class="text-xs sm:text-[13.5px] text-zinc-100 leading-relaxed">${escapeHtml(msgPreview)}</p>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5 flex flex-col justify-between gap-3">
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div class="p-2.5 rounded-xl bg-[#0b0d11] border border-zinc-800">
-                                <span class="mono-label text-[9.5px] text-zinc-400 block">Tempo economizado</span>
-                                <strong class="text-sm sm:text-base font-extrabold text-emerald-400 tabular-nums">${escapeHtml(seg.hoursSaved)}</strong>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-[#0b0d11] border border-zinc-800">
-                                <span class="mono-label text-[9.5px] text-zinc-400 block">Radar automático</span>
-                                <strong class="text-sm sm:text-base font-extrabold text-white">Todo dia às 8h</strong>
-                            </div>
-                        </div>
-
-                        <div class="space-y-2">
-                            <div class="flex items-center gap-2">
-                                <button type="button" id="pgCopyWaBtn" class="btn-tactile flex-1 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold transition-colors cursor-pointer">
-                                    Copiar mensagem
-                                </button>
-                                <a href="prospeccao-ativa.html#video-garimpo" class="btn-tactile flex-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-zinc-700 text-white text-xs font-bold text-center transition-colors">
-                                    Ver vídeo real (39s)
-                                </a>
-                            </div>
-                            <a href="${waDirectUrl(`Olá Adelmo! Testei o simulador de mapa do Mini-Garimpo para ${currentPersona.ramo} em ${currentPersona.cidade} e quero ver a demonstração ao vivo com empresas reais da minha região.`)}"
+                    <div class="lg:col-span-4 flex flex-col gap-2">
+                        <button type="button" id="pgGoStep2Btn" class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                            <span>Testar resposta automática</span>
+                            ${UI_ICONS.arrow}
+                        </button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="pgCopyWaBtn" class="btn-tactile px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 text-zinc-200 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                                ${UI_ICONS.copy}
+                                <span>Copiar</span>
+                            </button>
+                            <a href="${waDirectUrl(`Olá Adelmo! Testei o simulador Agente3D para ${currentPersona.ramo} em ${currentPersona.cidade} e quero ver empresas reais da minha região.`)}"
                                data-chatwoot-trigger="true"
-                               class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm text-center block transition-colors">
-                                Ver esse garimpo ao vivo no meu ramo →
+                               class="btn-tactile px-3 py-2 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors">
+                                <span>Ver real</span>
                             </a>
                         </div>
                     </div>
@@ -1020,12 +1112,14 @@
                         <p class="text-xs text-zinc-400 mt-0.5">Toque nas opções abaixo e veja a história acontecer na hora — sem código e sem complicação.</p>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" id="pgFlowIdealBtn" class="btn-tactile px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-bold text-xs cursor-pointer transition-colors whitespace-nowrap">
-                            ✨ Ver jeito ideal
+                        <button type="button" id="pgFlowIdealBtn" class="btn-tactile px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-bold text-xs cursor-pointer transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
+                            ${UI_ICONS.spark}
+                            <span>Ver jeito ideal</span>
                         </button>
                         ${bothPicked ? `
-                            <button type="button" id="pgFlowReplayBtn" class="btn-tactile px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs cursor-pointer transition-colors whitespace-nowrap">
-                                ↻ Ver de novo
+                            <button type="button" id="pgFlowReplayBtn" class="btn-tactile px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-200 font-semibold text-xs cursor-pointer transition-colors whitespace-nowrap inline-flex items-center gap-1.5">
+                                ${UI_ICONS.refresh}
+                                <span>Ver de novo</span>
                             </button>
                         ` : ''}
                     </div>
@@ -1073,7 +1167,7 @@
                                         ? 'bg-emerald-500/15 border-emerald-400 text-white'
                                         : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-500'
                                 }">
-                                <span class="text-base leading-none mt-0.5" aria-hidden="true">✨</span>
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">${UI_ICONS.spark}</span>
                                 <span class="min-w-0">
                                     <strong class="block text-xs font-extrabold">Assistente IA 24h</strong>
                                     <span class="block text-[10.5px] text-zinc-400 mt-0.5">Responde em segundos, natural</span>
@@ -1085,7 +1179,7 @@
                                         ? 'bg-amber-500/15 border-amber-400 text-white'
                                         : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-500'
                                 }">
-                                <span class="text-base leading-none mt-0.5" aria-hidden="true">😴</span>
+                                <span class="w-7 h-7 rounded-lg bg-amber-500/12 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">${UI_ICONS.clock}</span>
                                 <span class="min-w-0">
                                     <strong class="block text-xs font-extrabold">Só amanhã cedo</strong>
                                     <span class="block text-[10.5px] text-zinc-400 mt-0.5">Alguém responde às 8h</span>
@@ -1116,7 +1210,7 @@
                                         ? 'bg-emerald-500/15 border-emerald-400 text-white'
                                         : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-500'
                                 }">
-                                <span class="text-base leading-none mt-0.5" aria-hidden="true">📅</span>
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">${UI_ICONS.calendar}</span>
                                 <span class="min-w-0">
                                     <strong class="block text-xs font-extrabold">Marcar na agenda</strong>
                                     <span class="block text-[10.5px] text-zinc-400 mt-0.5">Reserva horário e te avisa</span>
@@ -1128,7 +1222,7 @@
                                         ? 'bg-amber-500/15 border-amber-400 text-white'
                                         : 'bg-[#0b0d11] border-zinc-800 text-zinc-300 hover:border-zinc-500'
                                 }">
-                                <span class="text-base leading-none mt-0.5" aria-hidden="true">💬</span>
+                                <span class="w-7 h-7 rounded-lg bg-amber-500/12 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">${UI_ICONS.message}</span>
                                 <span class="min-w-0">
                                     <strong class="block text-xs font-extrabold">Deixar só no chat</strong>
                                     <span class="block text-[10.5px] text-zinc-400 mt-0.5">Sem registro nem lembrete</span>
@@ -1267,10 +1361,11 @@
                                        class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm text-center block transition-colors">
                                         Quero isso no meu WhatsApp →
                                     </a>
-                                    <a href="https://curson8n.agente3d.net/pagina-de-vendas.html#demo" target="_blank" rel="noopener noreferrer"
-                                       class="btn-tactile w-full px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-100 font-semibold text-xs text-center block transition-colors">
-                                        Aprender a montar no simulador grátis ↗
-                                    </a>
+                                    <button type="button" id="pgGoStep3Btn"
+                                       class="btn-tactile w-full px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-100 font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                                        <span>Ver 4 clientes às 21h45 (Passo 03)</span>
+                                        ${UI_ICONS.arrow}
+                                    </button>
                                 ` : `
                                     <button type="button" id="pgFlowFixBtn" class="btn-tactile w-full px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-xs sm:text-sm cursor-pointer transition-colors">
                                         ✨ Testar com Assistente IA + Agenda
@@ -1307,7 +1402,7 @@
                         ${chaosResolved
                             ? `<button type="button" id="pgChaosResetBtn" class="btn-tactile px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs cursor-pointer">Simular novamente</button>`
                             : `<span id="pgChaosClock" class="font-mono text-xs px-3 py-2 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30 tabular-nums">Sem resposta há ${chaosSeconds}s</span>
-                               <button type="button" id="pgChaosSolveBtn" class="btn-tactile px-5 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm cursor-pointer whitespace-nowrap">⚡ Ativar Agente3D</button>`
+                               <button type="button" id="pgChaosSolveBtn" class="btn-tactile px-5 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-sm cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5">${UI_ICONS.bolt}<span>Ativar Agente3D</span></button>`
                         }
                     </div>
                 </div>
@@ -1369,13 +1464,13 @@
         const stage = document.getElementById('livePlaygroundStage');
         if (!stage) return;
 
-        // Atualiza botões das abas
+        // Atualiza stepper numerado de 3 passos (sem emojis crus)
         document.querySelectorAll('[data-pg-tab]').forEach(btn => {
             const isAct = btn.getAttribute('data-pg-tab') === activeTab;
             btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
             btn.className = isAct
-                ? 'btn-tactile px-3.5 py-2 rounded-xl bg-white text-zinc-950 font-bold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap'
-                : 'btn-tactile px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-semibold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap';
+                ? 'btn-tactile px-3.5 py-2 rounded-xl bg-white text-zinc-950 font-bold text-xs sm:text-[13px] cursor-pointer transition-colors whitespace-nowrap inline-flex items-center gap-2'
+                : 'btn-tactile px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 border border-white/10 font-medium text-xs sm:text-[13px] cursor-pointer transition-colors whitespace-nowrap inline-flex items-center gap-2';
         });
 
         if (activeTab === 'garimpo') {
@@ -1396,62 +1491,11 @@
     }
 
     function bindGarimpoEvents() {
-        const triggerMapSearch = (ramoVal, cidadeVal) => {
-            const ramo = (ramoVal || '').trim() || 'Marmoraria';
-            const cidade = (cidadeVal || '').trim() || 'Jacobina';
-            const ramoLower = ramo.toLowerCase();
-            let segMatch = SEGMENT_PRESETS.find(seg => seg.keywords.some(k => ramoLower.includes(k)));
-            if (!segMatch) {
-                segMatch = parseVisitorPrompt(`${ramo} em ${cidade}`).segment;
-            }
-            currentPersona = {
-                raw: `${ramo} em ${cidade}`,
-                segment: segMatch,
-                ramo,
-                cidade,
-                timestamp: Date.now()
-            };
-            selectedLeadIdx = 0;
-
-            if (prefersReducedMotion()) {
-                mapScanning = false;
-                renderPlaygroundStage();
-            } else {
-                mapScanning = true;
-                renderPlaygroundStage();
-                setTimeout(() => {
-                    mapScanning = false;
-                    if (activeTab === 'garimpo' && labOverlayOpen) {
-                        renderPlaygroundStage();
-                    }
-                }, 420);
-            }
-            completeMission('playground');
-        };
-
-        const form = document.getElementById('pgGarimpoForm');
-        if (form) {
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                triggerMapSearch(
-                    document.getElementById('pgGarimpoRamo')?.value,
-                    document.getElementById('pgGarimpoCidade')?.value
-                );
-            });
-        }
-
-        const recenterBtn = document.getElementById('pgMapRecenterBtn');
-        if (recenterBtn) {
-            recenterBtn.addEventListener('click', () => {
-                mapZoom = 1;
-                triggerMapSearch(currentPersona.ramo, currentPersona.cidade);
-            });
-        }
-
         const layerBtn = document.getElementById('pgMapLayerBtn');
         if (layerBtn) {
             layerBtn.addEventListener('click', () => {
-                mapViewMode = mapViewMode === 'roadmap' ? 'satellite' : 'roadmap';
+                const order = ['dark', 'satellite', 'roadmap'];
+                mapViewMode = order[(order.indexOf(mapViewMode) + 1) % order.length];
                 renderPlaygroundStage();
             });
         }
@@ -1480,6 +1524,14 @@
             });
         });
 
+        document.querySelectorAll('[data-wa-tone]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                waTone = btn.getAttribute('data-wa-tone') || 'consultivo';
+                renderPlaygroundStage();
+                completeMission('playground');
+            });
+        });
+
         document.querySelectorAll('[data-lead-idx]').forEach(btn => {
             btn.addEventListener('click', () => {
                 selectedLeadIdx = parseInt(btn.getAttribute('data-lead-idx'), 10) || 0;
@@ -1488,16 +1540,26 @@
             });
         });
 
+        const goStep2 = document.getElementById('pgGoStep2Btn');
+        if (goStep2) {
+            goStep2.addEventListener('click', () => {
+                activeTab = 'fluxo';
+                renderPlaygroundStage();
+                completeMission('playground');
+            });
+        }
+
         const copyBtn = document.getElementById('pgCopyWaBtn');
         if (copyBtn) {
             copyBtn.addEventListener('click', async () => {
                 const txt = document.getElementById('pgWaMsgText')?.textContent || '';
+                const label = copyBtn.querySelector('span');
                 try {
                     await navigator.clipboard.writeText(txt);
-                    copyBtn.textContent = '✓ Mensagem copiada!';
-                    setTimeout(() => { copyBtn.textContent = 'Copiar mensagem'; }, 2000);
+                    if (label) label.textContent = 'Copiada';
+                    setTimeout(() => { if (label) label.textContent = 'Copiar'; }, 1800);
                 } catch (_) {
-                    copyBtn.textContent = 'Selecione e copie o texto';
+                    if (label) label.textContent = 'Selecione';
                 }
                 completeMission('playground');
             });
@@ -1585,6 +1647,15 @@
         if (replayBtn) {
             replayBtn.addEventListener('click', () => {
                 playFlowStory();
+            });
+        }
+
+        const goStep3 = document.getElementById('pgGoStep3Btn');
+        if (goStep3) {
+            goStep3.addEventListener('click', () => {
+                activeTab = 'chatwoot';
+                renderPlaygroundStage();
+                completeMission('playground');
             });
         }
     }
@@ -1761,6 +1832,30 @@
             .pg-flow-bead {
                 animation: pgBeadMove 700ms ease-in-out infinite;
             }
+            @keyframes pgRadarSweep {
+                0% { transform: translate(-50%, -50%) scale(0.12); opacity: 0.85; }
+                100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+            }
+            .pg-radar-sweep {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                width: 420px;
+                height: 420px;
+                border-radius: 9999px;
+                border: 2px solid #ea580c;
+                background: radial-gradient(circle, rgba(234, 88, 12, 0.14) 0%, rgba(234, 88, 12, 0) 68%);
+                pointer-events: none;
+                z-index: 15;
+                animation: pgRadarSweep 620ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            }
+            @keyframes pgPinPop {
+                from { opacity: 0; transform: translate(-50%, -115%) scale(0.7); }
+                to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+            }
+            .pg-pin-pop {
+                animation: pgPinPop 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+            }
             @media (prefers-reduced-motion: reduce) {
                 #agente3dLabOverlay,
                 .lab-modal-card,
@@ -1768,7 +1863,9 @@
                 #agente3dLabTeaser,
                 .pg-story-enter,
                 .pg-dot,
-                .pg-flow-bead {
+                .pg-flow-bead,
+                .pg-radar-sweep,
+                .pg-pin-pop {
                     transition: none !important;
                     animation: none !important;
                 }
@@ -1946,65 +2043,89 @@
                             Experimente no <span class="text-brandOrange">seu negócio</span> em 15 segundos.
                         </h2>
                     </div>
-                    <div class="flex items-center gap-2.5 shrink-0">
-                        <button type="button" id="labMissionOpenBtn" class="btn-tactile hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[10.5px] text-orange-300 hover:text-orange-200 cursor-pointer transition-colors">
-                            <span id="labMissionInlineStatus">🎁 Missão Surpresa: 0/3</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" id="labMissionOpenBtn" class="btn-tactile hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 font-mono text-[11px] text-orange-300 hover:text-orange-200 cursor-pointer transition-colors">
+                            ${UI_ICONS.gift}
+                            <span id="labMissionInlineStatus">Missão 0/3</span>
                         </button>
-                        <button type="button" id="labModalCloseBtn" aria-label="Fechar Playground" class="btn-tactile w-9 h-9 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 text-zinc-200 flex items-center justify-center cursor-pointer transition-colors">
+                        <button type="button" id="labModalCloseBtn" aria-label="Fechar Playground" class="btn-tactile w-9 h-9 rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] text-zinc-200 flex items-center justify-center cursor-pointer transition-colors">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                         </button>
                     </div>
                 </div>
 
-                <!-- Corpo Enxuto e Visual do Playground -->
-                <div class="p-4 sm:p-5 space-y-3.5">
-                    <!-- Barra compacta de personalização em 1 linha -->
-                    <form id="liveAiPersonalizeForm" class="rounded-2xl bg-[#12151b]/90 border border-zinc-800/90 p-2.5 sm:px-3.5 sm:py-2.5 flex flex-col lg:flex-row lg:items-center gap-2.5">
-                        <div class="flex flex-1 min-w-0 items-center gap-2">
-                            <label for="liveAiPersonalizeInput" class="sr-only">Conte qual é o seu negócio e cidade</label>
-                            <input
-                                type="text"
-                                id="liveAiPersonalizeInput"
-                                autocomplete="off"
-                                placeholder="Qual seu negócio? Ex: clínica odontológica em Salvador..."
-                                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0b0d11] border border-zinc-700/90 text-base sm:text-xs text-white placeholder:text-zinc-500 focus:border-brandOrange"
-                            >
-                            <button type="submit" class="btn-tactile px-4 py-2 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs transition-colors whitespace-nowrap cursor-pointer">
-                                Adaptar
-                            </button>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                            <button type="button" data-live-preset="Tenho clínica odontológica em Salvador" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-zinc-800 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Clínica</button>
-                            <button type="button" data-live-preset="Marmoraria em Jacobina buscando clientes B2B" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-zinc-800 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Marmoraria</button>
-                            <button type="button" data-live-preset="Escritório de advocacia em Feira de Santana" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-zinc-800 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Advocacia</button>
-                            <button type="button" data-live-preset="Quero aprender n8n e agentes de IA do zero" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-zinc-800 border border-zinc-800 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Aprender IA</button>
-                        </div>
-                    </form>
-
-                    <!-- Selo compacto quando adaptado ao vivo -->
-                    <div id="labModalPersonaBanner" class="hidden px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-200 w-fit max-w-full">
-                        <p id="labModalPersonaBannerText" class="truncate"></p>
-                        <button type="button" id="labModalPersonaResetBtn" class="text-[11px] font-bold text-emerald-300 hover:text-white underline underline-offset-2 cursor-pointer whitespace-nowrap">
-                            restaurar
-                        </button>
-                    </div>
-
-                    <!-- Abas Amigáveis do Playground -->
-                    <div class="space-y-3.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-zinc-800/80">
-                            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Modos do Playground Agente3D">
-                                <button type="button" role="tab" aria-selected="true" data-pg-tab="garimpo" class="btn-tactile px-3.5 py-2 rounded-xl bg-white text-zinc-950 font-bold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap">
-                                    🗺️ Mapa de Clientes
-                                </button>
-                                <button type="button" role="tab" aria-selected="false" data-pg-tab="fluxo" class="btn-tactile px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-semibold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap">
-                                    🎮 Monte sua Automação
-                                </button>
-                                <button type="button" role="tab" aria-selected="false" data-pg-tab="chatwoot" class="btn-tactile px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-semibold text-xs sm:text-sm cursor-pointer transition-colors whitespace-nowrap">
-                                    🌙 Noite no WhatsApp
+                <!-- Corpo Enxuto e Guiado em 3 Passos -->
+                <div class="p-3.5 sm:p-4 space-y-3">
+                    <!-- Barra ÚNICA de busca + chips rápidos (elimina a busca duplicada) -->
+                    <div class="rounded-[18px] bg-[#12161f] border border-white/10 p-3 space-y-2.5">
+                        <form id="liveAiPersonalizeForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                            <div class="sm:col-span-6">
+                                <label for="liveAiPersonalizeInput" class="sr-only">Qual é o seu negócio</label>
+                                <input
+                                    type="text"
+                                    id="liveAiPersonalizeInput"
+                                    autocomplete="off"
+                                    placeholder="Seu negócio (ex: vender perfumes, clínica, oficina…)"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0d11] border border-white/12 text-base sm:text-[13px] text-white placeholder:text-zinc-500 focus:border-brandOrange"
+                                >
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label for="liveAiCidadeInput" class="sr-only">Cidade (opcional)</label>
+                                <input
+                                    type="text"
+                                    id="liveAiCidadeInput"
+                                    autocomplete="off"
+                                    placeholder="Cidade (opcional)"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0d11] border border-white/12 text-base sm:text-[13px] text-white placeholder:text-zinc-500 focus:border-brandOrange"
+                                >
+                            </div>
+                            <div class="sm:col-span-3">
+                                <button type="submit" class="btn-tactile w-full h-full min-h-[42px] px-4 py-2 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-bold text-xs sm:text-[13px] inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer">
+                                    ${UI_ICONS.search}
+                                    <span>Simular agora</span>
                                 </button>
                             </div>
-                            <button type="button" id="labMissionOpenMobileBtn" class="sm:hidden font-mono text-[11px] text-orange-300 underline underline-offset-4 cursor-pointer">
-                                🎁 Ver Missão
+                        </form>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[11px] text-zinc-500 mr-0.5">Exemplos:</span>
+                                <button type="button" data-live-preset="Perfumaria em Salvador" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-white/[0.08] border border-white/10 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Perfumaria</button>
+                                <button type="button" data-live-preset="Clínica odontológica em Salvador" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-white/[0.08] border border-white/10 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Clínica</button>
+                                <button type="button" data-live-preset="Marmoraria em Jacobina" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-white/[0.08] border border-white/10 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Marmoraria</button>
+                                <button type="button" data-live-preset="Escritório de advocacia em Feira de Santana" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-white/[0.08] border border-white/10 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Advocacia</button>
+                                <button type="button" data-live-preset="Aprender n8n e IA do zero" class="px-2.5 py-1 rounded-full bg-[#0b0d11] hover:bg-white/[0.08] border border-white/10 text-[11px] font-medium text-zinc-300 transition-colors cursor-pointer">Aprender IA</button>
+                            </div>
+                            <div id="labModalPersonaBanner" class="hidden inline-flex items-center gap-2 text-[11px] text-emerald-300 max-w-full">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+                                <p id="labModalPersonaBannerText" class="truncate text-zinc-300"></p>
+                                <button type="button" id="labModalPersonaResetBtn" class="text-[11px] font-semibold text-zinc-400 hover:text-white underline underline-offset-2 cursor-pointer whitespace-nowrap">
+                                    restaurar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stepper Numerado Guiado (3 passos claros) -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/[0.08] overflow-x-auto">
+                            <div class="flex items-center gap-2" role="tablist" aria-label="Passos da experiência Agente3D">
+                                <button type="button" role="tab" aria-selected="true" data-pg-tab="garimpo" class="btn-tactile px-3.5 py-2 rounded-xl bg-white text-zinc-950 font-bold text-xs sm:text-[13px] cursor-pointer transition-colors whitespace-nowrap inline-flex items-center gap-2">
+                                    <span class="font-mono text-[11px] opacity-65 tabular-nums">01</span>
+                                    <span>Mapa de Clientes</span>
+                                </button>
+                                <button type="button" role="tab" aria-selected="false" data-pg-tab="fluxo" class="btn-tactile px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 border border-white/10 font-medium text-xs sm:text-[13px] cursor-pointer transition-colors whitespace-nowrap inline-flex items-center gap-2">
+                                    <span class="font-mono text-[11px] opacity-65 tabular-nums">02</span>
+                                    <span>Monte sua Automação</span>
+                                </button>
+                                <button type="button" role="tab" aria-selected="false" data-pg-tab="chatwoot" class="btn-tactile px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 border border-white/10 font-medium text-xs sm:text-[13px] cursor-pointer transition-colors whitespace-nowrap inline-flex items-center gap-2">
+                                    <span class="font-mono text-[11px] opacity-65 tabular-nums">03</span>
+                                    <span>Noite no WhatsApp</span>
+                                </button>
+                            </div>
+                            <button type="button" id="labMissionOpenMobileBtn" class="sm:hidden inline-flex items-center gap-1 font-mono text-[11px] text-orange-300 whitespace-nowrap cursor-pointer">
+                                ${UI_ICONS.gift}
+                                <span>Missão</span>
                             </button>
                         </div>
 
@@ -2029,17 +2150,23 @@
 
         const aiForm = document.getElementById('liveAiPersonalizeForm');
         const aiInput = document.getElementById('liveAiPersonalizeInput');
+        const aiCidade = document.getElementById('liveAiCidadeInput');
         if (aiForm && aiInput) {
             aiForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                handleLiveAiPrompt(aiInput.value);
+                const ramoTxt = aiInput.value.trim();
+                const cidTxt = aiCidade ? aiCidade.value.trim() : '';
+                const combined = cidTxt && !/\bem\b/i.test(ramoTxt) ? `${ramoTxt} em ${cidTxt}` : ramoTxt;
+                handleLiveAiPrompt(combined);
             });
         }
 
         overlay.querySelectorAll('[data-live-preset]').forEach(btn => {
             btn.addEventListener('click', () => {
-                const text = btn.getAttribute('data-live-preset');
-                if (aiInput) aiInput.value = text;
+                const text = btn.getAttribute('data-live-preset') || '';
+                const parsed = parseVisitorPrompt(text);
+                if (aiInput) aiInput.value = parsed.ramo;
+                if (aiCidade) aiCidade.value = parsed.cidade !== 'sua cidade' ? parsed.cidade : '';
                 handleLiveAiPrompt(text);
             });
         });
@@ -2049,6 +2176,7 @@
             modalResetBtn.addEventListener('click', () => {
                 restoreOriginalHero();
                 if (aiInput) aiInput.value = '';
+                if (aiCidade) aiCidade.value = '';
             });
         }
 
@@ -2208,8 +2336,7 @@
 
         currentPersona = parseVisitorPrompt(clean);
         selectedLeadIdx = 0;
-        // Só muda de aba automaticamente quando o popup ainda está fechado;
-        // se o visitante já estiver brincando em uma aba, apenas adapta o cenário nela.
+        mapFilterMode = 'all';
         if (!labOverlayOpen) {
             activeTab = currentPersona.segment.recommendedMode || 'garimpo';
         }
@@ -2224,7 +2351,22 @@
         } catch (_) {}
 
         applyHeroPersonalization(currentPersona);
-        renderPlaygroundStage();
+
+        if (activeTab === 'garimpo' && !prefersReducedMotion()) {
+            const myNonce = ++mapScanNonce;
+            mapScanning = true;
+            renderPlaygroundStage();
+            setTimeout(() => {
+                if (myNonce !== mapScanNonce) return;
+                mapScanning = false;
+                if (activeTab === 'garimpo' && labOverlayOpen) {
+                    renderPlaygroundStage();
+                }
+            }, 680);
+        } else {
+            mapScanning = false;
+            renderPlaygroundStage();
+        }
         completeMission('personalize');
     }
 
