@@ -47,7 +47,11 @@
         message: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
         clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
         layers: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>',
-        refresh: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>'
+        refresh: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>',
+        play: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5L7 5.5Z"/></svg>',
+        stop: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+        volumeOn: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+        volumeOff: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>'
     };
 
     // Presets reais por nicho + gerador dinâmico para QUALQUER ramo digitado pelo visitante
@@ -61,7 +65,7 @@
             heroTitleHtml: 'Mais clientes e recompra no WhatsApp para <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
             heroDesc: 'Capte lojistas e clientes da região, envie catálogos com abordagem natural, responda dúvidas 24h e traga quem já comprou de volta automaticamente.',
             sampleLeads: [
-                { name: 'Essência Nobre (Exemplo)', category: 'Perfumaria e cosméticos', rating: '4.9', reviews: 164, tag: 'WhatsApp ativo', addr: 'Av. Central, 142 · Centro', phone: '(74) 99900-0401', hours: 'Aberto · Fecha às 19:00', x: 25, y: 37 },
+                { name: 'Essência Nobre (Exemplo)', category: 'Perfumaria e cosméticos', rating: '4.9', reviews: 164, tag: 'WhatsApp ativo', addr: 'Av. Central, 142 · Centro', phone: '(74) 99900-0401', hours: 'Aberto · Fecha às 19:00', x: 25, y: 42 },
                 { name: 'Casa das Fragrâncias', category: 'Loja de perfumes', rating: '4.8', reviews: 118, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 58 · Galeria', phone: '(74) 99900-0402', hours: 'Aberto · Fecha às 18:30', x: 64, y: 27 },
                 { name: 'Atelier Olfativo Demo', category: 'Perfumaria fina & presentes', rating: '4.9', reviews: 92, tag: 'WhatsApp ativo', addr: 'Praça da Matriz, 23', phone: '(74) 99900-0403', hours: 'Aberto · Fecha às 19:00', x: 46, y: 52 },
                 { name: 'Aroma & Cia Boutique', category: 'Cosméticos e revenda', rating: '4.7', reviews: 81, tag: 'WhatsApp ativo', addr: 'Av. Getúlio Vargas, 390', phone: '(74) 99900-0404', hours: 'Aberto · Fecha às 20:00', x: 78, y: 58 },
@@ -107,8 +111,8 @@
             heroTitleHtml: 'Agenda cheia no WhatsApp para sua <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
             heroDesc: 'Triagem humanizada 24h no Chatwoot, confirmação automática de consultas, retorno para pacientes que sumiram e menos faltas na recepção.',
             sampleLeads: [
-                { name: 'Clínica Sorriso Modelo', category: 'Clínica odontológica', rating: '4.9', reviews: 142, tag: 'WhatsApp ativo', addr: 'Av. Central, 210 · Centro', phone: '(74) 99900-0101', hours: 'Aberto · Fecha às 18:00', x: 24, y: 30 },
-                { name: 'Instituto Saúde Plena', category: 'Clínica médica', rating: '4.8', reviews: 98, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 84 · Jardim', phone: '(74) 99900-0102', hours: 'Aberto · Fecha às 19:00', x: 64, y: 24 },
+                { name: 'Clínica Sorriso Modelo', category: 'Clínica odontológica', rating: '4.9', reviews: 142, tag: 'WhatsApp ativo', addr: 'Av. Central, 210 · Centro', phone: '(74) 99900-0101', hours: 'Aberto · Fecha às 18:00', x: 24, y: 42 },
+                { name: 'Instituto Saúde Plena', category: 'Clínica médica', rating: '4.8', reviews: 98, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 84 · Jardim', phone: '(74) 99900-0102', hours: 'Aberto · Fecha às 19:00', x: 64, y: 31 },
                 { name: 'Odonto Prime Exemplo', category: 'Dentista · Implantes', rating: '4.7', reviews: 76, tag: 'WhatsApp ativo', addr: 'Praça da Matriz, 45 · Centro', phone: '(74) 99900-0103', hours: 'Aberto · Fecha às 18:30', x: 46, y: 50 },
                 { name: 'Centro Médico Vida', category: 'Clínica multidisciplinar', rating: '4.9', reviews: 215, tag: 'WhatsApp ativo', addr: 'Av. Getúlio Vargas, 512', phone: '(74) 99900-0104', hours: 'Aberto · Fecha às 20:00', x: 78, y: 58 },
                 { name: 'Consultório Dra. Clara', category: 'Estética & saúde', rating: '4.6', reviews: 53, tag: 'WhatsApp ativo', addr: 'Rua Rio Branco, 128', phone: '(74) 99900-0105', hours: 'Aberto · Fecha às 18:00', x: 20, y: 54 },
@@ -130,8 +134,8 @@
             heroTitleHtml: 'Triagem qualificada e acompanhamento no <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
             heroDesc: 'Organize atendimentos no Chatwoot, automatize consultas processuais (DataJud/CNJ), capture novos clientes B2B e elimine retrabalho documental.',
             sampleLeads: [
-                { name: 'Silva & Associados (Exemplo)', category: 'Escritório de advocacia', rating: '4.9', reviews: 87, tag: 'WhatsApp ativo', addr: 'Av. Rui Barbosa, 190 · Centro', phone: '(74) 99900-0201', hours: 'Aberto · Fecha às 18:00', x: 28, y: 28 },
-                { name: 'Contábil Norte Modelo', category: 'Escritório de contabilidade', rating: '4.8', reviews: 64, tag: 'WhatsApp ativo', addr: 'Rua Senador Pedro, 42', phone: '(74) 99900-0202', hours: 'Aberto · Fecha às 17:30', x: 68, y: 28 },
+                { name: 'Silva & Associados (Exemplo)', category: 'Escritório de advocacia', rating: '4.9', reviews: 87, tag: 'WhatsApp ativo', addr: 'Av. Rui Barbosa, 190 · Centro', phone: '(74) 99900-0201', hours: 'Aberto · Fecha às 18:00', x: 26, y: 42 },
+                { name: 'Contábil Norte Modelo', category: 'Escritório de contabilidade', rating: '4.8', reviews: 64, tag: 'WhatsApp ativo', addr: 'Rua Senador Pedro, 42', phone: '(74) 99900-0202', hours: 'Aberto · Fecha às 17:30', x: 68, y: 31 },
                 { name: 'Almeida Advocacia Demo', category: 'Advocacia empresarial', rating: '4.7', reviews: 51, tag: 'WhatsApp ativo', addr: 'Centro Empresarial, Sala 402', phone: '(74) 99900-0203', hours: 'Aberto · Fecha às 18:00', x: 44, y: 52 },
                 { name: 'Núcleo Tributário Exemplo', category: 'Consultoria tributária', rating: '5.0', reviews: 39, tag: 'WhatsApp ativo', addr: 'Av. Lomanto Jr, 811', phone: '(74) 99900-0204', hours: 'Aberto · Fecha às 18:30', x: 76, y: 62 },
                 { name: 'Consultoria Ágil B2B', category: 'Assessoria jurídica', rating: '4.8', reviews: 73, tag: 'WhatsApp ativo', addr: 'Rua Castro Alves, 115', phone: '(74) 99900-0205', hours: 'Aberto · Fecha às 18:00', x: 20, y: 56 },
@@ -153,8 +157,8 @@
             heroTitleHtml: 'Garimpe e negocie com empresas de <span class="text-brandOrange">{{ramo}} em {{cidade}}.</span>',
             heroDesc: 'Busque até 160 empresas por pesquisa no mapa (até 8 cidades), aborde com cadência segura no WhatsApp, atenda com IA revisável e feche no Funil Kanban.',
             sampleLeads: [
-                { name: 'Pedra Nobre (Exemplo)', category: 'Marmoraria e acabamentos', rating: '4.8', reviews: 112, tag: 'WhatsApp ativo', addr: 'Rod. BR-324, Km 12 · Industrial', phone: '(74) 99900-0301', hours: 'Aberto · Fecha às 18:00', x: 26, y: 26 },
-                { name: 'Granitos Modelo', category: 'Fornecedor de mármores', rating: '4.7', reviews: 84, tag: 'WhatsApp ativo', addr: 'Distrito Industrial, 50', phone: '(74) 99900-0302', hours: 'Aberto · Fecha às 17:30', x: 66, y: 26 },
+                { name: 'Pedra Nobre (Exemplo)', category: 'Marmoraria e acabamentos', rating: '4.8', reviews: 112, tag: 'WhatsApp ativo', addr: 'Rod. BR-324, Km 12 · Industrial', phone: '(74) 99900-0301', hours: 'Aberto · Fecha às 18:00', x: 25, y: 42 },
+                { name: 'Granitos Modelo', category: 'Fornecedor de mármores', rating: '4.7', reviews: 84, tag: 'WhatsApp ativo', addr: 'Distrito Industrial, 50', phone: '(74) 99900-0302', hours: 'Aberto · Fecha às 17:30', x: 66, y: 31 },
                 { name: 'Mármores Amostra', category: 'Marmoraria sob medida', rating: '4.9', reviews: 67, tag: 'WhatsApp ativo', addr: 'Av. Orlando Oliveira, 310', phone: '(74) 99900-0303', hours: 'Aberto · Fecha às 18:00', x: 46, y: 50 },
                 { name: 'Acabamentos Central Demo', category: 'Comércio B2B de pedras', rating: '4.6', reviews: 49, tag: 'WhatsApp ativo', addr: 'Rua da Indústria, 92', phone: '(74) 99900-0304', hours: 'Aberto · Fecha às 18:00', x: 78, y: 60 },
                 { name: 'Atelier da Pedra Exemplo', category: 'Bancadas e revestimentos', rating: '4.8', reviews: 95, tag: 'WhatsApp ativo', addr: 'Av. João Fraga, 418', phone: '(74) 99900-0305', hours: 'Aberto · Fecha às 17:30', x: 20, y: 56 },
@@ -176,11 +180,11 @@
             heroTitleHtml: 'Aprenda <span class="text-brandOrange">{{ramo}} praticando na tela</span>, sem medo de errar.',
             heroDesc: 'Treine em simuladores reais de n8n, Claude, servidor VPS e Apps do Google (30 dias grátis) com mentores guiando cada clique até o certificado.',
             sampleLeads: [
-                { name: 'Simulador n8n · Mundo 1', category: 'Academia Agente3D', rating: '5.0', reviews: 320, tag: 'Aula grátis 3 min', addr: 'curson8n.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 24, y: 30 },
-                { name: 'Agentes com Claude · 21 Aulas', category: 'Curso interativo IA', rating: '4.9', reviews: 185, tag: 'Simulador real', addr: 'cursoclaude.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 64, y: 26 },
-                { name: 'Academia Apps Google + IA', category: '7 simuladores guiados', rating: '5.0', reviews: 410, tag: '30 dias grátis', addr: 'cursogoogle.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 46, y: 52 },
-                { name: 'Curso VPS · 7 Mundos', category: 'Servidor próprio', rating: '4.9', reviews: 240, tag: 'Hostinger + Coolify', addr: 'cursovps.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 76, y: 60 },
-                { name: 'Livro Vivo Chatwoot & IA', category: 'Guia interativo gratuito', rating: '4.9', reviews: 190, tag: 'Acesso imediato', addr: 'ebook-chatwoot-automacoes.html', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 20, y: 56 },
+                { name: 'Simulador n8n · Mundo 1', category: 'Academia Agente3D', rating: '5.0', reviews: 320, tag: 'Aula grátis 3 min', addr: 'curson8n.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 26, y: 40 },
+                { name: 'Agentes com Claude · 21 Aulas', category: 'Curso interativo IA', rating: '4.9', reviews: 185, tag: 'Simulador real', addr: 'cursoclaude.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 65, y: 32 },
+                { name: 'Academia Apps Google + IA', category: '7 simuladores guiados', rating: '5.0', reviews: 410, tag: '30 dias grátis', addr: 'cursogoogle.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 46, y: 53 },
+                { name: 'Curso VPS · 7 Mundos', category: 'Servidor próprio', rating: '4.9', reviews: 240, tag: 'Hostinger + Coolify', addr: 'cursovps.agente3d.net', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 76, y: 58 },
+                { name: 'Livro Vivo Chatwoot & IA', category: 'Guia interativo gratuito', rating: '4.9', reviews: 190, tag: 'Acesso imediato', addr: 'ebook-chatwoot-automacoes.html', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 19, y: 63 },
                 { name: 'Mentor com Voz em Português', category: 'Treinamento prático', rating: '5.0', reviews: 275, tag: 'Guia passo a passo', addr: 'Ambiente protegido', phone: '(74) 99816-1911', hours: 'Acesso 24h · Online', x: 64, y: 74 }
             ],
             waPreview: (ramo, cidade) =>
@@ -205,8 +209,8 @@
         const shortBase = base.split(/\s+/).slice(0, 2).join(' ');
         const city = cidadeLabel && cidadeLabel !== 'sua cidade' ? cidadeLabel : 'sua região';
         return [
-            { name: `${shortBase} Prime (Exemplo)`, category: `${base} · Destaque`, rating: '4.9', reviews: 148, tag: 'WhatsApp ativo', addr: `Av. Central, 210 · ${city}`, phone: '(74) 99900-0701', hours: 'Aberto · Fecha às 18:30', x: 26, y: 29 },
-            { name: `Casa do ${shortBase}`, category: `${base} · Região`, rating: '4.8', reviews: 112, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 84 · Centro', phone: '(74) 99900-0702', hours: 'Aberto · Fecha às 18:00', x: 65, y: 26 },
+            { name: `${shortBase} Prime (Exemplo)`, category: `${base} · Destaque`, rating: '4.9', reviews: 148, tag: 'WhatsApp ativo', addr: `Av. Central, 210 · ${city}`, phone: '(74) 99900-0701', hours: 'Aberto · Fecha às 18:30', x: 25, y: 42 },
+            { name: `Casa do ${shortBase}`, category: `${base} · Região`, rating: '4.8', reviews: 112, tag: 'WhatsApp ativo', addr: 'Rua das Flores, 84 · Centro', phone: '(74) 99900-0702', hours: 'Aberto · Fecha às 18:00', x: 65, y: 31 },
             { name: `${shortBase} Express Demo`, category: `${base} · Atendimento`, rating: '4.9', reviews: 94, tag: 'WhatsApp ativo', addr: 'Praça da Matriz, 45', phone: '(74) 99900-0703', hours: 'Aberto · Fecha às 19:00', x: 47, y: 52 },
             { name: `Espaço ${shortBase}`, category: `${base} · Especializado`, rating: '4.7', reviews: 76, tag: 'WhatsApp ativo', addr: 'Av. Getúlio Vargas, 512', phone: '(74) 99900-0704', hours: 'Aberto · Fecha às 18:30', x: 77, y: 60 },
             { name: `Grupo ${shortBase} Modelo`, category: `${base} · Comércio local`, rating: '4.8', reviews: 121, tag: 'WhatsApp ativo', addr: 'Rua Rio Branco, 128', phone: '(74) 99900-0705', hours: 'Aberto · Fecha às 18:00', x: 20, y: 58 },
@@ -751,6 +755,274 @@
     let chaosSeconds = 42;
     let chaosTimer = null;
 
+    // =========================================================================
+    // 3B. MENTORA CLARA — GUIA HUMANIZADA DO LABORATÓRIO IA (VOZ NATURAL pt-BR)
+    // =========================================================================
+    const MENTOR_AUTO_KEY = 'agente3d_mentor_auto_v1';
+    const MENTOR_VOICE_KEY = 'agente3d_mentor_voice_v1';
+    const mentorState = {
+        speaking: false,
+        collapsed: false,
+        autoSpeak: false,
+        voicePersona: 'clara', // 'clara' (feminina natural) | 'antonio' (masculina natural)
+        currentText: '',
+        currentClip: 'boas-vindas',
+        audioEl: null,
+        hasPlayedWelcome: false
+    };
+    try {
+        mentorState.autoSpeak = localStorage.getItem(MENTOR_AUTO_KEY) === '1';
+        const savedVoice = localStorage.getItem(MENTOR_VOICE_KEY);
+        if (savedVoice === 'antonio' || savedVoice === 'clara') mentorState.voicePersona = savedVoice;
+    } catch (_) {}
+
+    function getMentorDisplayName() {
+        return mentorState.voicePersona === 'antonio' ? 'Antônio' : 'Clara';
+    }
+
+    function getMentorScript(clipId, extra) {
+        const ramo = currentPersona.ramo || 'seu negócio';
+        const cidade = currentPersona.cidade && currentPersona.cidade !== 'sua cidade'
+            ? `em ${currentPersona.cidade}`
+            : 'na sua região';
+        const leadName = extra && extra.leadName ? String(extra.leadName).split('(')[0].trim() : '';
+
+        const scripts = {
+            'boas-vindas': `Seja muito bem-vindo ao Laboratório da Agente3D. Fique à vontade: aqui você pode testar tudo com tranquilidade, sem cadastro. Comece digitando o seu ramo lá em cima — eu acompanho você em cada etapa.`,
+            'passo-1-mapa': `Neste primeiro passo, reunimos exemplos de ${ramo} ${cidade} diretamente no mapa. Clique em qualquer pino para ver os detalhes, e experimente alternar o tom da mensagem entre consultivo, direto ou amigável.`,
+            'pino-selecionado': `Excelente escolha. Repare na mensagem preparada com cuidado para ${leadName || 'este contato'}. Se desejar, teste os outros tons logo abaixo antes de avançar para a resposta automática.`,
+            'tom-consultivo': `Tom consultivo ativado. Ele abre a conversa com elegância, fazendo uma pergunta leve que desperta curiosidade sem parecer propaganda.`,
+            'tom-direto': `Tom direto ativado. Ideal para quem prefere objetividade e quer deixar o benefício claro logo na primeira frase.`,
+            'tom-amigavel': `Tom amigável ativado. Perfeito para criar proximidade e leveza logo no primeiro contato pelo WhatsApp.`,
+            'passo-2-automacao': `Agora vamos simular um cliente enviando mensagem fora do horário comercial. Escolha quem responde e o que acontece depois — e compare, na prática, a diferença entre aguardar até amanhã e acolher em segundos.`,
+            'passo-2-ideal': `Perfeito. Repare como o cliente foi acolhido com cordialidade em poucos segundos e já teve o retorno organizado na agenda, mesmo enquanto você descansa.`,
+            'passo-2-manual': `Observe como a demora esfria o interesse. Quando a resposta chega apenas no dia seguinte, muitas oportunidades acabam indo para o concorrente.`,
+            'passo-3-noite': `Imagine quatro clientes chamando ao mesmo tempo, às vinte e uma e quarenta e cinco. Clique em Ativar Agente3D para acompanhar como todas as conversas são organizadas em segundos.`,
+            'passo-3-resolvido': `Pronto. Nenhuma oportunidade esfriou, cada conversa recebeu a etiqueta correta e os casos prioritários já estão prontos para você apenas assumir e fechar.`
+        };
+        return scripts[clipId] || scripts['boas-vindas'];
+    }
+
+    function pickNaturalPtBrVoice() {
+        if (!window.speechSynthesis) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return null;
+        const ptVoices = voices.filter(v => /^pt[-_]?br$/i.test(v.lang) || /^pt/i.test(v.lang));
+        if (!ptVoices.length) return null;
+
+        const wantFemale = mentorState.voicePersona === 'clara';
+        const scoreVoice = (v) => {
+            const name = (v.name || '').toLowerCase();
+            let score = 0;
+            if (/^pt[-_]?br/i.test(v.lang)) score += 30;
+            if (/natural|neural|online/i.test(name)) score += 50;
+            if (/microsoft/i.test(name)) score += 20;
+            if (/google/i.test(name)) score += 18;
+            if (wantFemale) {
+                if (/thalita|francisca|brenda|leila|yara|luciana|fernanda|maria|vitoria|vitória/i.test(name)) score += 35;
+                if (/antonio|antônio|daniel|fabio|fábio|humberto|julio|nicolau|valerio/i.test(name)) score -= 25;
+            } else {
+                if (/antonio|antônio|daniel|fabio|fábio|humberto|julio|nicolau|valerio/i.test(name)) score += 35;
+                if (/thalita|francisca|brenda|leila|yara|luciana|fernanda|maria|vitoria|vitória/i.test(name)) score -= 25;
+            }
+            return score;
+        };
+
+        return ptVoices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
+    }
+
+    function stopMentorSpeech() {
+        if (mentorState.audioEl) {
+            try {
+                mentorState.audioEl.pause();
+                mentorState.audioEl.currentTime = 0;
+            } catch (_) {}
+            mentorState.audioEl = null;
+        }
+        if (window.speechSynthesis) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        mentorState.speaking = false;
+        updateMentorUI();
+    }
+
+    function speakWithBrowserTts(text) {
+        if (!window.speechSynthesis) {
+            mentorState.speaking = false;
+            updateMentorUI();
+            return;
+        }
+        try {
+            window.speechSynthesis.cancel();
+            const spokenText = String(text || '')
+                .replace(/Agente3D/g, 'Agente 3D')
+                .replace(/n8n/gi, 'ene oito ene')
+                .replace(/\s+—\s+/g, ', ')
+                .replace(/\s*·\s*/g, ', ');
+            const utter = new SpeechSynthesisUtterance(spokenText);
+            utter.lang = 'pt-BR';
+            const voice = pickNaturalPtBrVoice();
+            if (voice) utter.voice = voice;
+            utter.rate = mentorState.voicePersona === 'clara' ? 0.96 : 0.95;
+            utter.pitch = mentorState.voicePersona === 'clara' ? 1.02 : 0.96;
+            utter.volume = 0.96;
+            utter.onstart = () => {
+                mentorState.speaking = true;
+                updateMentorUI();
+            };
+            utter.onend = () => {
+                mentorState.speaking = false;
+                updateMentorUI();
+            };
+            utter.onerror = () => {
+                mentorState.speaking = false;
+                updateMentorUI();
+            };
+            mentorState.speaking = true;
+            updateMentorUI();
+            window.speechSynthesis.speak(utter);
+        } catch (_) {
+            mentorState.speaking = false;
+            updateMentorUI();
+        }
+    }
+
+    function speakMentorClip(clipId, opts) {
+        const options = opts || {};
+        const text = getMentorScript(clipId, options);
+        mentorState.currentClip = clipId;
+        mentorState.currentText = text;
+        updateMentorUI();
+
+        if (!options.force && !mentorState.autoSpeak) return;
+        stopMentorSpeech();
+
+        // Suporte automático a áudios MP3 neurais de estúdio (caso colocados em assets/audio/mentor/<clip>.mp3)
+        const allowStaticMp3 = !options.dynamic && !['passo-1-mapa', 'pino-selecionado'].includes(clipId);
+        if (allowStaticMp3 && mentorState.voicePersona === 'clara') {
+            const audio = new Audio(`assets/audio/mentor/${clipId}.mp3`);
+            audio.volume = 0.96;
+            mentorState.audioEl = audio;
+            mentorState.speaking = true;
+            updateMentorUI();
+            audio.onended = () => {
+                if (mentorState.audioEl === audio) {
+                    mentorState.speaking = false;
+                    mentorState.audioEl = null;
+                    updateMentorUI();
+                }
+            };
+            audio.onerror = () => {
+                if (mentorState.audioEl === audio) {
+                    mentorState.audioEl = null;
+                    speakWithBrowserTts(text);
+                }
+            };
+            audio.play().catch(() => {
+                if (mentorState.audioEl === audio) {
+                    mentorState.audioEl = null;
+                    speakWithBrowserTts(text);
+                }
+            });
+            return;
+        }
+
+        speakWithBrowserTts(text);
+    }
+
+    function updateMentorUI() {
+        const bar = document.getElementById('pgMentorBar');
+        if (!bar) return;
+
+        const nameEl = document.getElementById('pgMentorName');
+        const textEl = document.getElementById('pgMentorText');
+        const playBtn = document.getElementById('pgMentorPlayBtn');
+        const autoBtn = document.getElementById('pgMentorAutoBtn');
+        const voiceBtn = document.getElementById('pgMentorVoiceBtn');
+        const avatarEl = document.getElementById('pgMentorAvatar');
+        const bodyEl = document.getElementById('pgMentorBody');
+        const toggleBtn = document.getElementById('pgMentorToggleBtn');
+
+        if (bodyEl && toggleBtn) {
+            bodyEl.style.display = mentorState.collapsed ? 'none' : 'flex';
+            toggleBtn.textContent = mentorState.collapsed ? 'Chamar ' + getMentorDisplayName() : 'Ocultar';
+            toggleBtn.setAttribute('aria-expanded', mentorState.collapsed ? 'false' : 'true');
+        }
+        if (nameEl) nameEl.textContent = `${getMentorDisplayName()} · Guia IA`;
+        if (textEl) textEl.textContent = mentorState.currentText || getMentorScript('boas-vindas');
+        if (avatarEl) {
+            avatarEl.classList.toggle('is-speaking', mentorState.speaking);
+            const init = document.getElementById('pgMentorInitial');
+            if (init) init.textContent = getMentorDisplayName().charAt(0);
+        }
+        if (playBtn) {
+            playBtn.innerHTML = mentorState.speaking
+                ? `${UI_ICONS.stop}<span>Parar</span>`
+                : `${UI_ICONS.play}<span>Ouvir</span>`;
+            playBtn.className = mentorState.speaking
+                ? 'btn-tactile px-2.5 py-1.5 rounded-lg bg-brandOrange text-white text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap'
+                : 'btn-tactile px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-200 text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap';
+        }
+        if (autoBtn) {
+            autoBtn.setAttribute('aria-pressed', mentorState.autoSpeak ? 'true' : 'false');
+            autoBtn.title = mentorState.autoSpeak ? 'Narração automática ligada' : 'Ativar narração automática ao navegar';
+            autoBtn.innerHTML = mentorState.autoSpeak ? UI_ICONS.volumeOn : UI_ICONS.volumeOff;
+            autoBtn.className = mentorState.autoSpeak
+                ? 'btn-tactile w-8 h-8 rounded-lg bg-white/12 border border-white/20 text-emerald-300 flex items-center justify-center cursor-pointer transition-colors'
+                : 'btn-tactile w-8 h-8 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-400 flex items-center justify-center cursor-pointer transition-colors';
+        }
+        if (voiceBtn) {
+            voiceBtn.textContent = mentorState.voicePersona === 'clara' ? 'Voz: Clara' : 'Voz: Antônio';
+        }
+    }
+
+    function bindMentorEvents() {
+        const playBtn = document.getElementById('pgMentorPlayBtn');
+        if (playBtn) {
+            playBtn.addEventListener('click', () => {
+                if (mentorState.speaking) {
+                    stopMentorSpeech();
+                } else {
+                    speakMentorClip(mentorState.currentClip || 'boas-vindas', { force: true });
+                }
+            });
+        }
+        const autoBtn = document.getElementById('pgMentorAutoBtn');
+        if (autoBtn) {
+            autoBtn.addEventListener('click', () => {
+                mentorState.autoSpeak = !mentorState.autoSpeak;
+                try { localStorage.setItem(MENTOR_AUTO_KEY, mentorState.autoSpeak ? '1' : '0'); } catch (_) {}
+                if (mentorState.autoSpeak) {
+                    speakMentorClip(mentorState.currentClip || 'boas-vindas', { force: true });
+                } else {
+                    stopMentorSpeech();
+                }
+                updateMentorUI();
+            });
+        }
+        const voiceBtn = document.getElementById('pgMentorVoiceBtn');
+        if (voiceBtn) {
+            voiceBtn.addEventListener('click', () => {
+                mentorState.voicePersona = mentorState.voicePersona === 'clara' ? 'antonio' : 'clara';
+                try { localStorage.setItem(MENTOR_VOICE_KEY, mentorState.voicePersona); } catch (_) {}
+                const wasSpeaking = mentorState.speaking;
+                stopMentorSpeech();
+                updateMentorUI();
+                if (wasSpeaking || mentorState.autoSpeak) {
+                    speakMentorClip(mentorState.currentClip || 'boas-vindas', { force: true, dynamic: true });
+                }
+            });
+        }
+        const toggleBtn = document.getElementById('pgMentorToggleBtn');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                mentorState.collapsed = !mentorState.collapsed;
+                if (mentorState.collapsed) stopMentorSpeech();
+                updateMentorUI();
+            });
+        }
+    }
+
     function buildGoogleStarsHtml(ratingStr) {
         const val = parseFloat(ratingStr) || 4.8;
         const full = Math.floor(val);
@@ -899,7 +1171,7 @@
                 <div class="rounded-[18px] overflow-hidden border border-white/10 bg-[#0f131a] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                     <div class="grid grid-cols-1 md:grid-cols-12">
                         <!-- Coluna Esquerda: Contatos encontrados -->
-                        <div class="md:col-span-5 lg:col-span-4 bg-[#12161f] border-b md:border-b-0 md:border-r border-white/10 flex flex-col max-h-[260px] md:max-h-[322px]">
+                        <div class="md:col-span-5 lg:col-span-4 bg-[#12161f] border-b md:border-b-0 md:border-r border-white/10 flex flex-col max-h-[235px] md:max-h-[268px]">
                             <div class="px-3.5 py-3 border-b border-white/[0.08] flex items-center justify-between gap-2 shrink-0">
                                 <div class="min-w-0">
                                     <p class="text-xs font-bold text-white truncate">
@@ -954,7 +1226,7 @@
                         </div>
 
                         <!-- Coluna Direita: Mapa Editorial Interativo -->
-                        <div class="md:col-span-7 lg:col-span-8 relative isolate h-[270px] md:h-[322px] overflow-hidden ${isLight ? 'bg-[#ebe9e4]' : 'bg-[#0f131a]'}" id="pgGarimpoMap">
+                        <div class="md:col-span-7 lg:col-span-8 relative isolate h-[248px] md:h-[268px] overflow-hidden ${isLight ? 'bg-[#ebe9e4]' : 'bg-[#0f131a]'}" id="pgGarimpoMap">
                             <div class="absolute inset-0 transition-transform duration-300" style="transform:scale(${zoomScale});transform-origin:center center;">
                                 ${buildRealisticMapSvg(mapViewMode, currentPersona.cidade)}
 
@@ -1528,6 +1800,7 @@
             btn.addEventListener('click', () => {
                 waTone = btn.getAttribute('data-wa-tone') || 'consultivo';
                 renderPlaygroundStage();
+                speakMentorClip(`tom-${waTone}`);
                 completeMission('playground');
             });
         });
@@ -1535,7 +1808,13 @@
         document.querySelectorAll('[data-lead-idx]').forEach(btn => {
             btn.addEventListener('click', () => {
                 selectedLeadIdx = parseInt(btn.getAttribute('data-lead-idx'), 10) || 0;
+                const seg = currentPersona.segment;
+                const list = mapFilterMode === 'top'
+                    ? seg.sampleLeads.filter(l => parseFloat(l.rating) >= 4.8)
+                    : seg.sampleLeads;
+                const picked = list[selectedLeadIdx] || list[0];
                 renderPlaygroundStage();
+                if (picked) speakMentorClip('pino-selecionado', { leadName: picked.name, dynamic: true });
                 completeMission('playground');
             });
         });
@@ -1545,6 +1824,7 @@
             goStep2.addEventListener('click', () => {
                 activeTab = 'fluxo';
                 renderPlaygroundStage();
+                speakMentorClip('passo-2-automacao');
                 completeMission('playground');
             });
         }
@@ -1596,7 +1876,10 @@
             renderPlaygroundStage();
             if (flowState.brain === 'ia' && flowState.action === 'kanban') {
                 spawnLabSparkBurst(window.innerWidth * 0.5, window.innerHeight * 0.28, 28);
+                speakMentorClip('passo-2-ideal');
                 completeMission('playground');
+            } else if (flowState.brain === 'manual') {
+                speakMentorClip('passo-2-manual');
             }
         }, 1250);
 
@@ -1655,6 +1938,7 @@
             goStep3.addEventListener('click', () => {
                 activeTab = 'chatwoot';
                 renderPlaygroundStage();
+                speakMentorClip('passo-3-noite');
                 completeMission('playground');
             });
         }
@@ -1667,6 +1951,7 @@
                 chaosResolved = true;
                 stopChaosTimer();
                 renderPlaygroundStage();
+                speakMentorClip('passo-3-resolvido');
                 completeMission('playground');
             });
         }
@@ -1856,6 +2141,47 @@
             .pg-pin-pop {
                 animation: pgPinPop 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
             }
+            @keyframes pgWaveBar {
+                0%, 100% { transform: scaleY(0.35); }
+                50% { transform: scaleY(1); }
+            }
+            .pg-mentor-avatar {
+                position: relative;
+                width: 34px;
+                height: 34px;
+                border-radius: 9999px;
+                background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+                color: #ffffff;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 13px;
+                font-weight: 800;
+                flex-shrink: 0;
+                box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+            }
+            .pg-mentor-avatar.is-speaking {
+                box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.65), inset 0 1px 0 rgba(255,255,255,0.35);
+            }
+            .pg-mentor-bars {
+                display: none;
+                align-items: center;
+                gap: 2px;
+                height: 12px;
+            }
+            .pg-mentor-avatar.is-speaking .pg-mentor-initial { display: none; }
+            .pg-mentor-avatar.is-speaking .pg-mentor-bars { display: inline-flex; }
+            .pg-mentor-bars i {
+                display: block;
+                width: 2.5px;
+                height: 12px;
+                border-radius: 9999px;
+                background: #ffffff;
+                transform-origin: center;
+                animation: pgWaveBar 650ms ease-in-out infinite;
+            }
+            .pg-mentor-bars i:nth-child(2) { animation-delay: 150ms; }
+            .pg-mentor-bars i:nth-child(3) { animation-delay: 300ms; }
             @media (prefers-reduced-motion: reduce) {
                 #agente3dLabOverlay,
                 .lab-modal-card,
@@ -1865,7 +2191,8 @@
                 .pg-dot,
                 .pg-flow-bead,
                 .pg-radar-sweep,
-                .pg-pin-pop {
+                .pg-pin-pop,
+                .pg-mentor-bars i {
                     transition: none !important;
                     animation: none !important;
                 }
@@ -2129,6 +2456,32 @@
                             </button>
                         </div>
 
+                        <!-- Mentora Clara — Guia Humanizada com Voz Natural pt-BR -->
+                        <div id="pgMentorBar" class="rounded-[14px] bg-white/[0.03] border border-white/10 px-3 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
+                            <div id="pgMentorBody" class="flex items-center gap-2.5 min-w-0 flex-1">
+                                <span id="pgMentorAvatar" class="pg-mentor-avatar" aria-hidden="true">
+                                    <span id="pgMentorInitial" class="pg-mentor-initial">C</span>
+                                    <span class="pg-mentor-bars"><i></i><i></i><i></i></span>
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                        <span id="pgMentorName" class="text-[11px] font-bold text-emerald-300 tracking-wide">Clara · Guia IA</span>
+                                        <button type="button" id="pgMentorVoiceBtn" class="text-[10.5px] font-medium text-zinc-400 hover:text-zinc-200 underline underline-offset-2 cursor-pointer">Voz: Clara</button>
+                                    </div>
+                                    <p id="pgMentorText" class="text-[12px] text-zinc-200 leading-snug mt-0.5"></p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+                                <button type="button" id="pgMentorPlayBtn" class="btn-tactile px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-200 text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap">
+                                    ${UI_ICONS.play}<span>Ouvir</span>
+                                </button>
+                                <button type="button" id="pgMentorAutoBtn" aria-pressed="false" aria-label="Alternar narração automática" title="Ativar narração automática ao navegar" class="btn-tactile w-8 h-8 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-400 flex items-center justify-center cursor-pointer transition-colors">
+                                    ${UI_ICONS.volumeOff}
+                                </button>
+                                <button type="button" id="pgMentorToggleBtn" aria-expanded="true" class="text-[11px] text-zinc-500 hover:text-zinc-300 px-1.5 py-1 cursor-pointer whitespace-nowrap">Ocultar</button>
+                            </div>
+                        </div>
+
                         <!-- Palco Dinâmico do Playground -->
                         <div id="livePlaygroundStage" aria-live="polite"></div>
                     </div>
@@ -2184,8 +2537,12 @@
             btn.addEventListener('click', () => {
                 activeTab = btn.getAttribute('data-pg-tab');
                 renderPlaygroundStage();
+                const clipMap = { garimpo: 'passo-1-mapa', fluxo: 'passo-2-automacao', chatwoot: 'passo-3-noite' };
+                speakMentorClip(clipMap[activeTab] || 'passo-1-mapa', { dynamic: activeTab === 'garimpo' });
             });
         });
+
+        bindMentorEvents();
 
         const labMissionBtn = document.getElementById('labMissionOpenBtn');
         if (labMissionBtn) labMissionBtn.addEventListener('click', openMissionModal);
@@ -2220,6 +2577,12 @@
 
         renderPlaygroundStage();
         renderMissionUI();
+        if (!mentorState.hasPlayedWelcome) {
+            mentorState.hasPlayedWelcome = true;
+            speakMentorClip('boas-vindas');
+        } else {
+            updateMentorUI();
+        }
 
         if (!labOverlayOpen) {
             labLastFocusedEl = document.activeElement;
@@ -2243,6 +2606,7 @@
         labOverlayOpen = false;
         stopChaosTimer();
         clearFlowTimers();
+        stopMentorSpeech();
         stopLabCanvas();
         document.body.style.overflow = labPrevOverflow;
 
@@ -2361,11 +2725,13 @@
                 mapScanning = false;
                 if (activeTab === 'garimpo' && labOverlayOpen) {
                     renderPlaygroundStage();
+                    speakMentorClip('passo-1-mapa', { dynamic: true });
                 }
             }, 680);
         } else {
             mapScanning = false;
             renderPlaygroundStage();
+            speakMentorClip('passo-1-mapa', { dynamic: true });
         }
         completeMission('personalize');
     }
@@ -2373,6 +2739,16 @@
     function init() {
         // Evita rodar em páginas administrativas/restritas
         if (!document.getElementById('heroTitle')) return;
+
+        // Pré-carrega lista de vozes naturais pt-BR do navegador
+        if (window.speechSynthesis && typeof window.speechSynthesis.getVoices === 'function') {
+            try {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.addEventListener('voiceschanged', () => {
+                    pickNaturalPtBrVoice();
+                });
+            } catch (_) {}
+        }
 
         createFloatingLauncher();
 
